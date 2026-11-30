@@ -3,6 +3,8 @@
 // chosen colour and pattern are saved on jfb_children (card_color,
 // card_pattern) and the card shows in the Wallet.
 
+import { formatEur } from "@/lib/euro";
+
 export const CARD_COLORS = [
   { id: "purple", label: "Μωβ", bg: "linear-gradient(135deg,oklch(0.45 0.22 290),oklch(0.62 0.2 300))" },
   { id: "midnight", label: "Μεσάνυχτα", bg: "linear-gradient(135deg,#0f172a,#1e3a8a)" },
@@ -126,6 +128,7 @@ export function KibCard({
   coins,
   level,
   compact = false,
+  euroCents,
 }: {
   color: string;
   pattern: string;
@@ -133,6 +136,8 @@ export function KibCard({
   coins: number | null;
   level?: number;
   compact?: boolean;
+  /** Junior card: the pocket money in euro cents, shown instead of KidsCoins. */
+  euroCents?: number | null;
 }) {
   const tier = level ? tierFor(level) : null;
   const bg = cardBackground(color, pattern);
@@ -157,7 +162,7 @@ export function KibCard({
           </div>
           <div className="text-right">
             <p className="text-[10px] uppercase tracking-wider opacity-70">Υπόλοιπο</p>
-            <p className={`font-black ${compact ? "text-xl" : "text-2xl"}`}>{coins === null ? "—" : `🪙 ${coins}`}</p>
+            <p className={`font-black ${compact ? "text-xl" : "text-2xl"}`}>{euroCents !== undefined ? (euroCents === null ? "—" : formatEur(euroCents)) : coins === null ? "—" : `🪙 ${coins}`}</p>
           </div>
         </div>
       </div>

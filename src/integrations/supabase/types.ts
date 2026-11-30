@@ -770,6 +770,8 @@ export type Database = {
           card_locked: boolean
           card_parent_locked: boolean
           card_weekly_limit: number | null
+          card_eur_cents: number
+          card_weekly_limit_cents: number | null
           card_pattern: string
           coins: number
           created_at: string | null
@@ -793,6 +795,8 @@ export type Database = {
           card_locked?: boolean
           card_parent_locked?: boolean
           card_weekly_limit?: number | null
+          card_eur_cents?: number
+          card_weekly_limit_cents?: number | null
           card_pattern?: string
           coins?: number
           created_at?: string | null
@@ -1155,6 +1159,7 @@ export type Database = {
         Row: {
           active: boolean
           cost: number
+          price_cents: number | null
           created_at: string | null
           emoji: string | null
           id: string
@@ -1164,6 +1169,7 @@ export type Database = {
         Insert: {
           active?: boolean
           cost: number
+          price_cents?: number | null
           created_at?: string | null
           emoji?: string | null
           id?: string
@@ -1173,6 +1179,7 @@ export type Database = {
         Update: {
           active?: boolean
           cost?: number
+          price_cents?: number | null
           created_at?: string | null
           emoji?: string | null
           id?: string

@@ -27,18 +27,18 @@ export const Route = createFileRoute("/spend")({
 const FACTS = [
   {
     Icon: Coins,
-    title: "KidsCoins, όχι χρήματα",
-    copy: "Η κάρτα είναι εικονική. Δείχνει τα KidsCoins της εφαρμογής και δε συνδέεται με καμία τράπεζα.",
+    title: "Εικονική κάρτα, αληθινό χαρτζιλίκι",
+    copy: "Η κάρτα δε συνδέεται με καμία τράπεζα. Δείχνει το πραγματικό σου χαρτζιλίκι σε ευρώ, που φορτώνει ο γονιός σου.",
   },
   {
     Icon: Wallet,
     title: "Το χαρτζιλίκι μπαίνει στην κάρτα",
-    copy: "Όταν ο γονιός σου στέλνει KidsCoins ή κερδίζεις από μαθήματα και δουλειές, το υπόλοιπο της κάρτας αλλάζει αμέσως.",
+    copy: "Ο γονιός σου φορτώνει το χαρτζιλίκι του μήνα και το υπόλοιπο αλλάζει αμέσως. Τα KidsCoins από μαθήματα και δουλειές μένουν χωριστά.",
   },
   {
     Icon: ShoppingBag,
     title: "Πληρώνεις στο Κατάστημα",
-    copy: "Ο γονιός σου βάζει ανταμοιβές, π.χ. «1 ώρα παιχνίδι». Τις πληρώνεις με την κάρτα από το Πορτοφόλι.",
+    copy: "Ο γονιός σου βάζει πράγματα με την πραγματική τους τιμή, π.χ. παγωτό 2 €. Πληρώνεις με την κάρτα και εκείνος σού το αγοράζει.",
   },
   {
     Icon: Lock,
@@ -47,8 +47,8 @@ const FACTS = [
   },
   {
     Icon: TrendingUp,
-    title: "Με αυτά επενδύεις",
-    copy: "Τα ίδια KidsCoins τα χρησιμοποιείς για μετοχές με αληθινές τιμές και για τις startups των συμμαθητών σου.",
+    title: "Με τα KidsCoins επενδύεις",
+    copy: "Τα KidsCoins τα χρησιμοποιείς για μετοχές με αληθινές τιμές και για τις startups των συμμαθητών σου.",
   },
 ];
 
@@ -134,7 +134,7 @@ function SpendPage() {
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Η κάρτα μου</p>
               <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε να ξοδεύεις, πριν πάρεις αληθινή κάρτα.</h1>
               <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">
-                Η κάρτα Kids in Business είναι εικονική. Δουλεύει με τα KidsCoins της εφαρμογής, όχι με πραγματικά χρήματα.
+                Η κάρτα Kids in Business είναι εικονική και δε συνδέεται με καμία τράπεζα. Δείχνει το χαρτζιλίκι σου σε ευρώ και σε μαθαίνει να το ξοδεύεις σωστά.
               </p>
               {child ? (
                 <a href="#card">
@@ -168,7 +168,7 @@ function SpendPage() {
 
           <div className="mx-auto mt-12 grid max-w-4xl gap-8 lg:grid-cols-2">
             <div className="flex flex-col gap-4">
-              <KibCard color={color} pattern={pattern} name={child?.name ?? ""} coins={child ? child.coins : null} level={child?.level ?? 1} />
+              <KibCard color={color} pattern={pattern} name={child?.name ?? ""} coins={child ? child.coins : null} euroCents={child && child.stage !== "teen" ? child.card_eur_cents : undefined} level={child?.level ?? 1} />
               {child && <TierProgress level={child.level} xp={child.xp} />}
               {child ? (
                 <>

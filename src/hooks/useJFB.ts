@@ -687,6 +687,8 @@ export interface ParentChild {
   card_locked: boolean;
   card_parent_locked: boolean;
   card_weekly_limit: number | null;
+  card_eur_cents: number;
+  card_weekly_limit_cents: number | null;
   stage: string;
   user_id: string | null;
   username: string | null;
@@ -696,7 +698,7 @@ export function useParentChildren(parentId: string | null | undefined) {
   const [children, setChildren] = useState<ParentChild[]>([]);
   const refresh = useCallback(async () => {
     if (!parentId) return;
-    const { data } = await supabase.from("jfb_children").select("id, name, avatar, coins, xp, level, current_streak, invite_code, invest_capital, card_color, card_pattern, card_locked, card_parent_locked, card_weekly_limit, stage, user_id, username").eq("parent_id", parentId).order("name");
+    const { data } = await supabase.from("jfb_children").select("id, name, avatar, coins, xp, level, current_streak, invite_code, invest_capital, card_color, card_pattern, card_locked, card_parent_locked, card_weekly_limit, card_eur_cents, card_weekly_limit_cents, stage, user_id, username").eq("parent_id", parentId).order("name");
     setChildren(data ?? []);
   }, [parentId]);
   useEffect(() => { refresh(); }, [refresh]);

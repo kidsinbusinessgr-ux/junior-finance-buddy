@@ -20,7 +20,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { KibCard } from "@/components/kib-card";
 import { MonthlyStatement } from "@/components/monthly-statement";
+import { CardStatement } from "@/components/card-statement";
 import { CardDetails, useMyCard } from "@/components/card-checkout";
+import { formatEur, useCardEur, weekSpentCents } from "@/lib/euro";
 import { supabase } from "@/integrations/supabase/client";
 import {
   useChild,
@@ -89,7 +91,6 @@ function WalletPage() {
   const [choreMessage, setChoreMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [paying, setPaying] = useState<string | null>(null);
   const [shopMsg, setShopMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [cardWeekSpent, setCardWeekSpent] = useState<number | null>(null);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -110,14 +111,9 @@ function WalletPage() {
   const [showDetails, setShowDetails] = useState(false);
   const myCard = useMyCard(showDetails);
 
-  // Card payments this week, for the parent's weekly limit.
-  const childId = child?.id ?? null;
-  const loadWeekSpent = async () => {
-    if (!childId) return;
-    const { data } = await supabase.rpc("jfb_card_week_spent", { p_child_id: childId });
-    setCardWeekSpent(typeof data === "number" ? data : 0);
-  };
-  useEffect(() => { loadWeekSpent(); }, [childId]);
+  // The Junior card's euro movements: payments this week (weekly limit) and
+  // the child's recent purchases.
+  const { rows: cardRows, reload: reloadCard } = useCardEur(child?.id ?? null);
 
   if (!authChecked || childLoading) {
     return (
@@ -145,7 +141,11 @@ function WalletPage() {
   });
 
   const cardLocked = child.card_locked || child.card_parent_locked;
-  const limitLeft = child.card_weekly_limit === null ? null : Math.max(0, child.card_weekly_limit - (cardWeekSpent ?? 0));
+  const isJunior = child.stage !== "teen";
+  const balance = child.card_eur_cents;
+  const limitLeft = child.card_weekly_limit_cents === null ? null : Math.max(0, child.card_weekly_limit_cents - weekSpentCents(cardRows));
+  const shopItems = rewards.filter((r) => r.price_cents !== null).sort((a, b) => (a.price_cents ?? 0) - (b.price_cents ?? 0));
+  const myPurchases = (cardRows ?? []).filter((r) => r.kind === "payment").slice(-5).reverse();
 
   const toggleChore = (choreId: string) => {
     setSelectedChores((prev) =>
@@ -175,7 +175,7 @@ function WalletPage() {
   async function payWithCard(rewardId: string, name: string) {
     setPaying(rewardId);
     setShopMsg(null);
-    const { error } = await supabase.rpc("jfb_card_pay", { p_reward_id: rewardId });
+    const { error } = await supabase.rpc("jfb_card_pay_item" as never, { p_reward_id: rewardId } as never);
     setPaying(null);
     if (error) {
       const m = error.message;
@@ -185,16 +185,15 @@ function WalletPage() {
           ? "Η κάρτα σου είναι κλειδωμένη."
           : m.includes("over_limit")
           ? "Ξεπερνάς το όριο της εβδομάδας που έβαλε ο γονιός σου."
-          : m.includes("Not enough")
-          ? "Δεν έχεις αρκετά KidsCoins."
+          : m.includes("not_enough_money")
+          ? "Δεν έχεις αρκετά χρήματα στην κάρτα."
           : "Η πληρωμή δεν έγινε. Δοκίμασε ξανά.",
       });
       return;
     }
-    setShopMsg({ ok: true, text: `Πλήρωσες με την κάρτα: ${name}. Ο γονιός σου το βλέπει στον πίνακά του.` });
-    loadWeekSpent();
+    setShopMsg({ ok: true, text: `Πλήρωσες με την κάρτα: ${name}. Ο γονιός σου θα σου το αγοράσει.` });
+    reloadCard();
     refetchChild();
-    refetchTransactions();
   }
 
   async function toggleOwnLock() {
@@ -222,7 +221,15 @@ function WalletPage() {
           <h1 className="text-3xl font-black">Πορτοφόλι</h1>
           {/* The child's virtual card, with the balance */}
           <div className="mt-5 max-w-sm">
-            <KibCard color={child.card_color} pattern={child.card_pattern} name={child.name} coins={child.coins} level={child.level} />
+            <KibCard
+              color={child.card_color}
+              pattern={child.card_pattern}
+              name={child.name}
+              coins={child.coins}
+              euroCents={isJunior ? balance : undefined}
+              level={child.level}
+            />
+            {isJunior && <p className="mt-2 text-sm font-bold text-[oklch(0.86_0.1_292)]">KidsCoins: 🪙 {child.coins}</p>}
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="text-sm font-bold text-[oklch(0.86_0.1_292)]">
@@ -406,20 +413,29 @@ function WalletPage() {
         )}
 
         {/* SHOP TAB */}
-        {tab === "statement" && <MonthlyStatement childId={child.id} coins={child.coins} name={child.name} />}
+        {tab === "statement" && (
+          <div className="space-y-4">
+            {isJunior && <CardStatement childId={child.id} balanceCents={balance} name={child.name} />}
+            <MonthlyStatement childId={child.id} coins={child.coins} name={child.name} />
+          </div>
+        )}
 
         {tab === "shop" && (
           <div className="space-y-3">
-            <p className="px-1 text-sm text-muted-foreground">
-              Ανταμοιβές που έβαλε ο γονιός σου. Πληρώνεις με την κάρτα σου και τα KidsCoins φεύγουν αμέσως.
-            </p>
+            <div className="rounded-2xl bg-card px-4 py-3 ring-1 ring-border">
+              <p className="text-sm text-muted-foreground">Στην κάρτα σου έχεις</p>
+              <p className="text-2xl font-black">{formatEur(balance)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Πληρώνεις με την κάρτα από το χαρτζιλίκι σου και ο γονιός σου σού αγοράζει αυτό που πλήρωσες. Σκέψου πριν πληρώσεις: το χρειάζεσαι ή απλώς το θέλεις;
+              </p>
+            </div>
             {(cardLocked || limitLeft !== null) && (
               <div className="rounded-2xl bg-secondary px-4 py-3 text-sm font-bold text-muted-foreground">
                 {cardLocked
                   ? child.card_parent_locked
                     ? "🔒 Ο γονιός σου κλείδωσε την κάρτα. Δεν μπορείς να πληρώσεις τώρα."
                     : "🔒 Έχεις κλειδώσει την κάρτα σου. Ξεκλείδωσέ τη για να πληρώσεις."
-                  : `Όριο εβδομάδας: σου μένουν ${limitLeft} από ${child.card_weekly_limit} KidsCoins.`}
+                  : `Όριο εβδομάδας: σου μένουν ${formatEur(limitLeft ?? 0)} από ${formatEur(child.card_weekly_limit_cents ?? 0)}.`}
               </div>
             )}
             {shopMsg && (
@@ -427,22 +443,26 @@ function WalletPage() {
                 {shopMsg.text}
               </div>
             )}
-            {rewards.length === 0 ? (
+            {shopItems.length === 0 ? (
               <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-border">
                 <ShoppingBag className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-                <p className="font-black text-foreground">Δεν υπάρχουν ανταμοιβές ακόμα</p>
-                <p className="mt-1 text-sm text-muted-foreground">Ζήτα από τον γονιό σου να βάλει μερικές από τον πίνακά του.</p>
+                <p className="font-black text-foreground">Η λίστα είναι άδεια</p>
+                <p className="mt-1 text-sm text-muted-foreground">Ζήτα από τον γονιό σου να βάλει πράγματα με τις τιμές τους από τον πίνακά του.</p>
               </div>
             ) : (
-              rewards.map((reward) => {
-                const canAfford = child.coins >= reward.cost;
-                const fitsLimit = limitLeft === null || reward.cost <= limitLeft;
+              shopItems.map((reward) => {
+                const price = reward.price_cents ?? 0;
+                const canAfford = balance >= price;
+                const fitsLimit = limitLeft === null || price <= limitLeft;
                 const isPaying = paying === reward.id;
                 return (
                   <div key={reward.id} className="flex items-center gap-4 rounded-2xl bg-card px-5 py-4 ring-1 ring-border">
                     <div className="flex-1">
-                      <p className="font-black">{reward.emoji ?? "🎁"} {reward.name}</p>
-                      <p className="text-sm font-bold text-muted-foreground">{reward.cost} 🪙</p>
+                      <p className="font-black">{reward.emoji ?? "🛍️"} {reward.name}</p>
+                      <p className="text-sm font-bold text-muted-foreground">
+                        {formatEur(price)}
+                        {!canAfford && <span className="ml-2 font-semibold">· σου λείπουν {formatEur(price - balance)}</span>}
+                      </p>
                     </div>
                     <Button
                       disabled={!canAfford || !fitsLimit || cardLocked || paying !== null}
@@ -454,7 +474,7 @@ function WalletPage() {
                       {isPaying ? (
                         <Loader2 className="h-3 w-3 animate-spin" />
                       ) : !canAfford ? (
-                        "Λίγα KidsCoins"
+                        "Δε φτάνουν"
                       ) : !fitsLimit ? (
                         "Πάνω από το όριο"
                       ) : (
@@ -464,6 +484,20 @@ function WalletPage() {
                   </div>
                 );
               })
+            )}
+
+            {myPurchases.length > 0 && (
+              <div className="rounded-2xl bg-card ring-1 ring-border">
+                <p className="px-5 pt-4 text-sm font-black">Οι τελευταίες αγορές σου</p>
+                {myPurchases.map((p) => (
+                  <div key={p.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm [&:not(:last-child)]:border-b border-border">
+                    <span>{p.emoji} {p.description} · <b>{formatEur(-p.amount_cents)}</b></span>
+                    <span className={`shrink-0 text-xs font-bold ${p.status === "bought" ? "text-[oklch(0.45_0.12_173)]" : "text-muted-foreground"}`}>
+                      {p.status === "bought" ? "✓ Το πήρες" : "⏳ Περιμένει τον γονιό σου"}
+                    </span>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         )}
