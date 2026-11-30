@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 // read on /admin.
 
 const HIDDEN = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/pricing",
-  "/payment-success", "/payment-cancel", "/privacy", "/onboarding"];
+  "/payment-success", "/payment-cancel", "/privacy", "/onboarding", "/consent", "/parent-wait"];
 
 export function FeedbackButton() {
   const router = useRouter();
