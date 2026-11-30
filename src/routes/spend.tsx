@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { HeroArt } from "@/components/hero-art";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
-import { CARD_COLORS, CARD_PATTERNS, CARD_TIERS, KibCard, colorMinLevel, nextTier, tierFor } from "@/components/kib-card";
+import { CARD_COLORS, CARD_PATTERNS, CARD_TIERS, KibCard, KibCardSwatch, colorMinLevel, nextTier, tierFor } from "@/components/kib-card";
 import { XP_LEVELS, useChild, useCurrentUser } from "@/hooks/useJFB";
 
 // ── Route ────────────────────────────────────────────────────────────────────
@@ -253,8 +253,8 @@ function SpendPage() {
                       onClick={() => pick(() => setPattern(p.id))}
                       className="flex flex-col items-center gap-1.5"
                     >
-                      <span className={`w-full rounded-lg transition-all ${pattern === p.id ? "ring-4 ring-[oklch(0.57_0.23_292)] ring-offset-2" : "hover:scale-105"}`}>
-                        <KibCard color={color} pattern={p.id} name="" coins={null} compact />
+                      <span className={`w-full rounded-xl transition-all ${pattern === p.id ? "ring-4 ring-[oklch(0.57_0.23_292)] ring-offset-2" : "hover:scale-105"}`}>
+                        <KibCardSwatch color={color} pattern={p.id} />
                       </span>
                       <span className="text-xs font-semibold text-muted-foreground">{p.label}</span>
                     </button>
