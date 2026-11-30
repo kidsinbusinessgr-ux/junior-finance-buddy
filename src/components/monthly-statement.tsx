@@ -7,7 +7,12 @@ import { supabase } from "@/integrations/supabase/client";
 // and every movement. Balances are worked out from the transactions: every
 // coin change goes through jfb_apply_coins, which writes one.
 
-type Tx = { id: string; type: string; amount: number; description: string; created_at: string | null };
+// Card payments can be marked by the child as a need or a want
+// (jfb_tag_spend); the statement shows how the month's card spending splits.
+type Kind = "need" | "want" | null;
+type Tx = { id: string; type: string; amount: number; description: string; created_at: string | null; spend_kind?: Kind };
+
+const isCardPayment = (t: Tx) => t.type === "card" && t.amount < 0;
 
 const CATEGORY: Record<string, string> = {
   deposit: "Χαρτζιλίκι",
@@ -49,6 +54,22 @@ export function MonthlyStatement({
   const now = new Date();
   const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const [after, setAfter] = useState<Tx[] | null>(null);
+  // Marks the child changed on this page (shown before the server answers).
+  const [kinds, setKinds] = useState<Record<string, Kind>>({});
+  const [tagError, setTagError] = useState(false);
+  const kindOf = (t: Tx): Kind => (t.id in kinds ? kinds[t.id] ?? null : t.spend_kind ?? null);
+
+  const tag = async (t: Tx, k: Kind) => {
+    const before = kindOf(t);
+    const next = before === k ? null : k;
+    setTagError(false);
+    setKinds((m) => ({ ...m, [t.id]: next }));
+    const { error } = await supabase.rpc("jfb_tag_spend" as never, { p_tx_id: t.id, p_kind: next } as never);
+    if (error) {
+      setKinds((m) => ({ ...m, [t.id]: before }));
+      setTagError(true);
+    }
+  };
 
   const start = new Date(ym.y, ym.m, 1);
   const end = new Date(ym.y, ym.m + 1, 1);
@@ -61,12 +82,12 @@ export function MonthlyStatement({
     setAfter(null);
     supabase
       .from("jfb_transactions")
-      .select("id, type, amount, description, created_at")
+      .select("id, type, amount, description, created_at, spend_kind")
       .eq("child_id", childId)
       .gte("created_at", start.toISOString())
       .order("created_at", { ascending: true })
       .limit(2000)
-      .then(({ data }) => { if (!off) setAfter((data as Tx[]) ?? []); });
+      .then(({ data }) => { if (!off) setAfter((data as unknown as Tx[]) ?? []); });
     return () => { off = true; };
   }, [childId, ym.y, ym.m]);
 
@@ -140,6 +161,40 @@ export function MonthlyStatement({
 
           {insight && <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_292)] px-4 py-2.5 text-sm font-semibold text-[oklch(0.4_0.15_292)]">{insight}</p>}
 
+          {(() => {
+            const cards = s.month.filter(isCardPayment);
+            if (cards.length === 0) return null;
+            const sum = (k: Kind) => -cards.filter((t) => kindOf(t) === k).reduce((a, t) => a + t.amount, 0);
+            const need = sum("need");
+            const want = sum("want");
+            const open = sum(null);
+            const total = need + want + open;
+            const pct = (n: number) => `${total ? (n / total) * 100 : 0}%`;
+            const openCount = cards.filter((t) => kindOf(t) === null).length;
+            return (
+              <div className="mt-5 rounded-xl ring-1 ring-border p-4">
+                <p className="text-sm font-black">Πληρωμές με κάρτα: ανάγκη ή επιθυμία;</p>
+                <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-muted">
+                  <div className="bg-[oklch(0.62_0.14_230)]" style={{ width: pct(need) }} />
+                  <div className="bg-[oklch(0.72_0.16_60)]" style={{ width: pct(want) }} />
+                </div>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.62_0.14_230)]" />Ανάγκες: <b>{fmt(need)} 🪙</b></span>
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.72_0.16_60)]" />Επιθυμίες: <b>{fmt(want)} 🪙</b></span>
+                  {open > 0 && <span className="text-muted-foreground">Χωρίς απάντηση: {fmt(open)} 🪙</span>}
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {forParent
+                    ? "Το παιδί σημειώνει μόνο του κάθε αγορά ως ανάγκη ή επιθυμία."
+                    : openCount > 0
+                      ? "Πάτησε «Ανάγκη» ή «Επιθυμία» δίπλα σε κάθε αγορά με την κάρτα. Ανάγκη είναι κάτι που χρειάζεσαι, επιθυμία κάτι που απλώς θέλεις."
+                      : "Μπράβο! Σημείωσες όλες τις αγορές του μήνα."}
+                </p>
+                {tagError && <p className="mt-1 text-xs font-semibold text-destructive">Η επιλογή δεν αποθηκεύτηκε. Δοκίμασε ξανά.</p>}
+              </div>
+            );
+          })()}
+
           {(s.ins.length > 0 || s.outs.length > 0) && (
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {[
@@ -182,7 +237,32 @@ export function MonthlyStatement({
                       <td className="whitespace-nowrap py-2 pr-3 text-muted-foreground">
                         {t.created_at ? new Date(t.created_at).toLocaleDateString("el-GR", { day: "2-digit", month: "2-digit" }) : ""}
                       </td>
-                      <td className="py-2 pr-3">{t.description}</td>
+                      <td className="py-2 pr-3">
+                        {t.description}
+                        {isCardPayment(t) && (
+                          <div className="mt-1 flex gap-1.5 print:hidden">
+                            {(["need", "want"] as const).map((k) => {
+                              const on = kindOf(t) === k;
+                              const label = k === "need" ? "Ανάγκη" : "Επιθυμία";
+                              const onCls = k === "need" ? "bg-[oklch(0.62_0.14_230)] text-white" : "bg-[oklch(0.72_0.16_60)] text-white";
+                              return forParent ? (
+                                on && <span key={k} className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${onCls}`}>{label}</span>
+                              ) : (
+                                <button
+                                  key={k}
+                                  onClick={() => tag(t, k)}
+                                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold transition-colors ${on ? onCls : "bg-muted text-muted-foreground hover:bg-muted/70"}`}
+                                >
+                                  {label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                        {isCardPayment(t) && kindOf(t) && (
+                          <span className="hidden text-xs text-muted-foreground print:inline"> ({kindOf(t) === "need" ? "ανάγκη" : "επιθυμία"})</span>
+                        )}
+                      </td>
                       <td className={`whitespace-nowrap py-2 text-right font-bold ${t.amount > 0 ? "text-[oklch(0.5_0.15_160)]" : "text-[oklch(0.55_0.18_25)]"}`}>
                         {signed(t.amount)}
                       </td>
