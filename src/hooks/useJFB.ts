@@ -662,14 +662,30 @@ export function useStreak(childId: string | null | undefined) {
 // ─── Parent hooks ─────────────────────────────────────────────────────────────
 
 export function useParent() {
+  return useParentState().parent;
+}
+
+// The signed-in parent, and why there is none: not signed in, or signed in
+// with an account that is not a parent (e.g. a child's), so the page can say
+// so instead of loading forever.
+export type ParentState = "loading" | "signed_out" | "child" | "not_parent" | "ok";
+
+export function useParentState() {
   const [parent, setParent] = useState<{ id: string; name: string; user_id: string } | null>(null);
+  const [state, setState] = useState<ParentState>("loading");
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (!user) return;
-      supabase.from("jfb_parents").select("id, name, user_id").eq("user_id", user.id).single().then(({ data }) => setParent(data));
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
+      if (!user) return setState("signed_out");
+      const { data } = await supabase.from("jfb_parents").select("id, name, user_id").eq("user_id", user.id).maybeSingle();
+      if (data) {
+        setParent(data as { id: string; name: string; user_id: string });
+        return setState("ok");
+      }
+      const { data: kid } = await supabase.from("jfb_children").select("id").eq("user_id", user.id).maybeSingle();
+      setState(kid ? "child" : "not_parent");
     });
   }, []);
-  return parent;
+  return { parent, state };
 }
 
 export interface ParentChild {
