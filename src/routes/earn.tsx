@@ -154,7 +154,7 @@ function EarnPage() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="font-bold uppercase tracking-[0.15em] text-[oklch(0.56_0.15_35)]">Δεξιότητες πραγματικής ζωής</p>
-            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Πιο πολύ από χρήματα.</h2>
+            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Κάτι περισσότερο από χρήματα.</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {[
