@@ -19,10 +19,12 @@ const joinSchema = z.object({
   username: z.string().trim().toLowerCase().regex(USERNAME_RE),
   password: z.string().min(8).max(72),
   avatar: z.string().trim().min(1).max(8),
+  // The parent gets an email to agree (GDPR art. 8); until then the account waits.
+  parentEmail: z.string().trim().toLowerCase().email().max(200),
 });
 
 export type JoinClassResult =
-  | { ok: true; email: string }
+  | { ok: true; email: string; mailSent: boolean }
   | { ok: false; reason: "bad_code" | "full" | "taken" | "weak_password" | "bad_words" | "failed"; detail?: string };
 
 function inviteCode() {
@@ -80,17 +82,27 @@ export const joinClass = createServerFn({ method: "POST" })
 
     let lastError = "";
     for (let attempt = 0; attempt < 3; attempt++) {
-      const { error } = await admin.from("jfb_children").insert({
-        user_id: created.user.id,
-        parent_id: klass.teacher_id,
-        class_id: klass.id,
-        username: data.username,
-        stage: klass.stage === "teen" ? "teen" : "junior",
-        name: data.name,
-        avatar: data.avatar,
-        invite_code: inviteCode(),
-      } as never);
-      if (!error) return { ok: true, email };
+      const { data: inserted, error } = await admin
+        .from("jfb_children")
+        .insert({
+          user_id: created.user.id,
+          parent_id: klass.teacher_id,
+          class_id: klass.id,
+          username: data.username,
+          stage: klass.stage === "teen" ? "teen" : "junior",
+          name: data.name,
+          avatar: data.avatar,
+          invite_code: inviteCode(),
+          parent_consent: "pending",
+        } as never)
+        .select("id")
+        .single();
+      if (!error && inserted) {
+        const { sendConsentRequest } = await import("./consent.server");
+        const sent = await sendConsentRequest(admin, (inserted as { id: string }).id, data.parentEmail);
+        return { ok: true, email, mailSent: sent.ok };
+      }
+      if (!error) break;
       lastError = error.message;
       if (!/invite_code/.test(error.message)) break;
     }

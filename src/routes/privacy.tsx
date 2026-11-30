@@ -4,8 +4,8 @@ import { BrightlyNav } from "@/components/brightly-nav";
 // Privacy policy for Kids in Business Finance Buddy. It describes what the app
 // really stores and which services process it. Parents accept it at sign-up
 // (stored with the account, see src/routes/signup.tsx). Bump PRIVACY_VERSION
-// when the text changes in substance.
-export const PRIVACY_VERSION = "2026-11-25";
+// (src/lib/privacy-version.ts) when the text changes in substance.
+export { PRIVACY_VERSION } from "@/lib/privacy-version";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({

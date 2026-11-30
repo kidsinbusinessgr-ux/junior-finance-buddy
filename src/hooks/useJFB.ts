@@ -112,6 +112,12 @@ export function useChild() {
     if (!data && (await claimPendingInvite())) {
       ({ data } = await load());
     }
+    // A school student whose parent has not agreed yet sees only the waiting
+    // page (GDPR art. 8; see src/lib/consent.functions.ts).
+    if ((data as { parent_consent?: string } | null)?.parent_consent === "pending" && typeof window !== "undefined") {
+      if (window.location.pathname !== "/parent-wait") window.location.replace("/parent-wait");
+      return;
+    }
     setChild(data);
     setLoading(false);
   }, [userId]);

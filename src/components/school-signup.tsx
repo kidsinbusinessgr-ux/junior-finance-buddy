@@ -9,7 +9,9 @@ import { joinClass, USERNAME_RE, type JoinClassResult } from "@/lib/classes.func
 import { Button } from "@/components/ui/button";
 
 // Sign-up for schools: the teacher with an email, and students with the class
-// code, a username and a password (no email for students).
+// code, a username and a password (no email for students). The student gives
+// a parent's email: the parent must agree before the account can be used
+// (src/lib/consent.functions.ts).
 
 const field = "w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-300";
 const primary = "w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95";
@@ -145,6 +147,7 @@ export function StudentJoin() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [parentEmail, setParentEmail] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -169,9 +172,11 @@ export function StudentJoin() {
     const problem = passwordProblem(password);
     if (problem) return setError(problem);
     if (password !== confirm) return setError("Οι κωδικοί δεν ταιριάζουν.");
+    const pe = parentEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) return setError("Γράψε σωστά το email του γονιού σου.");
     setLoading(true);
     try {
-      const res = await joinClass({ data: { code, name: name.trim(), username: u, password, avatar } });
+      const res = await joinClass({ data: { code, name: name.trim(), username: u, password, avatar, parentEmail: pe } });
       if (!res.ok) {
         setError(res.detail ?? JOIN_ERRORS[res.reason]);
         setLoading(false);
@@ -182,7 +187,7 @@ export function StudentJoin() {
         navigate({ to: "/login" });
         return;
       }
-      navigate({ to: "/child-dashboard" });
+      navigate({ to: "/parent-wait", search: { sent: res.mailSent ? "1" : "0" } as never });
     } catch {
       setError(JOIN_ERRORS.failed);
       setLoading(false);
@@ -267,6 +272,22 @@ export function StudentJoin() {
         <div>
           <label className="mb-1 block text-sm font-bold text-gray-600">Επιβεβαίωση</label>
           <PasswordInput value={confirm} onChange={setConfirm} placeholder="••••••••" />
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-bold text-gray-600">Email του γονιού σου</label>
+          <input
+            type="email"
+            value={parentEmail}
+            onChange={(e) => setParentEmail(e.target.value)}
+            maxLength={200}
+            placeholder="π.χ. mama@example.com"
+            autoCapitalize="none"
+            required
+            className={field}
+          />
+          <p className="mt-1 text-xs text-gray-400">
+            Θα στείλουμε στον γονιό σου ένα email για να συμφωνήσει. Μόλις πατήσει «Συμφωνώ», μπορείς να ξεκινήσεις.
+          </p>
         </div>
         <button type="submit" disabled={loading} className={primary} style={PURPLE}>
           {loading ? "Δημιουργία…" : "Μπες στην τάξη 🚀"}

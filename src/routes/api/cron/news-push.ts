@@ -51,6 +51,16 @@ export const Route = createFileRoute("/api/cron/news-push")({
           return new Response("Unauthorized", { status: 401 });
         }
 
+        // GDPR: school students whose parent never agreed are deleted after 14 days.
+        try {
+          const { getAdminClient } = await import("@/lib/supabase-admin.server");
+          const { deleteExpiredPending } = await import("@/lib/consent.server");
+          const removed = await deleteExpiredPending(getAdminClient());
+          if (removed) console.log("news-push: deleted students without parent consent", removed);
+        } catch (e) {
+          console.error("news-push: consent cleanup failed", (e as Error).message);
+        }
+
         const vapidPublic = process.env["VAPID_PUBLIC_KEY"];
         const vapidPrivate = process.env["VAPID_PRIVATE_KEY"];
         if (!vapidPublic || !vapidPrivate) {

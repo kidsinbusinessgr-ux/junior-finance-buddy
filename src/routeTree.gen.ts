@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as ChildDashboardRouteImport } from './routes/child-dashboard'
+import { Route as ConsentRouteImport } from './routes/consent'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EarnRouteImport } from './routes/earn'
 import { Route as GoalsRouteImport } from './routes/goals'
@@ -20,8 +21,10 @@ import { Route as InvestRouteImport } from './routes/invest'
 import { Route as InvestmentsRouteImport } from './routes/investments'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MoneyRouteImport } from './routes/money'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as ParentDashboardRouteImport } from './routes/parent-dashboard'
+import { Route as ParentWaitRouteImport } from './routes/parent-wait'
 import { Route as PaymentCancelRouteImport } from './routes/payment-cancel'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -31,7 +34,6 @@ import { Route as SaveRouteImport } from './routes/save'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SpendRouteImport } from './routes/spend'
 import { Route as StocksRouteImport } from './routes/stocks'
-import { Route as MoneyRouteImport } from './routes/money'
 import { Route as TeacherRouteImport } from './routes/teacher'
 import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password.'
@@ -60,6 +62,11 @@ const BuildRoute = BuildRouteImport.update({
 const ChildDashboardRoute = ChildDashboardRouteImport.update({
   id: '/child-dashboard',
   path: '/child-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsentRoute = ConsentRouteImport.update({
+  id: '/consent',
+  path: '/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -97,6 +104,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoneyRoute = MoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -105,6 +117,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const ParentDashboardRoute = ParentDashboardRouteImport.update({
   id: '/parent-dashboard',
   path: '/parent-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentWaitRoute = ParentWaitRouteImport.update({
+  id: '/parent-wait',
+  path: '/parent-wait',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentCancelRoute = PaymentCancelRouteImport.update({
@@ -145,11 +162,6 @@ const SignupRoute = SignupRouteImport.update({
 const SpendRoute = SpendRouteImport.update({
   id: '/spend',
   path: '/spend',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MoneyRoute = MoneyRouteImport.update({
-  id: '/money',
-  path: '/money',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StocksRoute = StocksRouteImport.update({
@@ -208,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/build': typeof BuildRoute
   '/child-dashboard': typeof ChildDashboardRoute
+  '/consent': typeof ConsentRoute
   '/dashboard': typeof DashboardRoute
   '/earn': typeof EarnRoute
   '/goals': typeof GoalsRoute
@@ -215,8 +228,10 @@ export interface FileRoutesByFullPath {
   '/investments': typeof InvestmentsRoute
   '/learn': typeof LearnRouteWithChildren
   '/login': typeof LoginRoute
+  '/money': typeof MoneyRoute
   '/onboarding': typeof OnboardingRoute
   '/parent-dashboard': typeof ParentDashboardRoute
+  '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
@@ -225,7 +240,6 @@ export interface FileRoutesByFullPath {
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
   '/spend': typeof SpendRoute
-  '/money': typeof MoneyRoute
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/wallet': typeof WalletRoute
@@ -242,14 +256,17 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/build': typeof BuildRoute
   '/child-dashboard': typeof ChildDashboardRoute
+  '/consent': typeof ConsentRoute
   '/dashboard': typeof DashboardRoute
   '/earn': typeof EarnRoute
   '/goals': typeof GoalsRoute
   '/invest': typeof InvestRoute
   '/investments': typeof InvestmentsRoute
   '/login': typeof LoginRoute
+  '/money': typeof MoneyRoute
   '/onboarding': typeof OnboardingRoute
   '/parent-dashboard': typeof ParentDashboardRoute
+  '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
@@ -258,7 +275,6 @@ export interface FileRoutesByTo {
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
   '/spend': typeof SpendRoute
-  '/money': typeof MoneyRoute
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/wallet': typeof WalletRoute
@@ -276,6 +292,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/build': typeof BuildRoute
   '/child-dashboard': typeof ChildDashboardRoute
+  '/consent': typeof ConsentRoute
   '/dashboard': typeof DashboardRoute
   '/earn': typeof EarnRoute
   '/goals': typeof GoalsRoute
@@ -283,8 +300,10 @@ export interface FileRoutesById {
   '/investments': typeof InvestmentsRoute
   '/learn': typeof LearnRouteWithChildren
   '/login': typeof LoginRoute
+  '/money': typeof MoneyRoute
   '/onboarding': typeof OnboardingRoute
   '/parent-dashboard': typeof ParentDashboardRoute
+  '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
@@ -293,7 +312,6 @@ export interface FileRoutesById {
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
   '/spend': typeof SpendRoute
-  '/money': typeof MoneyRoute
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/wallet': typeof WalletRoute
@@ -312,6 +330,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/build'
     | '/child-dashboard'
+    | '/consent'
     | '/dashboard'
     | '/earn'
     | '/goals'
@@ -319,8 +338,10 @@ export interface FileRouteTypes {
     | '/investments'
     | '/learn'
     | '/login'
+    | '/money'
     | '/onboarding'
     | '/parent-dashboard'
+    | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -329,7 +350,6 @@ export interface FileRouteTypes {
     | '/save'
     | '/signup'
     | '/spend'
-    | '/money'
     | '/stocks'
     | '/teacher'
     | '/wallet'
@@ -346,14 +366,17 @@ export interface FileRouteTypes {
     | '/admin'
     | '/build'
     | '/child-dashboard'
+    | '/consent'
     | '/dashboard'
     | '/earn'
     | '/goals'
     | '/invest'
     | '/investments'
     | '/login'
+    | '/money'
     | '/onboarding'
     | '/parent-dashboard'
+    | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -362,7 +385,6 @@ export interface FileRouteTypes {
     | '/save'
     | '/signup'
     | '/spend'
-    | '/money'
     | '/stocks'
     | '/teacher'
     | '/wallet'
@@ -379,6 +401,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/build'
     | '/child-dashboard'
+    | '/consent'
     | '/dashboard'
     | '/earn'
     | '/goals'
@@ -386,8 +409,10 @@ export interface FileRouteTypes {
     | '/investments'
     | '/learn'
     | '/login'
+    | '/money'
     | '/onboarding'
     | '/parent-dashboard'
+    | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -396,7 +421,6 @@ export interface FileRouteTypes {
     | '/save'
     | '/signup'
     | '/spend'
-    | '/money'
     | '/stocks'
     | '/teacher'
     | '/wallet'
@@ -414,6 +438,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   BuildRoute: typeof BuildRoute
   ChildDashboardRoute: typeof ChildDashboardRoute
+  ConsentRoute: typeof ConsentRoute
   DashboardRoute: typeof DashboardRoute
   EarnRoute: typeof EarnRoute
   GoalsRoute: typeof GoalsRoute
@@ -421,8 +446,10 @@ export interface RootRouteChildren {
   InvestmentsRoute: typeof InvestmentsRoute
   LearnRoute: typeof LearnRouteWithChildren
   LoginRoute: typeof LoginRoute
+  MoneyRoute: typeof MoneyRoute
   OnboardingRoute: typeof OnboardingRoute
   ParentDashboardRoute: typeof ParentDashboardRoute
+  ParentWaitRoute: typeof ParentWaitRoute
   PaymentCancelRoute: typeof PaymentCancelRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   PricingRoute: typeof PricingRoute
@@ -431,7 +458,6 @@ export interface RootRouteChildren {
   SaveRoute: typeof SaveRoute
   SignupRoute: typeof SignupRoute
   SpendRoute: typeof SpendRoute
-  MoneyRoute: typeof MoneyRoute
   StocksRoute: typeof StocksRoute
   TeacherRoute: typeof TeacherRoute
   WalletRoute: typeof WalletRoute
@@ -470,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/child-dashboard'
       fullPath: '/child-dashboard'
       preLoaderRoute: typeof ChildDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consent': {
+      id: '/consent'
+      path: '/consent'
+      fullPath: '/consent'
+      preLoaderRoute: typeof ConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -521,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/money': {
+      id: '/money'
+      path: '/money'
+      fullPath: '/money'
+      preLoaderRoute: typeof MoneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
@@ -533,6 +573,13 @@ declare module '@tanstack/react-router' {
       path: '/parent-dashboard'
       fullPath: '/parent-dashboard'
       preLoaderRoute: typeof ParentDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent-wait': {
+      id: '/parent-wait'
+      path: '/parent-wait'
+      fullPath: '/parent-wait'
+      preLoaderRoute: typeof ParentWaitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment-cancel': {
@@ -589,13 +636,6 @@ declare module '@tanstack/react-router' {
       path: '/spend'
       fullPath: '/spend'
       preLoaderRoute: typeof SpendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/money': {
-      id: '/money'
-      path: '/money'
-      fullPath: '/money'
-      preLoaderRoute: typeof MoneyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stocks': {
@@ -688,6 +728,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   BuildRoute: BuildRoute,
   ChildDashboardRoute: ChildDashboardRoute,
+  ConsentRoute: ConsentRoute,
   DashboardRoute: DashboardRoute,
   EarnRoute: EarnRoute,
   GoalsRoute: GoalsRoute,
@@ -695,8 +736,10 @@ const rootRouteChildren: RootRouteChildren = {
   InvestmentsRoute: InvestmentsRoute,
   LearnRoute: LearnRouteWithChildren,
   LoginRoute: LoginRoute,
+  MoneyRoute: MoneyRoute,
   OnboardingRoute: OnboardingRoute,
   ParentDashboardRoute: ParentDashboardRoute,
+  ParentWaitRoute: ParentWaitRoute,
   PaymentCancelRoute: PaymentCancelRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   PricingRoute: PricingRoute,
@@ -705,7 +748,6 @@ const rootRouteChildren: RootRouteChildren = {
   SaveRoute: SaveRoute,
   SignupRoute: SignupRoute,
   SpendRoute: SpendRoute,
-  MoneyRoute: MoneyRoute,
   StocksRoute: StocksRoute,
   TeacherRoute: TeacherRoute,
   WalletRoute: WalletRoute,

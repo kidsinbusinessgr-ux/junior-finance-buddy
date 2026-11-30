@@ -7,6 +7,7 @@ import { BusinessGuide } from "@/components/business-guide";
 import { supabase } from "@/integrations/supabase/client";
 import { PASSWORD_HINT, passwordProblem } from "@/lib/password-rules";
 import { resetStudentPassword } from "@/lib/classes.functions";
+import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 
 // The teacher's dashboard: their classes with the code for students, and how
@@ -29,6 +30,7 @@ type Student = {
   level: number;
   class_id: string | null;
   username: string | null;
+  parent_consent: string;
 };
 type StartupRow = { id: string; name: string; emoji: string; child_id: string | null; image_url: string | null; plan: unknown };
 
@@ -92,6 +94,59 @@ function ResetPassword({ student, onDone }: { student: Student; onDone: () => vo
   );
 }
 
+// A student waits until their parent agrees by email (src/lib/consent.functions.ts).
+// The teacher can send the email again, also to a corrected address.
+const RESEND_ERRORS: Record<string, string> = {
+  not_configured: "Η αποστολή email δεν έχει ρυθμιστεί ακόμα. Ενημέρωσε την ομάδα του Kids in Business.",
+  too_many: "Στάλθηκαν ήδη 5 email. Γράψε μας στο kidsinbusinessgr@gmail.com.",
+  too_soon: "Μόλις στάλθηκε. Δοκίμασε ξανά σε 2 λεπτά.",
+};
+
+function ResendConsent({ student, onDone }: { student: Student; onDone: () => void }) {
+  const [email, setEmail] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    const e = email.trim().toLowerCase();
+    if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return setMsg({ ok: false, text: "Το email δε φαίνεται σωστό." });
+    setBusy(true);
+    try {
+      const res = await resendConsent({ data: { childId: student.id, parentEmail: e || undefined } });
+      setMsg(res.ok ? { ok: true, text: "Το email στάλθηκε ξανά στον γονιό." } : { ok: false, text: RESEND_ERRORS[res.reason] ?? "Δε στάλθηκε. Δοκίμασε ξανά." });
+      if (res.ok) setEmail("");
+    } catch {
+      setMsg({ ok: false, text: "Δε στάλθηκε. Δοκίμασε ξανά." });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-2 rounded-xl bg-[oklch(0.97_0.04_80)] p-3 text-sm">
+      <p className="font-bold">Ο γονιός του μαθητή {student.name} δεν έχει συμφωνήσει ακόμα</p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Στείλε ξανά το email. Αν ο μαθητής έγραψε λάθος διεύθυνση, γράψε τη σωστή. Αλλιώς άφησέ το κενό. Χωρίς απάντηση, ο λογαριασμός
+        σβήνεται μετά από 14 μέρες.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Νέο email γονιού (προαιρετικό)"
+          className="min-w-0 flex-1 rounded-lg border bg-background px-3 py-2"
+        />
+        <Button size="sm" className="rounded-full" disabled={busy} onClick={send}>
+          Στείλε ξανά
+        </Button>
+        <Button size="sm" variant="ghost" className="rounded-full" onClick={onDone}>
+          Κλείσιμο
+        </Button>
+      </div>
+      {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-[oklch(0.45_0.14_160)]" : "text-destructive"}`}>{msg.text}</p>}
+    </div>
+  );
+}
+
 function TeacherPage() {
   const [teacher, setTeacher] = useState<Teacher | null>(null);
   const [notTeacher, setNotTeacher] = useState(false);
@@ -105,6 +160,7 @@ function TeacherPage() {
   const [adding, setAdding] = useState(false);
   const [copied, setCopied] = useState(false);
   const [resetFor, setResetFor] = useState<string | null>(null);
+  const [consentFor, setConsentFor] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
@@ -121,11 +177,11 @@ function TeacherPage() {
     setTeacher(t);
     const [{ data: cls }, { data: kids }] = await Promise.all([
       supabase.from("jfb_classes").select("id, name, code, created_at, stage").eq("teacher_id", t.id).order("created_at"),
-      supabase.from("jfb_children").select("id, name, avatar, xp, level, class_id, username").eq("parent_id", t.id).order("name"),
+      supabase.from("jfb_children").select("id, name, avatar, xp, level, class_id, username, parent_consent" as never).eq("parent_id", t.id).order("name"),
     ]);
     setClasses(cls ?? []);
     setSelected((s) => s ?? cls?.[0]?.id ?? null);
-    const list = (kids ?? []) as Student[];
+    const list = (kids ?? []) as unknown as Student[];
     setStudents(list);
     const ids = list.map((k) => k.id);
     if (ids.length) {
@@ -362,6 +418,14 @@ function TeacherPage() {
                                   {k.username && <span className="block text-xs text-muted-foreground">@{k.username}</span>}
                                 </span>
                               </span>
+                              {k.parent_consent === "pending" && (
+                                <button
+                                  onClick={() => setConsentFor(consentFor === k.id ? null : k.id)}
+                                  className="rounded-full bg-[oklch(0.95_0.06_80)] px-3 py-1 text-xs font-bold text-[oklch(0.42_0.12_60)]"
+                                >
+                                  ⏳ Περιμένει γονιό
+                                </button>
+                              )}
                               <span className="text-sm">
                                 <b>{k.xp}</b> XP · επίπεδο {k.level}
                               </span>
@@ -386,6 +450,7 @@ function TeacherPage() {
                               )}
                             </div>
                             {resetFor === k.id && <ResetPassword student={k} onDone={() => setResetFor(null)} />}
+                            {consentFor === k.id && <ResendConsent student={k} onDone={() => setConsentFor(null)} />}
                           </li>
                         );
                       })}
