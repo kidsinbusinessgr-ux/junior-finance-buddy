@@ -33,6 +33,35 @@ export type BetaStats = {
   feedbackCount: number;
 };
 
+export type SchoolClassStats = {
+  name: string;
+  teacher: string;
+  school: string | null;
+  students: number;
+  consent_given: number;
+  consent_pending: number;
+  active7d: number;
+  lessons: number;
+};
+
+export type SchoolStats = {
+  teachers: number;
+  classes: number;
+  students: number;
+  consentGiven: number;
+  consentPending: number;
+  active7d: number;
+  active30d: number;
+  newThisMonth: number;
+  lessonsDone: number;
+  startups: number;
+  decisions: number;
+  stockHolders: number;
+  familyParents: number;
+  familyChildren: number;
+  perClass: SchoolClassStats[];
+};
+
 export type FeedbackItem = {
   id: string;
   role: "parent" | "child";
@@ -43,7 +72,7 @@ export type FeedbackItem = {
 };
 
 export type AdminStatsResult =
-  | { ok: true; stats: AdminStats; beta: BetaStats | null; feedback: FeedbackItem[] }
+  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[] }
   | { ok: false; reason: "login" | "forbidden" | "failed"; email?: string };
 
 export function adminEmails(): string[] {
@@ -75,7 +104,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         parents, children, active7, active30, chores, coins,
         waitlist, book, childParents, newParents, newChildren,
       ] = await Promise.all([
-        db.from("jfb_parents").select("*", count),
+        db.from("jfb_parents").select("*", count).neq("role", "teacher"),
         db.from("jfb_children").select("*", count),
         db.from("jfb_children").select("*", count).gte("last_login_date", sevenDaysAgo),
         db.from("jfb_children").select("*", count).gte("last_login_date", thirtyDaysAgo),
@@ -83,8 +112,8 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         db.from("jfb_transactions").select("amount").gt("amount", 0),
         db.from("waitlist").select("*", count),
         db.from("book_registrations").select("*", count),
-        db.from("jfb_children").select("parent_id"),
-        db.from("jfb_parents").select("*", count).gte("created_at", startOfMonth),
+        db.from("jfb_children").select("parent_id").is("class_id" as never, null),
+        db.from("jfb_parents").select("*", count).neq("role", "teacher").gte("created_at", startOfMonth),
         db.from("jfb_children").select("*", count).gte("created_at", startOfMonth),
       ]);
 
@@ -95,13 +124,15 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         return { ok: false, reason: "failed" };
       }
 
-      // Beta numbers and the latest feedback. If these fail the main numbers still show.
-      const [betaRes, fbRes] = await Promise.all([
+      // Beta and school numbers and the latest feedback. If these fail the main numbers still show.
+      const [betaRes, schoolRes, fbRes] = await Promise.all([
         db.rpc("jfb_admin_beta_stats" as never),
+        db.rpc("jfb_admin_school_stats" as never),
         db.from("jfb_feedback" as never).select("id, user_id, role, page, message, created_at")
           .order("created_at", { ascending: false }).limit(50),
       ]);
       if (betaRes.error) console.error("admin beta stats failed", betaRes.error.message);
+      if (schoolRes.error) console.error("admin school stats failed", schoolRes.error.message);
       if (fbRes.error) console.error("admin feedback failed", fbRes.error.message);
       const fbRows = ((fbRes.data ?? []) as unknown) as (Omit<FeedbackItem, "name"> & { user_id: string })[];
       const ids = [...new Set(fbRows.map((r) => r.user_id))];
@@ -125,6 +156,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
       return {
         ok: true,
         beta: betaRes.error ? null : (betaRes.data as unknown as BetaStats),
+        schools: schoolRes.error ? null : (schoolRes.data as unknown as SchoolStats),
         feedback,
         stats: {
           totalParents: parents.count ?? 0,

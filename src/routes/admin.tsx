@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type FeedbackItem } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type FeedbackItem, type SchoolStats } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
 
 export const Route = createFileRoute("/admin")({
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [beta, setBeta] = useState<BetaStats | null>(null);
+  const [schools, setSchools] = useState<SchoolStats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [alertState, setAlertState] = useState<PushState | "working" | null>(null);
   const [denied, setDenied] = useState<"login" | "forbidden" | null>(null);
@@ -22,7 +23,7 @@ function AdminPage() {
   useEffect(() => {
     getAdminStats()
       .then((res) => {
-        if (res.ok) { setStats(res.stats); setBeta(res.beta); setFeedback(res.feedback); }
+        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); }
         else if (res.reason === "failed") setFetchError("Σφάλμα φόρτωσης δεδομένων.");
         else { setDenied(res.reason); setDeniedEmail(res.email ?? ""); }
       })
@@ -97,8 +98,13 @@ function AdminPage() {
                 Χρήστες
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <StatCard emoji="👨‍👩‍👧" label="Γονείς" value={stats.totalParents} sub="σύνολο" />
-                <StatCard emoji="🎒" label="Παιδιά / Μαθητές" value={stats.totalChildren} sub="σύνολο" />
+                <StatCard emoji="👨‍👩‍👧" label="Γονείς" value={stats.totalParents} sub="χωρίς τους εκπαιδευτικούς" />
+                <StatCard
+                  emoji="🎒"
+                  label="Παιδιά / Μαθητές"
+                  value={stats.totalChildren}
+                  sub={schools ? `${schools.familyChildren} από οικογένειες · ${schools.students} από σχολεία` : "σύνολο"}
+                />
                 <StatCard
                   emoji="✅"
                   label="Γονείς με παιδί"
@@ -157,6 +163,8 @@ function AdminPage() {
                 <StatCard emoji="🌱" label="Νέα παιδιά" value={stats.newChildrenThisMonth} sub="αυτόν τον μήνα" />
               </div>
             </section>
+
+            {schools && <SchoolsSection s={schools} />}
 
             {beta && (
               <section className="mb-6">
@@ -254,6 +262,61 @@ function AdminPage() {
         ) : null}
       </div>
     </main>
+  );
+}
+
+// Students (children with a class code) and teachers, kept apart from families.
+function SchoolsSection({ s }: { s: SchoolStats }) {
+  const pct = (n: number) => (s.students > 0 ? `${Math.round((n / s.students) * 100)}% των μαθητών` : "—");
+  return (
+    <section className="mb-6">
+      <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-3 ml-1">Σχολεία</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <StatCard emoji="🧑‍🏫" label="Εκπαιδευτικοί" value={s.teachers} sub={`${s.classes} ${s.classes === 1 ? "τάξη" : "τάξεις"}`} />
+        <StatCard emoji="🎒" label="Μαθητές" value={s.students} sub={`${s.newThisMonth} νέοι αυτόν τον μήνα`} highlight />
+        <StatCard emoji="✅" label="Συναίνεση γονιού" value={s.consentGiven} sub={pct(s.consentGiven)} />
+        <StatCard emoji="⏳" label="Περιμένουν γονιό" value={s.consentPending} sub="σβήνονται σε 14 μέρες" />
+        <StatCard emoji="🔥" label="Ενεργοί μαθητές" value={s.active7d} sub={`τελευταίες 7 μέρες · ${s.active30d} σε 30`} highlight />
+        <StatCard emoji="📚" label="Μαθήματα" value={s.lessonsDone} sub="ολοκληρώσεις από μαθητές" />
+        <StatCard emoji="🚀" label="Startups" value={s.startups} sub={`${s.decisions} αποφάσεις ιδρυτών`} />
+        <StatCard emoji="📈" label="Μαθητές με μετοχές" value={s.stockHolders} sub="έχουν τουλάχιστον μία" />
+      </div>
+
+      {s.perClass.length > 0 && (
+        <div className="mt-3 overflow-x-auto rounded-2xl bg-white ring-1 ring-gray-200">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead>
+              <tr className="text-left text-xs font-black text-gray-400">
+                <th className="px-4 py-3">Τάξη</th>
+                <th className="px-2 py-3 text-right">Μαθητές</th>
+                <th className="px-2 py-3 text-right">✅ Συναίνεση</th>
+                <th className="px-2 py-3 text-right">⏳ Αναμονή</th>
+                <th className="px-2 py-3 text-right">🔥 Ενεργοί 7ημ.</th>
+                <th className="px-4 py-3 text-right">📚 Μαθήματα</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.perClass.map((c, i) => (
+                <tr key={i} className="border-t border-gray-100">
+                  <td className="px-4 py-3">
+                    <p className="font-black text-gray-800">{c.name}</p>
+                    <p className="text-xs font-semibold text-gray-400">
+                      {c.teacher}
+                      {c.school ? ` · ${c.school}` : ""}
+                    </p>
+                  </td>
+                  <td className="px-2 py-3 text-right font-black tabular-nums">{c.students}</td>
+                  <td className="px-2 py-3 text-right tabular-nums">{c.consent_given}</td>
+                  <td className="px-2 py-3 text-right tabular-nums">{c.consent_pending}</td>
+                  <td className="px-2 py-3 text-right tabular-nums">{c.active7d}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{c.lessons}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
 
