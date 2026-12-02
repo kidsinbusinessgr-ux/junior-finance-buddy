@@ -137,10 +137,11 @@ const JOIN_ERRORS: Record<Exclude<JoinClassResult, { ok: true }>["reason"], stri
   failed: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
 };
 
-export function StudentJoin() {
+// initialCode: a class code typed on the «Παιδί» tab by mistake, carried over.
+export function StudentJoin({ initialCode = "" }: { initialCode?: string }) {
   const navigate = useNavigate();
   const [step, setStep] = useState<"code" | "account">("code");
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode);
   const [klass, setKlass] = useState<{ class_name: string; teacher_name: string; school: string | null } | null>(null);
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(AVATARS[0]);

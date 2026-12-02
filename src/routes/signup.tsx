@@ -27,6 +27,12 @@ export const Route = createFileRoute("/signup")({
 function SignupPage() {
   const [tab, setTab] = useState<"parent" | "child" | "school">("parent");
   const [schoolRole, setSchoolRole] = useState<"student" | "teacher">("student");
+  const [classCode, setClassCode] = useState("");
+  const goToSchool = (code = "") => {
+    setClassCode(code);
+    setSchoolRole("student");
+    setTab("school");
+  };
 
   return (
     <div
@@ -94,7 +100,20 @@ function SignupPage() {
             ))}
           </div>
         )}
-        {tab === "parent" ? <ParentSignup /> : tab === "child" ? <ChildSignup /> : schoolRole === "teacher" ? <TeacherSignup /> : <StudentJoin />}
+        {tab === "school" && classCode && schoolRole === "student" && (
+          <div className="mb-4 rounded-xl bg-purple-50 px-4 py-3 text-sm font-semibold text-purple-700">
+            Ο κωδικός {classCode} είναι κωδικός τάξης, γι' αυτό σε φέραμε στην εγγραφή μαθητή.
+          </div>
+        )}
+        {tab === "parent" ? (
+          <ParentSignup />
+        ) : tab === "child" ? (
+          <ChildSignup onClassCode={goToSchool} />
+        ) : schoolRole === "teacher" ? (
+          <TeacherSignup />
+        ) : (
+          <StudentJoin key={classCode} initialCode={classCode} />
+        )}
 
         <p className="text-center text-sm text-gray-400 font-semibold mt-4">
           Έχεις ήδη λογαριασμό;{" "}
@@ -219,7 +238,7 @@ function ParentSignup() {
 }
 
 /* ─── Child signup via invite code ─── */
-function ChildSignup() {
+function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
   const navigate = useNavigate();
   const [step, setStep] = useState<"code" | "password" | "done">("code");
   const [inviteCode, setInviteCode] = useState("");
@@ -236,8 +255,16 @@ function ChildSignup() {
     setError("");
     setLoading(true);
     // Checked by a database function, since a logged-out child can't read the table.
-    const name = await checkInviteCode(inviteCode.trim().toUpperCase());
+    const typed = inviteCode.trim().toUpperCase();
+    const name = await checkInviteCode(typed);
     if (!name) {
+      // A school class code typed here by mistake: take the student to the class signup.
+      const { data: cls } = await supabase.rpc("jfb_check_class_code" as never, { p_code: typed } as never);
+      if (((cls ?? []) as unknown[]).length > 0) {
+        setLoading(false);
+        onClassCode(typed);
+        return;
+      }
       setError("Ο κωδικός δε βρέθηκε ή έχει ήδη χρησιμοποιηθεί. Ρώτα τον γονιό σου.");
       setLoading(false);
       return;
@@ -309,9 +336,16 @@ function ChildSignup() {
     <div className="bg-white rounded-3xl p-6 ring-1 ring-border shadow-sm">
       {step === "code" ? (
         <>
-          <h2 className="font-black text-gray-800 text-xl mb-2">Είσαι μαθητής;</h2>
-          <p className="text-sm text-gray-400 mb-5">
+          <h2 className="font-black text-gray-800 text-xl mb-2">Μπαίνεις με κωδικό από τον γονιό σου;</h2>
+          <p className="text-sm text-gray-400 mb-2">
             Ζήτα από τον γονιό σου τον <span className="font-bold text-purple-600">κωδικό πρόσβασης</span> (6 γράμματα) που βλέπει στον πίνακά του.
+          </p>
+          <p className="text-sm text-gray-400 mb-5">
+            Έχεις κωδικό τάξης από το σχολείο;{" "}
+            <button type="button" onClick={() => onClassCode("")} className="font-bold text-purple-600 underline">
+              Πήγαινε στο Σχολείο
+            </button>
+            .
           </p>
           {error && <div className="bg-red-50 text-red-600 text-sm font-semibold rounded-xl px-4 py-3 mb-4">{error}</div>}
           <form onSubmit={handleCodeSubmit} className="space-y-4">
