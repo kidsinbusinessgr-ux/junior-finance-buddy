@@ -25,7 +25,13 @@ type Books = {
   paid: number;
   unpaid: number;
   closed_at: string | null;
+  equipment: number;
+  depreciation: number;
+  owed: number;
 };
+
+/** Equipment loses this share of its value every month (same as the SQL). */
+const DEPRECIATION_RATE = 0.05;
 
 const monthName = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("el-GR", { month: "long", year: "numeric" });
@@ -44,16 +50,17 @@ function Line({ label, value, hint, strong }: { label: string; value: number; hi
   );
 }
 
-function Statement({ b, startCreated }: { b: Books; startCreated: string }) {
+function Statement({ b, startCreated, equipmentValue }: { b: Books; startCreated: string; equipmentValue: number }) {
   const open = !b.closed_at;
   // A running month: the fixed costs are still to come.
   const fixed = open ? MONTHLY_COSTS : { rent: b.rent, power: b.power, accountant: b.accountant };
   const birthdayGemi =
     open && new Date(startCreated).getMonth() === new Date(b.month + "T00:00:00").getMonth() && startCreated < b.month ? 30 : 0;
   const gemi = open ? birthdayGemi : b.gemi;
+  const dep = open ? Math.ceil(equipmentValue * DEPRECIATION_RATE) : b.depreciation;
   const net = b.sales - b.vat;
   const profit = open
-    ? net - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi
+    ? net - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi - dep
     : (b.profit ?? 0);
   const tax = open ? Math.max(Math.round(profit * PROFIT_TAX_RATE), 0) : b.tax;
 
@@ -73,16 +80,29 @@ function Statement({ b, startCreated }: { b: Books; startCreated: string }) {
       <Line label="Ρεύμα" value={-fixed.power} />
       <Line label="Λογιστής" value={-fixed.accountant} />
       {gemi > 0 && <Line label="Ετήσιο τέλος ΓΕΜΗ" value={-gemi} />}
+      {dep > 0 && <Line label="Απόσβεση εξοπλισμού" value={-dep} hint="5% τον μήνα, δε βγαίνει από το ταμείο" />}
       <Line label={profit >= 0 ? "Κέρδος πριν τον φόρο" : "Ζημιά"} value={profit} strong />
       <Line label="Φόρος κερδών 22%" value={-tax} hint={profit > 0 ? undefined : "χωρίς κέρδος δεν πληρώνεις"} />
       <Line label="Καθαρό αποτέλεσμα" value={profit - tax} strong />
 
+      {b.equipment > 0 && (
+        <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_230)] px-3 py-2">
+          ⚙️ Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δεν μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
+          μήνα χάνει το 5% της αξίας του (απόσβεση), και αυτό μετράει ως έξοδο.
+        </p>
+      )}
+      {b.owed > 0 && (
+        <p className="mt-4 rounded-xl bg-[oklch(0.96_0.05_60)] px-3 py-2 font-bold">
+          ⚠️ Από απρόοπτα χρωστάς {c(b.owed)}, γιατί το ταμείο δεν έφτανε. Πληρώνονται με τους λογαριασμούς του μήνα.
+        </p>
+      )}
       {!open && (
         <div className="mt-4 rounded-xl bg-muted px-3 py-2">
           <p>
             Στο κλείσιμο του μήνα πλήρωσες από το ταμείο <b>{c(b.paid)}</b>: ΦΠΑ, ενοίκιο, ρεύμα, λογιστή
             {b.gemi > 0 && ", ΓΕΜΗ"}
-            {b.tax > 0 && " και φόρο"}
+            {b.tax > 0 && ", φόρο"}
+            {b.owed > 0 && " και τα χρέη από απρόοπτα"}
             {b.carried > 0 && `, μαζί με το χρέος του προηγούμενου μήνα (${c(b.carried)}) και πρόστιμο ${c(b.fine)}`}.
           </p>
           {b.unpaid > 0 && (
@@ -102,7 +122,15 @@ function Statement({ b, startCreated }: { b: Books; startCreated: string }) {
   );
 }
 
-export function CompanyBooks({ startupId, createdAt }: { startupId: string; createdAt: string }) {
+export function CompanyBooks({
+  startupId,
+  createdAt,
+  equipmentValue = 0,
+}: {
+  startupId: string;
+  createdAt: string;
+  equipmentValue?: number;
+}) {
   const [rows, setRows] = useState<Books[] | null>(null);
   const [pick, setPick] = useState(0);
 
@@ -126,6 +154,7 @@ export function CompanyBooks({ startupId, createdAt }: { startupId: string; crea
         {
           month: thisMonth, sales: 0, vat: 0, wages: 0, efka: 0, other: 0, setup: 0, rent: 0, power: 0,
           accountant: 0, gemi: 0, profit: null, tax: 0, carried: 0, fine: 0, paid: 0, unpaid: 0, closed_at: null,
+          equipment: 0, depreciation: 0, owed: 0,
         },
         ...rows,
       ];
@@ -156,7 +185,7 @@ export function CompanyBooks({ startupId, createdAt }: { startupId: string; crea
         {b.closed_at ? ": κλεισμένος μήνας." : ": μέχρι σήμερα, με εκτίμηση για το τέλος του μήνα."} Τα βιβλία τα βλέπεις μόνο εσύ και ο
         γονιός σου.
       </p>
-      <Statement b={b} startCreated={createdAt} />
+      <Statement b={b} startCreated={createdAt} equipmentValue={equipmentValue} />
     </section>
   );
 }

@@ -81,7 +81,7 @@ export const createStartup = createServerFn({ method: "POST" })
 
 // ── Decision of the day (phase 2) ─────────────────────────────────────────────
 
-type OwnedStartup = { id: string; name: string; customers: number; child_id: string | null };
+type OwnedStartup = { id: string; name: string; customers: number; cash: number; child_id: string | null };
 
 // The startup if the signed-in child owns it, otherwise the reason it's refused.
 async function ownStartup(startupId: string) {
@@ -92,7 +92,7 @@ async function ownStartup(startupId: string) {
   const admin = getAdminClient();
   const [{ data: child }, { data: startup }] = await Promise.all([
     admin.from("jfb_children").select("id").eq("user_id", user.id).maybeSingle(),
-    admin.from("startups").select("id, name, customers, child_id").eq("id", startupId).maybeSingle(),
+    admin.from("startups").select("id, name, customers, cash, child_id").eq("id", startupId).maybeSingle(),
   ]);
   const s = startup as OwnedStartup | null;
   if (!child || !s || s.child_id !== child.id) return { error: "not_owner" as const };
@@ -101,15 +101,33 @@ async function ownStartup(startupId: string) {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+export type ChoiceView = { label: string; cost: number; decline: boolean; blocked: boolean };
+
+export type StoryView = { company: string; text: string; concept: string; principle: string };
+
 export type DecisionView = {
-  card: { id: string; emoji: string; title: string; text: string; choices: string[] };
+  card: { id: string; emoji: string; title: string; text: string; kind: string; choices: ChoiceView[] };
   decided: null | {
     choice: number;
     result: string;
     lesson: string;
     effects: Record<string, number>;
+    story: StoryView | null;
   };
 };
+
+// A choice the cash can't pay is blocked, unless the card is a surprise (it
+// can't be avoided, so what's missing is owed) or nothing on the card is affordable.
+function choiceViews(card: import("./startup-decisions").DecisionCard, cash: number): ChoiceView[] {
+  const cost = (i: number) => Math.max(0, -card.choices[i]!.effects.cash);
+  const anyAffordable = card.choices.some((_, i) => cost(i) <= cash);
+  return card.choices.map((c, i) => ({
+    label: c.label,
+    cost: cost(i),
+    decline: Boolean(c.decline),
+    blocked: card.kind !== "surprise" && anyAffordable && cost(i) > cash,
+  }));
+}
 
 export type FounderTodayResult = { ok: true; today: DecisionView } | { ok: false; reason: "login" | "not_owner" };
 
@@ -136,13 +154,27 @@ export const getFounderToday = createServerFn({ method: "POST" })
       : pickDailyCard(data.startupId, today(), owned.startup.customers, recent.map((r) => r.card_id));
     if (!card) return { ok: false, reason: "not_owner" };
 
+    const { outcomeOf } = await import("./startup-decisions");
     const chosen = done ? card.choices[done.choice] : undefined;
     return {
       ok: true,
       today: {
-        card: { id: card.id, emoji: card.emoji, title: card.title, text: card.text, choices: card.choices.map((c) => c.label) },
+        card: {
+          id: card.id,
+          emoji: card.emoji,
+          title: card.title,
+          text: card.text,
+          kind: card.kind ?? "decision",
+          choices: choiceViews(card, owned.startup.cash),
+        },
         decided: done && chosen
-          ? { choice: done.choice, result: chosen.result, lesson: chosen.lesson, effects: done.effects }
+          ? {
+              choice: done.choice,
+              result: outcomeOf(data.startupId, done.day, chosen).result,
+              lesson: chosen.lesson,
+              effects: done.effects,
+              story: card.story ?? null,
+            }
           : null,
       },
     };
@@ -155,15 +187,15 @@ const answerSchema = z.object({
 });
 
 export type AnswerResult =
-  | { ok: true; result: string; lesson: string; effects: Record<string, number> }
-  | { ok: false; reason: "login" | "not_owner" | "stale" | "already" | "failed" };
+  | { ok: true; result: string; lesson: string; effects: Record<string, number>; story: StoryView | null }
+  | { ok: false; reason: "login" | "not_owner" | "stale" | "already" | "no_cash" | "failed" };
 
 export const answerDecision = createServerFn({ method: "POST" })
   .inputValidator((data: z.infer<typeof answerSchema>) => answerSchema.parse(data))
   .handler(async ({ data }): Promise<AnswerResult> => {
     const owned = await ownStartup(data.startupId);
     if ("error" in owned) return { ok: false, reason: owned.error! };
-    const { pickDailyCard } = await import("./startup-decisions");
+    const { pickDailyCard, outcomeOf } = await import("./startup-decisions");
 
     const { data: rows } = await owned.admin
       .from("jfb_startup_decisions" as never)
@@ -178,23 +210,32 @@ export const answerDecision = createServerFn({ method: "POST" })
     const card = pickDailyCard(data.startupId, today(), owned.startup.customers, recent.map((r) => r.card_id));
     const choice = card.choices[data.choice];
     if (card.id !== data.cardId || !choice) return { ok: false, reason: "stale" };
+    if (choiceViews(card, owned.startup.cash)[data.choice]?.blocked) return { ok: false, reason: "no_cash" };
+    const outcome = outcomeOf(data.startupId, today(), choice);
 
     const { data: effects, error } = await owned.admin.rpc("jfb_apply_startup_decision" as never, {
       p_startup_id: data.startupId,
       p_day: today(),
       p_card_id: card.id,
       p_choice: data.choice,
-      p_customers: choice.effects.customers,
-      p_cash: choice.effects.cash,
-      p_reputation: choice.effects.reputation,
-      p_team: choice.effects.team,
+      p_customers: outcome.effects.customers,
+      p_cash: outcome.effects.cash,
+      p_reputation: outcome.effects.reputation,
+      p_team: outcome.effects.team,
+      p_equipment: outcome.effects.equipment ?? 0,
     } as never);
     if (error) {
       if (error.message.includes("Already decided")) return { ok: false, reason: "already" };
       console.error("startup decision failed", error.message);
       return { ok: false, reason: "failed" };
     }
-    return { ok: true, result: choice.result, lesson: choice.lesson, effects: effects as unknown as Record<string, number> };
+    return {
+      ok: true,
+      result: outcome.result,
+      lesson: choice.lesson,
+      effects: effects as unknown as Record<string, number>,
+      story: card.story ?? null,
+    };
   });
 
 // ── Product drawing ───────────────────────────────────────────────────────────

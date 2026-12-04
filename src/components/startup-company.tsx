@@ -104,7 +104,17 @@ const EFFECT_LABELS: [key: string, emoji: string, label: string][] = [
   ["cash", "💰", "Ταμείο"],
   ["reputation", "⭐", "Φήμη"],
   ["team", "🧑‍🤝‍🧑", "Ομάδα"],
+  ["equipment", "⚙️", "Εξοπλισμός"],
 ];
+
+// The header of the day's card, by kind.
+const KIND_LABELS: Record<string, string> = {
+  decision: "🗓️ Απόφαση της ημέρας",
+  opportunity: "💡 Ευκαιρία: τη δέχεσαι ή όχι;",
+  equipment: "⚙️ Επένδυση σε εξοπλισμό",
+  sponsorship: "🎽 Πρόταση χορηγίας",
+  surprise: "⚠️ Απρόοπτο: δεν μπορείς να το αγνοήσεις",
+};
 
 // The founder's daily decision. Only shown to the startup's own founder.
 export function FounderDecision({
@@ -137,8 +147,10 @@ export function FounderDecision({
     try {
       const res = await answerDecision({ data: { startupId, cardId: view.card.id, choice } });
       if (res.ok) {
-        setView({ ...view, decided: { choice, result: res.result, lesson: res.lesson, effects: res.effects } });
+        setView({ ...view, decided: { choice, result: res.result, lesson: res.lesson, effects: res.effects, story: res.story } });
         onDone();
+      } else if (res.reason === "no_cash") {
+        setError("Δε φτάνει το ταμείο για αυτή την επιλογή. Διάλεξε κάτι άλλο.");
       } else if (res.reason === "already" || res.reason === "stale") {
         await load();
       } else {
@@ -161,10 +173,15 @@ export function FounderDecision({
 
   const { card, decided } = view;
   const fx = decided?.effects ?? {};
+  const surprise = card.kind === "surprise";
   return (
-    <div className="rounded-2xl border-2 border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.02_292)] p-6">
+    <div
+      className={`rounded-2xl border-2 p-6 ${surprise ? "border-[oklch(0.65_0.18_45)] bg-[oklch(0.97_0.03_60)]" : "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.02_292)]"}`}
+    >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.45_0.2_292)]">🗓️ Απόφαση της ημέρας</p>
+        <p className={`text-xs font-black uppercase tracking-widest ${surprise ? "text-[oklch(0.5_0.16_45)]" : "text-[oklch(0.45_0.2_292)]"}`}>
+          {KIND_LABELS[card.kind] ?? KIND_LABELS["decision"]}
+        </p>
         {streak > 0 && (
           <span className="rounded-full bg-[oklch(0.95_0.08_70)] px-3 py-1 text-xs font-black text-[oklch(0.45_0.14_60)]">
             🔥 {streak} {streak === 1 ? "μέρα" : "μέρες"} CEO
@@ -176,22 +193,28 @@ export function FounderDecision({
 
       {!decided ? (
         <div className="mt-4 space-y-2">
-          {card.choices.map((label, i) => (
+          {card.choices.map((c, i) => (
             <button
               key={i}
-              disabled={sending}
+              disabled={sending || c.blocked}
               onClick={() => choose(i)}
-              className="w-full rounded-xl border-2 bg-white px-4 py-3 text-left text-sm font-bold transition-all hover:border-[oklch(0.57_0.23_292)] disabled:opacity-60"
+              className={`w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition-all hover:border-[oklch(0.57_0.23_292)] disabled:opacity-60 ${c.decline ? "bg-muted text-muted-foreground" : "bg-white"}`}
             >
-              {label}
+              {c.label}
+              {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive">🔒 Δε φτάνει το ταμείο της εταιρίας</span>}
             </button>
           ))}
+          {surprise && (
+            <p className="text-xs text-muted-foreground">
+              Ό,τι δε φτάνει το ταμείο να πληρώσει σήμερα, το χρωστάς και πληρώνεται με τους λογαριασμούς του μήνα.
+            </p>
+          )}
           {error && <p className="text-sm font-bold text-destructive">{error}</p>}
         </div>
       ) : (
         <div className="mt-4 space-y-3">
           <p className="rounded-xl bg-white px-4 py-3 text-sm">
-            <span className="font-black">Επέλεξες: </span>{card.choices[decided.choice]}
+            <span className="font-black">Επέλεξες: </span>{card.choices[decided.choice]?.label}
           </p>
           <p className="text-sm font-bold">{decided.result}</p>
           <div className="flex flex-wrap gap-2">
@@ -211,9 +234,26 @@ export function FounderDecision({
               Έλειψες {fx["missed"]} {fx["missed"] === 1 ? "μέρα" : "μέρες"} και η εταιρεία έχασε λίγη φήμη και πελάτες. Έλα κάθε μέρα.
             </p>
           )}
+          {(fx["owed"] ?? 0) > 0 && (
+            <p className="text-xs font-bold text-[oklch(0.5_0.18_40)]">
+              Το ταμείο δεν έφτασε: χρωστάς 🪙 {fx["owed"]}, που θα πληρωθούν στο τέλος του μήνα.
+            </p>
+          )}
           <div className="rounded-xl bg-[oklch(0.95_0.05_170)] px-4 py-3 text-sm">
             <span className="font-black">💡 Τι μαθαίνουμε: </span>{decided.lesson}
           </div>
+          {decided.story && (
+            <div className="rounded-xl border bg-white px-4 py-3 text-sm">
+              <p className="font-black">📖 Στον πραγματικό κόσμο: {decided.story.company}</p>
+              <p className="mt-1">{decided.story.text}</p>
+              <p className="mt-2">
+                <span className="rounded-full bg-[oklch(0.94_0.05_292)] px-2 py-0.5 text-xs font-black text-[oklch(0.4_0.18_292)]">
+                  {decided.story.concept}
+                </span>
+              </p>
+              <p className="mt-2 font-bold">👉 {decided.story.principle}</p>
+            </div>
+          )}
           <p className="text-center text-xs font-bold text-muted-foreground">Έλα αύριο για την επόμενη απόφαση. 👋</p>
         </div>
       )}

@@ -4,11 +4,15 @@
 // the browser never sends effects. Every choice has a real trade-off and a
 // short lesson, written for children 10-15.
 
+import { CHALLENGE_CARDS } from "./ceo-challenges";
+
 export type DecisionEffects = {
   customers: number;
   cash: number;
   reputation: number;
   team: number;
+  /** Value of equipment bought (an investment; cash should go down as much). */
+  equipment?: number;
 };
 
 export type DecisionChoice = {
@@ -16,16 +20,28 @@ export type DecisionChoice = {
   effects: DecisionEffects;
   result: string; // what happened
   lesson: string; // the business idea behind it
+  /** "No thanks": the decline button of an accept/decline challenge. */
+  decline?: boolean;
+  /** A gamble: with this chance the other outcome happens instead. */
+  gamble?: { chance: number; effects: DecisionEffects; result: string };
 };
+
+/** decision: an everyday choice; surprise: can't be declined, only handled. */
+export type CardKind = "decision" | "opportunity" | "equipment" | "sponsorship" | "surprise";
+
+/** What a real company did in a similar spot, shown after deciding. */
+export type CaseStory = { company: string; text: string; concept: string; principle: string };
 
 export type DecisionCard = {
   id: string;
+  kind?: CardKind;
   emoji: string;
   title: string;
   text: string;
   choices: DecisionChoice[];
   // Only shown once the company has at least this many customers.
   minCustomers?: number;
+  story?: CaseStory;
 };
 
 const e = (customers: number, cash: number, reputation: number, team = 0): DecisionEffects => ({
@@ -35,7 +51,7 @@ const e = (customers: number, cash: number, reputation: number, team = 0): Decis
   team,
 });
 
-export const DECISION_CARDS: DecisionCard[] = [
+const EVERYDAY_CARDS: DecisionCard[] = [
   {
     id: "first-customers",
     emoji: "👋",
@@ -359,8 +375,15 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
+// Every card: the everyday decisions and the CEO challenges (phase 2).
+export const DECISION_CARDS: DecisionCard[] = [...EVERYDAY_CARDS, ...CHALLENGE_CARDS];
+
+const isChallenge = (c: DecisionCard) => c.kind !== undefined && c.kind !== "decision" && c.kind !== "surprise";
+
 // Today's card for a startup: not one of its recent cards, and only cards that
-// fit its size. The same startup gets the same card for the whole day.
+// fit its size. The same startup gets the same card for the whole day. About
+// 4 days in 10 bring a challenge to accept or decline, 2 a surprise, and the
+// rest an everyday decision.
 export function pickDailyCard(
   startupId: string,
   day: string,
@@ -371,8 +394,20 @@ export function pickDailyCard(
   if (customers === 0 && !recentCardIds.includes("first-customers")) {
     return DECISION_CARDS.find((c) => c.id === "first-customers")!;
   }
+  const roll = hash(`${startupId}:${day}:kind`) % 10;
+  const wanted = (c: DecisionCard) =>
+    roll < 2 ? c.kind === "surprise" : roll < 6 ? isChallenge(c) : !c.kind || c.kind === "decision";
   const fits = DECISION_CARDS.filter((c) => (c.minCustomers ?? 0) <= customers);
   const fresh = fits.filter((c) => !recentCardIds.includes(c.id));
-  const pool = fresh.length ? fresh : fits;
+  const ofKind = fresh.filter(wanted);
+  const pool = ofKind.length ? ofKind : fresh.length ? fresh : fits;
   return pool[hash(`${startupId}:${day}`) % pool.length]!;
+}
+
+// Whether a gamble went the other way: the same answer all day, decided on the server.
+export function outcomeOf(startupId: string, day: string, choice: DecisionChoice): { effects: DecisionEffects; result: string; flipped: boolean } {
+  if (choice.gamble && (hash(`${startupId}:${day}:gamble`) % 1000) / 1000 < choice.gamble.chance) {
+    return { effects: choice.gamble.effects, result: choice.gamble.result, flipped: true };
+  }
+  return { effects: choice.effects, result: choice.result, flipped: false };
 }
