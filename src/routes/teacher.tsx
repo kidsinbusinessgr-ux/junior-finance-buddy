@@ -18,7 +18,7 @@ export const Route = createFileRoute("/teacher")({
   component: TeacherPage,
 });
 
-const TOTAL_LESSONS = 11;
+const TOTAL_LESSONS = 12;
 
 type Teacher = { id: string; name: string; role: string; school: string | null };
 type Klass = { id: string; name: string; code: string; created_at: string; stage: string };

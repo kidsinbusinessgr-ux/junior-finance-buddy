@@ -19,6 +19,7 @@ export function StartupJourney({ startup, childId }: { startup: JourneyStartup; 
     { lesson: 9, emoji: "📣", label: "Λογότυπο και διαφήμιση", done: Boolean(startup.logo_url || startup.ad_url) },
     { lesson: 10, emoji: "💹", label: "Τιμή και νεκρό σημείο", done: Boolean(plan.costing) },
     { lesson: 11, emoji: "🎤", label: "Το pitch", done: Boolean(plan.action?.pitch?.trim()) },
+    { lesson: 12, emoji: "⚖️", label: "Η μορφή της εταιρείας", done: lessonDone(12) },
   ];
   const count = steps.filter((s) => s.done).length;
 

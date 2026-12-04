@@ -7,7 +7,7 @@ import { IDEA_SPARKS, WORKBOOK_URL } from "@/lib/startup-plan";
 import { useChild, useCurrentUser } from "@/hooks/useJFB";
 import { MyCanvasPanel } from "@/components/canvas-panel";
 import { FoundingCapital } from "@/components/founding-capital";
-import { FOUNDING_CAPITAL } from "@/lib/ceo";
+import { FOUNDING_CAPITAL, LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
 
 const CREATE_ERRORS: Record<Exclude<CreateStartupResult, { ok: true }>["reason"], string> = {
   login: "Συνδέσου για να φτιάξεις τη startup σου.",
@@ -51,9 +51,10 @@ type Form = {
   competitors: string;
   usp: string;
   model: string;
+  legal_form: LegalForm;
 };
 
-const EMPTY: Form = { name: "", emoji: "🚀", problem: "", solution: "", customer: "", competitors: "", usp: "", model: "" };
+const EMPTY: Form = { name: "", emoji: "🚀", problem: "", solution: "", customer: "", competitors: "", usp: "", model: "", legal_form: "ike" };
 
 function Field({
   label,
@@ -166,6 +167,7 @@ export default function BuildPage() {
           model: form.model.trim(),
           competitors: form.competitors.trim(),
           usp: form.usp.trim(),
+          legal_form: form.legal_form,
         },
       });
       if (res.ok) {
@@ -413,6 +415,35 @@ export default function BuildPage() {
               <p className="mt-1">🎨 Σχεδίασε το προϊόν · 🧮 Κοστολόγηση και break-even · 📣 Η διαφήμισή σου · 🗓️ Σχέδιο δράσης</p>
             </div>
 
+            <div>
+              <p className="font-black">⚖️ Ποια μορφή θα έχει η επιχείρησή σου;</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Διάλεξε προσεκτικά: η μορφή δεν αλλάζει μετά. Τα μαθαίνεις αναλυτικά στο μάθημα 12.
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {(Object.keys(LEGAL_FORMS) as LegalForm[]).map((k) => {
+                  const f = LEGAL_FORMS[k];
+                  const on = form.legal_form === k;
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setForm((x) => ({ ...x, legal_form: k }))}
+                      className={`rounded-2xl border-2 p-4 text-left text-sm ${on ? "border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.04_173)]" : "border-border bg-card"}`}
+                    >
+                      <p className="font-black">
+                        {on ? "✅" : f.emoji} {f.name}
+                      </p>
+                      <p className="mt-2">💸 Έξοδα έναρξης: {f.setup} 🪙</p>
+                      <p className="mt-1">🧾 {f.tax}</p>
+                      <p className="mt-1">🛡️ {f.liability}</p>
+                      <p className="mt-1">🤝 {f.shares}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {error && (
               <div className="rounded-xl border border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</div>
             )}
@@ -444,7 +475,7 @@ export default function BuildPage() {
                 ? "Ίδρυση…"
                 : (child?.coins ?? 0) < FOUNDING_CAPITAL
                   ? `🔒 Χρειάζεσαι ${FOUNDING_CAPITAL} 🪙 για την ίδρυση`
-                  : `🏢 Ίδρυσε την εταιρεία (${FOUNDING_CAPITAL} 🪙)`}
+                  : `🏢 Ίδρυσε την επιχείρησή σου (${FOUNDING_CAPITAL} 🪙)`}
             </Button>
           )}
         </div>

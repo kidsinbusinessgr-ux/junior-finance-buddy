@@ -182,7 +182,7 @@ function ParentSignup() {
   return (
     <div className="bg-white rounded-3xl p-6 ring-1 ring-border shadow-sm">
       <div className="grid grid-cols-3 gap-2 mb-5">
-        {[{ icon: "📚", label: "11 μαθήματα" }, { icon: "🪙", label: "Virtual wallet" }, { icon: "📈", label: "Επενδύσεις" }].map((b) => (
+        {[{ icon: "📚", label: "12 μαθήματα" }, { icon: "🪙", label: "Virtual wallet" }, { icon: "📈", label: "Επενδύσεις" }].map((b) => (
           <div key={b.label} className="bg-gray-50 rounded-2xl p-3 text-center">
             <p className="text-xl">{b.icon}</p>
             <p className="text-xs font-black text-gray-600 mt-1">{b.label}</p>

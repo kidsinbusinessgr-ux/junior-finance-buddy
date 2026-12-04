@@ -30,6 +30,7 @@ export type FundingStartup = {
   loan_principal?: number | null;
   loan_interest?: number | null;
   loan_months?: number | null;
+  legal_form?: string | null;
 };
 
 const LOAN_OPTIONS = [100, 200, 300];
@@ -65,6 +66,7 @@ export function FundingPanel({
   const [loanPick, setLoanPick] = useState<number | null>(null);
 
   const debt = startup.debt ?? 0;
+  const atomiki = startup.legal_form === "atomiki";
   const loanOpen = (startup.loan_months ?? 0) > 0;
   const loanLeft = (startup.loan_principal ?? 0) + (startup.loan_interest ?? 0);
 
@@ -103,8 +105,9 @@ export function FundingPanel({
             )}
           </p>
           <p className="mt-2">
-            Τι μπορείς να κάνεις: να πληρώσεις από το ταμείο, να πάρεις δάνειο, να βάλεις δικά σου KidsCoins ή να ανοίξεις γύρο
-            χρηματοδότησης για να μπουν επενδυτές.
+            {atomiki
+              ? "Τι μπορείς να κάνεις: να πληρώσεις από το ταμείο, να πάρεις δάνειο ή να βάλεις δικά σου KidsCoins. Προσοχή: η επιχείρησή σου είναι ατομική, οπότε αν πτωχεύσει, το χρέος θα πληρωθεί από τα δικά σου KidsCoins."
+              : "Τι μπορείς να κάνεις: να πληρώσεις από το ταμείο, να πάρεις δάνειο, να βάλεις δικά σου KidsCoins ή να ανοίξεις γύρο χρηματοδότησης για να μπουν επενδυτές."}
           </p>
           <Button
             className="mt-3 rounded-full"
@@ -184,10 +187,12 @@ export function FundingPanel({
       {/* Founder's own capital */}
       <div className="rounded-2xl bg-muted/50 p-4 text-sm">
         <p className="font-black">
-          🏢 Βάλε δικά σου KidsCoins (αύξηση κεφαλαίου) <Explain term="capital" />
+          🏢 Βάλε δικά σου KidsCoins{atomiki ? "" : " (αύξηση κεφαλαίου)"} <Explain term="capital" />
         </p>
         <p className="mt-1 text-muted-foreground">
-          Βάζεις δικά σου KidsCoins στο ταμείο της εταιρείας και παίρνεις νέα μερίδια. Η εταιρεία δεν τα επιστρέφει· αν πτωχεύσει, τα χάνεις.
+          {atomiki
+            ? "Βάζεις δικά σου KidsCoins στο ταμείο της επιχείρησης. Η ατομική επιχείρηση δεν έχει μερίδια, οπότε είναι όλη δική σου έτσι κι αλλιώς."
+            : "Βάζεις δικά σου KidsCoins στο ταμείο της εταιρείας και παίρνεις νέα μερίδια. Η εταιρεία δεν τα επιστρέφει· αν πτωχεύσει, τα χάνεις."}{" "}
           Έχεις 🪙 {childCoins}.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -198,7 +203,7 @@ export function FundingPanel({
               className="rounded-full"
               disabled={busy || childCoins < a}
               onClick={() =>
-                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, `🏢 Έβαλες ${a} 🪙 στην εταιρεία και πήρες νέα μερίδια.`)
+                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, atomiki ? `🏢 Έβαλες ${a} 🪙 στο ταμείο της επιχείρησης.` : `🏢 Έβαλες ${a} 🪙 στην εταιρεία και πήρες νέα μερίδια.`)
               }
             >
               +{a} 🪙
@@ -241,16 +246,23 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
       </h3>
       <p className="text-sm">
         {startup.bankrupt_at && <>Στις {dateGr(startup.bankrupt_at)} </>}
-        η {startup.name} έκλεισε, γιατί είχε χρέος που δεν πληρώθηκε μέσα σε 7 μέρες. Η αξία της έγινε 0 και οι επενδυτές της έχασαν τα
-        μερίδιά τους.
+        η {startup.name} έκλεισε, γιατί είχε χρέος που δεν πληρώθηκε μέσα σε 7 μέρες. Η αξία της έγινε 0
+        {startup.legal_form === "atomiki" ? "." : " και οι επενδυτές της έχασαν τα μερίδιά τους."}
       </p>
 
       {isFounder && (
         <>
-          <p className="rounded-xl bg-white px-4 py-3 text-sm">
-            🛡️ Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρεία ήταν ΙΚΕ, δηλαδή εταιρεία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
-            τα χρήματα της εταιρείας, όχι του ιδρυτή.
-          </p>
+          {startup.legal_form === "atomiki" ? (
+            <p className="rounded-xl bg-white px-4 py-3 text-sm">
+              ⚠️ Ήταν <b>ατομική επιχείρηση</b>, δηλαδή με <b>απεριόριστη ευθύνη</b>: όταν πτωχεύει, το χρέος της πληρώνεται από τα
+              χρήματα του ιδρυτή. Γι' αυτό το χρέος πληρώθηκε από τα δικά σου KidsCoins. Την επόμενη φορά σκέψου αν σε συμφέρει μια ΙΚΕ.
+            </p>
+          ) : (
+            <p className="rounded-xl bg-white px-4 py-3 text-sm">
+              🛡️ Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρεία ήταν ΙΚΕ, δηλαδή εταιρεία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
+              τα χρήματα της εταιρείας, όχι του ιδρυτή.
+            </p>
+          )}
 
           {months.length > 0 && (
             <div className="rounded-xl bg-white px-4 py-3 text-sm">

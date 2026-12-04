@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { MONTHLY_COSTS, PROFIT_TAX_RATE } from "@/lib/ceo";
+import { MONTHLY_COSTS, profitTax, type LegalForm } from "@/lib/ceo";
 import type { GlossaryTerm } from "@/lib/ceo-glossary";
 import { InfoButton, InfoCard } from "@/components/glossary-info";
 
@@ -84,7 +84,19 @@ function TermNote({ term, label }: { term: GlossaryTerm; label: string }) {
   );
 }
 
-function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books; startCreated: string; equipmentValue: number; interestDue: number }) {
+function Statement({
+  b,
+  startCreated,
+  equipmentValue,
+  interestDue,
+  legalForm,
+}: {
+  b: Books;
+  startCreated: string;
+  equipmentValue: number;
+  interestDue: number;
+  legalForm: LegalForm;
+}) {
   const open = !b.closed_at;
   // A running month: the fixed costs are still to come.
   const fixed = open ? MONTHLY_COSTS : { rent: b.rent, power: b.power, accountant: b.accountant };
@@ -97,7 +109,7 @@ function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books;
   const profit = open
     ? net - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi - dep - interest
     : (b.profit ?? 0);
-  const tax = open ? Math.max(Math.round(profit * PROFIT_TAX_RATE), 0) : b.tax;
+  const tax = open ? profitTax(legalForm, profit) : b.tax;
 
   return (
     <div className="text-sm">
@@ -118,7 +130,7 @@ function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books;
       {dep > 0 && <Line label="Απόσβεση εξοπλισμού" value={-dep} hint="5% τον μήνα, δε βγαίνει από το ταμείο" term="depreciation" />}
       {interest > 0 && <Line label="Τόκος δανείου" value={-interest} hint="το «ενοίκιο» των χρημάτων" term="interest" />}
       <Line label={profit >= 0 ? "Κέρδος πριν τον φόρο" : "Ζημιά"} value={profit} strong term="profit" />
-      <Line label="Φόρος κερδών 22%" value={-tax} hint={profit > 0 ? undefined : "χωρίς κέρδος δεν πληρώνεις"} term="tax" />
+      <Line label={legalForm === "atomiki" ? "Φόρος κερδών (κλίμακα 9%–44%)" : "Φόρος κερδών 22%"} value={-tax} hint={profit > 0 ? undefined : "χωρίς κέρδος δεν πληρώνεις"} term="tax" />
       <Line label="Καθαρό αποτέλεσμα" value={profit - tax} strong term="result" />
 
       {b.equipment > 0 && (
@@ -176,11 +188,13 @@ export function CompanyBooks({
   createdAt,
   equipmentValue = 0,
   interestDue = 0,
+  legalForm = "ike",
 }: {
   startupId: string;
   createdAt: string;
   equipmentValue?: number;
   interestDue?: number;
+  legalForm?: LegalForm;
 }) {
   const [rows, setRows] = useState<Books[] | null>(null);
   const [pick, setPick] = useState(0);
@@ -236,7 +250,7 @@ export function CompanyBooks({
         {b.closed_at ? ": κλεισμένος μήνας." : ": μέχρι σήμερα, με εκτίμηση για το τέλος του μήνα."} Τα βιβλία τα βλέπεις μόνο εσύ και ο
         γονιός σου.
       </p>
-      <Statement b={b} startCreated={createdAt} equipmentValue={equipmentValue} interestDue={interestDue} />
+      <Statement b={b} startCreated={createdAt} equipmentValue={equipmentValue} interestDue={interestDue} legalForm={legalForm} />
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { FOUNDING_CAPITAL, FOUNDING_COSTS } from "@/lib/ceo";
+import { FOUNDING_CAPITAL, LEGAL_FORMS } from "@/lib/ceo";
 
 // How close the child is to the 300 KidsCoins of share capital needed to found
 // a company. The coins come from the lessons' quizzes.
@@ -23,8 +23,8 @@ export function FoundingCapital({ coins, compact = false }: { coins: number; com
       {!compact && (
         <p className="mt-2 text-sm">
           Κάθε εταιρεία ξεκινά με χρήματα από τον ιδρυτή της, το μετοχικό κεφάλαιο. Τα δικά σου KidsCoins τα κερδίζεις απαντώντας
-          σωστά στα κουίζ των μαθημάτων. Με την ίδρυση πληρώνεις {FOUNDING_COSTS} 🪙 για την εγγραφή στο ΓΕΜΗ και τον λογιστή, και τα
-          υπόλοιπα {FOUNDING_CAPITAL - FOUNDING_COSTS} 🪙 μπαίνουν στο ταμείο της εταιρείας.
+          σωστά στα κουίζ των μαθημάτων. Με την ίδρυση πληρώνεις τα έξοδα έναρξης ({LEGAL_FORMS.ike.setup} 🪙 για ΙΚΕ ή {LEGAL_FORMS.atomiki.setup} 🪙 για ατομική
+          επιχείρηση) και τα υπόλοιπα μπαίνουν στο ταμείο της επιχείρησης.
         </p>
       )}
       {ready ? (

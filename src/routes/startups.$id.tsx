@@ -16,6 +16,7 @@ import { readPlan } from "@/lib/startup-plan";
 import { CardCheckout } from "@/components/card-checkout";
 import { CompanyBooks } from "@/components/company-books";
 import { BankruptReport, FundingPanel } from "@/components/company-funding";
+import { LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
 const INVEST_LIMIT = 200;
@@ -72,6 +73,7 @@ type Startup = {
   loan_principal?: number | null;
   loan_interest?: number | null;
   loan_months?: number | null;
+  legal_form?: LegalForm | null;
 };
 
 type Investment = {
@@ -174,6 +176,8 @@ export default function StartupPage() {
   const plan = readPlan(startup.plan);
   const isFounder = Boolean(child) && startup.child_id === child?.id;
   const bankrupt = Boolean(startup.bankrupt_at);
+  const form: LegalForm = startup.legal_form === "atomiki" ? "atomiki" : "ike";
+  const atomiki = form === "atomiki";
   const adInfo = { name: startup.name, emoji: startup.emoji, imageUrl: startup.image_url, costing: plan.costing, usp: plan.usp };
   const roundIsOpen = startup.round_goal !== null && startup.round_ends_at !== null && new Date(startup.round_ends_at) > new Date();
 
@@ -191,6 +195,9 @@ export default function StartupPage() {
             )}
             <h1 className="mt-4 text-5xl font-black sm:text-6xl">{startup.name}</h1>
             <p className="mt-3 text-lg text-[oklch(0.9_0.04_292)]">by {startup.creator_name}</p>
+            <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">
+              {LEGAL_FORMS[form].emoji} {LEGAL_FORMS[form].name}
+            </p>
 
             {startup.image_url && (
               <img
@@ -242,11 +249,17 @@ export default function StartupPage() {
             </>
           )}
           <CompanyStats company={startup} />
-          <SharesInfo startup={startup} />
+          {atomiki ? (
+            <p className="rounded-2xl border bg-card px-5 py-4 text-sm">
+              🧑‍💼 <b>Ατομική επιχείρηση:</b> ανήκει ολόκληρη στον ιδρυτή της. Δεν έχει μερίδια, γι' αυτό δε δέχεται επενδυτές.
+            </p>
+          ) : (
+            <SharesInfo startup={startup} />
+          )}
           {child && startup.child_id === child.id && !bankrupt && (
             <>
               <FundingPanel startup={startup} childCoins={child.coins} onChanged={() => { fetchData(); refetchChild(); }} />
-              <FounderMoneyTools startup={startup} onChanged={fetchData} />
+              {!atomiki && <FounderMoneyTools startup={startup} onChanged={fetchData} />}
             </>
           )}
           {child && startup.child_id === child.id && <CompanyBooks
@@ -254,13 +267,14 @@ export default function StartupPage() {
               createdAt={startup.created_at}
               equipmentValue={startup.equipment_value ?? 0}
               interestDue={(startup.loan_months ?? 0) > 0 ? Math.ceil((startup.loan_interest ?? 0) / (startup.loan_months ?? 1)) : 0}
+              legalForm={form}
             />}
           {child && startup.child_id !== child.id && myPledged > 0 && (
             <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] px-5 py-4 text-sm font-bold">
               ⏳ Έχεις δεσμεύσει 🪙 {myPledged} στον γύρο χρηματοδότησης. Αν πιάσει τον στόχο, θα γίνουν μερίδια· αν όχι, θα σου επιστραφούν.
             </p>
           )}
-          {child && startup.child_id !== child.id && (
+          {child && startup.child_id !== child.id && !atomiki && (
             <MyStake startup={startup} childId={child.id} onChanged={() => { fetchData(); fetchMine(); refetchChild(); }} />
           )}
         </div>
@@ -300,7 +314,7 @@ export default function StartupPage() {
         </div>
 
         {/* Invest CTA */}
-        {!bankrupt && <div className="mt-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-6">
+        {!bankrupt && !atomiki && <div className="mt-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-6">
           <h3 className="text-xl font-black">Πιστεύεις σε αυτή την ιδέα;</h3>
           <p className="mt-1 text-muted-foreground">Επένδυσε εικονικά KidsCoins και δείξε ότι πιστεύεις στην ιδέα.</p>
 

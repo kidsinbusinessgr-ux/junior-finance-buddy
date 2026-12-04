@@ -19,6 +19,7 @@ const startupSchema = z.object({
   model: z.string().trim().min(10).max(500),
   competitors: z.string().trim().max(300).default(""),
   usp: z.string().trim().max(300).default(""),
+  legal_form: z.enum(["ike", "atomiki"]).default("ike"),
 });
 
 export type CreateStartupInput = z.input<typeof startupSchema>;
@@ -68,6 +69,7 @@ export const createStartup = createServerFn({ method: "POST" })
         customer: data.customer,
         model: data.model,
         plan: { competitors: data.competitors, usp: data.usp },
+        legal_form: data.legal_form,
       },
     } as never);
     if (error || !id) {

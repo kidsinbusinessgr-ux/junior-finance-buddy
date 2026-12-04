@@ -11,6 +11,7 @@ import { BrandingWorkshop } from "@/components/branding-workshop";
 import { CostingWorkshop } from "@/components/costing-workshop";
 import { PitchWorkshop } from "@/components/pitch-workshop";
 import { JarsWorkshop } from "@/components/jars-workshop";
+import { LegalFormsWorkshop } from "@/components/legal-forms-workshop";
 import { WorkshopBoundary } from "@/components/workshop-boundary";
 
 // A slide's text: each line on its own; lines that start with "1)", "2)", …
@@ -84,7 +85,7 @@ type Lesson = {
   color: string;
   slides: Slide[];
   questions: Question[];
-  workshop?: "bmc" | "brainstorm" | "moneyplan" | "branding" | "costing" | "pitch" | "jars"; // an interactive exercise between the slides and the quiz
+  workshop?: "bmc" | "brainstorm" | "moneyplan" | "branding" | "costing" | "pitch" | "jars" | "forms"; // an interactive exercise between the slides and the quiz
 };
 
 const lessons: Record<string, Lesson> = {
@@ -517,6 +518,23 @@ const lessons: Record<string, Lesson> = {
       { q: "Ποιο είναι το πιο δυνατό άνοιγμα;", options: ["«Η εταιρεία μας ιδρύθηκε το 2024…»", "«Φανταστείτε ότι είστε 14 χρονών και δεν μπορείτε να βρείτε…»", "«Έχω 47 διαφάνειες»", "«Το προϊόν μας έχει 15 χαρακτηριστικά»"], correct: 1, explain: "Σωστά. Μια ιστορία που βάζει τον ακροατή μέσα στο πρόβλημα είναι το πιο δυνατό άνοιγμα." },
     ],
   },
+  "12": {
+    id: 12, title: "Ποια μορφή εταιρείας;", emoji: "⚖️", xp: 250, color: "oklch(0.5_0.17_250)", workshop: "forms",
+    slides: [
+      { heading: "Τι είναι η «μορφή» μιας επιχείρησης", body: "Όταν ξεκινάς μια επιχείρηση, διαλέγεις και τη νομική της μορφή. Η μορφή απαντά σε τρεις ερωτήσεις:\n1) Πόσοι είναι οι ιδρυτές;\n2) Αν η επιχείρηση χρωστάει, χάνει ο ιδρυτής και τα δικά του χρήματα; Αυτό λέγεται ευθύνη.\n3) Πόσο φόρο πληρώνει στο κέρδος;", emoji: "⚖️" },
+      { heading: "Ευθύνη: περιορισμένη ή απεριόριστη;", body: "Φαντάσου ότι η επιχείρηση έχει έναν δικό της κουμπαρά.\n• Περιορισμένη ευθύνη: αν η επιχείρηση χρωστάει, χάνεται μόνο ο κουμπαράς της. Τα χρήματα του ιδρυτή μένουν ασφαλή.\n• Απεριόριστη ευθύνη: αν ο κουμπαράς αδειάσει, το χρέος πληρώνεται και από τα χρήματα του ιδρυτή, ακόμη και από το σπίτι του.\nΓι' αυτό πολλοί επιχειρηματίες προτιμούν μορφές με περιορισμένη ευθύνη.", emoji: "🐷" },
+      { heading: "Οι πέντε βασικές μορφές στην Ελλάδα", body: "1) Ατομική επιχείρηση: ένας ιδρυτής, απεριόριστη ευθύνη. Ξεκινά εύκολα και φθηνά.\n2) ΟΕ (Ομόρρυθμη Εταιρεία): δύο ή περισσότεροι εταίροι, όλοι με απεριόριστη ευθύνη.\n3) ΕΕ (Ετερόρρυθμη Εταιρεία): ο ομόρρυθμος εταίρος έχει απεριόριστη ευθύνη, ενώ ο ετερόρρυθμος κινδυνεύει μόνο με όσα έβαλε.\n4) ΙΚΕ (Ιδιωτική Κεφαλαιουχική Εταιρεία): ένας ή περισσότεροι εταίροι, περιορισμένη ευθύνη, κεφάλαιο ακόμη και από 1 €.\n5) ΑΕ (Ανώνυμη Εταιρεία): για μεγάλες επιχειρήσεις, με κεφάλαιο τουλάχιστον 25.000 € και μετοχές.", emoji: "🏛️" },
+      { heading: "Πόσο φόρο πληρώνει η καθεμία (2026)", body: "• ΙΚΕ, ΑΕ, ΟΕ και ΕΕ: 22% στο κέρδος. Η ΙΚΕ και η ΑΕ πληρώνουν και 5% στα μερίσματα, δηλαδή στο κέρδος που μοιράζουν στους εταίρους.\n• Ατομική επιχείρηση: φόρος με κλίμακα. 9% για τα πρώτα 10.000 €, μετά 20%, 26%, 34%, 39% και 44% για ό,τι ξεπερνά τις 60.000 €.\nΠαράδειγμα με κέρδος 15.000 € τον χρόνο:\n• Ατομική: 900 € + 1.000 € = 1.900 € φόρος.\n• ΙΚΕ: 3.300 € φόρος και άλλα 585 €, αν μοιράσει όλο το υπόλοιπο κέρδος.\nΜε μικρό κέρδος η ατομική πληρώνει λιγότερο φόρο· με μεγάλο κέρδος συμφέρει συνήθως η ΙΚΕ. Τα ποσά είναι απλοποιημένα· στην πραγματική ζωή ρωτάμε πάντα έναν λογιστή.", emoji: "🧾" },
+      { heading: "Στο παιχνίδι «Γίνε CEO»", body: "Όταν ιδρύεις την επιχείρησή σου στο παιχνίδι, διαλέγεις ανάμεσα σε ατομική επιχείρηση και ΙΚΕ:\n• Ατομική: έξοδα έναρξης 20 🪙 και φόρος με κλίμακα. Αν όμως πτωχεύσει, το χρέος πληρώνεται από τα δικά σου KidsCoins. Δεν έχει μερίδια, άρα ούτε επενδυτές.\n• ΙΚΕ: έξοδα έναρξης 50 🪙 και φόρος 22%. Τα KidsCoins σου είναι ασφαλή και μπορείς να βρεις επενδυτές.\nΣκέψου ποια σου ταιριάζει!", emoji: "🎮" },
+    ],
+    questions: [
+      { q: "Τι σημαίνει «περιορισμένη ευθύνη»;", options: ["Ότι η επιχείρηση δεν πληρώνει φόρους", "Ότι, αν η επιχείρηση χρωστάει, ο ιδρυτής δε χάνει τα δικά του χρήματα", "Ότι η επιχείρηση μπορεί να έχει μόνο έναν ιδρυτή", "Ότι η επιχείρηση κλείνει μετά από έναν χρόνο"], correct: 1, explain: "Σωστά. Με περιορισμένη ευθύνη χάνεται μόνο ο «κουμπαράς» της επιχείρησης, όχι τα χρήματα του ιδρυτή." },
+      { q: "Η Ελένη θέλει να πουλάει μόνη της χειροποίητα σαπούνια, με λίγα έξοδα. Ποια μορφή ξεκινά πιο εύκολα και φθηνά;", options: ["ΑΕ", "Ατομική επιχείρηση", "ΕΕ", "ΟΕ"], correct: 1, explain: "Σωστά. Η ατομική επιχείρηση είναι η πιο απλή μορφή για έναν άνθρωπο. Η Ελένη πρέπει όμως να θυμάται ότι έχει απεριόριστη ευθύνη." },
+      { q: "Ποια μορφή χρειάζεται κεφάλαιο τουλάχιστον 25.000 €;", options: ["ΙΚΕ", "Ατομική επιχείρηση", "ΑΕ", "ΟΕ"], correct: 2, explain: "Σωστά. Η Ανώνυμη Εταιρεία είναι για μεγάλες επιχειρήσεις και χρειάζεται τουλάχιστον 25.000 € κεφάλαιο." },
+      { q: "Πόσος είναι ο φόρος στο κέρδος μιας ΙΚΕ το 2026;", options: ["9%", "22%", "44%", "Δεν πληρώνει φόρο"], correct: 1, explain: "Σωστά. Η ΙΚΕ πληρώνει 22% στο κέρδος, όσο και αν κερδίσει. Επίσης πληρώνει 5% στα μερίσματα που μοιράζει." },
+      { q: "Σε μια ΕΕ, ποιος εταίρος κινδυνεύει μόνο με όσα έβαλε;", options: ["Ο ομόρρυθμος", "Ο ετερόρρυθμος", "Και οι δύο", "Κανένας"], correct: 1, explain: "Σωστά. Ο ετερόρρυθμος εταίρος έχει περιορισμένη ευθύνη, ενώ ο ομόρρυθμος έχει απεριόριστη." },
+    ],
+  },
 };
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -674,7 +692,7 @@ function LessonPage() {
               </Button>
             ) : lesson.workshop ? (
               <Button onClick={() => setPhase("workshop")} className="h-12 flex-1 rounded-full font-black">
-                {lesson.workshop === "brainstorm" ? "Φτιάξε τον χάρτη ιδεών σου ✏️" : lesson.workshop === "moneyplan" ? "Φτιάξε το πλάνο σου ✏️" : lesson.workshop === "branding" ? "Φτιάξε το branding σου ✏️" : lesson.workshop === "costing" ? "Υπολόγισε το κόστος σου ✏️" : lesson.workshop === "pitch" ? "Γράψε το pitch σου 🎤" : lesson.workshop === "jars" ? "Γέμισε τα 3 βάζα σου 🫙" : "Φτιάξε το canvas σου ✏️"}
+                {lesson.workshop === "brainstorm" ? "Φτιάξε τον χάρτη ιδεών σου ✏️" : lesson.workshop === "moneyplan" ? "Φτιάξε το πλάνο σου ✏️" : lesson.workshop === "branding" ? "Φτιάξε το branding σου ✏️" : lesson.workshop === "costing" ? "Υπολόγισε το κόστος σου ✏️" : lesson.workshop === "pitch" ? "Γράψε το pitch σου 🎤" : lesson.workshop === "jars" ? "Γέμισε τα 3 βάζα σου 🫙" : lesson.workshop === "forms" ? "Ποια μορφή ταιριάζει; ⚖️" : "Φτιάξε το canvas σου ✏️"}
               </Button>
             ) : (
               <Button onClick={() => setPhase("quiz")} className="h-12 flex-1 rounded-full font-black">
@@ -701,7 +719,7 @@ function LessonPage() {
             <ArrowLeft size={14} /> Μαθήματα
           </Link>
           <WorkshopBoundary>
-            {lesson.workshop === "brainstorm" ? <BrainstormWorkshop /> : lesson.workshop === "moneyplan" ? <LessonMoneyPlan /> : lesson.workshop === "branding" ? <BrandingWorkshop /> : lesson.workshop === "costing" ? <CostingWorkshop /> : lesson.workshop === "pitch" ? <PitchWorkshop /> : lesson.workshop === "jars" ? <JarsWorkshop /> : <BusinessModelCanvas />}
+            {lesson.workshop === "brainstorm" ? <BrainstormWorkshop /> : lesson.workshop === "moneyplan" ? <LessonMoneyPlan /> : lesson.workshop === "branding" ? <BrandingWorkshop /> : lesson.workshop === "costing" ? <CostingWorkshop /> : lesson.workshop === "pitch" ? <PitchWorkshop /> : lesson.workshop === "jars" ? <JarsWorkshop /> : lesson.workshop === "forms" ? <LegalFormsWorkshop /> : <BusinessModelCanvas />}
           </WorkshopBoundary>
           <div className="mx-auto mt-8 flex max-w-xl gap-4">
             <Button variant="outline" onClick={() => setPhase("theory")} className="h-12 flex-1 rounded-full">
@@ -779,7 +797,7 @@ function LessonPage() {
   // ── Result ─────────────────────────────────────────────────────────────────
   const perfect = score === totalQuestions;
   const nextLessonId = lesson.id + 1;
-  const hasNext = nextLessonId <= 11;
+  const hasNext = nextLessonId <= 12;
 
   return (
     <main className="min-h-screen bg-background">
