@@ -15,6 +15,7 @@ import { StartupJourney } from "@/components/startup-journey";
 import { readPlan } from "@/lib/startup-plan";
 import { CardCheckout } from "@/components/card-checkout";
 import { CompanyBooks } from "@/components/company-books";
+import { BankruptReport, FundingPanel } from "@/components/company-funding";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
 const INVEST_LIMIT = 200;
@@ -63,6 +64,14 @@ type Startup = {
   last_dividend_at: string | null;
   image_url: string | null;
   plan: unknown;
+  equipment_value?: number | null;
+  debt?: number | null;
+  crisis_deadline?: string | null;
+  bankrupt_at?: string | null;
+  founder_shares?: number | null;
+  loan_principal?: number | null;
+  loan_interest?: number | null;
+  loan_months?: number | null;
 };
 
 type Investment = {
@@ -164,6 +173,7 @@ export default function StartupPage() {
   const totalInvestors = investments.length;
   const plan = readPlan(startup.plan);
   const isFounder = Boolean(child) && startup.child_id === child?.id;
+  const bankrupt = Boolean(startup.bankrupt_at);
   const adInfo = { name: startup.name, emoji: startup.emoji, imageUrl: startup.image_url, costing: plan.costing, usp: plan.usp };
   const roundIsOpen = startup.round_goal !== null && startup.round_ends_at !== null && new Date(startup.round_ends_at) > new Date();
 
@@ -203,7 +213,7 @@ export default function StartupPage() {
       </section>
 
       {/* Founder: phases 2 and 3 of the business plan */}
-      {isFounder && (
+      {isFounder && !bankrupt && (
         <section className="mx-auto max-w-5xl space-y-6 px-4 pt-12 sm:px-6">
           {child && <StartupJourney startup={startup} childId={child.id} />}
           <FounderPlan startup={startup} onChange={setStartup} />
@@ -224,7 +234,8 @@ export default function StartupPage() {
 
         {/* The company: founder's daily decision, then its numbers */}
         <div className="mb-8 space-y-4">
-          {child && startup.child_id === child.id && (
+          {bankrupt && <BankruptReport startup={startup} isFounder={isFounder} />}
+          {child && startup.child_id === child.id && !bankrupt && (
             <>
               <FounderDecision startupId={startup.id} streak={startup.ceo_streak} onDone={fetchData} />
               <FounderReminder />
@@ -232,13 +243,17 @@ export default function StartupPage() {
           )}
           <CompanyStats company={startup} />
           <SharesInfo startup={startup} />
-          {child && startup.child_id === child.id && (
-            <FounderMoneyTools startup={startup} onChanged={fetchData} />
+          {child && startup.child_id === child.id && !bankrupt && (
+            <>
+              <FundingPanel startup={startup} childCoins={child.coins} onChanged={() => { fetchData(); refetchChild(); }} />
+              <FounderMoneyTools startup={startup} onChanged={fetchData} />
+            </>
           )}
           {child && startup.child_id === child.id && <CompanyBooks
               startupId={startup.id}
               createdAt={startup.created_at}
-              equipmentValue={(startup as { equipment_value?: number }).equipment_value ?? 0}
+              equipmentValue={startup.equipment_value ?? 0}
+              interestDue={(startup.loan_months ?? 0) > 0 ? Math.ceil((startup.loan_interest ?? 0) / (startup.loan_months ?? 1)) : 0}
             />}
           {child && startup.child_id !== child.id && myPledged > 0 && (
             <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] px-5 py-4 text-sm font-bold">
@@ -285,7 +300,7 @@ export default function StartupPage() {
         </div>
 
         {/* Invest CTA */}
-        <div className="mt-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-6">
+        {!bankrupt && <div className="mt-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-6">
           <h3 className="text-xl font-black">Πιστεύεις σε αυτή την ιδέα;</h3>
           <p className="mt-1 text-muted-foreground">Επένδυσε εικονικά KidsCoins και δείξε ότι πιστεύεις στην ιδέα.</p>
 
@@ -368,7 +383,7 @@ export default function StartupPage() {
               </div>
             </div>
           )}
-        </div>
+        </div>}
 
         {/* Investors list */}
         {investments.length > 0 && (

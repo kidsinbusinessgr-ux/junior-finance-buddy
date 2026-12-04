@@ -55,6 +55,7 @@ function InvestmentsPage() {
       .from("startups")
       .select("id, name, emoji, valuation, last_decision_date, ceo_streak")
       .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null)
       .then(({ data }) => setOwnStartups((data ?? []) as unknown as OwnStartup[]));
     supabase
       .from("jfb_round_pledges" as never)

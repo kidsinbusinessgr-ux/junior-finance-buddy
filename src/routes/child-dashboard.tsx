@@ -43,6 +43,7 @@ function ChildDashboard() {
       .from("startups")
       .select("id", { count: "exact", head: true })
       .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null)
       .then(({ count }) => setHasCompany((count ?? 0) > 0));
   }, [child?.id]);
   const { transactions } = useTransactions(child?.id);

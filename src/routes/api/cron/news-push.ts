@@ -96,6 +96,11 @@ export const Route = createFileRoute("/api/cron/news-push")({
         if (seasonError) console.error("news-push: season close failed", seasonError.message);
         else if (Number(winners) > 0) console.log("news-push: season closed", lastSeason, winners);
 
+        // Companies whose debt wasn't paid within 7 days go bankrupt.
+        const { data: bankrupt, error: bankruptError } = await supabase.rpc("jfb_check_bankruptcies" as never);
+        if (bankruptError) console.error("news-push: bankruptcy check failed", bankruptError.message);
+        else if (Number(bankrupt) > 0) console.log("news-push: companies bankrupt", bankrupt);
+
         // Give back pledges of funding rounds that ended without reaching their goal.
         const { data: refunds, error: roundError } = await supabase.rpc("jfb_settle_startup_rounds" as never, { p_startup_id: null } as never);
         if (roundError) console.error("news-push: round refunds failed", roundError.message);

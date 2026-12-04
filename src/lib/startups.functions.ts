@@ -51,7 +51,8 @@ export const createStartup = createServerFn({ method: "POST" })
     const { count } = await admin
       .from("startups")
       .select("id", { count: "exact", head: true })
-      .eq("child_id" as never, child.id as never);
+      .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null);
     if ((count ?? 0) >= MAX_STARTUPS_PER_CHILD) return { ok: false, reason: "too_many" };
     if ((child.coins ?? 0) < FOUNDING_CAPITAL) return { ok: false, reason: "not_enough_coins" };
 

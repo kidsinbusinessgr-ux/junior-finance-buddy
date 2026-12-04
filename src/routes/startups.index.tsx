@@ -30,6 +30,7 @@ type Startup = {
   valuation: number;
   image_url: string | null;
   logo_url: string | null;
+  bankrupt_at: string | null;
 };
 
 export default function StartupsPage() {
@@ -40,16 +41,18 @@ export default function StartupsPage() {
   useEffect(() => {
     supabase
       .from("startups")
-      .select("id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url")
+      .select("id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url, bankrupt_at" as "id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url")
       .order("valuation", { ascending: false })
       .then(({ data }) => {
-        setStartups(data ?? []);
+        setStartups((data ?? []) as unknown as Startup[]);
         setLoading(false);
       });
   }, []);
 
-  const top3 = startups.slice(0, 3);
-  const rest = startups.slice(3);
+  const live = startups.filter((s) => !s.bankrupt_at);
+  const closed = startups.filter((s) => s.bankrupt_at);
+  const top3 = live.slice(0, 3);
+  const rest = live.slice(3);
 
   return (
     <main className="min-h-screen bg-background">
@@ -156,6 +159,27 @@ export default function StartupsPage() {
               ))}
             </div>
           </>
+        )}
+
+        {/* Companies that went bankrupt */}
+        {closed.length > 0 && (
+          <div className="mt-12">
+            <h2 className="mb-2 text-2xl font-black">🪦 Έκλεισαν</h2>
+            <p className="mb-6 text-sm text-muted-foreground">Εταιρίες που πτώχευσαν. Και από αυτές μαθαίνουμε.</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {closed.map((s) => (
+                <Link key={s.id} to="/startups/$id" params={{ id: s.id }}>
+                  <div className="flex items-center gap-3 rounded-2xl border bg-muted/40 p-4 opacity-75 grayscale transition-opacity hover:opacity-100">
+                    <span className="text-2xl">{s.emoji}</span>
+                    <div className="min-w-0">
+                      <h3 className="font-black">{s.name}</h3>
+                      <p className="text-xs text-muted-foreground">by {s.creator_name}</p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
         )}
       </section>
     </main>

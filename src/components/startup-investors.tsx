@@ -13,6 +13,7 @@ export type ShareNumbers = {
   valuation: number;
   cash: number;
   total_shares: number;
+  founder_shares?: number | null;
   round_goal: number | null;
   round_raised: number;
   round_ends_at: string | null;
@@ -33,7 +34,7 @@ const daysLeft = (iso: string) => Math.max(1, Math.ceil((new Date(iso).getTime()
 
 // Share price, founder's part and the funding round, for everyone.
 export function SharesInfo({ startup }: { startup: ShareNumbers }) {
-  const founderPct = (1000 / Number(startup.total_shares)) * 100;
+  const founderPct = (Number(startup.founder_shares ?? 1000) / Number(startup.total_shares)) * 100;
   const open = roundOpen(startup);
   const goal = startup.round_goal ?? 0;
   return (

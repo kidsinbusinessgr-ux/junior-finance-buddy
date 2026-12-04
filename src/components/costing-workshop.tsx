@@ -68,6 +68,7 @@ export function CostingWorkshop() {
       .from("startups")
       .select("id, name, emoji, plan")
       .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null)
       .order("created_at")
       .then(({ data: rows }) => {
         const list = (rows ?? []) as unknown as MyStartup[];

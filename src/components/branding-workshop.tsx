@@ -126,6 +126,7 @@ function LogoAdPart() {
       .from("startups")
       .select("id, name, emoji, logo_url, ad_url")
       .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null)
       .order("created_at")
       .then(({ data }) => {
         const list = (data ?? []) as unknown as MyStartup[];
