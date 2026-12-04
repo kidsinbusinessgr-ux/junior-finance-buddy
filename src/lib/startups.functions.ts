@@ -367,3 +367,30 @@ export const saveStartupPlan = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+// ── Rename (lesson 9: «Βρες το όνομα») ────────────────────────────────────────
+const renameSchema = z.object({ startupId: z.string().uuid(), name: z.string().trim().min(2).max(40) });
+
+export type RenameStartupResult = { ok: true } | { ok: false; reason: "login" | "not_owner" | "bad_words" | "closed" | "failed" };
+
+export const renameStartup = createServerFn({ method: "POST" })
+  .inputValidator((data: z.input<typeof renameSchema>) => renameSchema.parse(data))
+  .handler(async ({ data }): Promise<RenameStartupResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    const { containsBadWords } = await import("./buddy-safety");
+    if (containsBadWords(data.name)) return { ok: false, reason: "bad_words" };
+
+    const { data: row } = await owned.admin.from("startups").select("bankrupt_at").eq("id", data.startupId).single();
+    if ((row as { bankrupt_at?: string | null } | null)?.bankrupt_at) return { ok: false, reason: "closed" };
+
+    const { error } = await owned.admin
+      .from("startups")
+      .update({ name: data.name } as never)
+      .eq("id", data.startupId);
+    if (error) {
+      console.error("rename failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });

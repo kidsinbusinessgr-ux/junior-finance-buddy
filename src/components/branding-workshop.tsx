@@ -6,10 +6,10 @@ import { useChild } from "@/hooks/useJFB";
 import { useLessonWork } from "@/hooks/useLessonWork";
 import { SaveNote, shrinkImage } from "@/components/brainstorm-workshop";
 import { StartupDrawing } from "@/components/startup-drawing";
-import { saveStartupArt } from "@/lib/startups.functions";
+import { renameStartup, saveStartupArt } from "@/lib/startups.functions";
 
 // Lesson 9 (Marketing και branding) workshop, from the Kids in Business
-// workbook: the branding board (8 pinned notes), a logo and an ad drawn on two
+// workbook: the branding board (6 sticky notes), finding the name, a logo and an ad drawn on two
 // drawing boards (the logo can go on the ad, and both on the child's
 // startup), the advertising plan, and notes on other businesses' ads.
 // Everything is kept in the account (jfb_lesson_work) and prints in colour.
@@ -17,19 +17,34 @@ import { saveStartupArt } from "@/lib/startups.functions";
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 const img = (v: unknown) => (typeof v === "string" && v.startsWith("data:image/") ? v : null);
 
-// ── Branding board ──────────────────────────────────────────────────────────
+// ── Branding board: sticky notes ────────────────────────────────────────────
+// Six post-its, each with one question, answered in a few words or emoji.
+// One picture is optional. Boards made before (8 pictures) keep their
+// pictures, shown under the notes.
 
 type Note = { text: string; image: string | null };
-type BrandBoard = { notes: Note[] };
-const NOTES = 8;
-const TILT = [-4, 3, -2, 4, 2, -3, 3, -2];
+type BrandBoard = { answers: string[]; image: string | null; legacy: Note[] };
+
+const STICKIES = [
+  { q: "🎨 Τα χρώματά μου", hint: "π.χ. ροζ και μέντα", bg: "#fff3a8" },
+  { q: "💬 3 λέξεις για την εταιρία μου", hint: "π.χ. γλυκιά, χαρούμενη, φρέσκια", bg: "#ffd1dc" },
+  { q: "😊 Πώς θέλω να νιώθει ο πελάτης", hint: "π.χ. ότι πήρε ένα δώρο", bg: "#c9f0ff" },
+  { q: "🎯 Σε ποιον μιλάω", hint: "π.χ. γονείς με μικρά παιδιά", bg: "#d4f7c5" },
+  { q: "🗣️ Αν ήταν άνθρωπος, πώς θα μιλούσε;", hint: "π.χ. αστεία και φιλικά", bg: "#ffe0b8" },
+  { q: "⭐ Ένα brand που μου αρέσει, και γιατί", hint: "π.χ. LEGO, γιατί είναι παιχνιδιάρικη", bg: "#e6d9ff" },
+] as const;
+const TILT = [-3, 2, -2, 3, -1, 2];
+
 const parseBoard = (raw: unknown): BrandBoard => {
-  const d = (raw ?? {}) as Partial<BrandBoard>;
+  const d = (raw ?? {}) as { answers?: unknown[]; image?: unknown; legacy?: unknown[]; notes?: unknown[] };
+  const legacySrc = Array.isArray(d.legacy) ? d.legacy : Array.isArray(d.notes) ? d.notes : [];
+  const legacy = legacySrc
+    .map((n) => ({ text: str((n as Note | null)?.text, 160), image: img((n as Note | null)?.image) }))
+    .filter((n) => n.text || n.image);
   return {
-    notes: Array.from({ length: NOTES }, (_, i) => {
-      const n = Array.isArray(d.notes) ? d.notes[i] : null;
-      return { text: str(n?.text, 160), image: img(n?.image) };
-    }),
+    answers: STICKIES.map((_, i) => str(Array.isArray(d.answers) ? d.answers[i] : "", 120)),
+    image: img(d.image),
+    legacy,
   };
 };
 const EMPTY_BOARD: BrandBoard = parseBoard({});
@@ -37,15 +52,16 @@ const EMPTY_BOARD: BrandBoard = parseBoard({});
 function BrandingBoardPart() {
   const { data, setData, signedIn, saved } = useLessonWork<BrandBoard>("brandingboard", EMPTY_BOARD, parseBoard);
   const [err, setErr] = useState<string | null>(null);
-  const setNote = (i: number, fn: (n: Note) => Note) => setData((d) => ({ notes: d.notes.map((n, k) => (k === i ? fn(n) : n)) }));
+  const setAnswer = (i: number, text: string) =>
+    setData((d) => ({ ...d, answers: d.answers.map((a, k) => (k === i ? text.slice(0, 120) : a)) }));
 
-  async function addImage(i: number, file: File | undefined) {
+  async function addImage(file: File | undefined) {
     if (!file) return;
     setErr(null);
     if (!file.type.startsWith("image/")) return setErr("Διάλεξε ένα αρχείο εικόνας.");
     try {
       const image = await shrinkImage(file);
-      setNote(i, (n) => ({ ...n, image }));
+      setData((d) => ({ ...d, image }));
     } catch {
       setErr("Δεν μπήκε η εικόνα. Δοκίμασε άλλη.");
     }
@@ -53,47 +69,251 @@ function BrandingBoardPart() {
 
   return (
     <div className="rounded-3xl bg-[#bfeaea] p-4 sm:p-6">
-      <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Δημιούργησε ένα Branding Board</p>
-      <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-        {data.notes.map((n, i) => (
-          <div key={i} className="relative bg-white p-2 pt-5 shadow-md" style={{ transform: `rotate(${TILT[i]}deg)` }}>
-            <span className="absolute -top-2 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-[#5b5b5b] bg-[#e5e5e5] shadow" />
-            {n.image ? (
-              <div className="relative">
-                <img src={n.image} alt={`Εικόνα ${i + 1} του branding board`} className="aspect-square w-full object-cover" />
-                <button
-                  onClick={() => setNote(i, (x) => ({ ...x, image: null }))}
-                  aria-label="Βγάλε την εικόνα"
-                  className="no-print absolute right-1 top-1 rounded-full bg-white/90 p-1 text-red-600 shadow"
-                >
-                  <X size={14} />
-                </button>
-              </div>
-            ) : (
-              <label className="no-print flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded border-2 border-dashed border-[#e2e2e2] text-xs text-muted-foreground hover:bg-[#f6fbfb]">
-                <ImagePlus size={22} />
-                Εικόνα
-                <input type="file" accept="image/*" className="hidden" onChange={(e) => addImage(i, e.target.files?.[0])} />
-              </label>
-            )}
-            <input
-              value={n.text}
-              onChange={(e) => setNote(i, (x) => ({ ...x, text: e.target.value.slice(0, 160) }))}
-              placeholder="Χρώματα, θέμα, συσκευασία…"
-              className="mt-2 w-full border-b border-[#e2e2e2] bg-transparent pb-0.5 text-xs text-[#1f3b6e] outline-none placeholder:opacity-50"
+      <p className="text-center text-2xl font-black text-[#c4607e] sm:text-3xl">📌 Το Branding Board μου</p>
+      <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#1f3b6e]">
+        Πριν δώσεις όνομα και φτιάξεις λογότυπο, σκέψου ποια αίσθηση θέλεις να αφήνει η εταιρία σου. Γράψε σε κάθε post-it λίγες λέξεις ή βάλε
+        emoji. Δεν υπάρχουν λάθος απαντήσεις!
+      </p>
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {STICKIES.map((s, i) => (
+          <div
+            key={s.q}
+            className="relative min-h-[130px] p-3 pt-4 shadow-md"
+            style={{ background: s.bg, transform: `rotate(${TILT[i]}deg)` }}
+          >
+            <span className="absolute -top-2 left-1/2 h-4 w-12 -translate-x-1/2 bg-white/60 shadow-sm" />
+            <p className="text-sm font-black text-[#4a3530]">{s.q}</p>
+            <textarea
+              value={data.answers[i] ?? ""}
+              onChange={(e) => setAnswer(i, e.target.value)}
+              placeholder={s.hint}
+              rows={3}
+              className="mt-2 w-full resize-none bg-transparent text-base leading-snug text-[#1f3b6e] outline-none placeholder:text-[#1f3b6e]/40"
             />
           </div>
         ))}
       </div>
-      <p className="mt-6 text-sm leading-relaxed text-[#1f3b6e]">
-        Ένα άλλο κλειδί για την πώληση ενός προϊόντος είναι ένα ωραίο λογότυπο. Ένα ισχυρό εμπορικό σήμα κάνει το προϊόν σου εύκολα αναγνωρίσιμο και
-        βοηθά να χτίσεις εμπιστοσύνη με τους πελάτες. Κοίταξε παρόμοια προϊόντα στην αγορά και σημείωσε την επωνυμία (branding) και τη συσκευασία τους.
-        Γέμισε τον πίνακα με φωτογραφίες αυτών των προϊόντων, μαζί με θέματα και χρώματα που σου αρέσουν, και εμπνεύσου από αυτόν για το δικό σου
-        branding και τα δικά σου σχέδια συσκευασίας. Για παράδειγμα, θα μπορούσες να σχεδιάσεις ένα αυτοκόλλητο για ένα κουτί cupcake ή μια ετικέτα
-        για ένα χάρτινο χωνάκι για καραμέλες.
-      </p>
+
+      <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-white/60 p-3 text-sm text-[#1f3b6e]">
+        {data.image ? (
+          <div className="relative">
+            <img src={data.image} alt="Η εικόνα έμπνευσης" className="h-24 w-24 rounded-lg object-cover" />
+            <button
+              onClick={() => setData((d) => ({ ...d, image: null }))}
+              aria-label="Βγάλε την εικόνα"
+              className="no-print absolute -right-2 -top-2 rounded-full bg-white p-1 text-red-600 shadow"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        ) : (
+          <label className="no-print inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-[#7fbcbc] px-4 py-2 font-bold hover:bg-white">
+            <ImagePlus size={18} /> Μία εικόνα έμπνευσης (αν θέλεις)
+            <input type="file" accept="image/*" className="hidden" onChange={(e) => addImage(e.target.files?.[0])} />
+          </label>
+        )}
+        <span className="text-xs opacity-80">Προαιρετικό: μια συσκευασία ή ένα χρώμα που σου αρέσει. Χωρίς πρόσωπα.</span>
+      </div>
+
+      {data.legacy.some((n) => n.image) && (
+        <div className="mt-4">
+          <p className="text-xs font-bold text-[#1f3b6e]">Οι εικόνες από τον παλιό σου πίνακα:</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {data.legacy
+              .filter((n) => n.image)
+              .map((n, i) => (
+                <img key={i} src={n.image!} alt={n.text || `Εικόνα ${i + 1}`} title={n.text} className="h-16 w-16 rounded-md object-cover" />
+              ))}
+          </div>
+        </div>
+      )}
+
       {err && <p className="mt-2 text-sm font-bold text-red-600">{err}</p>}
-      <p className="no-print mt-2 text-xs text-[#1f3b6e]/80">Μην ανεβάζεις φωτογραφίες με πρόσωπα. Οι εικόνες μένουν στον λογαριασμό σου.</p>
+      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">👉 Επόμενο βήμα: «🏷️ Βρες το όνομα», με τις λέξεις από τα post-it σου.</p>
+      <div className="no-print">
+        <SaveNote signedIn={signedIn} saved={saved} />
+      </div>
+    </div>
+  );
+}
+
+// ── Find the name ───────────────────────────────────────────────────────────
+// Three name ideas from the board's words, three checks for each, one chosen.
+// The chosen name can replace the startup's name.
+
+const NAME_CHECKS = ["Το θυμάσαι εύκολα;", "Λέγεται εύκολα;", "Δείχνει τι κάνεις;"] as const;
+type NameWork = { names: string[]; checks: boolean[][]; chosen: number | null };
+const parseNames = (raw: unknown): NameWork => {
+  const d = (raw ?? {}) as Partial<NameWork>;
+  return {
+    names: [0, 1, 2].map((i) => str(Array.isArray(d.names) ? d.names[i] : "", 40)),
+    checks: [0, 1, 2].map((i) => NAME_CHECKS.map((_, k) => Boolean(Array.isArray(d.checks) && Array.isArray(d.checks[i]) && d.checks[i]![k]))),
+    chosen: typeof d.chosen === "number" && d.chosen >= 0 && d.chosen < 3 ? d.chosen : null,
+  };
+};
+const EMPTY_NAMES = parseNames({});
+
+type OpenStartup = { id: string; name: string; emoji: string };
+
+function NamePart() {
+  const board = useLessonWork<BrandBoard>("brandingboard", EMPTY_BOARD, parseBoard);
+  const { data, setData, signedIn, saved } = useLessonWork<NameWork>("brandname", EMPTY_NAMES, parseNames);
+  const { child } = useChild();
+  const [startups, setStartups] = useState<OpenStartup[]>([]);
+  const [target, setTarget] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!child) return;
+    supabase
+      .from("startups")
+      .select("id, name, emoji")
+      .eq("child_id" as never, child.id as never)
+      .is("bankrupt_at" as never, null)
+      .order("created_at")
+      .then(({ data: rows }) => {
+        const list = (rows ?? []) as unknown as OpenStartup[];
+        setStartups(list);
+        setTarget((t) => t || list[0]?.id || "");
+      });
+  }, [child]);
+
+  const words = board.data.answers.filter((a) => a.trim());
+  const chosenName = data.chosen !== null ? (data.names[data.chosen] ?? "").trim() : "";
+  const current = startups.find((s) => s.id === target);
+
+  async function rename() {
+    if (!target || chosenName.length < 2) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await renameStartup({ data: { startupId: target, name: chosenName } });
+      if (res.ok) {
+        setStartups((l) => l.map((s) => (s.id === target ? { ...s, name: chosenName } : s)));
+        setMsg({ ok: true, text: `🎉 Η εταιρία σου λέγεται τώρα «${chosenName}».` });
+      } else {
+        setMsg({
+          ok: false,
+          text:
+            res.reason === "bad_words"
+              ? "Αυτό το όνομα δεν επιτρέπεται. Διάλεξε άλλο."
+              : res.reason === "closed"
+                ? "Η εταιρία έχει κλείσει."
+                : "Δεν άλλαξε το όνομα. Δοκίμασε ξανά.",
+        });
+      }
+    } catch {
+      setMsg({ ok: false, text: "Δεν άλλαξε το όνομα. Δοκίμασε ξανά." });
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="rounded-3xl bg-[#fff3e0] p-4 sm:p-6">
+      <p className="text-center text-2xl font-black text-[#c4631f] sm:text-3xl">🏷️ Βρες το όνομα</p>
+      <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#4a3530]">
+        Ένα καλό όνομα το θυμάσαι, το λες εύκολα και δείχνει κάτι από αυτό που κάνεις. Γράψε 3 ιδέες, έλεγξέ τες και διάλεξε μία.
+      </p>
+
+      {words.length > 0 && (
+        <div className="mt-4 rounded-2xl bg-white/70 p-3 text-sm">
+          <p className="font-bold text-[#4a3530]">Οι λέξεις από το Branding Board σου:</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {words.map((w, i) => (
+              <span key={i} className="rounded-md px-2 py-1 text-[#1f3b6e] shadow-sm" style={{ background: STICKIES[board.data.answers.indexOf(w)]?.bg ?? "#fff3a8" }}>
+                {w}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {data.names.map((n, i) => {
+          const score = data.checks[i]!.filter(Boolean).length;
+          const isChosen = data.chosen === i;
+          return (
+            <div key={i} className={`rounded-2xl bg-white p-3 shadow-sm ${isChosen ? "ring-4 ring-[#f08a4b]" : "ring-1 ring-border"}`}>
+              <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">Ιδέα {i + 1}</p>
+              <input
+                value={n}
+                onChange={(e) => setData((d) => ({ ...d, names: d.names.map((x, k) => (k === i ? e.target.value.slice(0, 40) : x)) }))}
+                placeholder={["π.χ. Γλυκό Κουτί", "π.χ. CupCake Party", "π.χ. Μέντα & Ροζ"][i]}
+                className="mt-1 w-full border-b-2 border-[#f3c9a8] bg-transparent pb-1 text-lg font-black text-[#4a3530] outline-none placeholder:font-normal placeholder:opacity-40"
+              />
+              <div className="mt-2 space-y-1">
+                {NAME_CHECKS.map((c, k) => (
+                  <label key={c} className="flex cursor-pointer items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={data.checks[i]![k]!}
+                      onChange={(e) =>
+                        setData((d) => ({
+                          ...d,
+                          checks: d.checks.map((row, r) => (r === i ? row.map((v, q) => (q === k ? e.target.checked : v)) : row)),
+                        }))
+                      }
+                    />
+                    {c}
+                  </label>
+                ))}
+              </div>
+              <p className="mt-2 text-xs font-bold text-muted-foreground">{"⭐".repeat(score) || "—"} {score}/3</p>
+              <button
+                disabled={n.trim().length < 2}
+                onClick={() => setData((d) => ({ ...d, chosen: i }))}
+                className={`no-print mt-2 w-full rounded-full px-3 py-2 text-sm font-black disabled:opacity-40 ${isChosen ? "bg-[#f08a4b] text-white" : "bg-[#ffe0c7] text-[#c4631f]"}`}
+              >
+                {isChosen ? "✅ Αυτό διάλεξα" : "Διαλέγω αυτό"}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {chosenName && (
+        <div className="no-print mt-5 rounded-2xl bg-[oklch(0.96_0.03_173)] p-4 text-sm">
+          <p className="font-black">🚀 Δώσε το όνομα στη startup σου</p>
+          {!child ? (
+            <p className="mt-1 text-muted-foreground">Το όνομα αλλάζει από τον λογαριασμό του παιδιού.</p>
+          ) : startups.length === 0 ? (
+            <p className="mt-1 text-muted-foreground">
+              Δεν έχεις ακόμα startup. Όταν τη φτιάξεις στο{" "}
+              <Link to="/build" className="font-bold underline">
+                «Φτιάξε τη startup σου»
+              </Link>
+              , γράψε το όνομα «{chosenName}».
+            </p>
+          ) : (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {startups.length > 1 && (
+                <select value={target} onChange={(e) => setTarget(e.target.value)} className="rounded-full border bg-background px-4 py-2 font-bold">
+                  {startups.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.emoji} {s.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {current && current.name === chosenName ? (
+                <span className="font-bold text-green-700">✅ Η startup σου έχει ήδη αυτό το όνομα.</span>
+              ) : (
+                <button
+                  onClick={rename}
+                  disabled={busy}
+                  className="rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2 font-black text-white disabled:opacity-50"
+                >
+                  {busy ? "…" : `Άλλαξε το όνομα από «${current?.name ?? ""}» σε «${chosenName}»`}
+                </button>
+              )}
+            </div>
+          )}
+          {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.text}</p>}
+        </div>
+      )}
+
+      <p className="no-print mt-4 text-sm font-bold text-[#4a3530]">👉 Επόμενο βήμα: «✏️ Λογότυπο και διαφήμιση», με το όνομα και τα χρώματά σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -389,6 +609,7 @@ function ExamplesPart() {
 
 const TABS = [
   ["board", "📌 Branding Board"],
+  ["name", "🏷️ Βρες το όνομα"],
   ["draw", "✏️ Λογότυπο και διαφήμιση"],
   ["plan", "📣 Διαφήμιση"],
   ["examples", "🔍 Παραδείγματα"],
@@ -407,7 +628,7 @@ export function BrandingWorkshop() {
   #branding-print .no-print { display: none !important; }
 }`}</style>
       <p className="text-center text-sm font-black uppercase tracking-widest text-[#c4607e]">Εργαστήριο · Marketing και branding</p>
-      <div className="no-print mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-1 rounded-2xl bg-muted p-1 sm:grid-cols-4">
+      <div className="no-print mx-auto mt-4 grid max-w-4xl grid-cols-2 gap-1 rounded-2xl bg-muted p-1 sm:grid-cols-5">
         {TABS.map(([id, label]) => (
           <button
             key={id}
@@ -420,6 +641,7 @@ export function BrandingWorkshop() {
       </div>
       <div className="mt-5">
         {tab === "board" && <BrandingBoardPart />}
+        {tab === "name" && <NamePart />}
         {tab === "draw" && <LogoAdPart />}
         {tab === "plan" && <AdPlanPart />}
         {tab === "examples" && <ExamplesPart />}
