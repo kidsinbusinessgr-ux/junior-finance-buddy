@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useChild, useCurrentUser } from "@/hooks/useJFB";
 import { MoneyLedger } from "@/components/money-ledger";
+import { ChildNav } from "@/components/child-nav";
 
 // The child's real money: income and expenses in euros, budgets per category.
 
@@ -40,7 +41,7 @@ function MoneyPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-24">
       <section className="bg-primary px-5 pb-8 pt-6 text-primary-foreground sm:px-8">
         <div className="mx-auto max-w-3xl">
           <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[oklch(0.86_0.1_292)]">
@@ -55,6 +56,7 @@ function MoneyPage() {
       <div className="mx-auto max-w-3xl px-5 pt-5 sm:px-8">
         <MoneyLedger childId={child.id} name={child.name} />
       </div>
+      <ChildNav active="/money" />
     </main>
   );
 }

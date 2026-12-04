@@ -14,7 +14,6 @@ type BrightlyNavProps = {
 const navigation = [
   { label: "Αρχική", to: "/" as const, key: "home" },
   ...(freeLaunchActive() ? [] : [{ label: "Πλάνα", to: "/pricing" as const, key: "pricing" }]),
-  { label: "Κέρδη", to: "/earn" as const, key: "earn" },
   { label: "Δαπάνες", to: "/spend" as const, key: "spend" },
   { label: "Αποταμίευση", to: "/save" as const, key: "save" },
   { label: "Επενδύσεις", to: "/stocks" as const, key: "invest" },
@@ -26,6 +25,7 @@ const navigation = [
 export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isChild, setIsChild] = useState(false);
   const router = useRouter();
 
   async function handleSignOut() {
@@ -36,6 +36,10 @@ export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setIsLoggedIn(!!session);
+      // A child's "Πίνακας" is the child's home, not the parent's board.
+      if (session) {
+        supabase.from("jfb_children").select("id").eq("user_id", session.user.id).maybeSingle().then(({ data }) => setIsChild(!!data));
+      }
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setIsLoggedIn(!!session);
@@ -65,7 +69,7 @@ export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
         ))}
       </nav>
       <div className="hidden items-center gap-7 lg:flex">
-        <Link className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70" to="/parent-dashboard"><LayoutDashboard size={16} /> Πίνακας</Link>
+        <Link className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70" to={isChild ? "/child-dashboard" : "/parent-dashboard"}><LayoutDashboard size={16} /> Πίνακας</Link>
         {!isLoggedIn && <Link className="text-sm transition-opacity hover:opacity-70" to="/login">Σύνδεση</Link>}
         {!isLoggedIn && <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">Ξεκίνα τώρα</Link>}
         {isLoggedIn && <button onClick={handleSignOut} className="flex items-center gap-1.5 text-sm transition-opacity hover:opacity-70"><LogOut size={15} /> Αποσύνδεση</button>}
@@ -80,7 +84,7 @@ export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
               {item.label}
             </Link>
           ))}
-          <Link to="/parent-dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-secondary"><LayoutDashboard size={16} /> Πίνακας γονιού</Link>
+          <Link to={isChild ? "/child-dashboard" : "/parent-dashboard"} onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-secondary"><LayoutDashboard size={16} /> {isChild ? "Η αρχική μου" : "Πίνακας γονιού"}</Link>
           {!isLoggedIn && <Link to="/login" onClick={() => setMenuOpen(false)} className="rounded-md px-3 py-2 hover:bg-secondary">Σύνδεση</Link>}
           {!isLoggedIn && <Link to="/signup" onClick={() => setMenuOpen(false)} className="mt-2 rounded-full bg-primary px-3 py-3 text-center font-bold text-primary-foreground">Ξεκίνα τώρα</Link>}
           {isLoggedIn && <button onClick={handleSignOut} className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-secondary text-sm"><LogOut size={15} /> Αποσύνδεση</button>}

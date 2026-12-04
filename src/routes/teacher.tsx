@@ -354,8 +354,8 @@ function TeacherPage() {
                       <p className="font-black">Επίπεδο τάξης</p>
                       <p className="text-sm text-muted-foreground">
                         {klass.stage === "teen"
-                          ? "Teen: οι μαθητές διαχειρίζονται μόνοι τους την κάρτα τους και δεν έχουν Κατάστημα ανταμοιβών."
-                          : "Junior: κάρτα με όριο και Κατάστημα ανταμοιβών, που τα ορίζεις εσύ."}
+                          ? "Teen: μαθήματα και επιλογές για εφήβους."
+                          : "Junior: μαθήματα και επιλογές για μικρότερα παιδιά."}
                       </p>
                     </div>
                     <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">

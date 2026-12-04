@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Coins, Lock, Palette, ShoppingBag, Sparkles, TrendingUp, Wallet } from "lucide-react";
+import { Check, Lock, NotebookPen, Palette, ShoppingBag, Sparkles, TrendingUp, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { HeroArt } from "@/components/hero-art";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -12,10 +12,10 @@ import { XP_LEVELS, useChild, useCurrentUser } from "@/hooks/useJFB";
 export const Route = createFileRoute("/spend")({
   head: () => ({
     meta: [
-      { title: "Η κάρτα μου – Kids in Business" },
-      { name: "description", content: "Η εικονική κάρτα Kids in Business: σχεδίασέ την και δες τα KidsCoins σου." },
-      { property: "og:title", content: "Η κάρτα μου – Kids in Business" },
-      { property: "og:description", content: "Η εικονική κάρτα Kids in Business: σχεδίασέ την και δες τα KidsCoins σου." },
+      { title: "Δαπάνες – Kids in Business" },
+      { name: "description", content: "Γράψε τα αληθινά σου έξοδα σε ευρώ και δες πού πηγαίνουν τα χρήματά σου." },
+      { property: "og:title", content: "Δαπάνες – Kids in Business" },
+      { property: "og:description", content: "Γράψε τα αληθινά σου έξοδα σε ευρώ και δες πού πηγαίνουν τα χρήματά σου." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,29 +26,29 @@ export const Route = createFileRoute("/spend")({
 // What the card does today. Only things the app really does.
 const FACTS = [
   {
-    Icon: Coins,
-    title: "Εικονική κάρτα, αληθινό χαρτζιλίκι",
-    copy: "Η κάρτα δε συνδέεται με καμία τράπεζα. Δείχνει το πραγματικό σου χαρτζιλίκι σε ευρώ, που φορτώνει ο γονιός σου.",
-  },
-  {
-    Icon: Wallet,
-    title: "Το χαρτζιλίκι μπαίνει στην κάρτα",
-    copy: "Ο γονιός σου φορτώνει το χαρτζιλίκι του μήνα και το υπόλοιπο αλλάζει αμέσως. Τα KidsCoins από μαθήματα και δουλειές μένουν χωριστά.",
+    Icon: NotebookPen,
+    title: "Γράφεις τα αληθινά σου έξοδα",
+    copy: "Στο «Τα χρήματά μου» γράφεις σε ευρώ ό,τι σου μπαίνει και ό,τι ξοδεύεις, όπως στα μαθήματα.",
   },
   {
     Icon: ShoppingBag,
-    title: "Πληρώνεις στο Κατάστημα",
-    copy: "Ο γονιός σου βάζει πράγματα με την πραγματική τους τιμή, π.χ. παγωτό 2 €. Πληρώνεις με την κάρτα και εκείνος σού το αγοράζει.",
+    title: "Ανάγκη ή επιθυμία;",
+    copy: "Σε κάθε έξοδο σημειώνεις αν το χρειαζόσουν ή αν απλώς το ήθελες. Στο τέλος του μήνα βλέπεις πού πήγαν τα χρήματά σου.",
+  },
+  {
+    Icon: Wallet,
+    title: "Όριο για κάθε κατηγορία",
+    copy: "Βάζεις όριο τον μήνα για κάθε κατηγορία, π.χ. 10 € για σνακ, και βλέπεις πότε το ξεπερνάς.",
   },
   {
     Icon: Lock,
-    title: "Κλείδωμα και όριο",
-    copy: "Κλειδώνεις την κάρτα όποτε θέλεις. Ο γονιός σου μπορεί επίσης να την κλειδώσει ή να βάλει όριο ανά εβδομάδα.",
+    title: "Το βιβλίο σου είναι δικό σου",
+    copy: "Τις εγγραφές σου τις βλέπεις μόνο εσύ. Ο γονιός σου βλέπει μόνο τα σύνολα του μήνα.",
   },
   {
     Icon: TrendingUp,
-    title: "Με τα KidsCoins επενδύεις",
-    copy: "Τα KidsCoins τα χρησιμοποιείς για μετοχές με αληθινές τιμές και για τις startups των συμμαθητών σου.",
+    title: "Η κάρτα είναι του παιχνιδιού",
+    copy: "Η κάρτα Kids in Business δείχνει τα KidsCoins σου. Τα κερδίζεις με τα μαθήματα και τα χρησιμοποιείς για μετοχές και startups. Δεν είναι ευρώ.",
   },
 ];
 
@@ -131,17 +131,17 @@ function SpendPage() {
           <BrightlyNav active="spend" />
           <div className="grid items-center gap-8 pt-16 lg:grid-cols-2 lg:pt-24">
             <div className="max-w-xl">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Η κάρτα μου</p>
-              <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε να ξοδεύεις, πριν πάρεις αληθινή κάρτα.</h1>
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Δαπάνες</p>
+              <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε πού πηγαίνουν τα χρήματά σου.</h1>
               <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">
-                Η κάρτα Kids in Business είναι εικονική και δε συνδέεται με καμία τράπεζα. Δείχνει το χαρτζιλίκι σου σε ευρώ και σε μαθαίνει να το ξοδεύεις σωστά.
+                Γράψε τα αληθινά σου έξοδα σε ευρώ και δες κάθε μήνα τι ήταν ανάγκη και τι επιθυμία. Πιο κάτω σχεδιάζεις και την κάρτα του παιχνιδιού σου.
               </p>
               {child ? (
-                <a href="#card">
+                <Link to="/money">
                   <Button className="mt-8 h-14 rounded-full bg-white px-10 text-base font-black text-[oklch(0.45_0.22_290)] hover:bg-white/90">
-                    Σχεδίασε την κάρτα σου
+                    📒 Γράψε τα έξοδά σου
                   </Button>
-                </a>
+                </Link>
               ) : (
                 !userId && (
                   <Link to="/signup">
@@ -162,13 +162,13 @@ function SpendPage() {
             <p className="font-bold uppercase tracking-[0.15em] text-[oklch(0.56_0.15_35)]">Σχεδίαση κάρτας</p>
             <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">Η δική σου κάρτα.</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Διάλεξε χρώμα και σχέδιο. Η κάρτα σου εμφανίζεται στο Πορτοφόλι με το υπόλοιπό σου.
+              Διάλεξε χρώμα και σχέδιο. Η κάρτα του παιχνιδιού δείχνει τα KidsCoins σου.
             </p>
           </div>
 
           <div className="mx-auto mt-12 grid max-w-4xl gap-8 lg:grid-cols-2">
             <div className="flex flex-col gap-4">
-              <KibCard color={color} pattern={pattern} name={child?.name ?? ""} coins={child ? child.coins : null} euroCents={child && child.stage !== "teen" ? child.card_eur_cents : undefined} level={child?.level ?? 1} />
+              <KibCard color={color} pattern={pattern} name={child?.name ?? ""} coins={child ? child.coins : null} level={child?.level ?? 1} />
               {child && <TierProgress level={child.level} xp={child.xp} />}
               {child ? (
                 <>
@@ -183,7 +183,7 @@ function SpendPage() {
                   </Button>
                   {saved && !changed && (
                     <p className="text-center text-sm text-muted-foreground">
-                      Θα τη βρεις στο <Link to="/wallet" className="font-bold text-[oklch(0.5_0.2_292)] underline">Πορτοφόλι</Link>.
+                      Θα τη βρεις στα <Link to="/wallet" className="font-bold text-[oklch(0.5_0.2_292)] underline">KidsCoins</Link>.
                     </p>
                   )}
                   {error && <p className="rounded-xl bg-destructive/10 px-4 py-2 text-sm font-bold text-destructive">{error}</p>}
@@ -271,7 +271,7 @@ function SpendPage() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="font-bold uppercase tracking-[0.15em] text-[oklch(0.56_0.15_35)]">Πώς δουλεύει</p>
-            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Τι κάνει η κάρτα σου.</h2>
+            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Πώς δουλεύουν οι δαπάνες.</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FACTS.map(({ Icon, title, copy }) => (

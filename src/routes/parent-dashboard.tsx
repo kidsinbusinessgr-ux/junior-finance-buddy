@@ -3,15 +3,10 @@ import { useState } from "react";
 import {
   useParentState,
   useParentChildren,
-  usePendingSubmissions,
-  approveChoreSubmission,
-  rejectChoreSubmission,
-  sendAllowanceCoins,
   giveInvestCapital,
-  type PendingSubmission,
 } from "@/hooks/useJFB";
 import { supabase } from "@/integrations/supabase/client";
-import { ParentCardControls, ParentRewards } from "@/components/parent-card-controls";
+import { ParentLedgerSummary } from "@/components/parent-ledger-summary";
 import { BusinessGuide } from "@/components/business-guide";
 import { TeacherLink } from "@/components/teacher-onboarding";
 import { ChildAccessInfo } from "@/components/child-invite-help";
@@ -24,14 +19,7 @@ function ParentDashboard() {
   const navigate = useNavigate();
   const { parent, state: parentState } = useParentState();
   const { children, refresh: refreshChildren } = useParentChildren(parent?.id);
-  const { submissions, refresh: refreshSubmissions } = usePendingSubmissions(parent?.id);
 
-  const [selectedChild, setSelectedChild] = useState<string>("");
-  const [allowanceCoins, setAllowanceCoins] = useState<number>(50);
-  const [allowanceNote, setAllowanceNote] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sendDone, setSendDone] = useState(false);
-  const [acting, setActing] = useState<string | null>(null);
   const [capitalChild, setCapitalChild] = useState<string>("");
   const [capitalAmount, setCapitalAmount] = useState<number>(50);
   const [capitalState, setCapitalState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -49,42 +37,6 @@ function ParentDashboard() {
     await refreshChildren();
     setCapitalState("done");
     setTimeout(() => setCapitalState("idle"), 2500);
-  }
-
-  async function handleApprove(sub: PendingSubmission) {
-    setActing(sub.id);
-    try {
-      await approveChoreSubmission(sub.id);
-    } catch (err) {
-      console.error("Approve failed:", err);
-    }
-    await refreshSubmissions();
-    await refreshChildren();
-    setActing(null);
-  }
-
-  async function handleReject(sub: PendingSubmission) {
-    setActing(sub.id);
-        await rejectChoreSubmission(sub.id, sub.child_id, sub.jfb_chores?.name ?? "");
-    await refreshSubmissions();
-    setActing(null);
-  }
-
-  async function handleSendAllowance() {
-    if (!selectedChild || allowanceCoins <= 0) return;
-    setSending(true);
-    try {
-      await sendAllowanceCoins(selectedChild, allowanceCoins, allowanceNote);
-    } catch (err) {
-      console.error("Allowance failed:", err);
-      setSending(false);
-      return;
-    }
-    await refreshChildren();
-    setSending(false);
-    setSendDone(true);
-    setAllowanceNote("");
-    setTimeout(() => setSendDone(false), 2500);
   }
 
   const levelEmoji = (lvl: number) =>
@@ -182,106 +134,8 @@ function ParentDashboard() {
         )}
       </section>
 
-      {/* The virtual card and the Shop's rewards */}
-      <ParentCardControls children={children} onChanged={refreshChildren} />
-      {children.some((c) => c.stage !== "teen") && <ParentRewards parentId={parent.id} />}
-
-      {/* Pending submissions */}
-      <section className="mb-6">
-        <h2 className="mb-3 text-lg font-semibold text-[oklch(0.35_0.08_250)]">
-          Εκκρεμείς δουλειές
-        </h2>
-        {submissions.length === 0 ? (
-          <p className="text-[oklch(0.55_0.04_250)]">Καμία εκκρεμής υποβολή. ✅</p>
-        ) : (
-          <div className="flex flex-col gap-3">
-            {submissions.map((sub) => (
-              <div
-                key={sub.id}
-                className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm"
-              >
-                <span className="text-2xl">{sub.jfb_chores?.emoji ?? "🧹"}</span>
-                <div className="flex-1">
-                  <p className="font-medium text-[oklch(0.3_0.08_250)]">
-                    {sub.jfb_children?.name} — {sub.jfb_chores?.name}
-                  </p>
-                  <p className="text-sm text-[oklch(0.5_0.04_250)]">
-                    🪙 {sub.jfb_chores?.coins} KidsCoins
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    disabled={acting === sub.id}
-                    onClick={() => handleApprove(sub)}
-                    className="rounded-xl bg-[oklch(0.65_0.18_145)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"
-                  >
-                    ✓
-                  </button>
-                  <button
-                    disabled={acting === sub.id}
-                    onClick={() => handleReject(sub)}
-                    className="rounded-xl bg-[oklch(0.65_0.18_25)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"
-                  >
-                    ✗
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Send allowance */}
-      <section className="rounded-2xl bg-white p-5 shadow-sm">
-        <h2 className="mb-4 text-lg font-semibold text-[oklch(0.35_0.08_250)]">
-          💸 Στείλε χαρτζιλίκι
-        </h2>
-        <select
-          value={selectedChild}
-          onChange={(e) => setSelectedChild(e.target.value)}
-          className="mb-3 w-full rounded-xl border border-[oklch(0.85_0.04_250)] p-3 text-[oklch(0.3_0.08_250)]"
-        >
-          <option value="">Επίλεξε παιδί…</option>
-          {children.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.avatar} {c.name}
-            </option>
-          ))}
-        </select>
-        <div className="mb-3 flex gap-2">
-          {[10, 25, 50, 100].map((amt) => (
-            <button
-              key={amt}
-              onClick={() => setAllowanceCoins(amt)}
-              className={`flex-1 rounded-xl py-2 text-sm font-bold transition ${allowanceCoins === amt ? "bg-[oklch(0.55_0.18_250)] text-white" : "bg-[oklch(0.94_0.03_250)] text-[oklch(0.4_0.08_250)]"}`}
-            >
-              {amt}🪙
-            </button>
-          ))}
-        </div>
-        <input
-          type="number"
-          min={1}
-          value={allowanceCoins}
-          onChange={(e) => setAllowanceCoins(Number(e.target.value))}
-          className="mb-3 w-full rounded-xl border border-[oklch(0.85_0.04_250)] p-3 text-[oklch(0.3_0.08_250)]"
-          placeholder="Ή γράψε ποσό…"
-        />
-        <input
-          type="text"
-          value={allowanceNote}
-          onChange={(e) => setAllowanceNote(e.target.value)}
-          className="mb-4 w-full rounded-xl border border-[oklch(0.85_0.04_250)] p-3 text-[oklch(0.3_0.08_250)]"
-          placeholder="Σημείωση (προαιρετικό)"
-        />
-        <button
-          disabled={!selectedChild || sending}
-          onClick={handleSendAllowance}
-          className="w-full rounded-2xl bg-[oklch(0.55_0.18_250)] py-3 font-bold text-white disabled:opacity-50"
-        >
-          {sendDone ? "✅ Στάλθηκε!" : sending ? "Αποστολή…" : "Στείλε χαρτζιλίκι"}
-        </button>
-      </section>
+      {/* The child's real money: month totals only, read-only */}
+      <ParentLedgerSummary kids={children} />
 
       {/* Investment capital */}
       <section className="mt-6 rounded-2xl bg-white p-5 shadow-sm">

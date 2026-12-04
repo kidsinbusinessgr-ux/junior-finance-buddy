@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, Home, Target, TrendingUp, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,14 +24,6 @@ export const Route = createFileRoute("/investments")({
 
 // Same rate as the stocks page: 1 coin = €0.10.
 const COIN_TO_EUR = 0.1;
-
-const bottomNav = [
-  { label: "Αρχική", to: "/child-dashboard" as const, icon: Home },
-  { label: "Μάθε", to: "/learn" as const, icon: BookOpen },
-  { label: "Πορτοφόλι", to: "/wallet" as const, icon: Wallet },
-  { label: "Στόχοι", to: "/goals" as const, icon: Target },
-  { label: "Επενδύσεις", to: "/investments" as const, icon: TrendingUp },
-];
 
 type MarketHolding = { ticker: string; shares: number; coins_invested: number };
 type OwnStartup = { id: string; name: string; emoji: string; valuation: number; last_decision_date: string | null; ceo_streak: number };
@@ -194,24 +187,7 @@ function InvestmentsPage() {
       </main>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-border bg-card px-2 py-3 shadow-lg">
-        {bottomNav.map((item) => {
-          const Icon = item.icon;
-          const isActive = item.to === "/investments";
-          return (
-            <Link
-              key={item.label}
-              to={item.to}
-              className={`flex flex-col items-center gap-1 rounded-xl px-3 py-1 transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
-              <span className={`text-[10px] font-black ${isActive ? "text-primary" : ""}`}>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      <ChildNav active="/investments" />
     </div>
   );
 }

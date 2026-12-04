@@ -284,24 +284,30 @@ export function useSavingsGoals(childId: string | null | undefined) {
   return { goals, loading, refetch: fetch };
 }
 
-export type SmartGoalExtras = { why?: string | null; weeklyCoins?: number | null; deadline?: string | null };
+// A savings goal in real euros (cents). The *_coins columns are no longer used.
+export type GoalCents = JFBSavingsGoal & { target_cents: number; saved_cents: number; weekly_cents: number | null };
+
+export type SmartGoalExtras = { why?: string | null; weeklyCents?: number | null; savedCents?: number; deadline?: string | null };
 
 export async function createSavingsGoal(
   childId: string,
   name: string,
   emoji: string,
-  targetCoins: number,
+  targetCents: number,
   extras: SmartGoalExtras = {},
 ): Promise<void> {
+  const saved = Math.max(0, Math.min(extras.savedCents ?? 0, targetCents));
   const { error } = await supabase.from("jfb_savings_goals").insert({
     child_id: childId,
     name,
     emoji,
-    target_coins: targetCoins,
+    target_cents: targetCents,
+    saved_cents: saved,
+    completed: saved >= targetCents,
     why: extras.why ?? null,
-    weekly_coins: extras.weeklyCoins ?? null,
+    weekly_cents: extras.weeklyCents ?? null,
     deadline: extras.deadline ?? null,
-  });
+  } as never);
   if (error) throw error;
 }
 
@@ -310,8 +316,9 @@ export async function saveGoalReflection(goalId: string, reflection: string): Pr
   if (error) throw error;
 }
 
-export async function depositToGoal(goalId: string, amount: number): Promise<void> {
-  await callRpc("jfb_deposit_to_goal", { p_goal_id: goalId, p_amount: amount });
+// The child writes down real euros put aside for a goal; KidsCoins are not touched.
+export async function putAsideForGoal(goalId: string, cents: number): Promise<void> {
+  await callRpc("jfb_goal_put_aside", { p_goal_id: goalId, p_cents: cents });
 }
 
 // ── Rewards ─────────────────────────────────────────────────────

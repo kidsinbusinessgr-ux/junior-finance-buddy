@@ -40,7 +40,7 @@ export const EXPENSE_CATEGORIES = [
   { name: "Άλλο έξοδο", emoji: "🧾" },
 ];
 
-const emojiFor = (category: string) =>
+export const emojiFor = (category: string) =>
   [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES].find((c) => c.name === category)?.emoji ?? "•";
 
 export const euroCents = (cents: number) =>
@@ -187,8 +187,8 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
       <p className="flex items-start gap-2 rounded-2xl bg-[oklch(0.96_0.03_150)] p-4 text-sm text-[oklch(0.32_0.08_150)]">
         <Lock size={16} className="mt-0.5 shrink-0" />
         <span>
-          Εδώ γράφεις τα <b>αληθινά</b> σου χρήματα, σε ευρώ: ό,τι σου μπαίνει και ό,τι ξοδεύεις. Δεν είναι τα KidsCoins του παιχνιδιού. Το
-          βιβλίο σου το βλέπεις μόνο εσύ.
+          Εδώ γράφεις τα <b>αληθινά</b> σου χρήματα, σε ευρώ: ό,τι σου μπαίνει και ό,τι ξοδεύεις. Δεν είναι τα KidsCoins του παιχνιδιού. Τις
+          εγγραφές σου τις βλέπεις μόνο εσύ. Ο γονιός σου βλέπει μόνο τα σύνολα του μήνα, όχι τις εγγραφές μία μία.
         </span>
       </p>
 

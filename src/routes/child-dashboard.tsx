@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   BookOpen, Home, Target, TrendingUp, Wallet,
@@ -11,16 +12,14 @@ import {
   useChild,
   useTransactions,
   useSavingsGoals,
-  useChores,
-  useChoreSubmissions,
   useAchievements,
-  useSpendingAnalytics,
   useStreak,
-  submitChore,
   xpForNextLevel,
   LEVEL_NAMES,
   useChildNotifications,
+  type GoalCents,
 } from "@/hooks/useJFB";
+import { euroCents } from "@/components/money-ledger";
 
 export const Route = createFileRoute("/child-dashboard")({
   head: () => ({
@@ -32,30 +31,16 @@ export const Route = createFileRoute("/child-dashboard")({
   component: ChildDashboard,
 });
 
-const bottomNav = [
-  { label: "Αρχική", to: "/child-dashboard" as const, icon: Home },
-  { label: "Μάθε", to: "/learn" as const, icon: BookOpen },
-  { label: "Πορτοφόλι", to: "/wallet" as const, icon: Wallet },
-  { label: "Στόχοι", to: "/goals" as const, icon: Target },
-  { label: "Επενδύσεις", to: "/investments" as const, icon: TrendingUp },
-];
-
 function ChildDashboard() {
   const navigate = useNavigate();
   const { child, loading: childLoading } = useChild();
   const { transactions } = useTransactions(child?.id);
-  const { goals } = useSavingsGoals(child?.id);
-  const { chores } = useChores(child?.parent_id);
-  const { submissions, refetch: refetchSubmissions } = useChoreSubmissions(child?.id);
+  const { goals: rawGoals } = useSavingsGoals(child?.id);
+  const goals = rawGoals as unknown as GoalCents[];
   const { earned: earnedBadges, all: allBadges } = useAchievements(child?.id);
   const { notifications, unreadCount, markRead } = useChildNotifications(child?.id ?? null);
   const [showNotifications, setShowNotifications] = useState(false);
-
-  const [selectedChores, setSelectedChores] = useState<string[]>([]);
-  const [submitting, setSubmitting] = useState(false);
   const streak = useStreak(child?.id ?? null);
-  const { stats: spendingStats } = useSpendingAnalytics(child?.id);
-  const [dismissedAlerts, setDismissedAlerts] = useState<string[]>([]);
 
   // Auth guard
   useEffect(() => {
@@ -87,31 +72,7 @@ function ChildDashboard() {
   // First active savings goal
   const activeGoal = goals.find((g) => !g.completed);
 
-  // Extra chores not yet submitted today
-  const pendingSubmissionIds = submissions
-    .filter((s) => s.status === "pending")
-    .map((s) => s.chore_id);
-
-  const extraChores = chores.filter(
-    (c) => !c.is_obligatory && !pendingSubmissionIds.includes(c.id)
-  );
-  const obligatoryChores = chores.filter((c) => c.is_obligatory);
-
-  async function handleSubmitChores() {
-    if (!child || selectedChores.length === 0) return;
-    setSubmitting(true);
-    try {
-      await Promise.all(selectedChores.map((id) => submitChore(id, child.id)));
-      setSelectedChores([]);
-    } catch (e) {
-      console.error("chore submit failed", e);
-    } finally {
-      await refetchSubmissions();
-      setSubmitting(false);
-    }
-  }
-
-  // Recent transactions (last 3)
+  // Recent KidsCoins moves (last 3)
   const recentTx = transactions.slice(0, 3);
 
   const txIcon: Record<string, string> = {
@@ -217,76 +178,6 @@ function ChildDashboard() {
 
       <div className="mx-auto max-w-xl px-5 sm:px-8">
 
-        {/* Pending chores from parent */}
-        {extraChores.length > 0 && (
-          <section className="mt-6 rounded-2xl bg-[oklch(0.95_0.08_51)] p-5 ring-1 ring-[oklch(0.85_0.14_51)]">
-            <div className="flex items-center gap-2">
-              <Bell size={16} className="text-[oklch(0.55_0.18_37)]" />
-              <p className="text-sm font-black text-[oklch(0.35_0.12_37)]">
-                {extraChores.length} διαθέσιμες πληρωμένες δουλειές
-              </p>
-            </div>
-            <div className="mt-3 grid gap-2">
-              {extraChores.slice(0, 3).map((chore) => (
-                <button
-                  key={chore.id}
-                  onClick={() =>
-                    setSelectedChores((d) =>
-                      d.includes(chore.id) ? d.filter((x) => x !== chore.id) : [...d, chore.id]
-                    )
-                  }
-                  className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-left shadow-sm transition-transform hover:-translate-y-0.5"
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className={`grid h-7 w-7 place-items-center rounded-full border-2 ${
-                        selectedChores.includes(chore.id)
-                          ? "border-[oklch(0.68_0.18_173)] bg-[oklch(0.68_0.18_173)] text-white"
-                          : "border-border"
-                      }`}
-                    >
-                      {selectedChores.includes(chore.id) && <Check size={14} />}
-                    </span>
-                    <div>
-                      <span
-                        className={`text-sm font-bold ${
-                          selectedChores.includes(chore.id) ? "line-through text-muted-foreground" : ""
-                        }`}
-                      >
-                        {chore.name}
-                      </span>
-                      <span className="ml-2 rounded-full bg-[oklch(0.88_0.1_292)] px-2 py-0.5 text-[10px] font-black text-[oklch(0.36_0.18_292)]">
-                        ΕΞΤΡΑ
-                      </span>
-                    </div>
-                  </span>
-                  <span className="text-sm font-black text-[oklch(0.55_0.18_37)]">
-                    +{chore.coins} 🪙
-                  </span>
-                </button>
-              ))}
-            </div>
-            {selectedChores.length > 0 && (
-              <Button
-                onClick={handleSubmitChores}
-                disabled={submitting}
-                className="mt-3 h-10 w-full rounded-full text-sm"
-              >
-                {submitting ? "…" : `Στείλε για έγκριση (${selectedChores.length})`}
-              </Button>
-            )}
-          </section>
-        )}
-
-        {/* Pending submissions waiting */}
-        {pendingSubmissionIds.length > 0 && (
-          <section className="mt-4 rounded-2xl bg-[oklch(0.95_0.04_292)] p-4 ring-1 ring-[oklch(0.85_0.05_292)]">
-            <p className="text-sm font-black text-gray-600">
-              ⏳ {pendingSubmissionIds.length} δουλειές περιμένουν έγκριση από τον γονιό σου…
-            </p>
-          </section>
-        )}
-
         {/* Savings Goal */}
         {activeGoal && (
           <section className="mt-6 rounded-2xl bg-[oklch(0.76_0.15_173)] p-5 text-[oklch(0.17_0.065_195)]">
@@ -302,18 +193,18 @@ function ChildDashboard() {
               <PiggyBank size={24} className="text-[oklch(0.35_0.12_175)]" />
             </div>
             <div className="mt-4 flex items-end justify-between">
-              <p className="text-3xl font-black">🪙 {activeGoal.saved_coins}</p>
+              <p className="text-3xl font-black">{euroCents(activeGoal.saved_cents)}</p>
               <p className="pb-1 font-bold text-[oklch(0.35_0.12_175)]">
-                από {activeGoal.target_coins}
+                από {euroCents(activeGoal.target_cents)}
               </p>
             </div>
             <Progress
-              value={Math.round((activeGoal.saved_coins / activeGoal.target_coins) * 100)}
+              value={Math.min(100, Math.round((activeGoal.saved_cents / activeGoal.target_cents) * 100))}
               className="mt-2 h-3 bg-[oklch(0.95_0.08_105)]"
             />
             <p className="mt-2 text-sm font-bold">
-              {Math.round((activeGoal.saved_coins / activeGoal.target_coins) * 100)}% του στόχου. Λείπουν{" "}
-              {activeGoal.target_coins - activeGoal.saved_coins} 🪙
+              {Math.min(100, Math.round((activeGoal.saved_cents / activeGoal.target_cents) * 100))}% του στόχου. Λείπουν{" "}
+              {euroCents(Math.max(0, activeGoal.target_cents - activeGoal.saved_cents))}
             </p>
           </section>
         )}
@@ -335,6 +226,17 @@ function ChildDashboard() {
         {/* Quick actions */}
         <section className="mt-6 grid grid-cols-2 gap-3">
           <Link
+            to="/money"
+            className="col-span-2 flex items-center gap-3 rounded-2xl bg-card p-5 ring-1 ring-border transition-transform hover:-translate-y-0.5"
+          >
+            <span className="text-2xl">📒</span>
+            <div>
+              <p className="font-black text-foreground">Τα χρήματά μου</p>
+              <p className="text-xs text-muted-foreground">Γράψε τα έσοδα και τα έξοδά σου σε ευρώ</p>
+            </div>
+            <ChevronRight size={18} className="ml-auto text-gray-400" />
+          </Link>
+          <Link
             to="/learn"
             className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.88_0.1_292)] p-5 transition-transform hover:-translate-y-0.5"
           >
@@ -355,8 +257,8 @@ function ChildDashboard() {
             className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.86_0.09_214)] p-5 transition-transform hover:-translate-y-0.5"
           >
             <Wallet size={22} className="text-[oklch(0.4_0.14_214)]" />
-            <p className="font-black text-foreground">Πορτοφόλι</p>
-            <p className="text-xs text-muted-foreground">KidsCoins · Δουλειές</p>
+            <p className="font-black text-foreground">KidsCoins</p>
+            <p className="text-xs text-muted-foreground">Τα νομίσματα του παιχνιδιού</p>
           </Link>
           <Link
             to="/goals"
@@ -364,18 +266,7 @@ function ChildDashboard() {
           >
             <Target size={22} className="text-[oklch(0.45_0.15_142)]" />
             <p className="font-black text-foreground">Στόχοι</p>
-            <p className="text-xs text-muted-foreground">Αποταμίευση</p>
-          </Link>
-          <Link
-            to="/money"
-            className="col-span-2 flex items-center gap-3 rounded-2xl bg-card p-5 ring-1 ring-border transition-transform hover:-translate-y-0.5"
-          >
-            <span className="text-2xl">📒</span>
-            <div>
-              <p className="font-black text-foreground">Τα χρήματά μου</p>
-              <p className="text-xs text-muted-foreground">Αληθινά έσοδα και έξοδα σε ευρώ · προϋπολογισμός</p>
-            </div>
-            <ChevronRight size={18} className="ml-auto text-gray-400" />
+            <p className="text-xs text-muted-foreground">Αποταμίευση σε ευρώ</p>
           </Link>
         </section>
 
@@ -415,7 +306,7 @@ function ChildDashboard() {
         {/* Recent Activity */}
         <section className="mt-6 rounded-2xl bg-card p-5 ring-1 ring-border">
           <div className="flex items-center justify-between">
-            <h2 className="font-black">Πρόσφατη δραστηριότητα</h2>
+            <h2 className="font-black">🪙 KidsCoins: πρόσφατα</h2>
             <Link
               to="/wallet"
               className="flex items-center gap-1 text-xs font-bold text-muted-foreground"
@@ -426,7 +317,7 @@ function ChildDashboard() {
           <div className="mt-4 divide-y divide-border">
             {recentTx.length === 0 && (
               <p className="text-sm text-muted-foreground py-3 text-center">
-                Καμία δραστηριότητα ακόμα. Ξεκίνα με ένα μάθημα ή μια δουλειά. 🚀
+                Κανένα KidsCoin ακόμα. Ξεκίνα με ένα μάθημα. 🚀
               </p>
             )}
             {recentTx.map((tx) => (
@@ -452,107 +343,8 @@ function ChildDashboard() {
         </section>
       </div>
 
-
-        {/* Goal Progress Alerts */}
-        {goals
-          .filter((g) => {
-            const pct = g.target_coins > 0 ? (g.saved_coins / g.target_coins) * 100 : 0;
-            return (pct >= 80 || g.completed) && !dismissedAlerts.includes(g.id);
-          })
-          .map((g) => {
-            const pct = g.target_coins > 0 ? Math.round((g.saved_coins / g.target_coins) * 100) : 0;
-            const done = g.completed || pct >= 100;
-            return (
-              <div
-                key={g.id}
-                className={`mt-4 flex items-start justify-between gap-3 rounded-2xl p-4 ${
-                  done
-                    ? "bg-[oklch(0.88_0.12_142)] ring-1 ring-[oklch(0.7_0.15_142)]"
-                    : "bg-[oklch(0.88_0.1_60)] ring-1 ring-[oklch(0.7_0.15_60)]"
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl">{done ? "🎉" : "🎯"}</span>
-                  <div>
-                    <p className={`text-sm font-black ${done ? "text-[oklch(0.35_0.15_142)]" : "text-[oklch(0.45_0.2_50)]"}`}>
-                      {done ? "Στόχος επιτεύχθηκε!" : `Σχεδόν εκεί! ${pct}%`}
-                    </p>
-                    <p className="text-xs font-semibold opacity-80">
-                      {g.emoji} {g.name}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setDismissedAlerts((d) => [...d, g.id])}
-                  className="shrink-0 rounded-full p-1 opacity-60 hover:opacity-100"
-                  aria-label="Dismiss"
-                >
-                  ✕
-                </button>
-              </div>
-            );
-          })}
-
-        {/* Spending Analytics */}
-        {spendingStats && (
-          <section className="mt-6 rounded-2xl bg-card p-5 ring-1 ring-border">
-            <h2 className="font-black">Στατιστικά {spendingStats.monthLabel}</h2>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[oklch(0.9_0.08_170)] p-3">
-                <p className="text-[10px] font-bold text-[oklch(0.4_0.15_170)] uppercase">Έσοδα</p>
-                <p className="text-xl font-black text-[oklch(0.4_0.15_170)]">{spendingStats.totalIn} 🪙</p>
-              </div>
-              <div className="rounded-xl bg-[oklch(0.9_0.08_22)] p-3">
-                <p className="text-[10px] font-bold text-[oklch(0.4_0.15_22)] uppercase">Έξοδα</p>
-                <p className="text-xl font-black text-[oklch(0.4_0.15_22)]">{spendingStats.totalOut} 🪙</p>
-              </div>
-            </div>
-            <div className="mt-4">
-              <div className="mb-1 flex justify-between text-[10px] font-bold">
-                <span>Αποταμίευση</span>
-                <span className="text-[oklch(0.5_0.2_292)]">{spendingStats.savingsRate}%</span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
-                <div
-                  className="h-full rounded-full bg-[oklch(0.65_0.2_292)] transition-all"
-                  style={{ width: `${Math.max(0, spendingStats.savingsRate)}%` }}
-                />
-              </div>
-            </div>
-            {spendingStats.bySource.length > 0 && (
-              <div className="mt-4 flex gap-2 flex-wrap">
-                {spendingStats.bySource.map((src) => (
-                  <div key={src.label} className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold" style={{ background: `color-mix(in oklch, ${src.color} 20%, transparent)`, color: src.color }}>
-                    <span className="h-2 w-2 rounded-full" style={{ background: src.color }} />
-                    {src.label} {src.amount} 🪙
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
-
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-border bg-card px-2 py-3 shadow-lg">
-        {bottomNav.map((item) => {
-          const Icon = item.icon;
-          const isActive = item.to === "/child-dashboard";
-          return (
-            <Link
-              key={item.label}
-              to={item.to}
-              className={`flex flex-col items-center gap-1 rounded-xl px-3 py-1 transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
-              <span className={`text-[10px] font-black ${isActive ? "text-primary" : ""}`}>
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
-      </nav>
+      <ChildNav active="/child-dashboard" />
     </div>
   );
 }

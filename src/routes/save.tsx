@@ -4,7 +4,7 @@ import { HeroArt } from "@/components/hero-art";
 import { SignupGate } from "@/components/signup-gate";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
-import { GoalCardBuilder, SmartLesson, eurosToCoins, planFor, type GoalDraft } from "@/components/smart-goals";
+import { GoalCardBuilder, SmartLesson, planFor, type GoalDraft } from "@/components/smart-goals";
 import { createSavingsGoal, useChild, useCurrentUser } from "@/hooks/useJFB";
 
 export const Route = createFileRoute("/save")({
@@ -34,9 +34,10 @@ function SavePage() {
     setSaving(true);
     setSaveError("");
     try {
-      await createSavingsGoal(child.id, d.what.trim(), "🎯", eurosToCoins(p.price), {
+      await createSavingsGoal(child.id, d.what.trim(), "🎯", Math.round(p.price * 100), {
         why: d.why.trim(),
-        weeklyCoins: eurosToCoins(p.weekly),
+        weeklyCents: p.weekly > 0 ? Math.round(p.weekly * 100) : null,
+        savedCents: Math.round(p.saved * 100),
         deadline: d.deadline,
       });
       navigate({ to: "/goals" });

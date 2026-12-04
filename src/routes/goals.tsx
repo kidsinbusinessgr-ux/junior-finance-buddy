@@ -1,3 +1,4 @@
+import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
@@ -6,19 +7,12 @@ import {
   useCurrentUser,
   useSavingsGoals,
   createSavingsGoal,
-  depositToGoal,
+  putAsideForGoal,
   saveGoalReflection,
+  type GoalCents,
 } from "@/hooks/useJFB";
-import {
-  GoalCardBuilder,
-  coinsToEuros,
-  euro,
-  eurosToCoins,
-  formatDate,
-  goalPlanStatus,
-  planFor,
-  type GoalDraft,
-} from "@/components/smart-goals";
+import { GoalCardBuilder, formatDate, goalPlanStatus, planFor, type GoalDraft } from "@/components/smart-goals";
+import { euroCents as eur, parseEuro } from "@/components/money-ledger";
 
 export const Route = createFileRoute("/goals")({
   head: () => ({
@@ -54,8 +48,10 @@ function GoalsPage() {
   const [savingReflection, setSavingReflection] = useState(false);
 
   const { userId, loading: authLoading } = useCurrentUser();
-  const { child, loading: childLoading, refetch: refetchChild } = useChild();
-  const { goals, loading: goalsLoading, refetch: refetchGoals } = useSavingsGoals(child?.id ?? null);
+  const { child, loading: childLoading } = useChild();
+  const { goals: rawGoals, loading: goalsLoading, refetch: refetchGoals } = useSavingsGoals(child?.id ?? null);
+  // Goals count real euros (cents); the columns are newer than the generated types.
+  const goals = rawGoals as unknown as GoalCents[];
 
   if (!authLoading && !childLoading) {
     if (!userId) { navigate({ to: "/login" }); return null; }
@@ -74,8 +70,8 @@ function GoalsPage() {
 
   const activeGoals = goals.filter((g) => !g.completed);
   const doneGoals = goals.filter((g) => g.completed);
-  const totalSaved = activeGoals.reduce((s, g) => s + g.saved_coins, 0);
-  const totalTarget = activeGoals.reduce((s, g) => s + g.target_coins, 0);
+  const totalSaved = activeGoals.reduce((s, g) => s + Math.min(g.saved_cents, g.target_cents), 0);
+  const totalTarget = activeGoals.reduce((s, g) => s + g.target_cents, 0);
 
   async function handleAddGoal(d: GoalDraft) {
     if (!child) return;
@@ -83,9 +79,10 @@ function GoalsPage() {
     setCreatingGoal(true);
     setCreateError("");
     try {
-      await createSavingsGoal(child.id, d.what.trim(), newGoalEmoji, eurosToCoins(p.price), {
+      await createSavingsGoal(child.id, d.what.trim(), newGoalEmoji, Math.round(p.price * 100), {
         why: d.why.trim(),
-        weeklyCoins: Math.max(1, eurosToCoins(p.weekly)),
+        weeklyCents: p.weekly > 0 ? Math.round(p.weekly * 100) : null,
+        savedCents: Math.round(p.saved * 100),
         deadline: d.deadline,
       });
       await refetchGoals();
@@ -99,22 +96,21 @@ function GoalsPage() {
   }
 
   async function handleDeposit(goalId: string) {
-    const amount = parseInt(depositAmount);
-    if (!amount || amount <= 0 || !child) return;
-    if (amount > child.coins) return;
+    const cents = parseEuro(depositAmount);
+    if (!cents || !child) return;
     const goal = goals.find((g) => g.id === goalId);
     if (!goal) return;
     setDepositing(true);
     try {
-      await depositToGoal(goalId, amount);
+      await putAsideForGoal(goalId, cents);
     } catch (err) {
       console.error("Deposit failed:", err);
       setDepositing(false);
       return;
     }
-    await Promise.all([refetchGoals(), refetchChild()]);
+    await refetchGoals();
     setDepositing(false);
-    if (Math.min(goal.saved_coins + amount, goal.target_coins) >= goal.target_coins) {
+    if (goal.saved_cents + cents >= goal.target_cents) {
       setReflection("");
       setCelebrateId(goalId);
     }
@@ -162,7 +158,7 @@ function GoalsPage() {
               />
             </div>
             <p className="text-white text-sm font-bold">
-              {totalSaved} / {totalTarget} 🪙 <span className="font-semibold text-white/70">· {euro(coinsToEuros(totalSaved))} από {euro(coinsToEuros(totalTarget))}</span>
+              {eur(totalSaved)} <span className="font-semibold text-white/70">από {eur(totalTarget)}</span>
             </p>
           </div>
           <div className="text-center">
@@ -202,8 +198,8 @@ function GoalsPage() {
           </div>
         ) : (
           activeGoals.map((goal, idx) => {
-            const pct = Math.round((goal.saved_coins / goal.target_coins) * 100);
-            const remaining = goal.target_coins - goal.saved_coins;
+            const pct = Math.min(100, Math.round((goal.saved_cents / goal.target_cents) * 100));
+            const remaining = Math.max(0, goal.target_cents - goal.saved_cents);
             const color = GOAL_COLORS[idx % GOAL_COLORS.length];
             const status = goalPlanStatus(goal);
             return (
@@ -219,14 +215,14 @@ function GoalsPage() {
                     <div className="min-w-0">
                       <p className="font-black text-gray-800">{goal.name}</p>
                       <p className="text-xs font-semibold text-gray-400">
-                        {euro(coinsToEuros(goal.target_coins))}
+                        {eur(goal.target_cents)}
                         {goal.deadline ? ` · μέχρι ${formatDate(goal.deadline)}` : ""}
                       </p>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <p className="font-black text-gray-800 text-lg">{pct}%</p>
-                    <p className="text-xs text-gray-400 font-semibold">{remaining}🪙 ακόμα</p>
+                    <p className="text-xs text-gray-400 font-semibold">{eur(remaining)} ακόμα</p>
                   </div>
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-4 mb-3 overflow-hidden">
@@ -236,11 +232,11 @@ function GoalsPage() {
                   />
                 </div>
                 {goal.why && <p className="mb-2 text-sm text-gray-500"><span className="font-bold text-gray-700">Γιατί:</span> {goal.why}</p>}
-                {(goal.weekly_coins || status) && (
+                {(goal.weekly_cents || status) && (
                   <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold">
-                    {goal.weekly_coins ? (
+                    {goal.weekly_cents ? (
                       <span className="rounded-lg bg-gray-100 px-2 py-1 text-gray-600">
-                        Πλάνο: {goal.weekly_coins} 🪙 ({euro(coinsToEuros(goal.weekly_coins))}) την εβδομάδα
+                        Πλάνο: {eur(goal.weekly_cents)} την εβδομάδα
                       </span>
                     ) : null}
                     {status && (
@@ -260,11 +256,14 @@ function GoalsPage() {
                 )}
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-bold text-gray-600">
-                    <span style={{ color }}>{goal.saved_coins}🪙</span>
-                    {" / "}{goal.target_coins}🪙
+                    <span style={{ color }}>{eur(goal.saved_cents)}</span>
+                    {" / "}{eur(goal.target_cents)}
                   </p>
                   <button
-                    onClick={() => { setDepositGoalId(goal.id); setDepositAmount(goal.weekly_coins ? String(Math.min(goal.weekly_coins, remaining)) : ""); }}
+                    onClick={() => {
+                      setDepositGoalId(goal.id);
+                      setDepositAmount(goal.weekly_cents ? String(Math.min(goal.weekly_cents, remaining) / 100).replace(".", ",") : "");
+                    }}
                     className="text-sm font-bold px-4 py-1.5 rounded-xl ring-1 ring-inset transition-all hover:-translate-y-0.5 active:scale-95"
                     style={{ background: `color-mix(in oklch, ${color} 10%, white)`, color }}
                   >
@@ -361,23 +360,23 @@ function GoalsPage() {
             <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-gray-300" />
             <h3 className="mb-1 text-xl font-black text-gray-800">{depositGoal.emoji} {depositGoal.name}</h3>
             <p className="mb-5 text-sm font-semibold text-gray-500">
-              Στην άκρη: {depositGoal.saved_coins}🪙 · Λείπουν: {depositGoal.target_coins - depositGoal.saved_coins}🪙 · Πορτοφόλι: <strong>{child.coins}🪙</strong>
+              Στην άκρη: {eur(depositGoal.saved_cents)} · Λείπουν: {eur(Math.max(0, depositGoal.target_cents - depositGoal.saved_cents))}
             </p>
-            <p className="mb-1 text-sm font-bold text-gray-500">Πόσα 🪙 βάζεις στην άκρη τώρα;</p>
+            <p className="mb-1 text-sm font-bold text-gray-500">Πόσα ευρώ έβαλες στην άκρη;</p>
             <input
-              type="number"
+              inputMode="decimal"
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value)}
-              placeholder="50"
-              min={1}
-              max={Math.min(child.coins, depositGoal.target_coins - depositGoal.saved_coins)}
+              placeholder="π.χ. 5 ή 2,50"
+              aria-label="Ποσό σε ευρώ"
               className="mb-1 w-full rounded-xl border border-gray-200 px-4 py-3 font-semibold text-gray-800 focus:outline-none"
             />
-            {depositGoal.weekly_coins ? (
-              <p className="text-xs font-semibold text-gray-400">Σύμφωνα με το πλάνο σου, βάζεις {depositGoal.weekly_coins} 🪙 την εβδομάδα.</p>
-            ) : null}
-            {depositAmount && parseInt(depositAmount) > child.coins && (
-              <p className="mb-2 text-xs font-bold text-red-500">Δεν έχεις αρκετά KidsCoins.</p>
+            <p className="text-xs font-semibold text-gray-400">
+              Γράψε τα αληθινά χρήματα που έβαλες στον κουμπαρά ή στον λογαριασμό σου για αυτόν τον στόχο.
+              {depositGoal.weekly_cents ? ` Το πλάνο σου λέει ${eur(depositGoal.weekly_cents)} την εβδομάδα.` : ""}
+            </p>
+            {depositAmount && !parseEuro(depositAmount) && (
+              <p className="mt-1 text-xs font-bold text-red-500">Γράψε ένα ποσό σε ευρώ, π.χ. 5 ή 2,50.</p>
             )}
             <div className="mb-4" />
             <div className="flex gap-3">
@@ -386,7 +385,7 @@ function GoalsPage() {
               </button>
               <button
                 onClick={() => handleDeposit(depositGoalId)}
-                disabled={!depositAmount || parseInt(depositAmount) <= 0 || parseInt(depositAmount) > child.coins || depositing}
+                disabled={!parseEuro(depositAmount) || depositing}
                 className="flex-1 rounded-xl py-3 font-black text-white disabled:opacity-40"
                 style={{ background: "oklch(0.57 0.23 292)" }}
               >
@@ -431,30 +430,7 @@ function GoalsPage() {
         </div>
       )}
 
-      {/* Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-100 bg-white shadow-lg">
-        <div className="mx-auto flex h-16 max-w-md items-stretch">
-          {[
-            { href: "/child-dashboard", icon: "🏠", label: "Αρχική" },
-            { href: "/learn", icon: "📚", label: "Μάθε" },
-            { href: "/wallet", icon: "💰", label: "Πορτοφόλι" },
-            { href: "/goals", icon: "🎯", label: "Στόχοι", active: true },
-            { href: "/investments", icon: "📈", label: "Επενδύσεις" },
-          ].map((tab) => (
-            <Link
-              key={tab.href}
-              to={tab.href}
-              className="flex flex-1 flex-col items-center justify-center gap-0.5"
-            >
-              <span className="text-xl">{tab.icon}</span>
-              <span className="text-[10px] font-black" style={{ color: tab.active ? "oklch(0.57 0.23 292)" : "oklch(0.60 0.01 292)" }}>
-                {tab.label}
-              </span>
-              {tab.active && <div className="mt-0.5 h-1 w-1 rounded-full" style={{ background: "oklch(0.57 0.23 292)" }} />}
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <ChildNav active="/goals" />
     </div>
   );
 }

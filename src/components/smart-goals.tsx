@@ -3,11 +3,7 @@ import { Check, Printer } from "lucide-react";
 
 // Goal setting the S.M.A.R.T. way, from the Kids in Business worksheet
 // «Η Περιπέτεια των Στόχων»: a short lesson and an interactive goal card.
-// Prices are typed in euros; the app counts in coins (1 🪙 = €0,10).
-
-export const COINS_PER_EURO = 10;
-export const eurosToCoins = (eur: number) => Math.round(eur * COINS_PER_EURO);
-export const coinsToEuros = (coins: number) => coins / COINS_PER_EURO;
+// Prices are in euros, as are the goals in the app (real money, not KidsCoins).
 
 export function euro(n: number) {
   return "€" + n.toLocaleString("el-GR", { maximumFractionDigits: 2 });
@@ -36,26 +32,26 @@ export function weeksUntil(dateIso: string, from = new Date()) {
 
 // Where a goal in the app stands against its plan.
 export function goalPlanStatus(goal: {
-  saved_coins: number;
-  target_coins: number;
-  weekly_coins: number | null;
+  saved_cents: number;
+  target_cents: number;
+  weekly_cents: number | null;
   deadline: string | null;
   created_at: string | null;
   completed: boolean;
 }) {
   if (goal.completed) return null;
-  const left = goal.target_coins - goal.saved_coins;
+  const left = goal.target_cents - goal.saved_cents;
   if (goal.deadline && weeksUntil(goal.deadline) < 0) {
     return { tone: "late" as const, text: "Η ημερομηνία πέρασε. Σκέψου ξανά το πλάνο σου." };
   }
-  if (!goal.weekly_coins || !goal.created_at) return null;
+  if (!goal.weekly_cents || !goal.created_at) return null;
   const weeksGone = Math.max(0, (Date.now() - new Date(goal.created_at).getTime()) / (7 * DAY));
-  const expected = Math.min(goal.target_coins, Math.floor(weeksGone) * goal.weekly_coins);
-  if (goal.saved_coins >= expected) {
-    const weeksLeft = Math.ceil(left / goal.weekly_coins);
+  const expected = Math.min(goal.target_cents, Math.floor(weeksGone) * goal.weekly_cents);
+  if (goal.saved_cents >= expected) {
+    const weeksLeft = Math.ceil(left / goal.weekly_cents);
     return { tone: "ok" as const, text: `Εντός πλάνου · περίπου ${weeksLeft} ${weeksLeft === 1 ? "εβδομάδα" : "εβδομάδες"} ακόμα` };
   }
-  return { tone: "behind" as const, text: `Πίσω από το πλάνο κατά ${expected - goal.saved_coins} 🪙` };
+  return { tone: "behind" as const, text: `Πίσω από το πλάνο κατά ${euro((expected - goal.saved_cents) / 100)}` };
 }
 
 // ─── The lesson ────────────────────────────────────────────────────────────
@@ -448,9 +444,6 @@ export function GoalCardBuilder({
                 <div>
                   <p className={label}>{tag("M")} Πόσο κοστίζει; (€)</p>
                   <input className={field} type="number" inputMode="decimal" min={1} value={d.price} onChange={set("price")} placeholder="80" />
-                  {mode === "app" && p.price > 0 && (
-                    <p className="mt-1 text-xs font-semibold text-gray-400">= {eurosToCoins(p.price)} 🪙 KidsCoins στην εφαρμογή (1 🪙 = €0,10)</p>
-                  )}
                 </div>
                 {mode === "lesson" && (
                   <div>
