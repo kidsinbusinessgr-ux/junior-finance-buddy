@@ -398,6 +398,9 @@ export function StartupDrawing({
     drawTexts(c, texts, selected);
   }, [texts, selected]);
   const toggle = (t: Tool) => setTool((cur) => (cur === t ? "brush" : t));
+  // After a sticker or a text is placed, the brush comes back, so the next
+  // stroke draws instead of sticking another one.
+  const placed = useRef(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -507,6 +510,7 @@ export function StartupDrawing({
           : { text: sticker, x: p.x, y: p.y, font: 0, px: STICKER_SIZES[SIZES.indexOf(size)], color, sticker: true };
       setTexts((all) => [...all, item]);
       drag.current = { i: texts.length, dx: 0, dy: 0 };
+      placed.current = true;
       e.currentTarget.setPointerCapture(e.pointerId);
       setDirty(true);
       return;
@@ -615,6 +619,10 @@ export function StartupDrawing({
     }
     if (fingers.current.size < 2) pinch.current = null;
     drag.current = null;
+    if (placed.current) {
+      placed.current = false;
+      setTool("brush");
+    }
     // A tap with a shape tool (no drag) leaves no tiny shape behind.
     const ns = newShape.current;
     newShape.current = null;
@@ -761,6 +769,13 @@ export function StartupDrawing({
 
       {/* Brush size and tools */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setTool("brush")}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "brush" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+        >
+          🖌️ Πινέλο
+        </button>
         {SIZES.map((s) => (
           <button
             key={s}
@@ -816,7 +831,10 @@ export function StartupDrawing({
               key={s}
               type="button"
               aria-label={`Αυτοκόλλητο ${s}`}
-              onClick={() => { setSticker(s); setTool("sticker"); }}
+              onClick={() => {
+                setSticker(s);
+                setTool((cur) => (cur === "sticker" && sticker === s ? "brush" : "sticker"));
+              }}
               className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl ${tool === "sticker" && sticker === s ? "bg-[oklch(0.57_0.23_292)]" : "bg-muted"}`}
             >
               {s}
@@ -867,7 +885,7 @@ export function StartupDrawing({
               ? "👆 Πάτα πάνω στη ζωγραφιά για να βάλεις το κείμενο. Μετά σύρε το όπου θέλεις και άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις."
               : "✏️ Γράψε πρώτα το κείμενο στο κουτάκι."
             : tool === "sticker"
-            ? "👆 Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά σύρε το όπου θέλεις και άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις."
+            ? "👆 Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά σύρε το όπου θέλεις και άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις. Μόλις το κολλήσεις, ξαναγυρνάς στο 🖌️ πινέλο."
             : "👆 Σύρε το δάχτυλο ή το ποντίκι πάνω στη ζωγραφιά για να φτιάξεις το σχήμα. Γέμισέ το με το 🪣."}
         </p>
       )}
