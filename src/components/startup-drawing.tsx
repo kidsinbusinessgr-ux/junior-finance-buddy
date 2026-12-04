@@ -60,13 +60,6 @@ type TextItem = {
   erase?: boolean;
 };
 
-// Only the newest brush line shows a ×, so the board doesn't fill with them.
-function hasX(items: TextItem[], i: number) {
-  if (!items[i].points) return true;
-  if (items[i].erase) return false;
-  for (let j = items.length - 1; j > i; j--) if (items[j].points && !items[j].erase) return false;
-  return true;
-}
 
 const EMOJI_FONT = `"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
 const itemFont = (t: TextItem) => (t.sticker ? `${t.px}px ${EMOJI_FONT}` : fontCss(t.font, t.px));
@@ -143,17 +136,7 @@ function isOnItem(c: CanvasRenderingContext2D, t: TextItem, p: { x: number; y: n
   return p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
 }
 
-// The red × at the top right corner of each item, kept inside the page.
-const X_RADIUS = 17;
-function xButton(c: CanvasRenderingContext2D, t: TextItem) {
-  const b = textBox(c, t);
-  return {
-    x: Math.max(X_RADIUS, Math.min(c.canvas.width - X_RADIUS, b.x + b.w)),
-    y: Math.max(X_RADIUS, Math.min(c.canvas.height - X_RADIUS, b.y)),
-  };
-}
-
-// controls: the selection box and the × buttons, shown on the board but
+// controls: the selection box, shown on the board but
 // never saved with the picture.
 function drawTexts(c: CanvasRenderingContext2D, items: TextItem[], selected: number | null, controls = true) {
   items.forEach((t, i) => {
@@ -194,27 +177,6 @@ function drawTexts(c: CanvasRenderingContext2D, items: TextItem[], selected: num
       c.restore();
     }
   });
-  if (!controls) return;
-  for (let i = 0; i < items.length; i++) {
-    if (!hasX(items, i)) continue;
-    const p = xButton(c, items[i]);
-    c.save();
-    c.beginPath();
-    c.arc(p.x, p.y, X_RADIUS, 0, Math.PI * 2);
-    c.fillStyle = "#ef4444";
-    c.fill();
-    c.lineWidth = 3;
-    c.strokeStyle = "#ffffff";
-    c.stroke();
-    c.beginPath();
-    c.moveTo(p.x - 6, p.y - 6);
-    c.lineTo(p.x + 6, p.y + 6);
-    c.moveTo(p.x + 6, p.y - 6);
-    c.lineTo(p.x - 6, p.y + 6);
-    c.lineCap = "round";
-    c.stroke();
-    c.restore();
-  }
 }
 
 // Makes an item bigger or smaller by factor k, around its middle.
@@ -226,7 +188,7 @@ function scaled(t: TextItem, k: number): TextItem {
   return { ...t, x: cx + (t.x - cx) * k, y: cy + (t.y - cy) * k, x2: cx + ((t.x2 ?? t.x) - cx) * k, y2: cy + ((t.y2 ?? t.y) - cy) * k };
 }
 
-type Tool = "brush" | "eraser" | "bucket" | "line" | "rect" | "circle" | "triangle" | "star" | "heart" | "sticker" | "text";
+type Tool = "brush" | "move" | "eraser" | "bucket" | "line" | "rect" | "circle" | "triangle" | "star" | "heart" | "sticker" | "text";
 
 const SHAPES: { tool: Tool; icon: string; label: string }[] = [
   { tool: "line", icon: "╱", label: "Γραμμή" },
@@ -327,7 +289,6 @@ export function StartupDrawing({
   const newStroke = useRef<number | null>(null);
   // A finger that went down on a ×: a tap deletes the item, but if the finger
   // moves (e.g. to start a new line next to the last one) it draws instead.
-  const pendingX = useRef<{ i: number; p: { x: number; y: number } } | null>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
   const undo = useRef<{ img: ImageData; texts: TextItem[] }[]>([]);
   const [texts, setTexts] = useState<TextItem[]>([]);
@@ -464,19 +425,7 @@ export function StartupDrawing({
       return;
     }
     if (fingers.current.size > 1) return;
-    // Tapping the × removes that item straight away.
     const oc = overlayRef.current?.getContext("2d");
-    if (oc && fingers.current.size === 1) {
-      for (let i = texts.length - 1; i >= 0; i--) {
-        if (!hasX(texts, i)) continue;
-        const xb = xButton(oc, texts[i]);
-        if (Math.hypot(p.x - xb.x, p.y - xb.y) <= X_RADIUS + 6) {
-          pendingX.current = { i, p };
-          e.currentTarget.setPointerCapture(e.pointerId);
-          return;
-        }
-      }
-    }
     // In bucket mode, tapping inside a shape fills the shape.
     if (bucket && oc) {
       for (let i = texts.length - 1; i >= 0; i--) {
@@ -491,8 +440,9 @@ export function StartupDrawing({
         }
       }
     }
-    // Tapping an item picks it up, whatever tool is chosen.
-    const hit = bucket ? -1 : textAt(p);
+    // Items are picked up with ✋ (and with the sticker, text and shape
+    // tools); the brush and the eraser always draw, even over an item.
+    const hit = bucket || tool === "brush" || eraser ? -1 : textAt(p);
     if (hit >= 0) {
       remember();
       setSelected(hit);
@@ -501,6 +451,7 @@ export function StartupDrawing({
       return;
     }
     setSelected(null);
+    if (tool === "move") return;
     if (tool === "text" || tool === "sticker") {
       if (tool === "text" && !text.trim()) return;
       remember();
@@ -558,21 +509,6 @@ export function StartupDrawing({
 
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, point(e));
-    const px = pendingX.current;
-    if (px) {
-      const p = point(e);
-      if (Math.hypot(p.x - px.p.x, p.y - px.p.y) < 10) return;
-      // It was not a tap on the ×: with the brush or eraser, start a line.
-      pendingX.current = null;
-      if (tool === "brush" || tool === "eraser") {
-        remember();
-        const item: TextItem = { text: "", x: px.p.x, y: px.p.y, font: 0, px: 0, color, points: [px.p, p], width: eraser ? size * 2 : size, erase: eraser };
-        setTexts((all) => [...all, item]);
-        newStroke.current = texts.length;
-        setDirty(true);
-      }
-      return;
-    }
     const pz = pinch.current;
     if (pz) {
       if (fingers.current.size < 2) return;
@@ -609,14 +545,6 @@ export function StartupDrawing({
 
   const up = (e: React.PointerEvent<HTMLCanvasElement>) => {
     fingers.current.delete(e.pointerId);
-    const px = pendingX.current;
-    pendingX.current = null;
-    if (px && e.type === "pointerup") {
-      remember();
-      setTexts((all) => all.filter((_, j) => j !== px.i));
-      setSelected(null);
-      setDirty(true);
-    }
     if (fingers.current.size < 2) pinch.current = null;
     drag.current = null;
     if (placed.current) {
@@ -771,6 +699,13 @@ export function StartupDrawing({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
+          onClick={() => setTool("move")}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "move" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+        >
+          ✋ Μετακίνηση
+        </button>
+        <button
+          type="button"
           onClick={() => setTool("brush")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "brush" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
         >
@@ -878,14 +813,18 @@ export function StartupDrawing({
         ))}
       </div>
 
-      {tool !== "brush" && tool !== "eraser" && tool !== "bucket" && (
+      {tool !== "brush" && tool !== "bucket" && (
         <p className="mt-2 text-xs font-bold text-muted-foreground">
-          {tool === "text"
+          {tool === "eraser"
+            ? "🧽 Η γόμα σβήνει ό,τι περνάει από πάνω, ακόμη και αυτοκόλλητα, κείμενα και σχήματα. Αν σβήσεις κάτι κατά λάθος, πάτα ↩️ Αναίρεση."
+            : tool === "move"
+            ? "✋ Πάτα ένα αυτοκόλλητο, ένα κείμενο ή ένα σχήμα και σύρε το όπου θέλεις. Με δύο δάχτυλα πάνω του το μεγαλώνεις ή το μικραίνεις."
+            : tool === "text"
             ? text.trim()
-              ? "👆 Πάτα πάνω στη ζωγραφιά για να βάλεις το κείμενο. Μετά σύρε το όπου θέλεις και άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις."
+              ? "👆 Πάτα πάνω στη ζωγραφιά για να βάλεις το κείμενο. Μετά ξαναγυρνάς στο 🖌️ πινέλο. Για να το μετακινήσεις αργότερα, διάλεξε ✋ Μετακίνηση."
               : "✏️ Γράψε πρώτα το κείμενο στο κουτάκι."
             : tool === "sticker"
-            ? "👆 Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά σύρε το όπου θέλεις και άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις. Μόλις το κολλήσεις, ξαναγυρνάς στο 🖌️ πινέλο."
+            ? "👆 Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά ξαναγυρνάς στο 🖌️ πινέλο. Για να το μετακινήσεις ή να αλλάξεις το μέγεθός του, διάλεξε ✋ Μετακίνηση."
             : "👆 Σύρε το δάχτυλο ή το ποντίκι πάνω στη ζωγραφιά για να φτιάξεις το σχήμα. Γέμισέ το με το 🪣."}
         </p>
       )}
