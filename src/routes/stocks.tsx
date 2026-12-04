@@ -31,7 +31,7 @@ const TRADE_ERRORS: Record<Exclude<MarketTradeResult, { ok: true }>["reason"], s
   no_child: "Μόνο ο λογαριασμός μαθητή μπορεί να επενδύσει KidsCoins.",
   no_price: "Δε βρέθηκε τιμή για αυτή τη μετοχή τώρα. Δοκίμασε ξανά σε λίγο.",
   not_enough: "Δεν έχεις αρκετά KidsCoins.",
-  failed: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
+  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
 };
 
 const FOLLOWED_KEY = "jfb-push-ticker";
@@ -750,7 +750,7 @@ function StocksPage() {
                                 <>
                                 {pushStatus === "error" && (
                                   <p className="mb-2 text-xs font-bold text-red-600 dark:text-red-400">
-                                    Κάτι πήγε στραβά με τις ειδοποιήσεις. Δοκίμασε ξανά.
+                                    Κάτι δεν πήγε καλά με τις ειδοποιήσεις. Δοκίμασε ξανά.
                                   </p>
                                 )}
                                 <button

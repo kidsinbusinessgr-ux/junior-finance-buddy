@@ -22,5 +22,5 @@ export function authErrorMessage(err: { message?: string; code?: string } | null
   if (err?.code === "weak_password" || /password should/i.test(msg)) return "Ο κωδικός δεν είναι αρκετά δυνατός. " + PASSWORD_HINT;
   if (err?.code === "same_password" || /different from the old/i.test(msg)) return "Ο νέος κωδικός πρέπει να είναι διαφορετικός από τον παλιό.";
   if (/already registered/i.test(msg)) return "Υπάρχει ήδη λογαριασμός με αυτό το email.";
-  return "Κάτι πήγε στραβά. Δοκίμασε ξανά.";
+  return "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.";
 }

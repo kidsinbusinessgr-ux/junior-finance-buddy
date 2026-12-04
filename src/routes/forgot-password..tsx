@@ -24,7 +24,7 @@ function ForgotPasswordPage() {
     setLoading(false);
 
     if (resetError) {
-      setError("Κάτι πήγε στραβά. Δοκίμασε ξανά.");
+      setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
       return;
     }
 

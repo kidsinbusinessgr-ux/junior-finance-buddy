@@ -42,7 +42,7 @@ export function BuddyFloat() {
       setMessages([...newMessages, { role: "model", text: reply, ...(busy ? { failed: true } : {}) }]);
     } catch (e) {
       console.error("Buddy error:", e);
-      setMessages([...newMessages, { role: "model", text: "Ουπς! Κάτι πήγε στραβά. Πάτα «Ξαναστείλε» 😊", failed: true }]);
+      setMessages([...newMessages, { role: "model", text: "Ουπς! Κάτι δεν πήγε καλά. Πάτα «Ξαναστείλε» 😊", failed: true }]);
     } finally {
       setLoading(false);
     }
