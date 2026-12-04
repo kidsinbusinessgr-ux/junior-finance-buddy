@@ -1,12 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { actionSchema, adSchema, costingSchema, ideaSchema } from "./startup-plan";
+import { FOUNDING_CAPITAL } from "./ceo";
 
 // Startups are created here on the server: the founder is the signed-in child
 // (their name is used, not typed in), the texts are checked for bad words, and
 // each child can have a limited number of startups.
 
 const MAX_STARTUPS_PER_CHILD = 3;
+
 
 const startupSchema = z.object({
   name: z.string().trim().min(2).max(40),
@@ -23,7 +25,7 @@ export type CreateStartupInput = z.input<typeof startupSchema>;
 
 export type CreateStartupResult =
   | { ok: true; id: string }
-  | { ok: false; reason: "login" | "no_child" | "bad_words" | "too_many" | "failed" };
+  | { ok: false; reason: "login" | "no_child" | "bad_words" | "too_many" | "not_enough_coins" | "failed" };
 
 export const createStartup = createServerFn({ method: "POST" })
   .inputValidator((data: CreateStartupInput) => startupSchema.parse(data))
@@ -38,7 +40,7 @@ export const createStartup = createServerFn({ method: "POST" })
     const admin = getAdminClient();
     const { data: child } = await admin
       .from("jfb_children")
-      .select("id, name")
+      .select("id, name, coins")
       .eq("user_id", user.id)
       .maybeSingle();
     if (!child) return { ok: false, reason: "no_child" };
@@ -51,10 +53,12 @@ export const createStartup = createServerFn({ method: "POST" })
       .select("id", { count: "exact", head: true })
       .eq("child_id" as never, child.id as never);
     if ((count ?? 0) >= MAX_STARTUPS_PER_CHILD) return { ok: false, reason: "too_many" };
+    if ((child.coins ?? 0) < FOUNDING_CAPITAL) return { ok: false, reason: "not_enough_coins" };
 
-    const { data: row, error } = await admin
-      .from("startups")
-      .insert({
+    // Takes the share capital from the child and opens the company's books.
+    const { data: id, error } = await admin.rpc("jfb_found_startup" as never, {
+      p_child_id: child.id,
+      p_fields: {
         name: data.name,
         emoji: data.emoji,
         creator_name: child.name,
@@ -62,19 +66,17 @@ export const createStartup = createServerFn({ method: "POST" })
         solution: data.solution,
         customer: data.customer,
         model: data.model,
-        coins_raised: 0,
-        child_id: child.id,
         plan: { competitors: data.competitors, usp: data.usp },
-      } as never)
-      .select("id")
-      .single();
-    if (error || !row) {
+      },
+    } as never);
+    if (error || !id) {
+      if (error?.message.includes("Not enough coins")) return { ok: false, reason: "not_enough_coins" };
       console.error("create startup failed", error?.message);
       return { ok: false, reason: "failed" };
     }
     // First startup: founder badge (with a bell message).
     await admin.rpc("jfb_give_badge" as never, { p_child_id: child.id, p_key: "startup_founder" } as never);
-    return { ok: true, id: (row as { id: string }).id };
+    return { ok: true, id: id as unknown as string };
   });
 
 // ── Decision of the day (phase 2) ─────────────────────────────────────────────

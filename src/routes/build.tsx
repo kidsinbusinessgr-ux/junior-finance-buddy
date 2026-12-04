@@ -6,12 +6,15 @@ import { createStartup, type CreateStartupResult } from "@/lib/startups.function
 import { IDEA_SPARKS, WORKBOOK_URL } from "@/lib/startup-plan";
 import { useChild, useCurrentUser } from "@/hooks/useJFB";
 import { MyCanvasPanel } from "@/components/canvas-panel";
+import { FoundingCapital } from "@/components/founding-capital";
+import { FOUNDING_CAPITAL } from "@/lib/ceo";
 
 const CREATE_ERRORS: Record<Exclude<CreateStartupResult, { ok: true }>["reason"], string> = {
   login: "Συνδέσου για να φτιάξεις τη startup σου.",
   no_child: "Μόνο ο λογαριασμός παιδιού μπορεί να φτιάξει startup.",
   bad_words: "Ας κρατήσουμε τα κείμενα ευγενικά 😊 Άλλαξε τις λέξεις που δεν ταιριάζουν και δοκίμασε ξανά.",
   too_many: "Έχεις ήδη 3 startups. Εστίασε σε αυτές που έχεις 💪",
+  not_enough_coins: `Για να ιδρύσεις την εταιρία σου χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins μετοχικό κεφάλαιο. Κέρδισέ τα στα κουίζ των μαθημάτων. Το σχέδιό σου μένει αποθηκευμένο.`,
   failed: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
 };
 
@@ -252,6 +255,12 @@ export default function BuildPage() {
 
       <MyCanvasPanel />
 
+      {child && (
+        <div className="mx-auto max-w-xl px-6 pt-6">
+          <FoundingCapital coins={child.coins} />
+        </div>
+      )}
+
       {/* Form */}
       <section className="mx-auto max-w-xl px-6 py-10">
         {/* Step 0 – Idea and name */}
@@ -428,10 +437,14 @@ export default function BuildPage() {
           ) : (
             <Button
               className="h-12 flex-1 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]"
-              disabled={!canNext() || submitting}
+              disabled={!canNext() || submitting || (child?.coins ?? 0) < FOUNDING_CAPITAL}
               onClick={handleSubmit}
             >
-              {submitting ? "Δημοσίευση…" : "🚀 Δημοσίευσε και πάμε στη Φάση 2"}
+              {submitting
+                ? "Ίδρυση…"
+                : (child?.coins ?? 0) < FOUNDING_CAPITAL
+                  ? `🔒 Χρειάζεσαι ${FOUNDING_CAPITAL} 🪙 για την ίδρυση`
+                  : `🏢 Ίδρυσε την εταιρία (${FOUNDING_CAPITAL} 🪙)`}
             </Button>
           )}
         </div>

@@ -801,10 +801,13 @@ function LessonPage() {
           <p className="mt-1 text-5xl font-black text-[oklch(0.35_0.12_35)]">
             +{reward.state === "saved" ? reward.gain : earnedXP} XP
           </p>
+          <p className="mt-1 text-2xl font-black text-[oklch(0.35_0.12_35)]">
+            +{Math.round((reward.state === "saved" ? reward.gain : earnedXP) / 2)} 🪙 KidsCoins
+          </p>
           <p className="mt-1 text-xs text-[oklch(0.5_0.12_45)]">
             {reward.state === "saving" && "Αποθήκευση..."}
-            {reward.state === "saved" && reward.gain > 0 && (perfect ? "μέγιστη βαθμολογία! 🏆 Τα XP μπήκαν στον λογαριασμό σου." : `από ${lesson.xp} δυνατά · Τα XP μπήκαν στον λογαριασμό σου.`)}
-            {reward.state === "saved" && reward.gain === 0 && "Έχεις ήδη κερδίσει αυτά τα XP. Ξεπέρασε το καλύτερό σου σκορ για περισσότερα!"}
+            {reward.state === "saved" && reward.gain > 0 && (perfect ? "μέγιστη βαθμολογία! 🏆 Τα XP και τα KidsCoins μπήκαν στον λογαριασμό σου." : `από ${lesson.xp} δυνατά · Τα XP και τα KidsCoins μπήκαν στον λογαριασμό σου.`)}
+            {reward.state === "saved" && reward.gain === 0 && "Έχεις ήδη κερδίσει αυτά τα XP και KidsCoins. Ξεπέρασε το καλύτερό σου σκορ για περισσότερα!"}
             {reward.state === "guest" && "Συνδέσου ως παιδί για να κρατήσεις τα XP σου."}
             {reward.state === "error" && "Δεν αποθηκεύτηκαν τα XP. Δοκίμασε ξανά αργότερα."}
           </p>

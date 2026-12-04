@@ -85,6 +85,13 @@ export const Route = createFileRoute("/api/cron/news-push")({
         // Close last month's startup season (prizes, badges); does nothing if already closed.
         const now = new Date();
         const lastSeason = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 10);
+
+        // First the companies' books for last month (rent, VAT, tax…), so the
+        // bills count in that month's season. Does nothing if already closed.
+        const { data: booksClosed, error: booksError } = await supabase.rpc("jfb_close_startup_books" as never, { p_month: lastSeason } as never);
+        if (booksError) console.error("news-push: books close failed", booksError.message);
+        else if (Number(booksClosed) > 0) console.log("news-push: books closed", lastSeason, booksClosed);
+
         const { data: winners, error: seasonError } = await supabase.rpc("jfb_finalize_startup_season" as never, { p_season: lastSeason } as never);
         if (seasonError) console.error("news-push: season close failed", seasonError.message);
         else if (Number(winners) > 0) console.log("news-push: season closed", lastSeason, winners);

@@ -14,6 +14,7 @@ import { FounderPlan } from "@/components/startup-plan-panel";
 import { StartupJourney } from "@/components/startup-journey";
 import { readPlan } from "@/lib/startup-plan";
 import { CardCheckout } from "@/components/card-checkout";
+import { CompanyBooks } from "@/components/company-books";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
 const INVEST_LIMIT = 200;
@@ -234,6 +235,7 @@ export default function StartupPage() {
           {child && startup.child_id === child.id && (
             <FounderMoneyTools startup={startup} onChanged={fetchData} />
           )}
+          {child && startup.child_id === child.id && <CompanyBooks startupId={startup.id} createdAt={startup.created_at} />}
           {child && startup.child_id !== child.id && myPledged > 0 && (
             <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] px-5 py-4 text-sm font-bold">
               ⏳ Έχεις δεσμεύσει 🪙 {myPledged} στον γύρο χρηματοδότησης. Αν πιάσει τον στόχο, θα γίνουν μερίδια· αν όχι, θα σου επιστραφούν.

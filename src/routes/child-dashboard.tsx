@@ -20,6 +20,7 @@ import {
   type GoalCents,
 } from "@/hooks/useJFB";
 import { euroCents } from "@/components/money-ledger";
+import { FoundingCapital } from "@/components/founding-capital";
 
 export const Route = createFileRoute("/child-dashboard")({
   head: () => ({
@@ -34,6 +35,16 @@ export const Route = createFileRoute("/child-dashboard")({
 function ChildDashboard() {
   const navigate = useNavigate();
   const { child, loading: childLoading } = useChild();
+  // Whether the child has founded a company yet (null while loading).
+  const [hasCompany, setHasCompany] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!child) return;
+    supabase
+      .from("startups")
+      .select("id", { count: "exact", head: true })
+      .eq("child_id" as never, child.id as never)
+      .then(({ count }) => setHasCompany((count ?? 0) > 0));
+  }, [child?.id]);
   const { transactions } = useTransactions(child?.id);
   const { goals: rawGoals } = useSavingsGoals(child?.id);
   const goals = rawGoals as unknown as GoalCents[];
@@ -221,6 +232,13 @@ function ChildDashboard() {
             </div>
             <ChevronRight size={18} className="ml-auto text-gray-400" />
           </Link>
+        )}
+
+        {/* Saving up the share capital for the first company */}
+        {child && hasCompany === false && (
+          <div className="mt-6">
+            <FoundingCapital coins={child.coins} compact />
+          </div>
         )}
 
         {/* Quick actions */}

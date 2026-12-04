@@ -1,0 +1,162 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { MONTHLY_COSTS, PROFIT_TAX_RATE } from "@/lib/ceo";
+
+// The company's monthly books (jfb_startup_books), for the founder and their
+// parent: what came in, what went out, the VAT and the tax. A running month
+// shows an estimate of what the end of the month will bring.
+
+type Books = {
+  month: string;
+  sales: number;
+  vat: number;
+  wages: number;
+  efka: number;
+  other: number;
+  setup: number;
+  rent: number;
+  power: number;
+  accountant: number;
+  gemi: number;
+  profit: number | null;
+  tax: number;
+  carried: number;
+  fine: number;
+  paid: number;
+  unpaid: number;
+  closed_at: string | null;
+};
+
+const monthName = (iso: string) =>
+  new Date(iso + "T00:00:00").toLocaleDateString("el-GR", { month: "long", year: "numeric" });
+
+const c = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n)} 🪙`;
+
+function Line({ label, value, hint, strong }: { label: string; value: number; hint?: string | undefined; strong?: boolean }) {
+  return (
+    <div className={`flex items-baseline justify-between gap-3 py-1.5 ${strong ? "border-t border-border pt-2 font-black" : ""}`}>
+      <span>
+        {label}
+        {hint && <span className="ml-1 text-xs text-muted-foreground">({hint})</span>}
+      </span>
+      <span className={value < 0 ? "text-[oklch(0.5_0.18_25)]" : ""}>{c(value)}</span>
+    </div>
+  );
+}
+
+function Statement({ b, startCreated }: { b: Books; startCreated: string }) {
+  const open = !b.closed_at;
+  // A running month: the fixed costs are still to come.
+  const fixed = open ? MONTHLY_COSTS : { rent: b.rent, power: b.power, accountant: b.accountant };
+  const birthdayGemi =
+    open && new Date(startCreated).getMonth() === new Date(b.month + "T00:00:00").getMonth() && startCreated < b.month ? 30 : 0;
+  const gemi = open ? birthdayGemi : b.gemi;
+  const net = b.sales - b.vat;
+  const profit = open
+    ? net - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi
+    : (b.profit ?? 0);
+  const tax = open ? Math.max(Math.round(profit * PROFIT_TAX_RATE), 0) : b.tax;
+
+  return (
+    <div className="text-sm">
+      <p className="mb-1 text-xs font-black uppercase tracking-wider text-muted-foreground">Έσοδα</p>
+      <Line label="Πωλήσεις" value={b.sales} hint="με ΦΠΑ" />
+      <Line label="ΦΠΑ 24% μέσα στις πωλήσεις" value={-b.vat} hint="ανήκει στο κράτος" />
+      <Line label="Καθαρές πωλήσεις" value={net} strong />
+
+      <p className="mb-1 mt-4 text-xs font-black uppercase tracking-wider text-muted-foreground">Έξοδα</p>
+      <Line label="Μισθοί" value={-b.wages} />
+      <Line label="ΕΦΚΑ" value={-b.efka} hint="εισφορές εργαζομένων" />
+      {b.other !== 0 && <Line label="Αποφάσεις της ημέρας" value={b.other} />}
+      {b.setup > 0 && <Line label="Ίδρυση" value={-b.setup} hint="ΓΕΜΗ και λογιστής" />}
+      <Line label="Ενοίκιο" value={-fixed.rent} />
+      <Line label="Ρεύμα" value={-fixed.power} />
+      <Line label="Λογιστής" value={-fixed.accountant} />
+      {gemi > 0 && <Line label="Ετήσιο τέλος ΓΕΜΗ" value={-gemi} />}
+      <Line label={profit >= 0 ? "Κέρδος πριν τον φόρο" : "Ζημιά"} value={profit} strong />
+      <Line label="Φόρος κερδών 22%" value={-tax} hint={profit > 0 ? undefined : "χωρίς κέρδος δεν πληρώνεις"} />
+      <Line label="Καθαρό αποτέλεσμα" value={profit - tax} strong />
+
+      {!open && (
+        <div className="mt-4 rounded-xl bg-muted px-3 py-2">
+          <p>
+            Στο κλείσιμο του μήνα πλήρωσες από το ταμείο <b>{c(b.paid)}</b>: ΦΠΑ, ενοίκιο, ρεύμα, λογιστή
+            {b.gemi > 0 && ", ΓΕΜΗ"}
+            {b.tax > 0 && " και φόρο"}
+            {b.carried > 0 && `, μαζί με το χρέος του προηγούμενου μήνα (${c(b.carried)}) και πρόστιμο ${c(b.fine)}`}.
+          </p>
+          {b.unpaid > 0 && (
+            <p className="mt-1 font-bold text-[oklch(0.5_0.18_25)]">
+              ⚠️ Το ταμείο δεν έφτασε. Χρωστάς {c(b.unpaid)}, που περνούν στον επόμενο μήνα με πρόστιμο 10%, και η φήμη σου έπεσε.
+            </p>
+          )}
+        </div>
+      )}
+      {open && (
+        <p className="mt-4 rounded-xl bg-muted px-3 py-2">
+          Ο μήνας τρέχει ακόμα. Το ενοίκιο, το ρεύμα, ο λογιστής, ο ΦΠΑ ({c(b.vat)}) και ο φόρος πληρώνονται από το ταμείο στο
+          τέλος του μήνα, γι' αυτό κράτα χρήματα στην άκρη.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function CompanyBooks({ startupId, createdAt }: { startupId: string; createdAt: string }) {
+  const [rows, setRows] = useState<Books[] | null>(null);
+  const [pick, setPick] = useState(0);
+
+  useEffect(() => {
+    supabase
+      .from("jfb_startup_books" as never)
+      .select("*")
+      .eq("startup_id", startupId)
+      .order("month", { ascending: false })
+      .limit(12)
+      .then(({ data }) => setRows((data ?? []) as unknown as Books[]));
+  }, [startupId]);
+
+  if (!rows) return null;
+  const now = new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+  // A month with no played day yet still has its fixed costs.
+  const list: Books[] = rows.some((r) => r.month === thisMonth)
+    ? rows
+    : [
+        {
+          month: thisMonth, sales: 0, vat: 0, wages: 0, efka: 0, other: 0, setup: 0, rent: 0, power: 0,
+          accountant: 0, gemi: 0, profit: null, tax: 0, carried: 0, fine: 0, paid: 0, unpaid: 0, closed_at: null,
+        },
+        ...rows,
+      ];
+  const b = list[Math.min(pick, list.length - 1)]!;
+
+  return (
+    <section className="rounded-3xl border bg-card p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-lg font-black">📊 Τα βιβλία της εταιρίας</h3>
+        {list.length > 1 && (
+          <select
+            value={pick}
+            onChange={(e) => setPick(Number(e.target.value))}
+            className="rounded-xl border bg-background px-3 py-1.5 text-sm"
+            aria-label="Μήνας"
+          >
+            {list.map((r, i) => (
+              <option key={r.month} value={i}>
+                {monthName(r.month)}
+                {r.closed_at ? "" : " (τρέχει)"}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      <p className="mb-4 mt-1 text-sm text-muted-foreground">
+        {monthName(b.month)}
+        {b.closed_at ? ": κλεισμένος μήνας." : ": μέχρι σήμερα, με εκτίμηση για το τέλος του μήνα."} Τα βιβλία τα βλέπεις μόνο εσύ και ο
+        γονιός σου.
+      </p>
+      <Statement b={b} startCreated={createdAt} />
+    </section>
+  );
+}
