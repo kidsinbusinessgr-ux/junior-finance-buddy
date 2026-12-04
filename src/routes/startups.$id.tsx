@@ -17,6 +17,7 @@ import { CardCheckout } from "@/components/card-checkout";
 import { CompanyBooks } from "@/components/company-books";
 import { BankruptReport, FundingPanel } from "@/components/company-funding";
 import { LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
+import { BusinessModelCanvas } from "@/components/bmc-canvas";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
 const INVEST_LIMIT = 200;
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/startups/$id")({
 
 type Startup = {
   id: string;
+  ad_url?: string | null;
   name: string;
   emoji: string;
   problem: string;
@@ -132,6 +134,7 @@ export default function StartupPage() {
 
   // Investing goes through the card checkout (card details, then the bank's code).
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [canvasOpen, setCanvasOpen] = useState(false);
   const handleInvest = () => {
     if (!startup) return;
     setInvestError(null);
@@ -178,6 +181,22 @@ export default function StartupPage() {
   const bankrupt = Boolean(startup.bankrupt_at);
   const form: LegalForm = startup.legal_form === "atomiki" ? "atomiki" : "ike";
   const atomiki = form === "atomiki";
+
+  // The founder's journey: a done step opens what the child made on this page.
+  const scrollTo = (id: string) =>
+    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  const openJourneyStep = (lesson: number) => {
+    if (lesson === 8) {
+      setCanvasOpen(true);
+      scrollTo("startup-canvas");
+    } else if (lesson === 9) {
+      if (startup.ad_url) scrollTo("startup-ad");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (lesson === 10) scrollTo("startup-costing");
+    else if (lesson === 11) scrollTo("startup-pitch");
+    else if (lesson === 12) scrollTo("startup-form");
+    else scrollTo("startup-idea");
+  };
   const adInfo = { name: startup.name, emoji: startup.emoji, imageUrl: startup.image_url, costing: plan.costing, usp: plan.usp };
   const roundIsOpen = startup.round_goal !== null && startup.round_ends_at !== null && new Date(startup.round_ends_at) > new Date();
 
@@ -195,7 +214,7 @@ export default function StartupPage() {
             )}
             <h1 className="mt-4 text-5xl font-black sm:text-6xl">{startup.name}</h1>
             <p className="mt-3 text-lg text-[oklch(0.9_0.04_292)]">by {startup.creator_name}</p>
-            <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">
+            <p id="startup-form" className="mt-2 inline-block scroll-mt-24 rounded-full bg-white/15 px-3 py-1 text-sm font-bold">
               {LEGAL_FORMS[form].emoji} {LEGAL_FORMS[form].name}
             </p>
 
@@ -222,7 +241,18 @@ export default function StartupPage() {
       {/* Founder: phases 2 and 3 of the business plan */}
       {isFounder && !bankrupt && (
         <section className="mx-auto max-w-5xl space-y-6 px-4 pt-12 sm:px-6">
-          {child && <StartupJourney startup={startup} childId={child.id} />}
+          {child && <StartupJourney startup={startup} childId={child.id} onOpen={openJourneyStep} />}
+          {canvasOpen && (
+            <div id="startup-canvas" className="scroll-mt-6 rounded-3xl border bg-card p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-lg font-black">🗺️ Το Business Model Canvas σου</p>
+                <Button variant="outline" className="rounded-full font-bold" onClick={() => setCanvasOpen(false)}>
+                  Κλείσε το canvas
+                </Button>
+              </div>
+              <BusinessModelCanvas />
+            </div>
+          )}
           <FounderPlan startup={startup} onChange={setStartup} />
         </section>
       )}
@@ -290,22 +320,26 @@ export default function StartupPage() {
         {/* Pitch content */}
         <div className="space-y-6">
           {[
-            { label: "🔍 Το πρόβλημα", content: startup.problem },
+            { id: "startup-idea", label: "🔍 Το πρόβλημα", content: startup.problem },
             { label: "💡 Η λύση μας", content: startup.solution },
             { label: "🎯 Ο πελάτης μας", content: startup.customer },
-            { label: "🎤 Το pitch μας", content: plan.action?.pitch ?? "" },
+            { id: "startup-pitch", label: "🎤 Το pitch μας", content: plan.action?.pitch ?? "" },
             { label: "⭐ Τι μας κάνει να ξεχωρίζουμε", content: plan.usp ?? "" },
             { label: "🏁 Ο ανταγωνισμός", content: plan.competitors ?? "" },
             { label: "💰 Πώς κερδίζουμε χρήματα", content: startup.model },
           ].filter((block) => block.content.trim()).map((block) => (
-            <div key={block.label} className="rounded-2xl border bg-card p-6">
+            <div key={block.label} id={"id" in block ? block.id : undefined} className="scroll-mt-6 rounded-2xl border bg-card p-6">
               <h3 className="mb-2 text-sm font-black uppercase tracking-widest text-muted-foreground">{block.label}</h3>
               <p className="text-base leading-relaxed">{block.content}</p>
             </div>
           ))}
-          {plan.costing && <CostingSummary costing={plan.costing} />}
+          {plan.costing && (
+            <div id="startup-costing" className="scroll-mt-6">
+              <CostingSummary costing={plan.costing} />
+            </div>
+          )}
           {startup.ad_url && (
-            <div className="rounded-2xl border bg-card p-6">
+            <div id="startup-ad" className="scroll-mt-6 rounded-2xl border bg-card p-6">
               <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">📣 Η διαφήμισή μας</h3>
               <img src={startup.ad_url} alt={`Διαφήμιση της ${startup.name}`} loading="lazy" className="mx-auto w-full max-w-sm rounded-xl border bg-white" />
             </div>
