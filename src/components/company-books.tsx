@@ -123,8 +123,8 @@ function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books;
 
       {b.equipment > 0 && (
         <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_230)] px-3 py-2">
-          ⚙️ Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δεν μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
-          μήνα χάνει το 5% της αξίας του (απόσβεση), και αυτό μετράει ως έξοδο.
+          ⚙️ Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δε μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
+          μήνα χάνει το 5% της αξίας του (απόσβεση) και αυτό μετράει ως έξοδο.
         </p>
       )}
       {(b.loan_in > 0 || b.capital_in > 0 || b.debt_paid > 0 || b.loan_paid > 0) && (
@@ -155,7 +155,7 @@ function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books;
           </p>
           {b.unpaid > 0 && (
             <p className="mt-1 font-bold text-[oklch(0.5_0.18_25)]">
-              ⚠️ Το ταμείο δεν έφτασε. Χρωστάς {c(b.unpaid)}, και η φήμη σου έπεσε. Έχεις 7 μέρες να το πληρώσεις, αλλιώς η εταιρία πτωχεύει.{" "}
+              ⚠️ Το ταμείο δεν έφτασε. Χρωστάς {c(b.unpaid)} και η φήμη σου έπεσε. Έχεις 7 μέρες να το πληρώσεις, αλλιώς η εταιρεία πτωχεύει.{" "}
               <TermNote term="debt" label="Χρέος και πρόστιμο" /> <TermNote term="bankruptcy" label="Πτώχευση" />
             </p>
           )}
@@ -163,7 +163,7 @@ function Statement({ b, startCreated, equipmentValue, interestDue }: { b: Books;
       )}
       {open && (
         <p className="mt-4 rounded-xl bg-muted px-3 py-2">
-          Ο μήνας τρέχει ακόμα. Το ενοίκιο, το ρεύμα, ο λογιστής, ο ΦΠΑ ({c(b.vat)}) και ο φόρος πληρώνονται από το ταμείο στο
+          Ο μήνας δεν έχει τελειώσει ακόμη. Το ενοίκιο, το ρεύμα, ο λογιστής, ο ΦΠΑ ({c(b.vat)}) και ο φόρος πληρώνονται από το ταμείο στο
           τέλος του μήνα, γι' αυτό κράτα χρήματα στην άκρη.
         </p>
       )}
@@ -214,7 +214,7 @@ export function CompanyBooks({
   return (
     <section className="rounded-3xl border bg-card p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-black">📊 Τα βιβλία της εταιρίας</h3>
+        <h3 className="text-lg font-black">📊 Τα βιβλία της εταιρείας</h3>
         {list.length > 1 && (
           <select
             value={pick}

@@ -14,8 +14,8 @@ const CREATE_ERRORS: Record<Exclude<CreateStartupResult, { ok: true }>["reason"]
   no_child: "Μόνο ο λογαριασμός παιδιού μπορεί να φτιάξει startup.",
   bad_words: "Ας κρατήσουμε τα κείμενα ευγενικά 😊 Άλλαξε τις λέξεις που δεν ταιριάζουν και δοκίμασε ξανά.",
   too_many: "Έχεις ήδη 3 startups. Εστίασε σε αυτές που έχεις 💪",
-  not_enough_coins: `Για να ιδρύσεις την εταιρία σου χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins μετοχικό κεφάλαιο. Κέρδισέ τα στα κουίζ των μαθημάτων. Το σχέδιό σου μένει αποθηκευμένο.`,
-  failed: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
+  not_enough_coins: `Για να ιδρύσεις την εταιρεία σου χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins μετοχικό κεφάλαιο. Κέρδισέ τα στα κουίζ των μαθημάτων. Το σχέδιό σου μένει αποθηκευμένο.`,
+  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
 };
 
 export const Route = createFileRoute("/build")({
@@ -362,7 +362,7 @@ export default function BuildPage() {
                 "Πώς θα τον βρω και πώς θα μιλήσω μαζί του;",
               ]}
             />
-            <Example>«Γονείς και δάσκαλοι που οργανώνουν σχολικές γιορτές, και συμμαθητές μου που θέλουν ένα γλυκό δώρο για γενέθλια».</Example>
+            <Example>«Γονείς και δάσκαλοι που οργανώνουν σχολικές γιορτές και συμμαθητές μου που θέλουν ένα γλυκό δώρο για γενέθλια».</Example>
             <Field label="Οι πελάτες μου" value={form.customer} onChange={(v) => set("customer", v)} placeholder="Ποιοι είναι; Ηλικία, πού βρίσκονται, τι χρειάζονται…" />
           </div>
         )}
@@ -444,7 +444,7 @@ export default function BuildPage() {
                 ? "Ίδρυση…"
                 : (child?.coins ?? 0) < FOUNDING_CAPITAL
                   ? `🔒 Χρειάζεσαι ${FOUNDING_CAPITAL} 🪙 για την ίδρυση`
-                  : `🏢 Ίδρυσε την εταιρία (${FOUNDING_CAPITAL} 🪙)`}
+                  : `🏢 Ίδρυσε την εταιρεία (${FOUNDING_CAPITAL} 🪙)`}
             </Button>
           )}
         </div>

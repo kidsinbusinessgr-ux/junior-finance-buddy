@@ -26,7 +26,7 @@ function investErrorText(message: string): string {
   if (message.includes("Own startup")) return "Δεν μπορείς να επενδύσεις στη δική σου startup.";
   if (message.includes("Startup limit")) return `Έχεις φτάσει το όριο των ${INVEST_LIMIT} KidsCoins σε αυτή τη startup. Μοίρασε τα KidsCoins σου και σε άλλες.`;
   if (message.includes("child account")) return "Μόνο ο λογαριασμός παιδιού μπορεί να επενδύσει.";
-  return "Κάτι πήγε στραβά. Δοκίμασε ξανά.";
+  return "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.";
 }
 
 export const Route = createFileRoute("/startups/$id")({

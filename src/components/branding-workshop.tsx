@@ -27,11 +27,11 @@ type BrandBoard = { answers: string[]; image: string | null; legacy: Note[] };
 
 const STICKIES = [
   { q: "🎨 Τα χρώματά μου", hint: "π.χ. ροζ και μέντα", bg: "#fff3a8" },
-  { q: "💬 3 λέξεις για την εταιρία μου", hint: "π.χ. γλυκιά, χαρούμενη, φρέσκια", bg: "#ffd1dc" },
+  { q: "💬 3 λέξεις για την εταιρεία μου", hint: "π.χ. γλυκιά, χαρούμενη, φρέσκια", bg: "#ffd1dc" },
   { q: "😊 Πώς θέλω να νιώθει ο πελάτης", hint: "π.χ. ότι πήρε ένα δώρο", bg: "#c9f0ff" },
   { q: "🎯 Σε ποιον μιλάω", hint: "π.χ. γονείς με μικρά παιδιά", bg: "#d4f7c5" },
   { q: "🗣️ Αν ήταν άνθρωπος, πώς θα μιλούσε;", hint: "π.χ. αστεία και φιλικά", bg: "#ffe0b8" },
-  { q: "⭐ Ένα brand που μου αρέσει, και γιατί", hint: "π.χ. LEGO, γιατί είναι παιχνιδιάρικη", bg: "#e6d9ff" },
+  { q: "⭐ Ένα brand που μου αρέσει και γιατί", hint: "π.χ. LEGO, γιατί είναι παιχνιδιάρικο", bg: "#e6d9ff" },
 ] as const;
 const TILT = [-3, 2, -2, 3, -1, 2];
 
@@ -71,7 +71,7 @@ function BrandingBoardPart() {
     <div className="rounded-3xl bg-[#bfeaea] p-4 sm:p-6">
       <p className="text-center text-2xl font-black text-[#c4607e] sm:text-3xl">📌 Το Branding Board μου</p>
       <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#1f3b6e]">
-        Πριν δώσεις όνομα και φτιάξεις λογότυπο, σκέψου ποια αίσθηση θέλεις να αφήνει η εταιρία σου. Γράψε σε κάθε post-it λίγες λέξεις ή βάλε
+        Πριν δώσεις όνομα και φτιάξεις λογότυπο, σκέψου ποια αίσθηση θέλεις να αφήνει η εταιρεία σου. Γράψε σε κάθε post-it λίγες λέξεις ή βάλε
         emoji. Δεν υπάρχουν λάθος απαντήσεις!
       </p>
       <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -191,7 +191,7 @@ function NamePart() {
       const res = await renameStartup({ data: { startupId: target, name: chosenName } });
       if (res.ok) {
         setStartups((l) => l.map((s) => (s.id === target ? { ...s, name: chosenName } : s)));
-        setMsg({ ok: true, text: `🎉 Η εταιρία σου λέγεται τώρα «${chosenName}».` });
+        setMsg({ ok: true, text: `🎉 Η εταιρεία σου λέγεται τώρα «${chosenName}».` });
       } else {
         setMsg({
           ok: false,
@@ -199,7 +199,7 @@ function NamePart() {
             res.reason === "bad_words"
               ? "Αυτό το όνομα δεν επιτρέπεται. Διάλεξε άλλο."
               : res.reason === "closed"
-                ? "Η εταιρία έχει κλείσει."
+                ? "Η εταιρεία έχει κλείσει."
                 : "Δεν άλλαξε το όνομα. Δοκίμασε ξανά.",
         });
       }
@@ -213,7 +213,7 @@ function NamePart() {
     <div className="rounded-3xl bg-[#fff3e0] p-4 sm:p-6">
       <p className="text-center text-2xl font-black text-[#c4631f] sm:text-3xl">🏷️ Βρες το όνομα</p>
       <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#4a3530]">
-        Ένα καλό όνομα το θυμάσαι, το λες εύκολα και δείχνει κάτι από αυτό που κάνεις. Γράψε 3 ιδέες, έλεγξέ τες και διάλεξε μία.
+        Ένα καλό όνομα μένει εύκολα στη μνήμη, λέγεται εύκολα και δείχνει κάτι από αυτό που κάνεις. Γράψε 3 ιδέες, έλεγξέ τες και διάλεξε μία.
       </p>
 
       {words.length > 0 && (
@@ -403,7 +403,7 @@ function LogoAdPart() {
           width={600}
           height={600}
           title="🎨 Το λογότυπό μου"
-          intro="Σχεδίασε το σήμα της επιχείρησής σου: λίγα χρώματα, ένα σχήμα ή ένα γράμμα, και το όνομα αν χωράει. Ένα καλό λογότυπο το θυμάσαι με μια ματιά."
+          intro="Σχεδίασε το σήμα της επιχείρησής σου: λίγα χρώματα, ένα σχήμα ή ένα γράμμα και το όνομα, αν χωράει. Ένα καλό λογότυπο το θυμάσαι με μια ματιά."
           onSavePng={save(logo)}
           onSaved={() => undefined}
           onClose={() => undefined}
@@ -441,7 +441,7 @@ function LogoAdPart() {
         ) : (
           <>
             <p className="mt-1 text-sm text-muted-foreground">
-              Το λογότυπο θα φαίνεται στη θέση του emoji της startup σου, και η διαφήμιση στη σελίδα της, για όλους.
+              Το λογότυπο θα φαίνεται στη θέση του emoji της startup σου και η διαφήμιση στη σελίδα της, για όλους.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {startups.length > 1 && (
@@ -512,7 +512,7 @@ function AdPlanPart() {
       <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Διαφήμιση</p>
       <p className="mt-3 text-sm leading-relaxed text-[#1f3b6e]">
         Δεν έχει νόημα να προσφέρεις ένα καταπληκτικό προϊόν ή μια υπηρεσία, αν οι άνθρωποι δεν το γνωρίζουν! Πώς μπορείς να ενημερώσεις το κοινό σου
-        για την επιχείρησή σου, και πώς μπορούν να αγοράσουν από εσένα; Κατέγραψε τις ιδέες σου εδώ:
+        για την επιχείρησή σου και πώς μπορούν να αγοράσουν από εσένα; Κατέγραψε τις ιδέες σου εδώ:
       </p>
       <div className="mt-4 space-y-4 rounded-2xl bg-[#f0fafa] p-4">
         <div>

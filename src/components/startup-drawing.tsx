@@ -288,7 +288,7 @@ const SAVE_ERRORS: Record<Exclude<SaveDrawingResult, { ok: true }>["reason"], st
   login: "Συνδέσου για να αποθηκεύσεις τη ζωγραφιά σου.",
   not_owner: "Μόνο ο ιδρυτής μπορεί να αλλάξει τη ζωγραφιά.",
   bad_file: "Η ζωγραφιά είναι πολύ μεγάλη. Δοκίμασε με λιγότερο γέμισμα.",
-  failed: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
+  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
 };
 
 export function StartupDrawing({
@@ -917,7 +917,7 @@ export function StartupDrawing({
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[oklch(0.96_0.03_292)] px-3 py-2">
           <span className="flex-1 text-xs font-bold text-[oklch(0.45_0.2_292)]">
             ✋ Σύρε το όπου θέλεις. Με δύο δάχτυλα το μεγαλώνεις ή το μικραίνεις{selected !== null && !texts[selected]?.shape && " (στον υπολογιστή, με τις τελίτσες πάχους)"}.{selected !== null && texts[selected]?.shape
-              ? " Μπορείς να του αλλάξεις και χρώμα ή πάχος, και να το γεμίσεις με το 🪣."
+              ? " Μπορείς να του αλλάξεις και χρώμα ή πάχος και να το γεμίσεις με το 🪣."
               : selected !== null && !texts[selected]?.sticker && " Μπορείς να του αλλάξεις και χρώμα ή γράμματα."}
           </span>
           <button type="button" onClick={deleteSelected} className="h-8 rounded-full bg-white px-3 text-sm font-bold">

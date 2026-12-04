@@ -45,10 +45,10 @@ const daysUntil = (iso: string) => Math.ceil((new Date(iso + "T23:59:59").getTim
 
 function errorText(message: string) {
   if (message.includes("Not enough coins")) return "Δεν έχεις τόσα KidsCoins.";
-  if (message.includes("Bank says no")) return "Η τράπεζα δε δανείζει σε εταιρία με τόσο χαμηλή φήμη.";
+  if (message.includes("Bank says no")) return "Η τράπεζα δε δανείζει σε εταιρεία με τόσο χαμηλή φήμη.";
   if (message.includes("Loan already open")) return "Έχεις ήδη ένα δάνειο. Πρώτα πρέπει να το ξεπληρώσεις.";
-  if (message.includes("bankrupt")) return "Η εταιρία έχει κλείσει.";
-  return "Κάτι πήγε στραβά. Δοκίμασε ξανά.";
+  if (message.includes("bankrupt")) return "Η εταιρεία έχει κλείσει.";
+  return "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.";
 }
 
 export function FundingPanel({
@@ -92,13 +92,13 @@ export function FundingPanel({
             🚨 Κρίση ρευστότητας <Explain term="debt" />
           </p>
           <p className="mt-1">
-            Η εταιρία χρωστάει <b>{debt} 🪙</b> από τους λογαριασμούς του μήνα.
+            Η εταιρεία χρωστάει <b>{debt} 🪙</b> από τους λογαριασμούς του μήνα.
             {startup.crisis_deadline && (
               <>
                 {" "}
                 Πρέπει να το πληρώσεις μέχρι τις <b>{dateGr(startup.crisis_deadline)}</b>
                 {daysUntil(startup.crisis_deadline) >= 0 && ` (σου μένουν ${Math.max(daysUntil(startup.crisis_deadline), 0)} μέρες)`}, αλλιώς η
-                εταιρία πτωχεύει.
+                εταιρεία πτωχεύει.
               </>
             )}
           </p>
@@ -142,7 +142,7 @@ export function FundingPanel({
             </p>
             {startup.reputation < MIN_REPUTATION ? (
               <p className="mt-2 font-bold text-destructive">
-                Η φήμη της εταιρίας είναι κάτω από {MIN_REPUTATION}, γι' αυτό η τράπεζα δε σου δανείζει. Οι τράπεζες δανείζουν σε όσους
+                Η φήμη της εταιρείας είναι κάτω από {MIN_REPUTATION}, γι' αυτό η τράπεζα δε σου δανείζει. Οι τράπεζες δανείζουν σε όσους
                 εμπιστεύονται.
               </p>
             ) : (
@@ -187,7 +187,7 @@ export function FundingPanel({
           🏢 Βάλε δικά σου KidsCoins (αύξηση κεφαλαίου) <Explain term="capital" />
         </p>
         <p className="mt-1 text-muted-foreground">
-          Βάζεις δικά σου KidsCoins στο ταμείο της εταιρίας και παίρνεις νέα μερίδια. Δεν τα επιστρέφει: αν η εταιρία πτωχεύσει, τα χάνεις.
+          Βάζεις δικά σου KidsCoins στο ταμείο της εταιρείας και παίρνεις νέα μερίδια. Η εταιρεία δεν τα επιστρέφει· αν πτωχεύσει, τα χάνεις.
           Έχεις 🪙 {childCoins}.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -198,7 +198,7 @@ export function FundingPanel({
               className="rounded-full"
               disabled={busy || childCoins < a}
               onClick={() =>
-                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, `🏢 Έβαλες ${a} 🪙 στην εταιρία και πήρες νέα μερίδια.`)
+                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, `🏢 Έβαλες ${a} 🪙 στην εταιρεία και πήρες νέα μερίδια.`)
               }
             >
               +{a} 🪙
@@ -237,7 +237,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
     <section className="space-y-4 rounded-3xl border-2 border-[oklch(0.6_0.02_260)] bg-[oklch(0.97_0.005_260)] p-6">
       <p className="text-4xl">🪦</p>
       <h3 className="text-2xl font-black">
-        Η εταιρία πτώχευσε <Explain term="bankruptcy" />
+        Η εταιρεία πτώχευσε <Explain term="bankruptcy" />
       </h3>
       <p className="text-sm">
         {startup.bankrupt_at && <>Στις {dateGr(startup.bankrupt_at)} </>}
@@ -248,13 +248,13 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
       {isFounder && (
         <>
           <p className="rounded-xl bg-white px-4 py-3 text-sm">
-            🛡️ Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρία ήταν ΙΚΕ, δηλαδή εταιρία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
-            τα χρήματα της εταιρίας, όχι του ιδρυτή.
+            🛡️ Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρεία ήταν ΙΚΕ, δηλαδή εταιρεία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
+            τα χρήματα της εταιρείας, όχι του ιδρυτή.
           </p>
 
           {months.length > 0 && (
             <div className="rounded-xl bg-white px-4 py-3 text-sm">
-              <p className="font-black">📊 Οι μήνες της εταιρίας</p>
+              <p className="font-black">📊 Οι μήνες της εταιρείας</p>
               {months.map((m) => (
                 <p key={m.month} className="mt-1 flex justify-between gap-3">
                   <span>{new Date(m.month + "T00:00:00").toLocaleDateString("el-GR", { month: "long", year: "numeric" })}</span>
@@ -271,7 +271,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
             <p className="font-black">💡 Τι μαθαίνουμε</p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               <li>Κράτα πάντα χρήματα στο ταμείο για τους λογαριασμούς του μήνα: ενοίκιο, ΦΠΑ, φόρους.</li>
-              <li>Οι μέρες που λείπεις κοστίζουν: η εταιρία χάνει πελάτες, αλλά τα έξοδα τρέχουν.</li>
+              <li>Οι μέρες που λείπεις κοστίζουν: η εταιρεία χάνει πελάτες, αλλά τα έξοδα συνεχίζονται.</li>
               <li>Σε μια κρίση ζήτα βοήθεια νωρίς: δάνειο, νέο κεφάλαιο ή επενδυτές.</li>
               <li>Πριν από μια μεγάλη αγορά, σκέψου τι θα γίνει αν έρθει ένα απρόοπτο.</li>
             </ul>
@@ -280,15 +280,15 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
           <div className="rounded-xl bg-white px-4 py-3 text-sm">
             <p className="font-black">📖 Στον πραγματικό κόσμο: Henry Ford</p>
             <p className="mt-1">
-              Η πρώτη εταιρία αυτοκινήτων του Henry Ford, η Detroit Automobile Company, έκλεισε το 1901, χωρίς να έχει πουλήσει πολλά
-              αυτοκίνητα. Ο Ford έμαθε από τα λάθη του, και το 1903 ίδρυσε τη Ford Motor Company, μια από τις μεγαλύτερες εταιρίες του
+              Η πρώτη εταιρεία αυτοκινήτων του Henry Ford, η Detroit Automobile Company, έκλεισε το 1901, χωρίς να έχει πουλήσει πολλά
+              αυτοκίνητα. Ο Ford έμαθε από τα λάθη του και το 1903 ίδρυσε τη Ford Motor Company, μια από τις μεγαλύτερες εταιρείες του
               κόσμου.
             </p>
             <p className="mt-2 font-bold">👉 Η αποτυχία δεν είναι το τέλος. Είναι μάθημα για την επόμενη προσπάθεια.</p>
           </div>
 
           <Link to="/build">
-            <Button className="h-12 w-full rounded-full font-black">🏢 Ίδρυσε μια νέα εταιρία</Button>
+            <Button className="h-12 w-full rounded-full font-black">🏢 Ίδρυσε μια νέα εταιρεία</Button>
           </Link>
         </>
       )}

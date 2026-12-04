@@ -11,26 +11,26 @@ export function FoundingCapital({ coins, compact = false }: { coins: number; com
 
   return (
     <div className="rounded-2xl bg-[oklch(0.96_0.04_85)] p-4 text-[oklch(0.3_0.08_60)] ring-1 ring-[oklch(0.88_0.08_85)]">
-      <p className="font-black">🏢 Μετοχικό κεφάλαιο για την εταιρία σου</p>
+      <p className="font-black">🏢 Μετοχικό κεφάλαιο για την εταιρεία σου</p>
       <div className="mt-2 h-3 overflow-hidden rounded-full bg-white">
         <div className="h-full rounded-full bg-[oklch(0.7_0.16_70)] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 text-sm font-bold">
         {ready
-          ? `Έχεις ${FOUNDING_CAPITAL} 🪙. Μπορείς να ιδρύσεις την εταιρία σου!`
+          ? `Έχεις ${FOUNDING_CAPITAL} 🪙. Μπορείς να ιδρύσεις την εταιρεία σου!`
           : `🪙 ${have} από ${FOUNDING_CAPITAL}. Σου λείπουν ${missing} 🪙.`}
       </p>
       {!compact && (
         <p className="mt-2 text-sm">
-          Κάθε εταιρία ξεκινά με χρήματα από τον ιδρυτή της, το μετοχικό κεφάλαιο. Τα δικά σου KidsCoins τα κερδίζεις απαντώντας
+          Κάθε εταιρεία ξεκινά με χρήματα από τον ιδρυτή της, το μετοχικό κεφάλαιο. Τα δικά σου KidsCoins τα κερδίζεις απαντώντας
           σωστά στα κουίζ των μαθημάτων. Με την ίδρυση πληρώνεις {FOUNDING_COSTS} 🪙 για την εγγραφή στο ΓΕΜΗ και τον λογιστή, και τα
-          υπόλοιπα {FOUNDING_CAPITAL - FOUNDING_COSTS} 🪙 μπαίνουν στο ταμείο της εταιρίας.
+          υπόλοιπα {FOUNDING_CAPITAL - FOUNDING_COSTS} 🪙 μπαίνουν στο ταμείο της εταιρείας.
         </p>
       )}
       {ready ? (
         compact && (
           <Link to="/build" className="mt-2 inline-block text-sm font-black underline">
-            Ίδρυσε την εταιρία σου →
+            Ίδρυσε την εταιρεία σου →
           </Link>
         )
       ) : (

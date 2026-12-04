@@ -154,10 +154,10 @@ export function FounderDecision({
       } else if (res.reason === "already" || res.reason === "stale") {
         await load();
       } else {
-        setError("Κάτι πήγε στραβά. Δοκίμασε ξανά.");
+        setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
       }
     } catch {
-      setError("Κάτι πήγε στραβά. Δοκίμασε ξανά.");
+      setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
     } finally {
       setSending(false);
     }
@@ -201,7 +201,7 @@ export function FounderDecision({
               className={`w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition-all hover:border-[oklch(0.57_0.23_292)] disabled:opacity-60 ${c.decline ? "bg-muted text-muted-foreground" : "bg-white"}`}
             >
               {c.label}
-              {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive">🔒 Δε φτάνει το ταμείο της εταιρίας</span>}
+              {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive">🔒 Δε φτάνει το ταμείο της εταιρείας</span>}
             </button>
           ))}
           {surprise && (
@@ -302,7 +302,7 @@ export function FounderReminder() {
       onClick={async () => setState(await subscribeThisBrowser())}
       className="w-full rounded-xl bg-muted px-4 py-2 text-xs font-black hover:bg-muted/70"
     >
-      {state === "error" ? "Κάτι πήγε στραβά. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
+      {state === "error" ? "Κάτι δεν πήγε καλά. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
     </button>
   );
 }
