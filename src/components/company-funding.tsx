@@ -2,6 +2,18 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { InfoButton, InfoCard } from "@/components/glossary-info";
+import type { GlossaryTerm } from "@/lib/ceo-glossary";
+
+function Explain({ term }: { term: GlossaryTerm }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <InfoButton open={open} onToggle={() => setOpen(!open)} />
+      {open && <InfoCard term={term} />}
+    </>
+  );
+}
 
 // "Γίνε CEO", phase 3: the founder's money tools for hard times (pay the debt,
 // a bank loan, new capital from their own KidsCoins), and what a bankrupt
@@ -76,7 +88,9 @@ export function FundingPanel({
 
       {debt > 0 && (
         <div className="rounded-2xl border-2 border-destructive bg-red-50 p-4 text-sm">
-          <p className="text-base font-black text-destructive">🚨 Κρίση ρευστότητας</p>
+          <p className="text-base font-black text-destructive">
+            🚨 Κρίση ρευστότητας <Explain term="debt" />
+          </p>
           <p className="mt-1">
             Η εταιρία χρωστάει <b>{debt} 🪙</b> από τους λογαριασμούς του μήνα.
             {startup.crisis_deadline && (
@@ -112,7 +126,9 @@ export function FundingPanel({
 
       {/* Bank loan */}
       <div className="rounded-2xl bg-muted/50 p-4 text-sm">
-        <p className="font-black">🏦 Δάνειο από την τράπεζα</p>
+        <p className="font-black">
+          🏦 Δάνειο από την τράπεζα <Explain term="loan" />
+        </p>
         {loanOpen ? (
           <p className="mt-1">
             Έχεις δάνειο. Χρωστάς στην τράπεζα <b>{loanLeft} 🪙</b> μαζί με τον τόκο, σε {startup.loan_months}{" "}
@@ -167,7 +183,9 @@ export function FundingPanel({
 
       {/* Founder's own capital */}
       <div className="rounded-2xl bg-muted/50 p-4 text-sm">
-        <p className="font-black">🏢 Βάλε δικά σου KidsCoins (αύξηση κεφαλαίου)</p>
+        <p className="font-black">
+          🏢 Βάλε δικά σου KidsCoins (αύξηση κεφαλαίου) <Explain term="capital" />
+        </p>
         <p className="mt-1 text-muted-foreground">
           Βάζεις δικά σου KidsCoins στο ταμείο της εταιρίας και παίρνεις νέα μερίδια. Δεν τα επιστρέφει: αν η εταιρία πτωχεύσει, τα χάνεις.
           Έχεις 🪙 {childCoins}.
@@ -218,7 +236,9 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
   return (
     <section className="space-y-4 rounded-3xl border-2 border-[oklch(0.6_0.02_260)] bg-[oklch(0.97_0.005_260)] p-6">
       <p className="text-4xl">🪦</p>
-      <h3 className="text-2xl font-black">Η εταιρία πτώχευσε</h3>
+      <h3 className="text-2xl font-black">
+        Η εταιρία πτώχευσε <Explain term="bankruptcy" />
+      </h3>
       <p className="text-sm">
         {startup.bankrupt_at && <>Στις {dateGr(startup.bankrupt_at)} </>}
         η {startup.name} έκλεισε, γιατί είχε χρέος που δεν πληρώθηκε μέσα σε 7 μέρες. Η αξία της έγινε 0 και οι επενδυτές της έχασαν τα
