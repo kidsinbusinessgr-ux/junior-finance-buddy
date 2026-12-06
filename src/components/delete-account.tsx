@@ -7,7 +7,9 @@ import { DELETE_WORD, deleteMyAccount } from "@/lib/account.functions";
 // At the end of the parent's page: deleting the account for good, with the
 // children's accounts. The parent types ΔΙΑΓΡΑΦΗ to confirm.
 
-export function DeleteAccount({ kids }: { kids: { id: string; name: string; avatar?: string | null }[] }) {
+// kids: the children to name in the warning; undefined when not known
+// (the re-consent box), then the warning speaks of them in general.
+export function DeleteAccount({ kids, bare }: { kids?: { id: string; name: string; avatar?: string | null }[]; bare?: boolean }) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [word, setWord] = useState("");
@@ -34,7 +36,8 @@ export function DeleteAccount({ kids }: { kids: { id: string; name: string; avat
         return;
       }
       await supabase.auth.signOut();
-      navigate({ to: "/" });
+      if (bare) window.location.href = "/";
+      else navigate({ to: "/" });
     } catch {
       setError("Δεν έγινε η διαγραφή. Δοκίμασε ξανά.");
       setBusy(false);
@@ -42,7 +45,7 @@ export function DeleteAccount({ kids }: { kids: { id: string; name: string; avat
   }
 
   return (
-    <section className="mt-10 rounded-2xl border border-red-200 bg-white p-5">
+    <section className={bare ? "" : "mt-10 rounded-2xl border border-red-200 bg-white p-5"}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-semibold text-red-700">Διαγραφή λογαριασμού</h2>
@@ -61,7 +64,9 @@ export function DeleteAccount({ kids }: { kids: { id: string; name: string; avat
           <p className="font-bold">Θα διαγραφούν οριστικά:</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>ο λογαριασμός σου, με τις δουλειές, τις ανταμοιβές και το χαρτζιλίκι που έχεις ορίσει,</li>
-            {kids.length > 0 ? (
+            {kids === undefined ? (
+              <li>οι λογαριασμοί των παιδιών σου, αν έχεις: πρόοδος στα μαθήματα, KidsCoins, στόχοι, επενδύσεις, startups και οι εικόνες τους.</li>
+            ) : kids.length > 0 ? (
               <li>
                 οι λογαριασμοί των παιδιών σου ({kids.map((k) => `${k.avatar ?? ""} ${k.name}`.trim()).join(", ")}): πρόοδος στα μαθήματα, KidsCoins,
                 στόχοι, επενδύσεις, startups και οι εικόνες τους.

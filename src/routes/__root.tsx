@@ -15,6 +15,7 @@ import { errorText, reportClientError } from "../lib/report-client-error";
 import { supabase } from "@/lib/supabaseClient";
 import { BuddyFloat } from "@/components/BuddyFloat";
 import { FeedbackButton } from "@/components/feedback-button";
+import { PolicyUpdate } from "@/components/policy-update";
 import { rememberSignupSource } from "@/lib/signup-source";
 
 function NotFoundComponent() {
@@ -201,6 +202,7 @@ function RootComponent() {
       <Outlet />
       <BuddyFloat />
       <FeedbackButton />
+      <PolicyUpdate />
     </QueryClientProvider>
   );
 }
