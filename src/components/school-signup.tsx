@@ -113,7 +113,8 @@ export function TeacherSignup() {
           <input id="teacher-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[oklch(0.57_0.23_292)]" />
           <span>
             Είμαι εκπαιδευτικός. Θα χρησιμοποιήσω την εφαρμογή με τους μαθητές μου με τη συγκατάθεση των γονέων τους, όπως ορίζει το σχολείο μου,
-            και συμφωνώ με την{" "}
+            και συμφωνώ με τους{" "}
+            <Link to="/terms" target="_blank" className="font-bold underline">Όρους Χρήσης</Link> και την{" "}
             <Link to="/privacy" target="_blank" className="font-bold underline">Πολιτική Απορρήτου</Link>.
           </span>
         </label>

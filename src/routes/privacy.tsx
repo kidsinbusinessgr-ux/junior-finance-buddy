@@ -250,7 +250,8 @@ function PrivacyPage() {
           </p>
         </Section>
 
-        <div className="border-t pt-6">
+        <div className="flex flex-wrap gap-4 border-t pt-6">
+          <Link to="/terms" className="font-black text-[oklch(0.45_0.2_292)]">Όροι Χρήσης →</Link>
           <Link to="/signup" className="font-black text-[oklch(0.45_0.2_292)]">← Πίσω στην εγγραφή</Link>
         </div>
       </article>

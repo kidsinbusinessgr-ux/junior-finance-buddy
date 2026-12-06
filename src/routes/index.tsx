@@ -170,7 +170,8 @@ function Index() {
       )}
       <footer className="px-6 pb-10 text-center text-sm text-muted-foreground">
         © 2026 Kids in Business ·{" "}
-        <Link to="/privacy" className="font-bold underline">Πολιτική Απορρήτου</Link>
+        <Link to="/privacy" className="font-bold underline">Πολιτική Απορρήτου</Link> ·{" "}
+        <Link to="/terms" className="font-bold underline">Όροι Χρήσης</Link>
       </footer>
     </main>
   );

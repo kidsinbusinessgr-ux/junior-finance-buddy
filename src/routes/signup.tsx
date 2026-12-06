@@ -224,7 +224,8 @@ function ParentSignup() {
             className="mt-1 h-4 w-4 shrink-0 accent-[oklch(0.57_0.23_292)]"
           />
           <span>
-            Είμαι γονιός ή κηδεμόνας, και συμφωνώ με την{" "}
+            Είμαι γονιός ή κηδεμόνας και συμφωνώ με τους{" "}
+            <Link to="/terms" target="_blank" className="font-bold underline">Όρους Χρήσης</Link> και την{" "}
             <Link to="/privacy" target="_blank" className="font-bold underline">Πολιτική Απορρήτου</Link>{" "}
             για τη χρήση της εφαρμογής από το παιδί μου.
           </span>
