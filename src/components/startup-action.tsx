@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { saveStartupPlan } from "@/lib/startups.functions";
 import { DAYS, WORKBOOK_URL, costingResult, euro, type ActionPlan, type StartupPlan } from "@/lib/startup-plan";
+import { useLessonWork } from "@/hooks/useLessonWork";
+import { EMPTY_AIDA, aidaFilled, aidaToPitch, parseAida } from "@/lib/aida";
 
 // «Το σχέδιο της δράσης μου» and «Εβδομαδιαίο πλάνο» from the workbook: a
 // summary that fills itself from the earlier steps, a 30-second pitch, and
@@ -96,6 +98,17 @@ export function StartupAction({
   const missing = rows.filter(([, v]) => !v.trim()).length;
   const doneDays = a.days.filter((d) => d.done && d.text.trim()).length;
 
+  // The AIDA from lesson 9 gives a ready pitch: it fills an empty pitch by
+  // itself, and replaces a written one only when the founder asks.
+  const { data: aida, ready: aidaReady } = useLessonWork("aida", EMPTY_AIDA, parseAida);
+  const aidaPitch = aidaFilled(aida) > 0 ? aidaToPitch(aida, info.name) : "";
+  const aidaUsed = useRef(false);
+  useEffect(() => {
+    if (aidaUsed.current || !aidaReady || !aidaPitch) return;
+    aidaUsed.current = true;
+    setA((x) => (x.pitch.trim() ? x : { ...x, pitch: aidaPitch }));
+  }, [aidaReady, aidaPitch]);
+
   const setDay = (i: number, patch: Partial<ActionPlan["days"][number]>) =>
     setA((x) => ({ ...x, days: x.days.map((d, j) => (j === i ? { ...d, ...patch } : d)) }));
 
@@ -165,7 +178,20 @@ export function StartupAction({
           onChange={(e) => setA({ ...a, pitch: e.target.value })}
           placeholder="Γεια σας! Είμαι… και έφτιαξα το… γιατί… Είναι για… Μας ξεχωρίζει ότι… Ελάτε να…"
         />
-        <p className="text-right text-xs text-muted-foreground">{a.pitch.length}/400</p>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+          {aidaPitch ? (
+            a.pitch.trim() === aidaPitch ? (
+              <p className="text-xs font-bold text-[oklch(0.42_0.12_173)]">🎯 Έτοιμο από το AIDA σου. Άλλαξέ το όσο θέλεις και πάτησε αποθήκευση.</p>
+            ) : (
+              <Button variant="outline" size="sm" className="rounded-full font-bold" onClick={() => setA({ ...a, pitch: aidaPitch })}>
+                🎯 Φτιάξε το pitch από το AIDA σου
+              </Button>
+            )
+          ) : (
+            <p className="text-xs text-muted-foreground">Γράψε το AIDA στο μάθημα 9 και το pitch θα ετοιμαστεί μόνο του.</p>
+          )}
+          <p className="text-xs text-muted-foreground">{a.pitch.length}/400</p>
+        </div>
       </div>
 
       {/* Weekly plan */}

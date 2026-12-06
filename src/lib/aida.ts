@@ -68,3 +68,17 @@ export function aidaToAd(a: Aida): { headline: string; text: string; cta: string
     cta: a.action.trim(),
   };
 }
+
+// Each AIDA part as a sentence: a full stop is added where it has none.
+const sentence = (t: string) => {
+  const s = t.trim();
+  return !s ? "" : /[.!;…»]$/.test(s) ? s : `${s}.`;
+};
+
+// A 30-second pitch from the AIDA parts, for the startup's «🎤 Το pitch μας».
+export function aidaToPitch(a: Aida, name: string): string {
+  return [sentence(a.attention), name.trim() ? `Σας παρουσιάζω την εταιρεία «${name.trim()}».` : "", sentence(a.interest), sentence(a.desire), sentence(a.action)]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 400);
+}

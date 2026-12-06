@@ -7,6 +7,7 @@ import { useLessonWork } from "@/hooks/useLessonWork";
 import { SaveNote } from "@/components/brainstorm-workshop";
 import { saveStartupPlan } from "@/lib/startups.functions";
 import { DAYS, readPlan } from "@/lib/startup-plan";
+import { EMPTY_AIDA, aidaFilled, parseAida } from "@/lib/aida";
 
 // Lesson 11 (Pitch) workshop, in the look of the Kids in Business slide "Τα
 // βασικά στοιχεία ενός επιτυχημένου pitch": the five parts one under the
@@ -97,7 +98,10 @@ function Blobs() {
 type MyStartup = { id: string; name: string; emoji: string; problem: string | null; solution: string | null; customer: string | null; plan: unknown };
 
 export function PitchWorkshop() {
-  const { data, setData, signedIn, saved } = useLessonWork<Pitch>("pitch", EMPTY, parsePitch);
+  const { data, setData, signedIn, saved, ready } = useLessonWork<Pitch>("pitch", EMPTY, parsePitch);
+  const aidaWork = useLessonWork("aida", EMPTY_AIDA, parseAida);
+  const aida = aidaWork.data;
+  const hasAida = aidaFilled(aida) > 0;
   const { child } = useChild();
   const [startups, setStartups] = useState<MyStartup[]>([]);
   const [target, setTarget] = useState("");
@@ -151,6 +155,30 @@ export function PitchWorkshop() {
       });
     }, 1000);
   };
+
+  // The AIDA from lesson 9 fills the empty parts: Attention opens the pitch
+  // (the problem), Interest is the solution, Desire the advantage, Action the CTA.
+  const fromAida = () =>
+    setData((d) => ({
+      problem: d.problem.trim() || aida.attention.trim(),
+      solution: d.solution.trim() || aida.interest.trim(),
+      advantage: d.advantage.trim() || aida.desire.trim(),
+      market: d.market,
+      cta: d.cta.trim() || aida.action.trim(),
+    }));
+  const aidaUsed = useRef(false);
+  useEffect(() => {
+    if (aidaUsed.current || !ready || !aidaWork.ready || !hasAida) return;
+    aidaUsed.current = true;
+    if (STEPS.every((s) => !data[s.key].trim())) fromAida();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, aidaWork.ready, hasAida]);
+  const aidaMissing =
+    hasAida &&
+    ((!data.problem.trim() && aida.attention.trim()) ||
+      (!data.solution.trim() && aida.interest.trim()) ||
+      (!data.advantage.trim() && aida.desire.trim()) ||
+      (!data.cta.trim() && aida.action.trim()));
 
   // Fills the empty parts from what the startup already says.
   const fromStartup = () => {
@@ -208,6 +236,26 @@ export function PitchWorkshop() {
             Τα βασικα στοιχεια ενος επιτυχημενου pitch
           </p>
           <p className="mt-4 text-center sm:text-lg">Τα βασικά στοιχεία ενός επιτυχημένου pitch περιλαμβάνουν:</p>
+          {hasAida && (
+            <div className="no-print mt-4 rounded-2xl bg-white/80 p-4 text-center text-sm shadow-sm">
+              <p className="font-black">🎯 Το AIDA σου από το μάθημα 9</p>
+              <p className="mt-1">
+                Η Προσοχή ανοίγει το pitch, το Ενδιαφέρον γίνεται η λύση, η Επιθυμία το πλεονέκτημα και η Δράση η κλήση σε δράση.
+              </p>
+              {aidaMissing ? (
+                <button
+                  type="button"
+                  onClick={fromAida}
+                  className="mt-3 rounded-full px-5 py-2 font-black text-white"
+                  style={{ background: C.grey }}
+                >
+                  Βάλε το AIDA στα κενά κουτιά
+                </button>
+              ) : (
+                <p className="mt-2 font-bold">✅ Το AIDA σου είναι ήδη μέσα στο pitch.</p>
+              )}
+            </div>
+          )}
 
           <ol className="mt-6 space-y-4">
             {STEPS.map((s, i) => (
