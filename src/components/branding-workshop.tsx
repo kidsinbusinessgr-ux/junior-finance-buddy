@@ -10,10 +10,11 @@ import { renameStartup, saveStartupArt } from "@/lib/startups.functions";
 import { AIDA_STEPS, EMPTY_AIDA, aidaFilled, parseAida, type Aida } from "@/lib/aida";
 
 // Lesson 9 (Marketing και branding) workshop, from the Kids in Business
-// workbook: the branding board (6 sticky notes), finding the name, a logo and an ad drawn on two
-// drawing boards (the logo can go on the ad, and both on the child's
-// startup), the advertising plan, the AIDA model (which fills the startup's
-// ad), and notes on other businesses' ads.
+// workbook, in working order: the branding board (6 sticky notes), finding
+// the name, the AIDA model (which also fills the startup's ad and pitch), the
+// logo on a drawing board, notes on other businesses' ads, and last the ad on
+// its own drawing board (it can take the logo) with the advertising plan.
+// The logo and the ad can go on the child's startup.
 // Everything is kept in the account (jfb_lesson_work) and prints in colour.
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
@@ -315,7 +316,7 @@ function NamePart() {
         </div>
       )}
 
-      <p className="no-print mt-4 text-sm font-bold text-[#4a3530]">👉 Επόμενο βήμα: «✏️ Λογότυπο και διαφήμιση», με το όνομα και τα χρώματά σου.</p>
+      <p className="no-print mt-4 text-sm font-bold text-[#4a3530]">👉 Επόμενο βήμα: «🎯 AIDA», το μήνυμα της διαφήμισής σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -323,7 +324,7 @@ function NamePart() {
   );
 }
 
-// ── Logo and ad: two drawing boards ─────────────────────────────────────────
+// ── Logo and ad: a drawing board each ───────────────────────────────────────
 
 type Pic = { png: string | null };
 const parsePic = (raw: unknown): Pic => ({ png: img((raw as Pic | null)?.png) });
@@ -333,9 +334,31 @@ const TOO_BIG = "Η ζωγραφιά είναι πολύ μεγάλη για ν�
 
 type MyStartup = { id: string; name: string; emoji: string; logo_url: string | null; ad_url: string | null };
 
-function LogoAdPart() {
+const ART = {
+  logo: {
+    title: "🎨 Το λογότυπό μου",
+    intro: "Σχεδίασε το σήμα της επιχείρησής σου: λίγα χρώματα, ένα σχήμα ή ένα γράμμα και το όνομα, αν χωράει. Ένα καλό λογότυπο το θυμάσαι με μια ματιά.",
+    width: 600,
+    height: 600,
+    put: "Το λογότυπο θα φαίνεται στη θέση του emoji της startup σου, για όλους.",
+    done: "Το λογότυπο μπήκε",
+  },
+  ad: {
+    title: "📣 Η διαφήμισή μου",
+    intro: "Φτιάξε μια αφίσα για το προϊόν σου: τι είναι, γιατί να το πάρει κάποιος, πόσο κοστίζει και πού θα το βρει. Χωρίς τηλέφωνα και διευθύνσεις.",
+    width: 600,
+    height: 800,
+    put: "Η διαφήμιση θα φαίνεται στη σελίδα της startup σου, για όλους.",
+    done: "Η διαφήμιση μπήκε",
+  },
+} as const;
+
+// One drawing board: the logo, or the ad (which can take the logo as a stamp).
+function ArtPart({ kind }: { kind: "logo" | "ad" }) {
+  const art = useLessonWork<Pic>(kind, EMPTY_PIC, parsePic);
   const logo = useLessonWork<Pic>("logo", EMPTY_PIC, parsePic);
-  const ad = useLessonWork<Pic>("ad", EMPTY_PIC, parsePic);
+  const aida = useLessonWork<Aida>("aida", EMPTY_AIDA, parseAida);
+  const a = ART[kind];
   const { child } = useChild();
   const [startups, setStartups] = useState<MyStartup[]>([]);
   const [target, setTarget] = useState<string>("");
@@ -357,94 +380,89 @@ function LogoAdPart() {
       });
   }, [child]);
 
-  const save = (which: typeof logo) => async (png: string) => {
+  const save = async (png: string) => {
     if (png.length > 880000) return TOO_BIG;
-    which.setData({ png });
+    art.setData({ png });
     return null;
   };
 
   async function putOnStartup() {
-    if (!target) return;
+    if (!target || !art.data.png) return;
     setBusy(true);
     setMsg(null);
     try {
-      const parts: ("logo" | "ad")[] = [];
-      if (logo.data.png) parts.push("logo");
-      if (ad.data.png) parts.push("ad");
-      for (const kind of parts) {
-        const png = (kind === "logo" ? logo : ad).data.png!;
-        const res = await saveStartupArt({ data: { startupId: target, kind, png } });
-        if (!res.ok) throw new Error(res.reason === "bad_file" ? TOO_BIG : "Δεν μπήκαν στη startup. Δοκίμασε ξανά.");
-      }
+      const res = await saveStartupArt({ data: { startupId: target, kind, png: art.data.png } });
+      if (!res.ok) throw new Error(res.reason === "bad_file" ? TOO_BIG : "Δεν μπήκε στη startup. Δοκίμασε ξανά.");
       const name = startups.find((s) => s.id === target)?.name ?? "";
-      const what = parts.length === 2 ? "Το λογότυπο και η διαφήμιση μπήκαν" : parts[0] === "logo" ? "Το λογότυπο μπήκε" : "Η διαφήμιση μπήκε";
-      setMsg({ ok: true, text: `Έτοιμο! ${what} στη startup «${name}».` });
+      setMsg({ ok: true, text: `Έτοιμο! ${a.done} στη startup «${name}».` });
     } catch (e) {
-      setMsg({ ok: false, text: e instanceof Error ? e.message : "Δεν μπήκαν στη startup. Δοκίμασε ξανά." });
+      setMsg({ ok: false, text: e instanceof Error ? e.message : "Δεν μπήκε στη startup. Δοκίμασε ξανά." });
     } finally {
       setBusy(false);
     }
   }
 
-  const hasArt = Boolean(logo.data.png || ad.data.png);
-  // Each board starts from the saved drawing once, and is not redrawn after
+  // The board starts from the saved drawing once, and is not redrawn after
   // each save (its texts are still movable on top).
-  const [start, setStart] = useState<{ logo: string | null; ad: string | null } | null>(null);
+  const [start, setStart] = useState<{ png: string | null } | null>(null);
   useEffect(() => {
-    if (!start && logo.ready && ad.ready) setStart({ logo: logo.data.png, ad: ad.data.png });
-  }, [start, logo.ready, ad.ready, logo.data.png, ad.data.png]);
+    if (!start && art.ready) setStart({ png: art.data.png });
+  }, [start, art.ready, art.data.png]);
+
+  const hasAida = kind === "ad" && aidaFilled(aida.data) > 0;
 
   return (
-    <div>
+    <div className="mx-auto max-w-2xl">
+      {hasAida && (
+        <div className="no-print mb-4 rounded-2xl bg-[#fde9d9] p-4 text-sm text-[#1f3b6e]">
+          <p className="font-black">🎯 Το AIDA σου, για να το βάλεις στην αφίσα</p>
+          <ul className="mt-2 space-y-1">
+            {AIDA_STEPS.filter((s) => aida.data[s.key].trim()).map((s) => (
+              <li key={s.key}>
+                <b>
+                  {s.letter} · {s.greek}:
+                </b>{" "}
+                {aida.data[s.key]}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs">Γράψε τα με το εργαλείο κειμένου: το σύνθημα μεγάλο επάνω και τη Δράση κάτω, να φαίνεται.</p>
+        </div>
+      )}
       {!start ? (
         <p className="py-10 text-center text-muted-foreground">Φορτώνει…</p>
       ) : (
-      <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
         <StartupDrawing
-          imageUrl={start.logo}
-          width={600}
-          height={600}
-          title="🎨 Το λογότυπό μου"
-          intro="Σχεδίασε το σήμα της επιχείρησής σου: λίγα χρώματα, ένα σχήμα ή ένα γράμμα και το όνομα, αν χωράει. Ένα καλό λογότυπο το θυμάσαι με μια ματιά."
-          onSavePng={save(logo)}
+          imageUrl={start.png}
+          width={a.width}
+          height={a.height}
+          title={a.title}
+          intro={a.intro}
+          onSavePng={save}
           onSaved={() => undefined}
           onClose={() => undefined}
           showClose={false}
+          stamp={kind === "ad" && logo.data.png ? { src: logo.data.png, label: "Βάλε το λογότυπό μου στη διαφήμιση" } : null}
         />
-        <StartupDrawing
-          imageUrl={start.ad}
-          width={600}
-          height={800}
-          title="📣 Η διαφήμισή μου"
-          intro="Φτιάξε μια αφίσα για το προϊόν σου: τι είναι, γιατί να το πάρει κάποιος, πόσο κοστίζει και πού θα το βρει. Χωρίς τηλέφωνα και διευθύνσεις."
-          onSavePng={save(ad)}
-          onSaved={() => undefined}
-          onClose={() => undefined}
-          showClose={false}
-          stamp={logo.data.png ? { src: logo.data.png, label: "Βάλε το λογότυπό μου στη διαφήμιση" } : null}
-        />
-      </div>
       )}
-      <SaveNote signedIn={logo.signedIn} saved={logo.saved === "saving" || ad.saved === "saving" ? "saving" : logo.saved === "error" || ad.saved === "error" ? "error" : "saved"} />
-      <p className="mt-1 text-center text-xs text-muted-foreground">Πάτα «💾 Αποθήκευση» κάτω από κάθε πίνακα για να κρατήσεις τη ζωγραφιά σου.</p>
+      <SaveNote signedIn={art.signedIn} saved={art.saved} />
+      <p className="mt-1 text-center text-xs text-muted-foreground">Πάτα «💾 Αποθήκευση» κάτω από τον πίνακα για να κρατήσεις τη ζωγραφιά σου.</p>
 
       <div className="no-print mt-5 rounded-2xl bg-[oklch(0.96_0.03_173)] p-4">
-        <p className="font-black">🚀 Βάλ' τα στη startup σου</p>
+        <p className="font-black">🚀 Βάλ' το στη startup σου</p>
         {!child ? (
-          <p className="mt-1 text-sm text-muted-foreground">Το λογότυπο και η διαφήμιση μπαίνουν σε startup από τον λογαριασμό του παιδιού.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (
           <p className="mt-1 text-sm text-muted-foreground">
-            Δεν έχεις ακόμα startup. Τα σχέδιά σου μένουν εδώ.{" "}
+            Δεν έχεις ακόμα startup. Το σχέδιό σου μένει εδώ.{" "}
             <Link to="/build" className="font-bold underline">
               Φτιάξε τη startup σου
             </Link>{" "}
-            και μετά θα τα βάλεις με ένα κουμπί.
+            και μετά θα το βάλεις με ένα κουμπί.
           </p>
         ) : (
           <>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Το λογότυπο θα φαίνεται στη θέση του emoji της startup σου και η διαφήμιση στη σελίδα της, για όλους.
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{a.put}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {startups.length > 1 && (
                 <select value={target} onChange={(e) => setTarget(e.target.value)} className="rounded-full border bg-background px-4 py-2 text-sm font-bold">
@@ -457,10 +475,10 @@ function LogoAdPart() {
               )}
               <button
                 onClick={putOnStartup}
-                disabled={busy || !hasArt || !target}
+                disabled={busy || !art.data.png || !target}
                 className="rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2.5 text-sm font-black text-white disabled:opacity-50"
               >
-                {busy ? "…" : startups.length === 1 ? `Βάλ' τα στη «${startups[0].name}»` : "Βάλ' τα στη startup"}
+                {busy ? "…" : startups.length === 1 ? `Βάλ' το στη «${startups[0].name}»` : "Βάλ' το στη startup"}
               </button>
               {target && (
                 <Link to="/startups/$id" params={{ id: target }} className="text-sm font-bold underline">
@@ -468,7 +486,7 @@ function LogoAdPart() {
                 </Link>
               )}
             </div>
-            {!hasArt && <p className="mt-2 text-xs text-muted-foreground">Πρώτα σχεδίασε και αποθήκευσε το λογότυπο ή τη διαφήμιση.</p>}
+            {!art.data.png && <p className="mt-2 text-xs text-muted-foreground">Πρώτα σχεδίασε και αποθήκευσε.</p>}
             {msg && <p className={`mt-2 text-sm font-bold ${msg.ok ? "text-[oklch(0.45_0.14_160)]" : "text-red-600"}`}>{msg.text}</p>}
           </>
         )}
@@ -511,7 +529,7 @@ function AdPlanPart() {
     setData((d) => ({ ...d, [k]: d[k].includes(v) ? d[k].filter((x) => x !== v) : [...d[k], v] }));
   return (
     <div className="rounded-3xl bg-[#bfeaea] p-4 sm:p-6">
-      <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Διαφήμιση</p>
+      <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Το σχέδιο της διαφήμισης</p>
       <p className="mt-3 text-sm leading-relaxed text-[#1f3b6e]">
         Δεν έχει νόημα να προσφέρεις ένα καταπληκτικό προϊόν ή μια υπηρεσία, αν οι άνθρωποι δεν το γνωρίζουν! Πώς μπορείς να ενημερώσεις το κοινό σου
         για την επιχείρησή σου και πώς μπορούν να αγοράσουν από εσένα; Κατέγραψε τις ιδέες σου εδώ:
@@ -612,6 +630,7 @@ function AidaPart() {
           </p>
         </div>
       )}
+      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">👉 Επόμενο βήμα: «🎨 Λογότυπο», με το όνομα και τα χρώματά σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -676,13 +695,15 @@ function ExamplesPart() {
 
 // ── The workshop ────────────────────────────────────────────────────────────
 
+// In the order a founder works: the idea, the name, the message, the logo,
+// other businesses' ads for ideas, and last their own ad.
 const TABS = [
   ["board", "📌 Branding Board"],
   ["name", "🏷️ Βρες το όνομα"],
-  ["draw", "✏️ Λογότυπο και διαφήμιση"],
-  ["plan", "📣 Διαφήμιση"],
   ["aida", "🎯 AIDA"],
+  ["logo", "🎨 Λογότυπο"],
   ["examples", "🔍 Παραδείγματα"],
+  ["ad", "📣 Διαφήμιση"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -712,10 +733,15 @@ export function BrandingWorkshop() {
       <div className="mt-5">
         {tab === "board" && <BrandingBoardPart />}
         {tab === "name" && <NamePart />}
-        {tab === "draw" && <LogoAdPart />}
-        {tab === "plan" && <AdPlanPart />}
         {tab === "aida" && <AidaPart />}
+        {tab === "logo" && <ArtPart kind="logo" />}
         {tab === "examples" && <ExamplesPart />}
+        {tab === "ad" && (
+          <div className="space-y-6">
+            <ArtPart kind="ad" />
+            <AdPlanPart />
+          </div>
+        )}
       </div>
       <div className="no-print mt-5 flex justify-center">
         <button
