@@ -9,6 +9,7 @@ import { PASSWORD_HINT, passwordProblem } from "@/lib/password-rules";
 import { resetStudentPassword } from "@/lib/classes.functions";
 import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
+import { CreateStudents } from "@/components/teacher-create-students";
 
 // The teacher's dashboard: their classes with the code for students, and how
 // each student is doing (XP, lessons, startup business plan, goals).
@@ -344,6 +345,7 @@ function TeacherPage() {
                       <li>Διαλέγουν όνομα, όνομα χρήστη και κωδικό. Δε χρειάζονται email.</li>
                       <li>Την επόμενη φορά συνδέονται με το όνομα χρήστη τους.</li>
                     </ol>
+                    <p className="mt-2">Ή φτιάξε εσύ τους λογαριασμούς, πιο κάτω, χωρίς email γονιού.</p>
                   </div>
                 </div>
 
@@ -378,6 +380,8 @@ function TeacherPage() {
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">Ισχύει για όλους τους μαθητές της τάξης, και για όσους μπουν αργότερα.</p>
                 </div>
+
+                <CreateStudents klass={klass} school={teacher.school} onCreated={load} />
 
                 {/* Stats */}
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -425,6 +429,11 @@ function TeacherPage() {
                                 >
                                   ⏳ Περιμένει γονιό
                                 </button>
+                              )}
+                              {k.parent_consent === "school" && (
+                                <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground" title="Συναίνεση γονέα που φυλάσσει το σχολείο">
+                                  🏫 Συναίνεση σχολείου
+                                </span>
                               )}
                               <span className="text-sm">
                                 <b>{k.xp}</b> XP · επίπεδο {k.level}
