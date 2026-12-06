@@ -277,8 +277,8 @@ export const createStudents = createServerFn({ method: "POST" })
 
 // The teacher deletes a student of their class, for good: e.g. when a parent
 // withdraws consent. The login and everything linked to it go (the database
-// cascades), and the student's startups too, since they carry the child's
-// name and work.
+// cascades), and the student's startups with their pictures too, since they
+// carry the child's name and work (consent.server.ts deleteStudent).
 const deleteSchema = z.object({ childId: z.string().uuid() });
 
 export type DeleteStudentResult = { ok: true } | { ok: false; reason: "login" | "not_teacher" | "failed" };
@@ -301,12 +301,6 @@ export const deleteClassStudent = createServerFn({ method: "POST" })
     // Only school students of this teacher's classes.
     if (!t || t.role !== "teacher" || !c || c.parent_id !== t.id || !c.class_id) return { ok: false, reason: "not_teacher" };
 
-    const { error: startupsErr } = await admin.from("startups").delete().eq("child_id" as never, data.childId as never);
-    if (startupsErr) {
-      console.error("delete student startups failed", startupsErr.message);
-      return { ok: false, reason: "failed" };
-    }
-    if (c.user_id) await admin.from("jfb_client_errors" as never).delete().eq("user_id", c.user_id);
     const { deleteStudent } = await import("./consent.server");
     await deleteStudent(admin, data.childId);
     const { data: still } = await admin.from("jfb_children").select("id").eq("id", data.childId).maybeSingle();

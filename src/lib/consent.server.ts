@@ -80,12 +80,30 @@ export async function sendConsentRequest(admin: SupabaseClient, childId: string,
   }
 }
 
-/** Deletes a school student who has no consent: their login and their data. */
+/**
+ * Deletes a school student for good: their startups with the pictures in
+ * storage (the drawing, the logo and the ad), the child (the database
+ * cascades the rest), their error reports and their login.
+ */
 export async function deleteStudent(admin: SupabaseClient, childId: string) {
   const { data } = await admin.from("jfb_children").select("user_id").eq("id", childId).maybeSingle();
   const userId = (data as { user_id: string | null } | null)?.user_id;
+
+  const { data: own } = await admin.from("startups").select("id").eq("child_id" as never, childId as never);
+  const startupIds = ((own ?? []) as { id: string }[]).map((s) => s.id);
+  if (startupIds.length) {
+    // Same paths as saveStartupDrawing and saveStartupArt.
+    const paths = startupIds.flatMap((id) => [`${id}.png`, `${id}-logo.png`, `${id}-ad.png`]);
+    const { error: rmErr } = await admin.storage.from("startup-images").remove(paths);
+    if (rmErr) console.error("student pictures delete failed", rmErr.message);
+    await admin.from("startups").delete().in("id", startupIds);
+  }
+
   await admin.from("jfb_children").delete().eq("id", childId);
-  if (userId) await admin.auth.admin.deleteUser(userId);
+  if (userId) {
+    await admin.from("jfb_client_errors" as never).delete().eq("user_id", userId);
+    await admin.auth.admin.deleteUser(userId);
+  }
 }
 
 /** Deletes school students still waiting for a parent after CONSENT_DAYS. */
