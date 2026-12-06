@@ -274,3 +274,41 @@ export const createStudents = createServerFn({ method: "POST" })
     }
     return { ok: true, created, failed };
   });
+
+// The teacher deletes a student of their class, for good: e.g. when a parent
+// withdraws consent. The login and everything linked to it go (the database
+// cascades), and the student's startups too, since they carry the child's
+// name and work.
+const deleteSchema = z.object({ childId: z.string().uuid() });
+
+export type DeleteStudentResult = { ok: true } | { ok: false; reason: "login" | "not_teacher" | "failed" };
+
+export const deleteClassStudent = createServerFn({ method: "POST" })
+  .inputValidator((data: z.input<typeof deleteSchema>) => deleteSchema.parse(data))
+  .handler(async ({ data }): Promise<DeleteStudentResult> => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { getAdminClient, getUserFromRequest } = await import("./supabase-admin.server");
+    const user = await getUserFromRequest(getRequest());
+    if (!user) return { ok: false, reason: "login" };
+
+    const admin = getAdminClient();
+    const [{ data: teacher }, { data: child }] = await Promise.all([
+      admin.from("jfb_parents").select("id, role").eq("user_id", user.id).maybeSingle(),
+      admin.from("jfb_children").select("parent_id, class_id, user_id").eq("id", data.childId).maybeSingle(),
+    ]);
+    const t = teacher as { id: string; role: string } | null;
+    const c = child as { parent_id: string | null; class_id: string | null; user_id: string | null } | null;
+    // Only school students of this teacher's classes.
+    if (!t || t.role !== "teacher" || !c || c.parent_id !== t.id || !c.class_id) return { ok: false, reason: "not_teacher" };
+
+    const { error: startupsErr } = await admin.from("startups").delete().eq("child_id" as never, data.childId as never);
+    if (startupsErr) {
+      console.error("delete student startups failed", startupsErr.message);
+      return { ok: false, reason: "failed" };
+    }
+    if (c.user_id) await admin.from("jfb_client_errors" as never).delete().eq("user_id", c.user_id);
+    const { deleteStudent } = await import("./consent.server");
+    await deleteStudent(admin, data.childId);
+    const { data: still } = await admin.from("jfb_children").select("id").eq("id", data.childId).maybeSingle();
+    return still ? { ok: false, reason: "failed" } : { ok: true };
+  });

@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Copy, KeyRound, Plus, Users } from "lucide-react";
+import { Copy, KeyRound, Plus, Trash2, Users } from "lucide-react";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
 import { BusinessGuide } from "@/components/business-guide";
 import { supabase } from "@/integrations/supabase/client";
 import { PASSWORD_HINT, passwordProblem } from "@/lib/password-rules";
-import { resetStudentPassword } from "@/lib/classes.functions";
+import { deleteClassStudent, resetStudentPassword } from "@/lib/classes.functions";
 import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
@@ -103,6 +103,46 @@ const RESEND_ERRORS: Record<string, string> = {
   too_soon: "Μόλις στάλθηκε. Δοκίμασε ξανά σε 2 λεπτά.",
 };
 
+// Deleting a student for good, after the teacher confirms with the name.
+function DeleteStudent({ student, onDone, onDeleted }: { student: Student; onDone: () => void; onDeleted: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function remove() {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await deleteClassStudent({ data: { childId: student.id } });
+      if (res.ok) {
+        onDeleted();
+        return;
+      }
+      setError(res.reason === "login" ? "Συνδέσου ξανά και δοκίμασε πάλι." : "Δεν έγινε η διαγραφή. Δοκίμασε ξανά.");
+    } catch {
+      setError("Δεν έγινε η διαγραφή. Δοκίμασε ξανά.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="mt-3 rounded-2xl border-2 border-red-200 bg-red-50 p-4 text-sm">
+      <p className="font-black text-red-700">Να διαγραφεί οριστικά ο λογαριασμός του μαθητή «{student.name}»;</p>
+      <p className="mt-1 text-red-700">
+        Θα σβηστούν ο λογαριασμός, η πρόοδος στα μαθήματα, τα KidsCoins και οι startups του. Η διαγραφή δεν αναιρείται. Χρησιμοποίησέ τη, για
+        παράδειγμα, όταν ένας γονιός ανακαλέσει τη συναίνεσή του.
+      </p>
+      {error && <p className="mt-2 font-bold text-red-700">{error}</p>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button size="sm" disabled={busy} onClick={remove} className="rounded-full bg-red-600 font-bold text-white hover:bg-red-700">
+          <Trash2 size={14} /> {busy ? "Διαγραφή…" : "Ναι, διάγραψέ τον"}
+        </Button>
+        <Button size="sm" variant="outline" disabled={busy} onClick={onDone} className="rounded-full">
+          Ακύρωση
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function ResendConsent({ student, onDone }: { student: Student; onDone: () => void }) {
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -162,6 +202,7 @@ function TeacherPage() {
   const [copied, setCopied] = useState(false);
   const [resetFor, setResetFor] = useState<string | null>(null);
   const [consentFor, setConsentFor] = useState<string | null>(null);
+  const [deleteFor, setDeleteFor] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
@@ -457,9 +498,28 @@ function TeacherPage() {
                                   <KeyRound size={14} /> Κωδικός
                                 </Button>
                               )}
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="rounded-full text-red-600 hover:text-red-700"
+                                aria-label={`Διαγραφή του μαθητή ${k.name}`}
+                                onClick={() => setDeleteFor(deleteFor === k.id ? null : k.id)}
+                              >
+                                <Trash2 size={14} />
+                              </Button>
                             </div>
                             {resetFor === k.id && <ResetPassword student={k} onDone={() => setResetFor(null)} />}
                             {consentFor === k.id && <ResendConsent student={k} onDone={() => setConsentFor(null)} />}
+                            {deleteFor === k.id && (
+                              <DeleteStudent
+                                student={k}
+                                onDone={() => setDeleteFor(null)}
+                                onDeleted={() => {
+                                  setDeleteFor(null);
+                                  setStudents((list) => list.filter((s) => s.id !== k.id));
+                                }}
+                              />
+                            )}
                           </li>
                         );
                       })}
