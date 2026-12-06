@@ -10,6 +10,7 @@ import { ParentLedgerSummary } from "@/components/parent-ledger-summary";
 import { BusinessGuide } from "@/components/business-guide";
 import { TeacherLink } from "@/components/teacher-onboarding";
 import { ChildAccessInfo } from "@/components/child-invite-help";
+import { DeleteAccount } from "@/components/delete-account";
 
 export const Route = createFileRoute("/parent-dashboard")({
   component: ParentDashboard,
@@ -179,6 +180,8 @@ function ParentDashboard() {
       </section>
 
       <BusinessGuide />
+
+      <DeleteAccount kids={children} />
     </div>
   );
 }
