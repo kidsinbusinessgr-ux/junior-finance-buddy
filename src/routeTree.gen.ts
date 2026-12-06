@@ -29,6 +29,7 @@ import { Route as PaymentCancelRouteImport } from './routes/payment-cancel'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacyKidsRouteImport } from './routes/privacy-kids'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SaveRouteImport } from './routes/save'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -144,6 +145,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyKidsRoute = PrivacyKidsRouteImport.update({
+  id: '/privacy-kids',
+  path: '/privacy-kids',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-kids': typeof PrivacyKidsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-kids': typeof PrivacyKidsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
@@ -308,6 +316,7 @@ export interface FileRoutesById {
   '/payment-success': typeof PaymentSuccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-kids': typeof PrivacyKidsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/save': typeof SaveRoute
   '/signup': typeof SignupRoute
@@ -346,6 +355,7 @@ export interface FileRouteTypes {
     | '/payment-success'
     | '/pricing'
     | '/privacy'
+    | '/privacy-kids'
     | '/reset-password'
     | '/save'
     | '/signup'
@@ -381,6 +391,7 @@ export interface FileRouteTypes {
     | '/payment-success'
     | '/pricing'
     | '/privacy'
+    | '/privacy-kids'
     | '/reset-password'
     | '/save'
     | '/signup'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/payment-success'
     | '/pricing'
     | '/privacy'
+    | '/privacy-kids'
     | '/reset-password'
     | '/save'
     | '/signup'
@@ -454,6 +466,7 @@ export interface RootRouteChildren {
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacyKidsRoute: typeof PrivacyKidsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SaveRoute: typeof SaveRoute
   SignupRoute: typeof SignupRoute
@@ -610,6 +623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-kids': {
+      id: '/privacy-kids'
+      path: '/privacy-kids'
+      fullPath: '/privacy-kids'
+      preLoaderRoute: typeof PrivacyKidsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -744,6 +764,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentSuccessRoute: PaymentSuccessRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacyKidsRoute: PrivacyKidsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SaveRoute: SaveRoute,
   SignupRoute: SignupRoute,

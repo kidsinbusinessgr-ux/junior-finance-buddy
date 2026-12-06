@@ -289,6 +289,13 @@ export function StudentJoin({ initialCode = "" }: { initialCode?: string }) {
           <p className="mt-1 text-xs text-gray-400">
             Θα στείλουμε στον γονιό σου ένα email για να συμφωνήσει. Μόλις πατήσει «Συμφωνώ», μπορείς να ξεκινήσεις.
           </p>
+          <p className="mt-1 text-xs text-gray-400">
+            Τι κάνουμε με τα στοιχεία σου;{" "}
+            <a href="/privacy-kids" target="_blank" rel="noreferrer" className="font-bold text-purple-600 underline">
+              Διάβασέ το εδώ
+            </a>
+            .
+          </p>
         </div>
         <button type="submit" disabled={loading} className={primary} style={PURPLE}>
           {loading ? "Δημιουργία…" : "Μπες στην τάξη 🚀"}

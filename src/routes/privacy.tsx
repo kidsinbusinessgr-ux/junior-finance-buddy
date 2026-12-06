@@ -49,6 +49,13 @@ function PrivacyPage() {
           υπάρχει πάντα η συγκατάθεση ενός γονιού ή κηδεμόνα. Τα KidsCoins είναι εικονικά: δε γίνονται πραγματικές αγορές μετοχών και η
           εφαρμογή δε μετακινεί πραγματικά χρήματα.
         </p>
+        <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_292)] p-4 text-[15px]">
+          👧🧒 Υπάρχει και{" "}
+          <Link to="/privacy-kids" className="font-black text-[oklch(0.45_0.2_292)] underline">
+            εκδοχή για παιδιά
+          </Link>
+          , με απλά λόγια. Διαβάστε τη μαζί με το παιδί σας.
+        </p>
 
         <Section title="1. Ποιοι είμαστε">
           <p>
