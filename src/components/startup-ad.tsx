@@ -2,11 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Download, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { saveStartupPlan } from "@/lib/startups.functions";
+import { Link } from "@tanstack/react-router";
 import { AD_THEMES, euro, type AdDesign, type Costing } from "@/lib/startup-plan";
+import { useLessonWork } from "@/hooks/useLessonWork";
+import { AIDA_STEPS, EMPTY_AIDA, aidaFilled, aidaToAd, parseAida } from "@/lib/aida";
 
 // The founder's ad, from the workbook's «Διαφήμιση» pages: a poster, an
 // Instagram post or a story, drawn on a canvas so it can be downloaded as a
 // picture or printed in colour. Visitors see the saved ad on the startup page.
+// The texts can come from the AIDA the child wrote in lesson 9 (lib/aida.ts).
 
 type AdInfo = { name: string; emoji: string; imageUrl: string | null; costing?: Costing; usp?: string };
 
@@ -276,6 +280,26 @@ export function StartupAd({
   const set = <K extends keyof AdDesign>(k: K, v: AdDesign[K]) => setD((x) => ({ ...x, [k]: v }));
   const hasPrice = Boolean(info.costing?.price);
 
+  // The AIDA from lesson 9: fills a new ad by itself, and an older one on request.
+  const { data: aida } = useLessonWork("aida", EMPTY_AIDA, parseAida);
+  const aidaCount = aidaFilled(aida);
+  const applyAida = () =>
+    setD((x) => {
+      const a = aidaToAd(aida);
+      return { ...x, headline: a.headline || x.headline, text: a.text || x.text, cta: a.cta || x.cta };
+    });
+  const aidaApplied = useRef(false);
+  useEffect(() => {
+    if (initial || aidaApplied.current || aidaCount === 0) return;
+    aidaApplied.current = true;
+    applyAida();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aidaCount, initial]);
+  const aidaInAd = (() => {
+    const a = aidaToAd(aida);
+    return aidaCount > 0 && (!a.headline || a.headline === d.headline) && (!a.text || a.text === d.text) && (!a.cta || a.cta === d.cta);
+  })();
+
   const canvasNow = () => wrapRef.current?.querySelector("canvas") ?? null;
 
   const download = () => {
@@ -327,6 +351,36 @@ export function StartupAd({
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         {/* Form */}
         <div className="space-y-4">
+          <div className="rounded-2xl bg-[oklch(0.97_0.03_28)] p-4">
+            <p className="font-black">🎯 Το AIDA σου από το μάθημα 9</p>
+            <div className="mt-2 flex gap-1.5">
+              {AIDA_STEPS.map((s) => (
+                <span
+                  key={s.key}
+                  title={s.greek}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg text-lg font-black ${aida[s.key].trim() ? "bg-[oklch(0.55_0.17_173)] text-white" : "bg-white text-muted-foreground ring-1 ring-border"}`}
+                >
+                  {s.letter}
+                </span>
+              ))}
+            </div>
+            {aidaCount === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Δεν το έχεις γράψει ακόμα. Συμπλήρωσέ το στο{" "}
+                <Link to="/learn/$lessonId" params={{ lessonId: "9" }} className="font-bold underline">
+                  μάθημα 9
+                </Link>{" "}
+                (εργαστήριο → «🎯 AIDA») και θα έρθει εδώ.
+              </p>
+            ) : aidaInAd ? (
+              <p className="mt-2 text-sm font-bold text-[oklch(0.42_0.12_173)]">✅ Η διαφήμισή σου ακολουθεί το AIDA που έγραψες.</p>
+            ) : (
+              <Button variant="outline" className="mt-3 rounded-full font-bold" onClick={applyAida}>
+                🎯 Βάλε το AIDA στη διαφήμιση
+              </Button>
+            )}
+          </div>
+
           <div>
             <p className="mb-2 text-sm font-bold">Μορφή</p>
             <div className="grid grid-cols-3 gap-2">
@@ -362,16 +416,16 @@ export function StartupAd({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-bold">Σύνθημα (μεγάλα γράμματα)</label>
+            <label className="mb-1 block text-sm font-bold">A · Προσοχή: το σύνθημα (μεγάλα γράμματα)</label>
             <input className={input} value={d.headline} maxLength={50} onChange={(e) => set("headline", e.target.value)} placeholder="π.χ. Το πιο γλυκό διάλειμμα!" />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-bold">Γιατί να το αγοράσουν (το USP σου)</label>
+            <label className="mb-1 block text-sm font-bold">I + D · Ενδιαφέρον και επιθυμία: γιατί να το αγοράσουν</label>
             <textarea className={`${input} min-h-[80px] resize-none`} value={d.text} maxLength={140} onChange={(e) => set("text", e.target.value)} />
             <p className="text-right text-xs text-muted-foreground">{d.text.length}/140</p>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-bold">Τι να κάνει ο πελάτης</label>
+            <label className="mb-1 block text-sm font-bold">A · Δράση: τι να κάνει ο πελάτης</label>
             <input className={input} value={d.cta} maxLength={30} onChange={(e) => set("cta", e.target.value)} />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {CTA_IDEAS.map((c) => (

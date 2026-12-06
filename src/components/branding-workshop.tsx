@@ -7,11 +7,13 @@ import { useLessonWork } from "@/hooks/useLessonWork";
 import { SaveNote, shrinkImage } from "@/components/brainstorm-workshop";
 import { StartupDrawing } from "@/components/startup-drawing";
 import { renameStartup, saveStartupArt } from "@/lib/startups.functions";
+import { AIDA_STEPS, EMPTY_AIDA, aidaFilled, parseAida, type Aida } from "@/lib/aida";
 
 // Lesson 9 (Marketing και branding) workshop, from the Kids in Business
 // workbook: the branding board (6 sticky notes), finding the name, a logo and an ad drawn on two
 // drawing boards (the logo can go on the ad, and both on the child's
-// startup), the advertising plan, and notes on other businesses' ads.
+// startup), the advertising plan, the AIDA model (which fills the startup's
+// ad), and notes on other businesses' ads.
 // Everything is kept in the account (jfb_lesson_work) and prints in colour.
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
@@ -550,6 +552,73 @@ function AdPlanPart() {
   );
 }
 
+// ── AIDA ────────────────────────────────────────────────────────────────────
+
+const AIDA_COLORS = ["#f2709c", "#f08a1c", "#7c4dff", "#1f9d6b"];
+
+function AidaPart() {
+  const { data, setData, signedIn, saved } = useLessonWork<Aida>("aida", EMPTY_AIDA, parseAida);
+  const filled = aidaFilled(data);
+  return (
+    <div className="rounded-3xl bg-[#fde9d9] p-4 sm:p-6">
+      <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Η διαφήμισή μου με AIDA</p>
+      <p className="mt-3 text-sm leading-relaxed text-[#1f3b6e]">
+        Γράψε τα τέσσερα βήματα για τη δική σου επιχείρηση. Όταν τα συμπληρώσεις, θα τα βρεις έτοιμα στη διαφήμιση της εταιρείας σου, στο
+        «Το business plan μου» → «📣 Διαφήμιση».
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {AIDA_STEPS.map((s, i) => (
+          <label key={s.key} className="block rounded-2xl bg-white p-4">
+            <span className="flex items-center gap-3">
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl font-black text-white"
+                style={{ background: AIDA_COLORS[i] }}
+              >
+                {s.letter}
+              </span>
+              <span>
+                <span className="block font-black text-[#1f3b6e]">
+                  {s.greek} <span className="font-bold text-muted-foreground">({s.name})</span>
+                </span>
+                <span className="block text-xs text-[#1f3b6e]/80">{s.hint}</span>
+              </span>
+            </span>
+            <textarea
+              value={data[s.key]}
+              onChange={(e) => setData((d) => ({ ...d, [s.key]: e.target.value.slice(0, s.max) }))}
+              rows={2}
+              placeholder={s.example}
+              className="mt-3 w-full resize-none rounded-xl border p-3 text-sm outline-none placeholder:opacity-50"
+            />
+            <span className="block text-right text-xs text-muted-foreground">
+              {data[s.key].length}/{s.max}
+            </span>
+          </label>
+        ))}
+      </div>
+
+      {filled > 0 && (
+        <div className="mt-4 rounded-2xl bg-white p-5 text-center">
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Έτσι θα διαβάζεται η διαφήμισή σου</p>
+          {data.attention.trim() && <p className="mt-3 text-2xl font-black text-[#1f3b6e]">{data.attention}</p>}
+          {(data.interest.trim() || data.desire.trim()) && (
+            <p className="mt-2 text-sm text-[#1f3b6e]">{[data.interest.trim(), data.desire.trim()].filter(Boolean).join(" ")}</p>
+          )}
+          {data.action.trim() && (
+            <p className="mx-auto mt-3 inline-block rounded-full bg-[#c4607e] px-5 py-2 text-sm font-black text-white">{data.action}</p>
+          )}
+          <p className="mt-3 text-sm font-bold text-[#1f3b6e]">
+            {filled === 4 ? "✅ Έτοιμο! Και τα τέσσερα βήματα είναι στη θέση τους." : `Συμπλήρωσες ${filled} από 4 βήματα.`}
+          </p>
+        </div>
+      )}
+      <div className="no-print">
+        <SaveNote signedIn={signedIn} saved={saved} />
+      </div>
+    </div>
+  );
+}
+
 // ── Advertising examples ────────────────────────────────────────────────────
 
 type Example = { business: string; where: string; liked: string; idea: string };
@@ -612,6 +681,7 @@ const TABS = [
   ["name", "🏷️ Βρες το όνομα"],
   ["draw", "✏️ Λογότυπο και διαφήμιση"],
   ["plan", "📣 Διαφήμιση"],
+  ["aida", "🎯 AIDA"],
   ["examples", "🔍 Παραδείγματα"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -628,7 +698,7 @@ export function BrandingWorkshop() {
   #branding-print .no-print { display: none !important; }
 }`}</style>
       <p className="text-center text-sm font-black uppercase tracking-widest text-[#c4607e]">Εργαστήριο · Marketing και branding</p>
-      <div className="no-print mx-auto mt-4 grid max-w-4xl grid-cols-2 gap-1 rounded-2xl bg-muted p-1 sm:grid-cols-5">
+      <div className="no-print mx-auto mt-4 grid max-w-5xl grid-cols-2 gap-1 rounded-2xl bg-muted p-1 sm:grid-cols-3 lg:grid-cols-6">
         {TABS.map(([id, label]) => (
           <button
             key={id}
@@ -644,6 +714,7 @@ export function BrandingWorkshop() {
         {tab === "name" && <NamePart />}
         {tab === "draw" && <LogoAdPart />}
         {tab === "plan" && <AdPlanPart />}
+        {tab === "aida" && <AidaPart />}
         {tab === "examples" && <ExamplesPart />}
       </div>
       <div className="no-print mt-5 flex justify-center">
