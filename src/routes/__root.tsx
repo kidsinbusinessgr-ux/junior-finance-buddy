@@ -8,7 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { errorText, reportClientError } from "../lib/report-client-error";
@@ -41,10 +41,15 @@ function NotFoundComponent() {
 
 // After a new version is published, an open or cached page may ask for
 // files that no longer exist. Then one reload fixes it, so it is done once
-// on its own instead of showing the error page.
-const STALE_RE = /dynamically imported module|Importing a module script failed|error loading dynamically|ChunkLoadError|Loading chunk|Unable to preload/i;
+// on its own instead of showing the error page. When the vite:preloadError
+// handler has started that reload, the missing part comes back as undefined
+// and the router fails with "reading 'component'": that is the same case.
+const STALE_RE =
+  /dynamically imported module|Importing a module script failed|error loading dynamically|ChunkLoadError|Loading chunk|Unable to preload|reading 'component'/i;
+let reloadingForNewVersion = false;
 function reloadOnceForNewVersion(): boolean {
   if (typeof window === "undefined") return false;
+  if (reloadingForNewVersion) return true;
   try {
     const last = Number(sessionStorage.getItem("kib-reloaded-at") || 0);
     if (Date.now() - last < 60_000) return false;
@@ -52,6 +57,7 @@ function reloadOnceForNewVersion(): boolean {
   } catch {
     return false;
   }
+  reloadingForNewVersion = true;
   window.location.reload();
   return true;
 }
@@ -59,11 +65,25 @@ function reloadOnceForNewVersion(): boolean {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  // A new version is loading: a calm note instead of the error, for the
+  // moment the reload takes.
+  const [newVersion, setNewVersion] = useState(reloadingForNewVersion);
   useEffect(() => {
-    if (STALE_RE.test(errorText(error)) && reloadOnceForNewVersion()) return;
+    if (STALE_RE.test(errorText(error)) && reloadOnceForNewVersion()) {
+      setNewVersion(true);
+      return;
+    }
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
     reportClientError(error, "root");
   }, [error]);
+
+  if (newVersion) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <p className="text-center text-sm font-bold text-muted-foreground">🔄 Ήρθε νέα έκδοση της εφαρμογής. Φορτώνει…</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
