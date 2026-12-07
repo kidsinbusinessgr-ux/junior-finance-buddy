@@ -17,7 +17,7 @@ const navigation = [
   // Same path as the lessons: learn, then spend, save, invest, then the startup.
   { label: "Μαθήματα", to: "/learn" as const, key: "learn" },
   { label: "Έξοδα", to: "/spend" as const, key: "spend" },
-  { label: "Αποταμίευση", to: "/save" as const, key: "save" },
+  { label: "Αποταμίευση", to: "/goals" as const, key: "save" },
   { label: "Επενδύσεις", to: "/stocks" as const, key: "invest" },
   { label: "Φτιάξε startup", to: "/build" as const, key: "build" },
   { label: "Startups", to: "/startups/" as const, key: "startups" },

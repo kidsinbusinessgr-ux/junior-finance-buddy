@@ -305,8 +305,8 @@ function GoalsPage() {
           <p className="text-sm font-semibold text-gray-600">
             Κάθε στόχος εδώ είναι S.M.A.R.T.: συγκεκριμένος, μετρήσιμος, εφικτός, σχετικός και με ημερομηνία.
           </p>
-          <Link to="/save" hash="karta" className="mt-3 inline-block text-sm font-black" style={{ color: "oklch(0.5 0.2 292)" }}>
-            Δες το μάθημα και γράψε κάρτα στόχου →
+          <Link to="/learn/$lessonId" params={{ lessonId: "3" }} className="mt-3 inline-block text-sm font-black" style={{ color: "oklch(0.5 0.2 292)" }}>
+            Δες το μάθημα για την αποταμίευση →
           </Link>
         </div>
       </div>

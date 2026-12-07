@@ -113,12 +113,12 @@ function Index() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               ["Μάθε", "Μικρά μαθήματα για τα χρήματα, με παιχνίδι και KidsCoins.", "/learn"],
-              ["Αποταμίευσε", "Φέρε τους στόχους σου πιο κοντά, ένα βήμα τη φορά.", "/save"],
+              ["Αποταμίευσε", "Φέρε τους στόχους σου πιο κοντά, ένα βήμα τη φορά.", "/goals"],
               ["Γράψε τα έξοδά σου", "Κράτα βιβλίο με τα αληθινά σου ευρώ και δες πού πάνε.", "/spend"],
             ].map(([title, copy, to], index) => (
               <Link
                 key={title}
-                to={to as "/learn" | "/save" | "/spend"}
+                to={to as "/learn" | "/goals" | "/spend"}
                 className="rounded-lg bg-card p-6 shadow-sm transition-transform hover:-translate-y-1"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-secondary text-lg font-black">{index + 1}</span>
