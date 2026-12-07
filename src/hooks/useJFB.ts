@@ -766,11 +766,6 @@ export async function sendAllowanceCoins(childId: string, coins: number, note: s
   await callRpc("jfb_parent_give_coins", { p_child_id: childId, p_amount: coins, p_note: note });
 }
 
-// Investment capital: coins the child can only invest in startups.
-export async function giveInvestCapital(childId: string, amount: number) {
-  await callRpc("jfb_parent_give_invest_capital", { p_child_id: childId, p_amount: amount });
-}
-
 // ── Notifications ─────────────────────────────────────────────────────────────────────────────────
 
 export interface JFBNotification {
@@ -782,10 +777,11 @@ export interface JFBNotification {
   created_at: string;
 }
 
-// Notifications from the old money model (chores sent by the parent and the
-// allowance paid in KidsCoins) are no longer shown: parents do not send chores
-// any more and real money lives in the euro ledger (/money).
-const RETIRED_NOTIFICATIONS = ["chore_approved", "chore_rejected", "allowance_received"];
+// Notifications from the old money model (chores sent by the parent, the
+// allowance paid in KidsCoins and investment coins given by the parent) are no
+// longer shown: parents do not send chores or coins any more and real money
+// lives in the euro ledger (/money). Season prizes (type "season") stay.
+const RETIRED_NOTIFICATIONS = ["chore_approved", "chore_rejected", "allowance_received", "invest_capital"];
 
 export function useChildNotifications(childId: string | null) {
   const [notifications, setNotifications] = useState<JFBNotification[]>([]);
