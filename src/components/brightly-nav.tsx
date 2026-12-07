@@ -14,12 +14,13 @@ type BrightlyNavProps = {
 const navigation = [
   { label: "Αρχική", to: "/" as const, key: "home" },
   ...(freeLaunchActive() ? [] : [{ label: "Πλάνα", to: "/pricing" as const, key: "pricing" }]),
-  { label: "Δαπάνες", to: "/spend" as const, key: "spend" },
+  // Same path as the lessons: learn, then spend, save, invest, then the startup.
+  { label: "Μαθήματα", to: "/learn" as const, key: "learn" },
+  { label: "Έξοδα", to: "/spend" as const, key: "spend" },
   { label: "Αποταμίευση", to: "/save" as const, key: "save" },
   { label: "Επενδύσεις", to: "/stocks" as const, key: "invest" },
-  { label: "Μαθήματα", to: "/learn" as const, key: "learn" },
-  { label: "Startups", to: "/startups/" as const, key: "startups" },
   { label: "Φτιάξε startup", to: "/build" as const, key: "build" },
+  { label: "Startups", to: "/startups/" as const, key: "startups" },
 ];
 
 export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {

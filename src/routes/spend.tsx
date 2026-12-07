@@ -12,9 +12,9 @@ import { XP_LEVELS, useChild, useCurrentUser } from "@/hooks/useJFB";
 export const Route = createFileRoute("/spend")({
   head: () => ({
     meta: [
-      { title: "Δαπάνες – Kids in Business" },
+      { title: "Έξοδα – Kids in Business" },
       { name: "description", content: "Γράψε τα αληθινά σου έξοδα σε ευρώ και δες πού πηγαίνουν τα χρήματά σου." },
-      { property: "og:title", content: "Δαπάνες – Kids in Business" },
+      { property: "og:title", content: "Έξοδα – Kids in Business" },
       { property: "og:description", content: "Γράψε τα αληθινά σου έξοδα σε ευρώ και δες πού πηγαίνουν τα χρήματά σου." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -131,7 +131,7 @@ function SpendPage() {
           <BrightlyNav active="spend" />
           <div className="grid items-center gap-8 pt-16 lg:grid-cols-2 lg:pt-24">
             <div className="max-w-xl">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Δαπάνες</p>
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Έξοδα</p>
               <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε πού πηγαίνουν τα χρήματά σου.</h1>
               <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">
                 Γράψε τα αληθινά σου έξοδα σε ευρώ και δες κάθε μήνα τι ήταν ανάγκη και τι επιθυμία. Πιο κάτω σχεδιάζεις και την κάρτα του παιχνιδιού σου.
@@ -271,7 +271,7 @@ function SpendPage() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="font-bold uppercase tracking-[0.15em] text-[oklch(0.56_0.15_35)]">Πώς δουλεύει</p>
-            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Πώς δουλεύουν οι δαπάνες.</h2>
+            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Πώς δουλεύουν τα έξοδα.</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FACTS.map(({ Icon, title, copy }) => (
