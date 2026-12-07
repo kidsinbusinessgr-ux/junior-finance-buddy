@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type FeedbackItem, type SchoolStats } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type SchoolStats } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
 
 export const Route = createFileRoute("/admin")({
@@ -14,6 +14,7 @@ function AdminPage() {
   const [beta, setBeta] = useState<BetaStats | null>(null);
   const [schools, setSchools] = useState<SchoolStats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
+  const [bookRecent, setBookRecent] = useState<BookRegistrationItem[]>([]);
   const [alertState, setAlertState] = useState<PushState | "working" | null>(null);
   const [denied, setDenied] = useState<"login" | "forbidden" | null>(null);
   const [loading, setLoading] = useState(true);
@@ -23,7 +24,7 @@ function AdminPage() {
   useEffect(() => {
     getAdminStats()
       .then((res) => {
-        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); }
+        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); setBookRecent(res.bookRecent); }
         else if (res.reason === "failed") setFetchError("Σφάλμα φόρτωσης δεδομένων.");
         else { setDenied(res.reason); setDeniedEmail(res.email ?? ""); }
       })
@@ -164,6 +165,8 @@ function AdminPage() {
               </div>
             </section>
 
+            <BookSignups items={bookRecent} total={stats.bookRegistrations} />
+
             {schools && <SchoolsSection s={schools} />}
 
             {beta && (
@@ -266,6 +269,41 @@ function AdminPage() {
 }
 
 // Students (children with a class code) and teachers, kept apart from families.
+// The latest children who entered the book's code (app.kidsinbusiness.gr).
+function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: number }) {
+  const week = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const thisWeek = items.filter((r) => new Date(r.registered_at).getTime() >= week).length;
+  return (
+    <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-sm font-black text-gray-700">📖 Εγγραφές από το βιβλίο</h2>
+        <span className="text-xs font-bold text-gray-400">
+          {thisWeek} τις τελευταίες 7 μέρες · {total} συνολικά
+        </span>
+      </div>
+      {items.length === 0 ? (
+        <p className="text-sm text-gray-400 font-semibold">Δεν έχει γραφτεί ακόμα κανένα παιδί με τον κωδικό του βιβλίου.</p>
+      ) : (
+        <ul className="divide-y divide-gray-100">
+          {items.map((r) => (
+            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+              <span className="font-bold text-gray-800">
+                {r.child_name}
+                {r.child_age ? <span className="font-semibold text-gray-400"> · {r.child_age} ετών</span> : null}
+              </span>
+              <span className="text-xs font-semibold text-gray-400">
+                {r.parent_email} ·{" "}
+                {new Date(r.registered_at).toLocaleString("el-GR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {total > items.length && <p className="mt-2 text-xs text-gray-400">Φαίνονται οι {items.length} πιο πρόσφατες.</p>}
+    </section>
+  );
+}
+
 function SchoolsSection({ s }: { s: SchoolStats }) {
   const pct = (n: number) => (s.students > 0 ? `${Math.round((n / s.students) * 100)}% των μαθητών` : "—");
   return (

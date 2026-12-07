@@ -62,6 +62,22 @@ export type SchoolStats = {
   perClass: SchoolClassStats[];
 };
 
+// A child who entered the book's code on app.kidsinbusiness.gr. The parent's
+// email is shown masked (ma***@gmail.com): enough to tell sign-ups apart.
+export type BookRegistrationItem = {
+  id: string;
+  child_name: string;
+  child_age: number | null;
+  parent_email: string;
+  registered_at: string;
+};
+
+function maskEmail(email: string | null): string {
+  if (!email || !email.includes("@")) return "—";
+  const [user, domain] = email.split("@");
+  return `${(user ?? "").slice(0, 2)}***@${domain}`;
+}
+
 export type FeedbackItem = {
   id: string;
   role: "parent" | "child";
@@ -72,7 +88,7 @@ export type FeedbackItem = {
 };
 
 export type AdminStatsResult =
-  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[] }
+  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[]; bookRecent: BookRegistrationItem[] }
   | { ok: false; reason: "login" | "forbidden" | "failed"; email?: string };
 
 export function adminEmails(): string[] {
@@ -125,12 +141,18 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
       }
 
       // Beta and school numbers and the latest feedback. If these fail the main numbers still show.
-      const [betaRes, schoolRes, fbRes] = await Promise.all([
+      const [betaRes, schoolRes, fbRes, bookRes] = await Promise.all([
         db.rpc("jfb_admin_beta_stats" as never),
         db.rpc("jfb_admin_school_stats" as never),
         db.from("jfb_feedback" as never).select("id, user_id, role, page, message, created_at")
           .order("created_at", { ascending: false }).limit(50),
+        db.from("book_registrations").select("id, child_name, child_age, parent_email, registered_at")
+          .order("registered_at", { ascending: false }).limit(20),
       ]);
+      if (bookRes.error) console.error("admin book registrations failed", bookRes.error.message);
+      const bookRecent: BookRegistrationItem[] = ((bookRes.data ?? []) as {
+        id: string; child_name: string | null; child_age: number | null; parent_email: string | null; registered_at: string;
+      }[]).map((r) => ({ ...r, child_name: r.child_name ?? "—", parent_email: maskEmail(r.parent_email) }));
       if (betaRes.error) console.error("admin beta stats failed", betaRes.error.message);
       if (schoolRes.error) console.error("admin school stats failed", schoolRes.error.message);
       if (fbRes.error) console.error("admin feedback failed", fbRes.error.message);
@@ -158,6 +180,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         beta: betaRes.error ? null : (betaRes.data as unknown as BetaStats),
         schools: schoolRes.error ? null : (schoolRes.data as unknown as SchoolStats),
         feedback,
+        bookRecent,
         stats: {
           totalParents: parents.count ?? 0,
           totalChildren: children.count ?? 0,
