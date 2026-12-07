@@ -776,11 +776,16 @@ export async function giveInvestCapital(childId: string, amount: number) {
 export interface JFBNotification {
   id: string;
   child_id: string;
-  type: "chore_approved" | "chore_rejected" | "allowance_received";
+  type: string;
   message: string;
   read: boolean;
   created_at: string;
 }
+
+// Notifications from the old money model (chores sent by the parent and the
+// allowance paid in KidsCoins) are no longer shown: parents do not send chores
+// any more and real money lives in the euro ledger (/money).
+const RETIRED_NOTIFICATIONS = ["chore_approved", "chore_rejected", "allowance_received"];
 
 export function useChildNotifications(childId: string | null) {
   const [notifications, setNotifications] = useState<JFBNotification[]>([]);
@@ -792,7 +797,9 @@ export function useChildNotifications(childId: string | null) {
       .from("jfb_notifications")
       .select("*")
       .eq("child_id", childId)
+      .not("type", "in", `(${RETIRED_NOTIFICATIONS.join(",")})`)
       .order("created_at", { ascending: false })
+      .limit(50)
       .then(({ data }) => {
         if (data) setNotifications(data as JFBNotification[]);
       });
@@ -808,7 +815,9 @@ export function useChildNotifications(childId: string | null) {
           filter: "child_id=eq." + childId,
         },
         (payload) => {
-          setNotifications((prev) => [payload.new as JFBNotification, ...prev]);
+          const n = payload.new as JFBNotification;
+          if (RETIRED_NOTIFICATIONS.includes(n.type)) return;
+          setNotifications((prev) => [n, ...prev]);
         }
       )
       .subscribe();
