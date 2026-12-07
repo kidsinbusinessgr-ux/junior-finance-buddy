@@ -10,6 +10,7 @@ import { deleteClassStudent, resetStudentPassword } from "@/lib/classes.function
 import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
+import { TEST_TOTAL } from "@/lib/knowledge-test";
 
 // The teacher's dashboard: their classes with the code for students, and how
 // each student is doing (XP, lessons, startup business plan, goals).
@@ -22,7 +23,8 @@ export const Route = createFileRoute("/teacher")({
 const TOTAL_LESSONS = 12;
 
 type Teacher = { id: string; name: string; role: string; school: string | null };
-type Klass = { id: string; name: string; code: string; created_at: string; stage: string };
+type Klass = { id: string; name: string; code: string; created_at: string; stage: string; post_test_open: boolean };
+type TestScores = { pre?: number; post?: number };
 type Student = {
   id: string;
   name: string;
@@ -196,6 +198,7 @@ function TeacherPage() {
   const [lessons, setLessons] = useState<Record<string, number>>({});
   const [startups, setStartups] = useState<Record<string, StartupRow>>({});
   const [goals, setGoals] = useState<Record<string, { active: number; done: number }>>({});
+  const [tests, setTests] = useState<Record<string, TestScores>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [newClass, setNewClass] = useState("");
   const [adding, setAdding] = useState(false);
@@ -218,20 +221,25 @@ function TeacherPage() {
     }
     setTeacher(t);
     const [{ data: cls }, { data: kids }] = await Promise.all([
-      supabase.from("jfb_classes").select("id, name, code, created_at, stage").eq("teacher_id", t.id).order("created_at"),
+      supabase.from("jfb_classes").select("id, name, code, created_at, stage, post_test_open" as never).eq("teacher_id", t.id).order("created_at"),
       supabase.from("jfb_children").select("id, name, avatar, xp, level, class_id, username, parent_consent" as never).eq("parent_id", t.id).order("name"),
     ]);
-    setClasses(cls ?? []);
-    setSelected((s) => s ?? cls?.[0]?.id ?? null);
+    const classList = (cls ?? []) as unknown as Klass[];
+    setClasses(classList);
+    setSelected((s) => s ?? classList[0]?.id ?? null);
     const list = (kids ?? []) as unknown as Student[];
     setStudents(list);
     const ids = list.map((k) => k.id);
     if (ids.length) {
-      const [{ data: lp }, { data: st }, { data: gl }] = await Promise.all([
+      const [{ data: lp }, { data: st }, { data: gl }, { data: kt }] = await Promise.all([
         supabase.from("jfb_lesson_progress").select("child_id, lesson_id").in("child_id", ids),
         supabase.from("startups").select("id, name, emoji, child_id, image_url, plan").in("child_id" as never, ids as never),
         supabase.from("jfb_savings_goals").select("child_id, completed").in("child_id", ids),
+        supabase.from("jfb_knowledge_tests" as never).select("child_id, kind, score").in("child_id" as never, ids as never),
       ]);
+      const ts: Record<string, TestScores> = {};
+      for (const r of (kt ?? []) as unknown as { child_id: string; kind: "pre" | "post"; score: number }[]) (ts[r.child_id] ??= {})[r.kind] = r.score;
+      setTests(ts);
       const lessonCount: Record<string, Set<string>> = {};
       for (const r of (lp ?? []) as { child_id: string; lesson_id: string }[]) (lessonCount[r.child_id] ??= new Set()).add(r.lesson_id);
       setLessons(Object.fromEntries(Object.entries(lessonCount).map(([k, v]) => [k, v.size])));
@@ -267,14 +275,39 @@ function TeacherPage() {
     };
   }, [inClass, lessons, startups]);
 
+  // Before and after the lessons: averages only over students with both tests.
+  const testStats = useMemo(() => {
+    const pre = inClass.filter((k) => tests[k.id]?.pre != null).length;
+    const pairs = inClass.map((k) => tests[k.id]).filter((t): t is Required<TestScores> => t?.pre != null && t?.post != null);
+    const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+    return {
+      pre,
+      post: pairs.length,
+      avgPre: Math.round((avg(pairs.map((t) => t.pre)) / TEST_TOTAL) * 100),
+      avgPost: Math.round((avg(pairs.map((t) => t.post)) / TEST_TOTAL) * 100),
+      improved: pairs.filter((t) => t.post > t.pre).length,
+    };
+  }, [inClass, tests]);
+
+  const [testBusy, setTestBusy] = useState(false);
+  const togglePostTest = async () => {
+    if (!klass || testBusy) return;
+    setTestBusy(true);
+    const open = !klass.post_test_open;
+    const { error } = await supabase.from("jfb_classes").update({ post_test_open: open } as never).eq("id", klass.id);
+    setTestBusy(false);
+    if (!error) setClasses((cs) => cs.map((c) => (c.id === klass.id ? { ...c, post_test_open: open } : c)));
+  };
+
   const addClass = async () => {
     if (!teacher || !newClass.trim()) return;
     setAdding(true);
-    const { data } = await supabase.from("jfb_classes").insert({ teacher_id: teacher.id, name: newClass.trim() }).select("id, name, code, created_at, stage").single();
+    const { data } = await supabase.from("jfb_classes").insert({ teacher_id: teacher.id, name: newClass.trim() }).select("id, name, code, created_at, stage, post_test_open" as never).single();
     setAdding(false);
     if (data) {
-      setClasses((c) => [...c, data]);
-      setSelected(data.id);
+      const created = data as unknown as Klass;
+      setClasses((c) => [...c, created]);
+      setSelected(created.id);
       setNewClass("");
     }
   };
@@ -439,6 +472,38 @@ function TeacherPage() {
                   ))}
                 </div>
 
+                {/* Knowledge test before and after */}
+                <div className="mt-6 rounded-3xl border bg-card p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-[220px] flex-1">
+                      <p className="font-black">🧪 Τεστ γνώσεων πριν και μετά</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Οι μαθητές κάνουν ένα τεστ {TEST_TOTAL} ερωτήσεων πριν από τα μαθήματα, από τη σελίδα «Μαθήματα». Το ίδιο τεστ ανοίγει στο τέλος,
+                        όταν το ανοίξεις εσύ ή όταν ένας μαθητής ολοκληρώσει 6 μαθήματα.
+                      </p>
+                    </div>
+                    <Button size="sm" variant={klass.post_test_open ? "outline" : "default"} className="rounded-full" disabled={testBusy} onClick={togglePostTest}>
+                      {klass.post_test_open ? "Κλείσε το τελικό τεστ" : "Άνοιξε το τελικό τεστ"}
+                    </Button>
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {[
+                      ["Πρώτο τεστ", `${testStats.pre}/${stats.n}`],
+                      ["Τελικό τεστ", `${testStats.post}/${stats.n}`],
+                      ["Μέσος όρος", testStats.post ? `${testStats.avgPre}% → ${testStats.avgPost}%` : "—"],
+                      ["Βελτιώθηκαν", testStats.post ? `${testStats.improved} από ${testStats.post}` : "—"],
+                    ].map(([k, v]) => (
+                      <div key={k} className="rounded-2xl bg-muted/50 p-3 text-center">
+                        <p className="text-xs font-bold text-muted-foreground">{k}</p>
+                        <p className="mt-1 text-lg font-black">{v}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {testStats.post > 0 && (
+                    <p className="mt-2 text-xs text-muted-foreground">Ο μέσος όρος μετρά μόνο τους μαθητές που έκαναν και τα δύο τεστ.</p>
+                  )}
+                </div>
+
                 {/* Students */}
                 <div className="mt-6 rounded-3xl border bg-card p-4 sm:p-6">
                   <h2 className="flex items-center gap-2 text-lg font-black">
@@ -481,6 +546,9 @@ function TeacherPage() {
                               </span>
                               <span className="text-sm">
                                 📚 {lessons[k.id] ?? 0}/{TOTAL_LESSONS}
+                              </span>
+                              <span className="text-sm" title="Τεστ γνώσεων: πριν → μετά">
+                                🧪 {tests[k.id]?.pre != null ? `${tests[k.id]!.pre} → ${tests[k.id]?.post ?? "…"}` : "—"}
                               </span>
                               <span className="text-sm">🎯 {g ? `${g.done} ✓ · ${g.active} ενεργοί` : "—"}</span>
                               <span className="min-w-[160px] text-sm">

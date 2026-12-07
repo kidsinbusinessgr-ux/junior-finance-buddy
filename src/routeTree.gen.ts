@@ -37,6 +37,7 @@ import { Route as SpendRouteImport } from './routes/spend'
 import { Route as StocksRouteImport } from './routes/stocks'
 import { Route as TeacherRouteImport } from './routes/teacher'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TestRouteImport } from './routes/test'
 import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password.'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
@@ -186,6 +187,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WalletRoute = WalletRouteImport.update({
   id: '/wallet',
   path: '/wallet',
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/terms': typeof TermsRoute
+  '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password/': typeof ForgotPasswordRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
@@ -293,6 +300,7 @@ export interface FileRoutesByTo {
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/terms': typeof TermsRoute
+  '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/stocks': typeof StocksRoute
   '/teacher': typeof TeacherRoute
   '/terms': typeof TermsRoute
+  '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password/': typeof ForgotPasswordRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
@@ -372,6 +381,7 @@ export interface FileRouteTypes {
     | '/stocks'
     | '/teacher'
     | '/terms'
+    | '/test'
     | '/wallet'
     | '/forgot-password/'
     | '/learn/$lessonId'
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/stocks'
     | '/teacher'
     | '/terms'
+    | '/test'
     | '/wallet'
     | '/forgot-password'
     | '/learn/$lessonId'
@@ -447,6 +458,7 @@ export interface FileRouteTypes {
     | '/stocks'
     | '/teacher'
     | '/terms'
+    | '/test'
     | '/wallet'
     | '/forgot-password/'
     | '/learn/$lessonId'
@@ -486,6 +498,7 @@ export interface RootRouteChildren {
   StocksRoute: typeof StocksRoute
   TeacherRoute: typeof TeacherRoute
   TermsRoute: typeof TermsRoute
+  TestRoute: typeof TestRoute
   WalletRoute: typeof WalletRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   StartupsIdRoute: typeof StartupsIdRoute
@@ -692,6 +705,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wallet': {
       id: '/wallet'
       path: '/wallet'
@@ -792,6 +812,7 @@ const rootRouteChildren: RootRouteChildren = {
   StocksRoute: StocksRoute,
   TeacherRoute: TeacherRoute,
   TermsRoute: TermsRoute,
+  TestRoute: TestRoute,
   WalletRoute: WalletRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   StartupsIdRoute: StartupsIdRoute,

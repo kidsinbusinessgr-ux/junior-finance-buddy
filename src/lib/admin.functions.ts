@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { TEST_QUESTIONS, TEST_TOTAL } from "./knowledge-test";
 
 // Founder dashboard numbers (/admin). Only signed-in accounts whose email is
 // in the ADMIN_EMAILS environment variable (comma-separated) get them. The
@@ -78,6 +79,53 @@ function maskEmail(email: string | null): string {
   return `${(user ?? "").slice(0, 2)}***@${domain}`;
 }
 
+// The knowledge test before and after the lessons (src/lib/knowledge-test.ts).
+// "pairs" are children with both tests; the averages and the per-question
+// numbers are over them, so the two sides compare the same children.
+export type KnowledgeTestStats = {
+  pre: number;
+  preBeforeLessons: number;
+  post: number;
+  pairs: number;
+  avgPrePct: number;
+  avgPostPct: number;
+  improved: number;
+  avgConfidencePre: number;
+  avgConfidencePost: number;
+  perQuestion: { id: string; lesson: number; text: string; prePct: number; postPct: number }[];
+};
+
+type TestRow = { child_id: string; kind: "pre" | "post"; answers: number[]; score: number; confidence: number; lessons_done: number };
+
+function knowledgeTestStats(rows: TestRow[]): KnowledgeTestStats {
+  const pre = new Map<string, TestRow>();
+  const post = new Map<string, TestRow>();
+  for (const r of rows) (r.kind === "pre" ? pre : post).set(r.child_id, r);
+  const pairs = [...post.values()].filter((p) => pre.has(p.child_id)).map((p) => [pre.get(p.child_id)!, p] as const);
+  const n = pairs.length;
+  const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+  const pct = (x: number) => Math.round(x * 100);
+  const round1 = (x: number) => Math.round(x * 10) / 10;
+  return {
+    pre: pre.size,
+    preBeforeLessons: [...pre.values()].filter((r) => r.lessons_done === 0).length,
+    post: post.size,
+    pairs: n,
+    avgPrePct: pct(avg(pairs.map(([a]) => a.score)) / TEST_TOTAL),
+    avgPostPct: pct(avg(pairs.map(([, b]) => b.score)) / TEST_TOTAL),
+    improved: pairs.filter(([a, b]) => b.score > a.score).length,
+    avgConfidencePre: round1(avg(pairs.map(([a]) => a.confidence))),
+    avgConfidencePost: round1(avg(pairs.map(([, b]) => b.confidence))),
+    perQuestion: TEST_QUESTIONS.map((q, i) => ({
+      id: q.id,
+      lesson: q.lesson,
+      text: q.text,
+      prePct: n ? pct(pairs.filter(([a]) => a.answers[i] === q.correct).length / n) : 0,
+      postPct: n ? pct(pairs.filter(([, b]) => b.answers[i] === q.correct).length / n) : 0,
+    })),
+  };
+}
+
 export type FeedbackItem = {
   id: string;
   role: "parent" | "child";
@@ -88,7 +136,7 @@ export type FeedbackItem = {
 };
 
 export type AdminStatsResult =
-  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[]; bookRecent: BookRegistrationItem[] }
+  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[]; bookRecent: BookRegistrationItem[]; tests: KnowledgeTestStats | null }
   | { ok: false; reason: "login" | "forbidden" | "failed"; email?: string };
 
 export function adminEmails(): string[] {
@@ -141,14 +189,17 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
       }
 
       // Beta and school numbers and the latest feedback. If these fail the main numbers still show.
-      const [betaRes, schoolRes, fbRes, bookRes] = await Promise.all([
+      const [betaRes, schoolRes, fbRes, bookRes, testRes] = await Promise.all([
         db.rpc("jfb_admin_beta_stats" as never),
         db.rpc("jfb_admin_school_stats" as never),
         db.from("jfb_feedback" as never).select("id, user_id, role, page, message, created_at")
           .order("created_at", { ascending: false }).limit(50),
         db.from("book_registrations").select("id, child_name, child_age, parent_email, registered_at")
           .order("registered_at", { ascending: false }).limit(20),
+        db.from("jfb_knowledge_tests" as never).select("child_id, kind, answers, score, confidence, lessons_done"),
       ]);
+      if (testRes.error) console.error("admin knowledge tests failed", testRes.error.message);
+      const tests = testRes.error ? null : knowledgeTestStats((testRes.data ?? []) as unknown as TestRow[]);
       if (bookRes.error) console.error("admin book registrations failed", bookRes.error.message);
       const bookRecent: BookRegistrationItem[] = ((bookRes.data ?? []) as {
         id: string; child_name: string | null; child_age: number | null; parent_email: string | null; registered_at: string;
@@ -181,6 +232,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         schools: schoolRes.error ? null : (schoolRes.data as unknown as SchoolStats),
         feedback,
         bookRecent,
+        tests,
         stats: {
           totalParents: parents.count ?? 0,
           totalChildren: children.count ?? 0,

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type SchoolStats } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type SchoolStats } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
 
 export const Route = createFileRoute("/admin")({
@@ -15,6 +15,7 @@ function AdminPage() {
   const [schools, setSchools] = useState<SchoolStats | null>(null);
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [bookRecent, setBookRecent] = useState<BookRegistrationItem[]>([]);
+  const [tests, setTests] = useState<KnowledgeTestStats | null>(null);
   const [alertState, setAlertState] = useState<PushState | "working" | null>(null);
   const [denied, setDenied] = useState<"login" | "forbidden" | null>(null);
   const [loading, setLoading] = useState(true);
@@ -24,7 +25,7 @@ function AdminPage() {
   useEffect(() => {
     getAdminStats()
       .then((res) => {
-        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); setBookRecent(res.bookRecent); }
+        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); setBookRecent(res.bookRecent); setTests(res.tests); }
         else if (res.reason === "failed") setFetchError("Σφάλμα φόρτωσης δεδομένων.");
         else { setDenied(res.reason); setDeniedEmail(res.email ?? ""); }
       })
@@ -169,6 +170,8 @@ function AdminPage() {
 
             {schools && <SchoolsSection s={schools} />}
 
+            {tests && <KnowledgeTests t={tests} />}
+
             {beta && (
               <section className="mb-6">
                 <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-3 ml-1">
@@ -304,6 +307,46 @@ function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: n
   );
 }
 
+// Evidence for a pilot: the same test before and after the lessons.
+function KnowledgeTests({ t }: { t: KnowledgeTestStats }) {
+  return (
+    <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
+      <h2 className="text-sm font-black text-gray-700">🧪 Τεστ γνώσεων πριν και μετά</h2>
+      <p className="mt-1 text-xs text-gray-400">
+        Οι μέσοι όροι μετρούν μόνο τα παιδιά που έκαναν και τα δύο τεστ. Τα πρώτα τεστ πριν από κάθε μάθημα είναι τα πιο αξιόπιστα για σύγκριση.
+      </p>
+      <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <StatCard emoji="📝" label="Πρώτο τεστ" value={t.pre} sub={`${t.preBeforeLessons} πριν από κάθε μάθημα`} />
+        <StatCard emoji="🎓" label="Και τα δύο τεστ" value={t.pairs} sub={`${t.improved} βελτιώθηκαν`} highlight />
+        <StatCard emoji="📈" label="Σωστές απαντήσεις" value={t.pairs ? `${t.avgPrePct}% → ${t.avgPostPct}%` : "—"} sub="πριν → μετά" />
+        <StatCard emoji="💪" label="Αυτοπεποίθηση (1–5)" value={t.pairs ? `${t.avgConfidencePre} → ${t.avgConfidencePost}` : "—"} sub="πριν → μετά" />
+      </div>
+      {t.pairs > 0 && (
+        <table className="mt-5 w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-gray-400">
+              <th className="py-1 font-bold">Ερώτηση</th>
+              <th className="py-1 font-bold">Μάθημα</th>
+              <th className="py-1 text-right font-bold">Πριν</th>
+              <th className="py-1 text-right font-bold">Μετά</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {t.perQuestion.map((q) => (
+              <tr key={q.id}>
+                <td className="py-2 pr-3 text-gray-700">{q.text}</td>
+                <td className="py-2 text-gray-400">{q.lesson}</td>
+                <td className="py-2 text-right font-bold text-gray-500">{q.prePct}%</td>
+                <td className={`py-2 text-right font-black ${q.postPct > q.prePct ? "text-emerald-600" : "text-gray-700"}`}>{q.postPct}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
 function SchoolsSection({ s }: { s: SchoolStats }) {
   const pct = (n: number) => (s.students > 0 ? `${Math.round((n / s.students) * 100)}% των μαθητών` : "—");
   return (
@@ -367,7 +410,7 @@ function StatCard({
 }: {
   emoji: string;
   label: string;
-  value: number;
+  value: number | string;
   sub: string;
   highlight?: boolean;
 }) {
@@ -379,7 +422,7 @@ function StatCard({
     >
       <p className="text-xl mb-1">{emoji}</p>
       <p className={`text-3xl font-black tabular-nums ${highlight ? "text-purple-700" : "text-gray-800"}`}>
-        {value.toLocaleString("el-GR")}
+        {typeof value === "number" ? value.toLocaleString("el-GR") : value}
       </p>
       <p className="text-xs font-black text-gray-600 mt-0.5">{label}</p>
       <p className="text-xs text-gray-400 font-semibold">{sub}</p>

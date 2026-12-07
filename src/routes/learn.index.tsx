@@ -4,6 +4,7 @@ import { Award, BookOpenCheck, CircleHelp, Lock, Star } from "lucide-react";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
 import { PaidGate } from "@/components/paid-gate";
+import { TestBanner } from "@/components/test-banner";
 import { useChild, useLessonProgress, useSubscription } from "@/hooks/useJFB";
 
 export const Route = createFileRoute("/learn/")({
@@ -190,6 +191,7 @@ function LearnPage() {
 
       <section className="px-6 py-16 lg:px-16">
         <div className="mx-auto max-w-5xl">
+          <TestBanner childId={child?.id} />
 
           {/* Module 1 */}
           <div className="mb-12">
