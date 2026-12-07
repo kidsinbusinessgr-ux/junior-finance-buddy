@@ -529,14 +529,6 @@ function TeacherPage() {
               </>
             )}
 
-            <p className="mt-6 rounded-2xl bg-muted/40 p-4 text-sm">
-              Θέλεις να δώσεις αποστολές με KidsCoins, να εγκρίνεις δουλειές ή να δώσεις επενδυτικό κεφάλαιο στους μαθητές σου; Όλα αυτά είναι στον{" "}
-              <Link to="/parent-dashboard" className="font-bold underline">
-                πίνακα δουλειών και KidsCoins
-              </Link>
-              .
-            </p>
-
             <BusinessGuide />
           </>
         )}

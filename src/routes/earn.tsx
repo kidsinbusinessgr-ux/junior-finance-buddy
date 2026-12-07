@@ -84,8 +84,8 @@ function EarnPage() {
               <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μετάτρεψε τη δουλειά σε αξία.</h1>
               <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">Μαθαίνεις την αξία της εργασίας, κάνοντας δουλειές και κερδίζοντας τα πρώτα σου χρήματα.</p>
               {child ? (
-                <Link to="/wallet">
-                  <Button className="mt-8 h-14 rounded-full bg-primary px-10 text-base text-primary-foreground hover:bg-primary/90">Οι δουλειές μου →</Button>
+                <Link to="/money">
+                  <Button className="mt-8 h-14 rounded-full bg-primary px-10 text-base text-primary-foreground hover:bg-primary/90">Τα χρήματά μου →</Button>
                 </Link>
               ) : (
                 <Link to="/signup">
@@ -106,8 +106,8 @@ function EarnPage() {
             <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">Σήμερα στη λίστα</h2>
             {child && (
               <p className="mt-4 rounded-2xl bg-[oklch(0.95_0.05_173)] px-5 py-3 text-sm font-bold text-[oklch(0.35_0.1_173)]">
-                Αυτές είναι ιδέες για δουλειές. Τις δικές σου δουλειές, που σου δίνουν KidsCoins, τις βρίσκεις στο{" "}
-                <Link to="/wallet" className="underline">Πορτοφόλι</Link> και τις στέλνεις στον γονιό σου για έγκριση.
+                Αυτές είναι ιδέες για δουλειές. Όσα ευρώ κερδίζεις, γράψ' τα στα{" "}
+                <Link to="/money" className="underline">«Τα χρήματά μου»</Link>, για να ξέρεις πάντα πόσα έχεις.
               </p>
             )}
             <p className="mt-4 text-lg text-muted-foreground">Κάνε κλικ για να επισημάνεις τις δουλειές που ολοκλήρωσες.</p>
