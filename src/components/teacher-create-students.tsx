@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Printer, UserPlus } from "lucide-react";
+import { FileDown, Printer, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createStudents, type CreatedStudent } from "@/lib/classes.functions";
 
@@ -32,6 +32,9 @@ p{font-size:14px;line-height:1.55;margin:8px 0}
 </style></head><body>${body}<script>window.onload=function(){window.print()}<\/script></body></html>`);
   w.document.close();
 }
+
+// The full consent form in Word (made by scripts/consent-form.cjs).
+const CONSENT_DOCX = "/files/synainesi-gonea-kids-in-business.docx";
 
 export function printConsentForm(className: string, school: string | null) {
   const where = school ? ` του σχολείου «${esc(school)}»` : "";
@@ -138,9 +141,19 @@ export function CreateStudents({
               Για παιδιά κάτω των 15 ετών χρειάζεται συναίνεση γονέα ή κηδεμόνα (GDPR άρθρο 8, ν. 4624/2019 άρθρο 21). Μοίρασε το έντυπο, μάζεψέ
               το υπογεγραμμένο και φύλαξέ το στο σχολείο. Πρόσθεσε μόνο μαθητές για τους οποίους το έχεις.
             </p>
-            <Button variant="outline" size="sm" className="mt-3 rounded-full font-bold" onClick={() => printConsentForm(klass.name, school)}>
-              <Printer size={14} /> Τύπωσε το έντυπο συναίνεσης
-            </Button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm" className="rounded-full font-bold">
+                <a href={CONSENT_DOCX} download="Συναίνεση γονέα - Kids in Business.docx">
+                  <FileDown size={14} /> Κατέβασε το έντυπο σε Word
+                </a>
+              </Button>
+              <Button variant="outline" size="sm" className="rounded-full font-bold" onClick={() => printConsentForm(klass.name, school)}>
+                <Printer size={14} /> Τύπωσε το σύντομο έντυπο
+              </Button>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Το Word έχει δύο σελίδες ενημέρωση για τους γονείς και μία σελίδα δήλωση για υπογραφή. Μπορείς να το αλλάξεις πριν το τυπώσεις.
+            </p>
           </div>
 
           <div>
