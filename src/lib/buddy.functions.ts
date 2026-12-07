@@ -188,7 +188,6 @@ export interface GeneralBuddyResponse {
 const PAGE_CONTEXT: Record<string, string> = {
   "/child-dashboard": "Το παιδί κοιτάει την αρχική του σελίδα με τα coins, το level και τα badges του.",
   "/wallet": "Το παιδί κοιτάει το ιστορικό συναλλαγών του — τι αγόρασε, τι κέρδισε, τι ξόδεψε.",
-  "/earn":  "Το παιδί βλέπει τα tasks/δουλειές που μπορεί να κάνει για να κερδίσει coins.",
   "/goals": "Το παιδί βλέπει τους αποταμιευτικούς του στόχους.",
   "/save":  "Το παιδί αποταμιεύει για κάτι που θέλει.",
   "/learn": "Το παιδί μαθαίνει για την επιχειρηματικότητα.",
@@ -268,7 +267,6 @@ export interface ChatOutput {
 const CHAT_PAGE_CONTEXT: Record<string, string> = {
   "/child-dashboard": "dashboard με coins, level, badges",
   "/wallet":          "ιστορικό συναλλαγών",
-  "/earn":            "tasks για να κερδίσει coins",
   "/goals":           "αποταμιευτικοί στόχοι",
   "/save":            "αποταμίευση",
   "/learn":           "μαθήματα επιχειρηματικότητας",

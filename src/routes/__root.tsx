@@ -152,9 +152,9 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-// Pages anyone can see without an account. /earn, /save, /spend and /invest
-// explain the app (and /save holds the goal-setting lesson); they show
-// personal data only when someone is signed in.
+// Pages anyone can see without an account. /save, /spend and /invest explain
+// the app (and /save holds the goal-setting lesson); they show personal data
+// only when someone is signed in. /earn only sends old links to the home page.
 const PUBLIC_ROUTES = ["/", "/login", "/signup", "/forgot-password", "/privacy", "/privacy-kids", "/terms", "/consent", "/pricing", "/earn", "/save", "/spend", "/invest"];
 
 function RootComponent() {
