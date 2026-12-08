@@ -155,7 +155,7 @@ function RootShell({ children }: { children: ReactNode }) {
 // Pages anyone can see without an account. /spend explains the app and shows
 // personal data only when someone is signed in. /earn, /invest and /save only
 // send old links elsewhere.
-const PUBLIC_ROUTES = ["/", "/login", "/signup", "/forgot-password", "/privacy", "/privacy-kids", "/terms", "/consent", "/pricing", "/earn", "/save", "/spend", "/invest"];
+const PUBLIC_ROUTES = ["/", "/login", "/signup", "/forgot-password", "/privacy", "/privacy-kids", "/terms", "/consent", "/pricing", "/earn", "/save", "/spend", "/invest", "/about", "/preregister"];
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();

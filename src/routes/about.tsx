@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BOOK_BUY_URL } from "@/lib/book";
 import { BrightlyNav } from "@/components/brightly-nav";
 
 // "Who we are / your child's data": the short, plain page for parents and
@@ -60,6 +61,9 @@ function AboutPage() {
               <p className="text-2xl">📖</p>
               <p className="mt-2 font-black text-foreground">Το βιβλίο</p>
               <p className="mt-1 text-sm">Για παιδιά 7–12 ετών (δημοτικό), με τις ψηφιακές δραστηριότητές του στο app.kidsinbusiness.gr.</p>
+              <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-primary underline">
+                🛒 Αγόρασε το βιβλίο
+              </a>
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
               <p className="text-2xl">🤖</p>
