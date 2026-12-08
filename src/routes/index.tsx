@@ -150,18 +150,38 @@ function Index() {
         </div>
       </section>
 
-      {/* Numbers */}
+      {/* Strengths */}
       <section className="px-5 pb-24 lg:px-10" style={{ background: INK }}>
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-[1200px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Buddy, full width */}
+          <div className="flex flex-wrap items-center gap-6 rounded-3xl border border-[#4A3388] bg-gradient-to-br from-[#5B2FD6] to-[#2A1660] p-6 text-white sm:col-span-2 sm:p-8 lg:col-span-4">
+            <div className="min-w-0 flex-[1_1_320px]">
+              <p className="text-3xl font-black sm:text-4xl">
+                🤖 <span className="text-[#FFD166]">Ο Buddy</span>, ο δικός σου βοηθός
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-[#E4DAFF] sm:text-lg">
+                Ρώτα ό,τι θέλεις για χρήματα και επιχειρηματικότητα. Ο Buddy απαντά με απλά λόγια, όποτε τον χρειαστείς.
+              </p>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 text-sm sm:text-base" aria-hidden="true">
+              <p className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-white px-4 py-2.5 font-semibold text-[#2A1660]">
+                Πώς βρίσκω την τιμή του προϊόντος μου;
+              </p>
+              <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-[#24154A] px-4 py-2.5 text-[#E4DAFF]">
+                Ξεκίνα από το κόστος κάθε τεμαχίου και πρόσθεσε το κέρδος που θέλεις. Μετά δες πόσα πρέπει να πουλήσεις για να μη χάνεις. 💡
+              </p>
+            </div>
+          </div>
           {[
-            ["12", "μαθήματα σε 2 ενότητες"],
-            ["8", "εργαστήρια: από την ιδέα ως το pitch"],
-            ["0", "διαφημίσεις, πάντα"],
-            ["ΕΕ", "εκεί μένουν τα δεδομένα"],
-          ].map(([big, small]) => (
-            <div key={small} className="rounded-3xl border border-[#33205F] bg-[#1F1240] p-6 text-white sm:p-7">
-              <p className="text-4xl font-black sm:text-5xl">{big}</p>
-              <p className="mt-1.5 text-sm text-[#A893E0] sm:text-base">{small}</p>
+            ["📊", "Προϋπολογισμός και νεκρό σημείο", "Φτιάξε τον πρώτο σου προϋπολογισμό, κοστολόγησε το προϊόν σου και δες πόσα πρέπει να πουλήσεις για να μη χάνεις."],
+            ["🚀", "Από την ιδέα στο pitch", "Brainstorming, Business Model Canvas, marketing και pitch: χτίζεις βήμα βήμα τη δική σου startup."],
+            ["📈", "Επενδύσεις με αληθινές τιμές", "Αγόρασε μετοχές με εικονικά χρήματα και δες πώς κινούνται. Μαθαίνεις χωρίς πραγματικό ρίσκο."],
+            ["🎯", "Στόχοι και πορτοφόλι", "Βάλε στόχο σε ευρώ, δες τη γραμμή προόδου να γεμίζει και κράτα το πορτοφόλι σου με KidsCoins."],
+          ].map(([icon, title, text]) => (
+            <div key={title} className="rounded-3xl border border-[#33205F] bg-[#1F1240] p-6 text-white sm:p-7">
+              <p className="text-4xl">{icon}</p>
+              <p className="mt-3 text-xl font-black leading-tight text-[#FFD166]">{title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#C9B8F5] sm:text-base">{text}</p>
             </div>
           ))}
         </div>
