@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type PreregItem, type PreregStatus, type SchoolStats, setPreregStatus } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type PreregItem, type PreregStatus, type SchoolStats, type ClassLicenceItem, listClassLicences, setClassLicence, setPreregStatus } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
+import { SCHOOL_LICENCE_UNTIL } from "@/lib/plans-2027";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
@@ -168,6 +169,8 @@ function AdminPage() {
             </section>
 
             {prereg && <Preregistrations items={prereg} />}
+
+            <ClassLicences />
 
             <BookSignups items={bookRecent} total={stats.bookRegistrations} />
 
@@ -368,6 +371,79 @@ function Preregistrations({ items: initial }: { items: PreregItem[] }) {
       )}
       {items.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία προεγγραφή.</p>}
       <p className="mt-3 text-xs text-gray-400">Τα σχολεία που υπέγραψαν μειώνουν τον δημόσιο μετρητή «Απομένουν Χ από 5» στη σελίδα της προεγγραφής.</p>
+    </section>
+  );
+}
+
+// School licence per class: while valid, every student of the class has every lesson open.
+function ClassLicences() {
+  const [classes, setClasses] = useState<ClassLicenceItem[] | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    listClassLicences()
+      .then((res) => (res.ok ? setClasses(res.classes) : setError("Οι τάξεις δε φορτώθηκαν.")))
+      .catch(() => setError("Οι τάξεις δε φορτώθηκαν."));
+  }, []);
+  async function change(c: ClassLicenceItem, validUntil: string | null) {
+    if (!validUntil && !window.confirm(`Να αφαιρεθεί η άδεια της τάξης «${c.name}»; Από την 1/7/2027 οι μαθητές της θα βλέπουν μόνο τα δωρεάν μαθήματα.`)) return;
+    setBusyId(c.id);
+    setError("");
+    try {
+      const res = await setClassLicence({ data: { classId: c.id, validUntil } });
+      if (res.ok) setClasses((all) => (all ?? []).map((x) => (x.id === c.id ? { ...x, valid_until: validUntil } : x)));
+      else setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+    } catch {
+      setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+  const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("el-GR", { day: "numeric", month: "long", year: "numeric" });
+  const today = new Date().toISOString().slice(0, 10);
+  return (
+    <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
+      <h2 className="text-sm font-black text-gray-700">🔑 Άδειες τάξεων</h2>
+      <p className="mt-1 text-xs text-gray-400">
+        Με άδεια, όλοι οι μαθητές της τάξης βλέπουν όλα τα μαθήματα, και στο σπίτι. Χωρίς άδεια, από την 1/7/2027 βλέπουν μόνο τα δωρεάν μαθήματα (1 και 7).
+      </p>
+      {classes === null && !error && <p className="mt-3 text-sm text-gray-400">Φόρτωση…</p>}
+      {classes && classes.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία τάξη.</p>}
+      {classes && classes.length > 0 && (
+        <ul className="mt-3 divide-y divide-gray-100">
+          {classes.map((c) => {
+            const valid = c.valid_until !== null && c.valid_until >= today;
+            return (
+              <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                <div>
+                  <p className="font-bold text-gray-800">{c.name} <span className="font-semibold text-gray-400">· {c.students} μαθητές</span></p>
+                  <p className="text-xs font-semibold text-gray-400">{c.teacher}{c.school ? ` · ${c.school}` : ""}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {c.valid_until && (
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${valid ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                      {valid ? `✅ ως ${date(c.valid_until)}` : `έληξε ${date(c.valid_until)}`}
+                    </span>
+                  )}
+                  {c.valid_until !== SCHOOL_LICENCE_UNTIL && (
+                    <button type="button" disabled={busyId === c.id} onClick={() => change(c, SCHOOL_LICENCE_UNTIL)}
+                      className="rounded-full bg-green-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">
+                      🔑 Άδεια 2027–28
+                    </button>
+                  )}
+                  {c.valid_until && (
+                    <button type="button" disabled={busyId === c.id} onClick={() => change(c, null)}
+                      className="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold text-gray-600 disabled:opacity-50">
+                      Αφαίρεσε
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {error && <p className="mt-2 text-xs font-bold text-red-600">{error}</p>}
     </section>
   );
 }

@@ -307,3 +307,79 @@ export const setPreregStatus = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+// School licences per class (/admin). While valid, every student of the class
+// has every lesson open (jfb_has_class_licence). Admin only.
+export type ClassLicenceItem = {
+  id: string;
+  name: string;
+  teacher: string;
+  school: string | null;
+  students: number;
+  valid_until: string | null;
+};
+
+async function requireAdmin() {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const { getAdminClient, getUserFromRequest } = await import("./supabase-admin.server");
+  const user = await getUserFromRequest(getRequest());
+  if (!user) return { db: null, reason: "login" as const };
+  if (!adminEmails().includes((user.email ?? "").toLowerCase())) return { db: null, reason: "forbidden" as const };
+  return { db: getAdminClient(), reason: null };
+}
+
+export const listClassLicences = createServerFn({ method: "POST" }).handler(
+  async (): Promise<{ ok: true; classes: ClassLicenceItem[] } | { ok: false; reason: "login" | "forbidden" | "failed" }> => {
+    const { db, reason } = await requireAdmin();
+    if (!db) return { ok: false, reason: reason! };
+    const [classes, teachers, kids, licences] = await Promise.all([
+      db.from("jfb_classes" as never).select("id, name, teacher_id, created_at").order("created_at", { ascending: false }),
+      db.from("jfb_parents").select("id, name, school").eq("role", "teacher"),
+      db.from("jfb_children").select("class_id").not("class_id" as never, "is", null),
+      db.from("jfb_class_licences" as never).select("class_id, valid_until"),
+    ]);
+    const failed = [classes, teachers, kids, licences].find((r) => r.error);
+    if (failed?.error) {
+      console.error("class licences failed", failed.error.message);
+      return { ok: false, reason: "failed" };
+    }
+    const t = new Map(((teachers.data ?? []) as { id: string; name: string | null; school: string | null }[]).map((r) => [r.id, r]));
+    const counts = new Map<string, number>();
+    for (const k of (kids.data ?? []) as unknown as { class_id: string }[]) counts.set(k.class_id, (counts.get(k.class_id) ?? 0) + 1);
+    const lic = new Map(((licences.data ?? []) as unknown as { class_id: string; valid_until: string }[]).map((r) => [r.class_id, r.valid_until]));
+    return {
+      ok: true,
+      classes: ((classes.data ?? []) as unknown as { id: string; name: string; teacher_id: string }[]).map((c) => ({
+        id: c.id,
+        name: c.name,
+        teacher: t.get(c.teacher_id)?.name ?? "—",
+        school: t.get(c.teacher_id)?.school ?? null,
+        students: counts.get(c.id) ?? 0,
+        valid_until: lic.get(c.id) ?? null,
+      })),
+    };
+  },
+);
+
+export const setClassLicence = createServerFn({ method: "POST" })
+  .inputValidator((data: { classId: string; validUntil: string | null }) => {
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!data || typeof data.classId !== "string" || !uuid.test(data.classId)) throw new Error("bad id");
+    if (data.validUntil !== null && !/^20\d\d-\d\d-\d\d$/.test(data.validUntil)) throw new Error("bad date");
+    return { classId: data.classId, validUntil: data.validUntil };
+  })
+  .handler(async ({ data }): Promise<{ ok: true } | { ok: false; reason: "login" | "forbidden" | "failed" }> => {
+    const { db, reason } = await requireAdmin();
+    if (!db) return { ok: false, reason: reason! };
+    const { error } = data.validUntil
+      ? await db.from("jfb_class_licences" as never).upsert(
+          { class_id: data.classId, valid_until: data.validUntil, updated_at: new Date().toISOString() } as never,
+          { onConflict: "class_id" },
+        )
+      : await db.from("jfb_class_licences" as never).delete().eq("class_id" as never, data.classId as never);
+    if (error) {
+      console.error("set class licence failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });

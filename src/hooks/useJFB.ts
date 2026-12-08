@@ -857,17 +857,26 @@ export function useSubscription() {
 
   useEffect(() => {
     // app_metadata can only be set server-side (see activatePremium), unlike user_metadata.
-    supabase.auth.getUser().then(({ data }) => {
+    // A student in a class with a valid school licence, and a teacher, have
+    // every lesson open too (jfb_has_class_licence, set from /admin).
+    supabase.auth.getUser().then(async ({ data }) => {
       const tier = data.user?.app_metadata?.subscription_tier as string | undefined;
-      setIsPaid(tier === "paid" || tier === "premium");
+      let paid = tier === "paid" || tier === "premium";
+      if (!paid && data.user && !freeLaunch) {
+        const { data: licensed, error } = await supabase.rpc("jfb_has_class_licence" as never);
+        if (!error && licensed === true) paid = true;
+      }
+      setIsPaid(paid);
       setLoading(false);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_, session) => {
       const tier = session?.user?.app_metadata?.subscription_tier as string | undefined;
-      setIsPaid(tier === "paid" || tier === "premium");
+      // Only ever upgrade here; the licence check above may already have unlocked.
+      if (tier === "paid" || tier === "premium") setIsPaid(true);
+      if (!session) setIsPaid(false);
     });
     return () => sub.subscription.unsubscribe();
-  }, []);
+  }, [freeLaunch]);
 
   return { isPaid: isPaid || freeLaunch, loading: freeLaunch ? false : loading };
 }

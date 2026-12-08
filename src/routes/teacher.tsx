@@ -511,6 +511,8 @@ function TeacherPage() {
                   )}
                 </div>
 
+                <ClassLicenceNote classId={klass.id} />
+
                 {freeLaunchActive() && (
                   <div className="mt-6 rounded-3xl border bg-card p-5">
                     <p className="font-black">🏫 Κλείσε θέση για το 2027–28</p>
@@ -622,5 +624,27 @@ function TeacherPage() {
         )}
       </section>
     </main>
+  );
+}
+
+// The class's school licence (set by Kids in Business on /admin): while valid,
+// every student of the class has every lesson open, at school and at home.
+function ClassLicenceNote({ classId }: { classId: string }) {
+  const [until, setUntil] = useState<string | null>(null);
+  useEffect(() => {
+    setUntil(null);
+    supabase
+      .from("jfb_class_licences" as never)
+      .select("valid_until")
+      .eq("class_id" as never, classId as never)
+      .maybeSingle()
+      .then(({ data }) => setUntil((data as { valid_until: string } | null)?.valid_until ?? null));
+  }, [classId]);
+  if (!until || until < new Date().toISOString().slice(0, 10)) return null;
+  const date = new Date(`${until}T12:00:00`).toLocaleDateString("el-GR", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <p className="mt-6 rounded-3xl bg-[oklch(0.95_0.06_150)] p-4 text-sm font-bold text-[oklch(0.35_0.1_150)]">
+      ✅ Η τάξη έχει άδεια σχολείου μέχρι {date}. Οι μαθητές της βλέπουν όλα τα μαθήματα, και στο σπίτι.
+    </p>
   );
 }

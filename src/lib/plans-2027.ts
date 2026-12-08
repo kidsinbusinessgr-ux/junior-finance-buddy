@@ -17,6 +17,9 @@ export const PRICES = {
 
 export const FOUNDING_SCHOOL_SPOTS = 5;
 
+// A school licence for 2027–28 runs to the end of the summer after it.
+export const SCHOOL_LICENCE_UNTIL = "2028-08-31";
+
 // Lessons open to everyone after the free period: one from each module
 // (decided 8/12/2026). The rest need a subscription or a school licence.
 export const FREE_LESSONS: readonly number[] = [1, 7];
