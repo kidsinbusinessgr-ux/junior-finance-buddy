@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { supabase } from "@/integrations/supabase/client";
+import { PRICES } from "@/lib/plans-2027";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -19,42 +20,50 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-const PLANS = [
+// Prices for 2027–28 (src/lib/plans-2027.ts). `href` is the Stripe payment
+// link; it stays null until the company's own Stripe account exists, and the
+// button leads to the pre-registration instead. Never put the old personal
+// links back: nothing is charged before the company exists.
+const PLANS: {
+  key: "one" | "family";
+  badge: string | null;
+  name: string;
+  description: string;
+  features: string[];
+  href: string | null;
+  highlight: boolean;
+}[] = [
   {
-    key: "individual",
-    badge: null,
-    name: "Ατομικό",
-    price: "3,99",
-    description: "Για ένα παιδί που θέλει να ξεκινήσει τη χρηματοοικονομική του παιδεία.",
+    key: "one",
+    badge: "Το πιο συμφέρον: ετήσιο",
+    name: "Ένα παιδί",
+    description: "Για έναν μαθητή γυμνασίου ή λυκείου που θέλει να μάθει να διαχειρίζεται χρήματα και να σκέφτεται σαν επιχειρηματίας.",
     features: [
       "1 παιδί",
-      "Όλα τα μαθήματα (11)",
+      "Όλα τα μαθήματα (12)",
       "Εικονικό πορτοφόλι KidsCoins και βιβλίο εσόδων και εξόδων",
       "Αποταμιευτικοί στόχοι",
       "Investment simulation",
       "Εποπτεία και πίνακας γονιού",
       "Πιστοποιητικό ολοκλήρωσης",
     ],
-    cta: "Ξεκίνα δωρεάν",
-    href: "https://buy.stripe.com/5kQ9ATeVI0yKfTog9x8AE00",
-    highlight: false,
+    href: null,
+    highlight: true,
   },
   {
     key: "family",
-    badge: "Πιο δημοφιλές",
+    badge: null,
     name: "Οικογένεια",
-    price: "5,99",
-    description: "Για οικογένειες με περισσότερα παιδιά: ένα πακέτο για όλους.",
+    description: "Για οικογένειες με αδέρφια: ένα πακέτο για όλους.",
     features: [
       "Μέχρι 4 παιδιά",
-      "Όλα όσα έχει το Ατομικό",
+      "Όλα όσα έχει το πακέτο για ένα παιδί",
       "Αναφορές προόδου ανά παιδί",
       "Σύγκριση επιδόσεων μεταξύ παιδιών",
       "Προτεραιότητα στην υποστήριξη",
     ],
-    cta: "Ξεκίνα δωρεάν",
-    href: "https://buy.stripe.com/3cI7sL6pc5T422yaPd8AE01",
-    highlight: true,
+    href: null,
+    highlight: false,
   },
 ];
 
@@ -89,8 +98,11 @@ function PricingPage() {
       {/* Pricing cards */}
       <section className="px-6 py-20 lg:px-16">
         <div className="mx-auto max-w-4xl">
-          {/* Prices stay hidden during the free launch (no company yet); see src/lib/launch.ts. */}
-          {!free && <div className="mb-16 grid gap-6 sm:grid-cols-2">
+          {/* Prices for 2027–28. During the free period they are announced, and the button leads to the pre-registration. */}
+          <p className="mb-6 text-center text-sm font-black uppercase tracking-widest text-muted-foreground">
+            {free ? "Από 1 Ιουλίου 2027 · Σχολική χρονιά 2027–28" : "Σχολική χρονιά 2027–28"}
+          </p>
+          <div className="mb-8 grid gap-6 sm:grid-cols-2">
             {PLANS.map((plan) => (
               <article
                 key={plan.key}
@@ -111,10 +123,15 @@ function PricingPage() {
                 </p>
 
                 <div className="mt-3 flex items-end gap-1">
-                  {free && <span className="mb-1.5 mr-1 text-sm font-black">Αργότερα</span>}
-                  <span className="text-5xl font-black">€{plan.price}</span>
-                  <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>/μήνα</span>
+                  <span className="text-5xl font-black">€{PRICES[plan.key].year}</span>
+                  <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>/χρόνο</span>
                 </div>
+                <p className={`mt-1 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
+                  ή €{PRICES[plan.key].month} τον μήνα
+                </p>
+                <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-bold ${plan.highlight ? "bg-white/15" : "bg-[oklch(0.97_0.05_91)]"}`}>
+                  🏅 Ιδρυτικό μέλος: €{PRICES[plan.key].foundingYear} τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
+                </p>
 
                 <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
                   {plan.description}
@@ -132,16 +149,16 @@ function PricingPage() {
                   ))}
                 </ul>
 
-                {free ? (
+                {!plan.href ? (
                   <Link
-                    to="/signup"
+                    to="/preregister"
                     className={`mt-8 block rounded-xl py-3.5 text-center text-sm font-black transition-all hover:-translate-y-0.5 active:scale-95 ${
                       plan.highlight
                         ? "bg-white text-[oklch(0.57_0.23_292)]"
                         : "bg-[oklch(0.57_0.23_292)] text-white"
                     }`}
                   >
-                    Ξεκίνα δωρεάν τώρα →
+                    Κάνε προεγγραφή →
                   </Link>
                 ) : (
                   <a
@@ -152,16 +169,45 @@ function PricingPage() {
                         : "bg-[oklch(0.57_0.23_292)] text-white"
                     }`}
                   >
-                    {plan.cta} →
+                    Εγγραφή →
                   </a>
                 )}
 
                 <p className={`mt-3 text-center text-xs font-semibold ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>
-                  14 μέρες δωρεάν · Ακύρωση οποιαδήποτε στιγμή
+                  {free ? "Χωρίς κάρτα · Καμία χρέωση τώρα" : "Ακύρωση οποιαδήποτε στιγμή"}
                 </p>
               </article>
             ))}
-          </div>}
+          </div>
+
+          <p className="mb-6 text-center text-sm text-muted-foreground">
+            Τιμή ιδρυτικού μέλους έχουν όσοι κάνουν λογαριασμό ή προεγγραφή μέχρι 30 Ιουνίου 2027.
+          </p>
+
+          {/* Schools */}
+          <div className="mb-16 rounded-2xl bg-card p-8 ring-1 ring-border">
+            <h2 className="text-center text-2xl font-black">🏫 Για σχολεία</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
+                <p className="font-black">Γυμνάσιο ή Λύκειο</p>
+                <p className="mt-1 text-sm text-muted-foreground">Η εφαρμογή Buddy για μαθητές 12–17 ετών, με πίνακα εκπαιδευτικού και τεστ πριν και μετά.</p>
+                <p className="mt-3 text-2xl font-black">€{PRICES.school.secondary} <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
+              </div>
+              <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
+                <p className="font-black">Δημοτικό</p>
+                <p className="mt-1 text-sm text-muted-foreground">Το βιβλίο Kids in Business για παιδιά 7–12 ετών, με τις ψηφιακές δραστηριότητές του.</p>
+                <p className="mt-3 text-2xl font-black">€{PRICES.school.primary} <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
+              </div>
+            </div>
+            <p className="mt-5 text-center text-sm leading-relaxed">
+              🏅 Τα πρώτα 5 σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
+            </p>
+            <div className="mt-5 text-center">
+              <a href="/preregister?type=school" className="inline-block rounded-xl px-6 py-3 text-sm font-black text-white" style={{ background: "oklch(0.57 0.23 292)" }}>
+                Προεγγραφή σχολείου →
+              </a>
+            </div>
+          </div>
 
           {/* What's included */}
           <div className="rounded-2xl bg-card p-8 ring-1 ring-border">
@@ -213,7 +259,7 @@ function PricingPage() {
             ].filter(({ q }) => !free || q.startsWith("Υπάρχουν")).concat(free ? [
               {
                 q: "Κοστίζει κάτι;",
-                a: "Όχι. Στη δοκιμαστική περίοδο η εφαρμογή είναι δωρεάν για όλους, χωρίς κάρτα και χωρίς συνδρομή.",
+                a: "Όχι μέχρι 30 Ιουνίου 2027. Ως τότε η εφαρμογή είναι δωρεάν για όλους, χωρίς κάρτα και χωρίς συνδρομή. Από την 1η Ιουλίου 2027 ισχύουν οι τιμές της νέας χρονιάς. Όσοι έχουν λογαριασμό ή προεγγραφή ως τις 30 Ιουνίου έχουν τιμή ιδρυτικού μέλους.",
               },
               {
                 q: "Πόσα παιδιά μπορώ να προσθέσω;",

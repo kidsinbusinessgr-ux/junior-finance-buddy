@@ -6,7 +6,7 @@
 // the last free day is that date. To end the free period now, set `active: false`.
 export const FREE_LAUNCH = {
   active: true,
-  endsOn: null as string | null,
+  endsOn: "2027-06-30" as string | null, // keep in step with TRIAL_ENDS in plans-2027.ts
 };
 
 export function freeLaunchActive(now: Date = new Date()): boolean {

@@ -1,4 +1,3 @@
-import { freeLaunchActive } from "@/lib/launch";
 import { useState, useEffect } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
@@ -13,7 +12,7 @@ type BrightlyNavProps = {
 
 const navigation = [
   { label: "Αρχική", to: "/" as const, key: "home" },
-  ...(freeLaunchActive() ? [] : [{ label: "Πλάνα", to: "/pricing" as const, key: "pricing" }]),
+  { label: "Πλάνα", to: "/pricing" as const, key: "pricing" },
   // Same path as the lessons: learn, then spend, save, invest, then the startup.
   { label: "Μαθήματα", to: "/learn" as const, key: "learn" },
   { label: "Έξοδα", to: "/spend" as const, key: "spend" },

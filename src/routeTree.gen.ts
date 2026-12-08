@@ -27,6 +27,7 @@ import { Route as ParentDashboardRouteImport } from './routes/parent-dashboard'
 import { Route as ParentWaitRouteImport } from './routes/parent-wait'
 import { Route as PaymentCancelRouteImport } from './routes/payment-cancel'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
+import { Route as PreregisterRouteImport } from './routes/preregister'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrivacyKidsRouteImport } from './routes/privacy-kids'
@@ -135,6 +136,11 @@ const PaymentCancelRoute = PaymentCancelRouteImport.update({
 const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
   id: '/payment-success',
   path: '/payment-success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreregisterRoute = PreregisterRouteImport.update({
+  id: '/preregister',
+  path: '/preregister',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/preregister': typeof PreregisterRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-kids': typeof PrivacyKidsRoute
@@ -290,6 +297,7 @@ export interface FileRoutesByTo {
   '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/preregister': typeof PreregisterRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-kids': typeof PrivacyKidsRoute
@@ -330,6 +338,7 @@ export interface FileRoutesById {
   '/parent-wait': typeof ParentWaitRoute
   '/payment-cancel': typeof PaymentCancelRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/preregister': typeof PreregisterRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-kids': typeof PrivacyKidsRoute
@@ -371,6 +380,7 @@ export interface FileRouteTypes {
     | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
+    | '/preregister'
     | '/pricing'
     | '/privacy'
     | '/privacy-kids'
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
+    | '/preregister'
     | '/pricing'
     | '/privacy'
     | '/privacy-kids'
@@ -448,6 +459,7 @@ export interface FileRouteTypes {
     | '/parent-wait'
     | '/payment-cancel'
     | '/payment-success'
+    | '/preregister'
     | '/pricing'
     | '/privacy'
     | '/privacy-kids'
@@ -488,6 +500,7 @@ export interface RootRouteChildren {
   ParentWaitRoute: typeof ParentWaitRoute
   PaymentCancelRoute: typeof PaymentCancelRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
+  PreregisterRoute: typeof PreregisterRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyKidsRoute: typeof PrivacyKidsRoute
@@ -633,6 +646,13 @@ declare module '@tanstack/react-router' {
       path: '/payment-success'
       fullPath: '/payment-success'
       preLoaderRoute: typeof PaymentSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preregister': {
+      id: '/preregister'
+      path: '/preregister'
+      fullPath: '/preregister'
+      preLoaderRoute: typeof PreregisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -802,6 +822,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentWaitRoute: ParentWaitRoute,
   PaymentCancelRoute: PaymentCancelRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
+  PreregisterRoute: PreregisterRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyKidsRoute: PrivacyKidsRoute,

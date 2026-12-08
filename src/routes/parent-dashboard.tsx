@@ -9,6 +9,7 @@ import { BusinessGuide } from "@/components/business-guide";
 import { TeacherLink } from "@/components/teacher-onboarding";
 import { ChildAccessInfo } from "@/components/child-invite-help";
 import { DeleteAccount } from "@/components/delete-account";
+import { FoundingMemberCard } from "@/components/founding-member-card";
 
 export const Route = createFileRoute("/parent-dashboard")({
   component: ParentDashboard,
@@ -77,6 +78,8 @@ function ParentDashboard() {
         </h1>
         <div className="w-10" />
       </div>
+
+      <FoundingMemberCard createdAt={parent.created_at} userId={parent.user_id} />
 
       {/* Children overview */}
       <TeacherLink />

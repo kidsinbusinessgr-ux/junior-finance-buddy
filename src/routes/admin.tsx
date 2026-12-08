@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type SchoolStats } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type PreregItem, type SchoolStats } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
 
 export const Route = createFileRoute("/admin")({
@@ -16,6 +16,7 @@ function AdminPage() {
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [bookRecent, setBookRecent] = useState<BookRegistrationItem[]>([]);
   const [tests, setTests] = useState<KnowledgeTestStats | null>(null);
+  const [prereg, setPrereg] = useState<PreregItem[] | null>(null);
   const [alertState, setAlertState] = useState<PushState | "working" | null>(null);
   const [denied, setDenied] = useState<"login" | "forbidden" | null>(null);
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,7 @@ function AdminPage() {
   useEffect(() => {
     getAdminStats()
       .then((res) => {
-        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); setBookRecent(res.bookRecent); setTests(res.tests); }
+        if (res.ok) { setStats(res.stats); setBeta(res.beta); setSchools(res.schools); setFeedback(res.feedback); setBookRecent(res.bookRecent); setTests(res.tests); setPrereg(res.prereg); }
         else if (res.reason === "failed") setFetchError("Σφάλμα φόρτωσης δεδομένων.");
         else { setDenied(res.reason); setDeniedEmail(res.email ?? ""); }
       })
@@ -166,6 +167,8 @@ function AdminPage() {
               </div>
             </section>
 
+            {prereg && <Preregistrations items={prereg} />}
+
             <BookSignups items={bookRecent} total={stats.bookRegistrations} />
 
             {schools && <SchoolsSection s={schools} />}
@@ -273,6 +276,66 @@ function AdminPage() {
 
 // Students (children with a class code) and teachers, kept apart from families.
 // The latest children who entered the book's code (app.kidsinbusiness.gr).
+const PLAN_LABEL: Record<string, string> = {
+  one: "Ένα παιδί",
+  family: "Οικογένεια",
+  primary: "Δημοτικό (βιβλίο)",
+  secondary: "Γυμνάσιο/Λύκειο (Buddy)",
+};
+const STATUS_LABEL: Record<string, string> = { new: "νέα", contacted: "σε επαφή", signed: "υπέγραψε", declined: "δεν προχώρησε" };
+
+// 2027–28 pre-registrations: families who keep the founding price, and schools to contact.
+function Preregistrations({ items }: { items: PreregItem[] }) {
+  const families = items.filter((r) => r.kind === "family");
+  const schools = items.filter((r) => r.kind === "school");
+  const students = schools.reduce((s, r) => s + (r.students ?? 0), 0);
+  const signed = schools.filter((r) => r.status === "signed").length;
+  const date = (d: string) => new Date(d).toLocaleDateString("el-GR", { day: "numeric", month: "short", year: "numeric" });
+  return (
+    <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
+      <h2 className="text-sm font-black text-gray-700">📝 Προεγγραφές 2027–28</h2>
+      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <StatCard emoji="👨‍👩‍👧" label="Οικογένειες" value={families.length} sub={`${families.filter((r) => r.plan === "family").length} με αδέρφια`} />
+        <StatCard emoji="🏫" label="Σχολεία" value={schools.length} sub={`${students} μαθητές περίπου`} />
+        <StatCard emoji="✍️" label="Σχολεία-ιδρυτές" value={`${signed} / 5`} sub="υπέγραψαν" />
+        <StatCard emoji="🔗" label="Από πού" value={[...new Set(items.map((r) => r.source).filter(Boolean))].join(", ") || "—"} sub="ετικέτες ?from=" />
+      </div>
+      {schools.length > 0 && (
+        <>
+          <h3 className="mt-5 mb-1 text-xs font-black uppercase tracking-widest text-gray-400">Σχολεία προς επικοινωνία</h3>
+          <ul className="divide-y divide-gray-100">
+            {schools.map((r) => (
+              <li key={r.id} className="py-2.5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-gray-800">{r.school_name} <span className="font-semibold text-gray-400">· {PLAN_LABEL[r.plan] ?? r.plan} · {r.students} μαθητές</span></span>
+                  <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-500">{STATUS_LABEL[r.status] ?? r.status}</span>
+                </div>
+                <p className="text-xs font-semibold text-gray-400">{r.name ? `${r.name} · ` : ""}{r.email} · {date(r.created_at)}</p>
+                {r.note && <p className="mt-1 text-xs text-gray-600">«{r.note}»</p>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {families.length > 0 && (
+        <>
+          <h3 className="mt-5 mb-1 text-xs font-black uppercase tracking-widest text-gray-400">Οικογένειες</h3>
+          <ul className="divide-y divide-gray-100">
+            {families.slice(0, 20).map((r) => (
+              <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                <span className="font-bold text-gray-800">{PLAN_LABEL[r.plan] ?? r.plan}</span>
+                <span className="text-xs font-semibold text-gray-400">{r.email} · {date(r.created_at)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {items.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία προεγγραφή.</p>}
+      <p className="mt-3 text-xs text-gray-400">Η κατάσταση ενός σχολείου (σε επαφή, υπέγραψε) αλλάζει στη βάση, στον πίνακα jfb_preregistrations. Τα σχολεία που υπέγραψαν μειώνουν τον μετρητή «Απομένουν Χ από 5».</p>
+    </section>
+  );
+}
+
 function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: number }) {
   const week = Date.now() - 7 * 24 * 60 * 60 * 1000;
   const thisWeek = items.filter((r) => new Date(r.registered_at).getTime() >= week).length;

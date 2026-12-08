@@ -11,6 +11,8 @@ import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
 import { TEST_TOTAL } from "@/lib/knowledge-test";
+import { freeLaunchActive } from "@/lib/launch";
+import { FOUNDING_SCHOOL_SPOTS, PRICES } from "@/lib/plans-2027";
 
 // The teacher's dashboard: their classes with the code for students, and how
 // each student is doing (XP, lessons, startup business plan, goals).
@@ -502,7 +504,25 @@ function TeacherPage() {
                   {testStats.post > 0 && (
                     <p className="mt-2 text-xs text-muted-foreground">Ο μέσος όρος μετρά μόνο τους μαθητές που έκαναν και τα δύο τεστ.</p>
                   )}
+                  {freeLaunchActive() && !klass.post_test_open && (
+                    <p className="mt-3 rounded-2xl bg-[oklch(0.97_0.05_91)] p-3 text-sm">
+                      📅 Η δοκιμαστική περίοδος τελειώνει στις 30 Ιουνίου 2027. Άνοιξε το τελικό τεστ πριν από τότε, για να δεις τι έμαθαν οι μαθητές σου.
+                    </p>
+                  )}
                 </div>
+
+                {freeLaunchActive() && (
+                  <div className="mt-6 rounded-3xl border bg-card p-5">
+                    <p className="font-black">🏫 Κλείσε θέση για το 2027–28</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Από την 1η Ιουλίου 2027 η εφαρμογή για γυμνάσια και λύκεια κοστίζει €{PRICES.school.secondary} ανά μαθητή τον χρόνο.
+                      Τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
+                    </p>
+                    <a href="/preregister?type=school" className="mt-3 inline-block rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
+                      Προεγγραφή σχολείου, χωρίς δέσμευση →
+                    </a>
+                  </div>
+                )}
 
                 {/* Students */}
                 <div className="mt-6 rounded-3xl border bg-card p-4 sm:p-6">

@@ -2,7 +2,7 @@
 // Each day a founder gets one card and picks a choice. The server applies the
 // choice's effects (customers, cash in coins, reputation 0-100, team members);
 // the browser never sends effects. Every choice has a real trade-off and a
-// short lesson, written for children 10-15.
+// short lesson, written for students 12-17.
 
 import { CHALLENGE_CARDS } from "./ceo-challenges";
 

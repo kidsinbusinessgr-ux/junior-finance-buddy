@@ -133,7 +133,7 @@ export const askBuddy = createServerFn({ method: "GET" })
         ? "wait"
         : "watch";
 
-    const prompt = `Είσαι ο KidsInBusiness Buddy, ένας φιλικός εκπαιδευτικός βοηθός που εξηγεί μετοχές σε παιδιά 10-15 χρονών στα ελληνικά.
+    const prompt = `Είσαι ο KidsInBusiness Buddy, ένας φιλικός εκπαιδευτικός βοηθός που εξηγεί μετοχές σε μαθητές γυμνασίου και λυκείου (12-17 ετών) στα ελληνικά.
 
 Δεδομένα για τη μετοχή ${emoji} ${name} (${ticker}):
 - Τρέχουσα τιμή: €${currentPrice.toFixed(2)}
@@ -206,7 +206,7 @@ export const askGeneralBuddy = createServerFn({ method: "GET" })
 
     const context = PAGE_CONTEXT[data.page] ?? "Το παιδί χρησιμοποιεί την εφαρμογή Kids in Business.";
 
-    const prompt = `Είσαι ο KidsInBusiness Buddy 🤖, ένας φιλικός βοηθός που βοηθάει παιδιά 10-15 χρονών να μάθουν για χρήματα και επιχειρηματικότητα.
+    const prompt = `Είσαι ο KidsInBusiness Buddy 🤖, ένας φιλικός βοηθός που βοηθάει μαθητές γυμνασίου και λυκείου (12-17 ετών) να μάθουν για χρήματα και επιχειρηματικότητα.
 
 Κατάσταση: ${context}
 

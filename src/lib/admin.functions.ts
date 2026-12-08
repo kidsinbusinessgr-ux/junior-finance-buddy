@@ -73,6 +73,22 @@ export type BookRegistrationItem = {
   registered_at: string;
 };
 
+// Pre-registrations for 2027–28 (/preregister). Family emails are masked;
+// a school's contact email is shown in full so the founder can reply.
+export type PreregItem = {
+  id: string;
+  kind: "family" | "school";
+  plan: string;
+  email: string;
+  name: string | null;
+  school_name: string | null;
+  students: number | null;
+  note: string | null;
+  source: string | null;
+  status: string;
+  created_at: string;
+};
+
 function maskEmail(email: string | null): string {
   if (!email || !email.includes("@")) return "—";
   const [user, domain] = email.split("@");
@@ -136,7 +152,7 @@ export type FeedbackItem = {
 };
 
 export type AdminStatsResult =
-  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[]; bookRecent: BookRegistrationItem[]; tests: KnowledgeTestStats | null }
+  | { ok: true; stats: AdminStats; beta: BetaStats | null; schools: SchoolStats | null; feedback: FeedbackItem[]; bookRecent: BookRegistrationItem[]; tests: KnowledgeTestStats | null; prereg: PreregItem[] | null }
   | { ok: false; reason: "login" | "forbidden" | "failed"; email?: string };
 
 export function adminEmails(): string[] {
@@ -189,7 +205,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
       }
 
       // Beta and school numbers and the latest feedback. If these fail the main numbers still show.
-      const [betaRes, schoolRes, fbRes, bookRes, testRes] = await Promise.all([
+      const [betaRes, schoolRes, fbRes, bookRes, testRes, preregRes] = await Promise.all([
         db.rpc("jfb_admin_beta_stats" as never),
         db.rpc("jfb_admin_school_stats" as never),
         db.from("jfb_feedback" as never).select("id, user_id, role, page, message, created_at")
@@ -197,7 +213,13 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         db.from("book_registrations").select("id, child_name, child_age, parent_email, registered_at")
           .order("registered_at", { ascending: false }).limit(20),
         db.from("jfb_knowledge_tests" as never).select("child_id, kind, answers, score, confidence, lessons_done"),
+        db.from("jfb_preregistrations" as never)
+          .select("id, kind, plan, email, name, school_name, students, note, source, status, created_at")
+          .order("created_at", { ascending: false }).limit(500),
       ]);
+      if (preregRes.error) console.error("admin preregistrations failed", preregRes.error.message);
+      const prereg = preregRes.error ? null : ((preregRes.data ?? []) as unknown as PreregItem[])
+        .map((r) => (r.kind === "family" ? { ...r, email: maskEmail(r.email) } : r));
       if (testRes.error) console.error("admin knowledge tests failed", testRes.error.message);
       const tests = testRes.error ? null : knowledgeTestStats((testRes.data ?? []) as unknown as TestRow[]);
       if (bookRes.error) console.error("admin book registrations failed", bookRes.error.message);
@@ -233,6 +255,7 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
         feedback,
         bookRecent,
         tests,
+        prereg,
         stats: {
           totalParents: parents.count ?? 0,
           totalChildren: children.count ?? 0,

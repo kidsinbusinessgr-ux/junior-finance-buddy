@@ -684,14 +684,14 @@ export function useParent() {
 export type ParentState = "loading" | "signed_out" | "child" | "not_parent" | "ok";
 
 export function useParentState() {
-  const [parent, setParent] = useState<{ id: string; name: string; user_id: string } | null>(null);
+  const [parent, setParent] = useState<{ id: string; name: string; user_id: string; created_at: string | null } | null>(null);
   const [state, setState] = useState<ParentState>("loading");
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) return setState("signed_out");
-      const { data } = await supabase.from("jfb_parents").select("id, name, user_id").eq("user_id", user.id).maybeSingle();
+      const { data } = await supabase.from("jfb_parents").select("id, name, user_id, created_at").eq("user_id", user.id).maybeSingle();
       if (data) {
-        setParent(data as { id: string; name: string; user_id: string });
+        setParent(data as { id: string; name: string; user_id: string; created_at: string | null });
         return setState("ok");
       }
       const { data: kid } = await supabase.from("jfb_children").select("id").eq("user_id", user.id).maybeSingle();
