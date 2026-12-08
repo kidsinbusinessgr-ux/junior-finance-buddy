@@ -59,3 +59,6 @@ as $$
     select 1 from public.jfb_parents p where p.user_id = auth.uid() and p.role = 'teacher'
   );
 $$;
+
+-- Signed-in users only (Supabase grants new functions to anon by default).
+revoke execute on function public.jfb_has_class_licence() from anon;
