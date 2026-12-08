@@ -276,3 +276,34 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
     }
   },
 );
+
+// The founder moves a school's pre-registration along: new → contacted →
+// signed / declined. Schools marked "signed" lower the public founding-school
+// counter ("X of 5 left"). Admin only, checked on the server like the stats.
+const PREREG_STATUSES = ["new", "contacted", "signed", "declined"] as const;
+export type PreregStatus = (typeof PREREG_STATUSES)[number];
+
+export const setPreregStatus = createServerFn({ method: "POST" })
+  .inputValidator((data: { id: string; status: PreregStatus }) => {
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!data || typeof data.id !== "string" || !uuid.test(data.id)) throw new Error("bad id");
+    if (!PREREG_STATUSES.includes(data.status)) throw new Error("bad status");
+    return { id: data.id, status: data.status };
+  })
+  .handler(async ({ data }): Promise<{ ok: true } | { ok: false; reason: "login" | "forbidden" | "failed" }> => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { getAdminClient, getUserFromRequest } = await import("./supabase-admin.server");
+    const user = await getUserFromRequest(getRequest());
+    if (!user) return { ok: false, reason: "login" };
+    if (!adminEmails().includes((user.email ?? "").toLowerCase())) return { ok: false, reason: "forbidden" };
+    const { error } = await getAdminClient()
+      .from("jfb_preregistrations" as never)
+      .update({ status: data.status } as never)
+      .eq("id" as never, data.id as never)
+      .eq("kind" as never, "school" as never);
+    if (error) {
+      console.error("prereg status failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });

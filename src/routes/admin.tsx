@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type PreregItem, type SchoolStats } from "@/lib/admin.functions";
+import { getAdminStats, type AdminStats, type BetaStats, type BookRegistrationItem, type FeedbackItem, type KnowledgeTestStats, type PreregItem, type PreregStatus, type SchoolStats, setPreregStatus } from "@/lib/admin.functions";
 import { subscribeThisBrowser, type PushState } from "@/lib/push-client";
 
 export const Route = createFileRoute("/admin")({
@@ -285,7 +285,23 @@ const PLAN_LABEL: Record<string, string> = {
 const STATUS_LABEL: Record<string, string> = { new: "νέα", contacted: "σε επαφή", signed: "υπέγραψε", declined: "δεν προχώρησε" };
 
 // 2027–28 pre-registrations: families who keep the founding price, and schools to contact.
-function Preregistrations({ items }: { items: PreregItem[] }) {
+function Preregistrations({ items: initial }: { items: PreregItem[] }) {
+  const [items, setItems] = useState(initial);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [statusError, setStatusError] = useState("");
+  async function changeStatus(id: string, status: PreregStatus) {
+    setBusyId(id);
+    setStatusError("");
+    try {
+      const res = await setPreregStatus({ data: { id, status } });
+      if (res.ok) setItems((all) => all.map((r) => (r.id === id ? { ...r, status } : r)));
+      else setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+    } catch {
+      setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+    } finally {
+      setBusyId(null);
+    }
+  }
   const families = items.filter((r) => r.kind === "family");
   const schools = items.filter((r) => r.kind === "school");
   const students = schools.reduce((s, r) => s + (r.students ?? 0), 0);
@@ -312,9 +328,29 @@ function Preregistrations({ items }: { items: PreregItem[] }) {
                 </div>
                 <p className="text-xs font-semibold text-gray-400">{r.name ? `${r.name} · ` : ""}{r.email} · {date(r.created_at)}</p>
                 {r.note && <p className="mt-1 text-xs text-gray-600">«{r.note}»</p>}
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {([
+                    ["contacted", "📞 Σε επαφή"],
+                    ["signed", "✍️ Υπέγραψε"],
+                    ["declined", "Δεν προχώρησε"],
+                    ["new", "↺ Νέα"],
+                  ] as const).filter(([s]) => s !== r.status).map(([s, label]) => (
+                    <button
+                      key={s}
+                      type="button"
+                      disabled={busyId === r.id}
+                      onClick={() => changeStatus(r.id, s)}
+                      className={`rounded-full px-3 py-1 text-xs font-bold disabled:opacity-50 ${s === "signed" ? "bg-green-600 text-white" : "bg-gray-100 text-gray-600"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
+          {statusError && <p className="mt-2 text-xs font-bold text-red-600">{statusError}</p>}
+          {signed > 5 && <p className="mt-2 text-xs font-bold text-amber-600">Υπέγραψαν περισσότερα από 5 σχολεία: η τιμή των σχολείων-ιδρυτών ισχύει για τα πρώτα 5.</p>}
         </>
       )}
       {families.length > 0 && (
@@ -331,7 +367,7 @@ function Preregistrations({ items }: { items: PreregItem[] }) {
         </>
       )}
       {items.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία προεγγραφή.</p>}
-      <p className="mt-3 text-xs text-gray-400">Η κατάσταση ενός σχολείου (σε επαφή, υπέγραψε) αλλάζει στη βάση, στον πίνακα jfb_preregistrations. Τα σχολεία που υπέγραψαν μειώνουν τον μετρητή «Απομένουν Χ από 5».</p>
+      <p className="mt-3 text-xs text-gray-400">Τα σχολεία που υπέγραψαν μειώνουν τον δημόσιο μετρητή «Απομένουν Χ από 5» στη σελίδα της προεγγραφής.</p>
     </section>
   );
 }
