@@ -1,4 +1,5 @@
 import { FREE_LAUNCH, freeLaunchActive, freeLaunchUntil } from "@/lib/launch";
+import { isFreeLesson } from "@/lib/plans-2027";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BookOpenCheck, CircleHelp, Lock, Star } from "lucide-react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -201,7 +202,7 @@ function LearnPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {module1.map((lesson) => (
-                <PaidGate key={lesson.id} isPaid={lesson.id <= 2 || isPaid} loading={subLoading}>
+                <PaidGate key={lesson.id} isPaid={isFreeLesson(lesson.id) || isPaid} loading={subLoading}>
                 <article
                   className={`rounded-xl border p-6 transition-all ${lesson.unlocked ? "bg-card shadow-sm hover:-translate-y-1 hover:shadow-md" : "bg-muted opacity-60"}`}
                 >
@@ -247,7 +248,7 @@ function LearnPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {module2.map((lesson) => (
-                <PaidGate key={lesson.id} isPaid={lesson.id <= 8 || isPaid} loading={subLoading}>
+                <PaidGate key={lesson.id} isPaid={isFreeLesson(lesson.id) || isPaid} loading={subLoading}>
                 <article
                   className={`rounded-xl border p-6 transition-all ${lesson.unlocked ? "bg-card shadow-sm hover:-translate-y-1 hover:shadow-md" : "bg-muted opacity-60"}`}
                 >

@@ -3,7 +3,9 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, Star, XCircle } from "lucide-react";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
-import { completeLesson, useChild } from "@/hooks/useJFB";
+import { completeLesson, useChild, useSubscription } from "@/hooks/useJFB";
+import { PaidGate } from "@/components/paid-gate";
+import { isFreeLesson } from "@/lib/plans-2027";
 import { BusinessModelCanvas } from "@/components/bmc-canvas";
 import { BrainstormWorkshop } from "@/components/brainstorm-workshop";
 import { LessonMoneyPlan } from "@/components/lesson-money-plan";
@@ -558,6 +560,7 @@ function LessonPage() {
   const [wrongAnswers, setWrongAnswers] = useState<number[]>([]);
   // XP is saved on the server once the quiz ends (best score per lesson counts).
   const { child, refetch: refetchChild } = useChild();
+  const { isPaid, loading: subLoading } = useSubscription();
   const [reward, setReward] = useState<
     { state: "idle" | "saving" | "error" | "guest" } | { state: "saved"; gain: number }
   >({ state: "idle" });
@@ -593,6 +596,22 @@ function LessonPage() {
       <main className="min-h-screen bg-background px-6 pt-20 text-center">
         <p className="text-xl font-bold">Το μάθημα δε βρέθηκε.</p>
         <Link to="/learn" className="mt-4 inline-block text-primary underline">← Πίσω στα μαθήματα</Link>
+      </main>
+    );
+  }
+
+  // After the free period only the free lessons open without a subscription,
+  // also when the address is typed in directly.
+  if (!subLoading && !isPaid && !isFreeLesson(lessonId)) {
+    return (
+      <main className="min-h-screen bg-background px-6 pt-20">
+        <div className="mx-auto max-w-md text-center">
+          <p className="mb-4 text-xl font-black">{lesson.title}</p>
+          <PaidGate isPaid={false}>
+            <div className="h-40 rounded-xl bg-muted" />
+          </PaidGate>
+          <Link to="/learn" className="mt-6 inline-block text-primary underline">← Πίσω στα μαθήματα</Link>
+        </div>
       </main>
     );
   }

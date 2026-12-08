@@ -17,6 +17,14 @@ export const PRICES = {
 
 export const FOUNDING_SCHOOL_SPOTS = 5;
 
+// Lessons open to everyone after the free period: one from each module
+// (decided 8/12/2026). The rest need a subscription or a school licence.
+export const FREE_LESSONS: readonly number[] = [1, 7];
+
+export function isFreeLesson(id: number | string): boolean {
+  return FREE_LESSONS.includes(Number(id));
+}
+
 export function isFoundingMember(createdAt: string | null | undefined): boolean {
   if (!createdAt) return false;
   return new Date(createdAt) <= new Date(`${FOUNDING_UNTIL}T23:59:59`);
