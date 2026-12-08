@@ -200,6 +200,9 @@ function PreregisterPage() {
                 {busy ? "Αποστολή…" : "Κάνε προεγγραφή"}
               </button>
               <p className="text-center text-xs text-muted-foreground">Χωρίς κάρτα · Καμία χρέωση τώρα · Μπορείτε να μην εγγραφείτε τελικά</p>
+              <p className="text-center text-xs text-muted-foreground">
+                <Link to="/about" className="font-bold underline">Ποιοι είμαστε και τι κάνουμε με τα δεδομένα</Link>
+              </p>
             </form>
           )}
         </div>

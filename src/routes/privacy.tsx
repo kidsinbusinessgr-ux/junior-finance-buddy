@@ -54,7 +54,11 @@ function PrivacyPage() {
           <Link to="/privacy-kids" className="font-black text-[oklch(0.45_0.2_292)] underline">
             εκδοχή για παιδιά
           </Link>
-          , με απλά λόγια. Διαβάστε τη μαζί με το παιδί σας.
+          , με απλά λόγια. Διαβάστε τη μαζί με το παιδί σας. Τα βασικά σε μία σελίδα θα βρείτε στο{" "}
+          <Link to="/about" className="font-black text-[oklch(0.45_0.2_292)] underline">
+            «Ποιοι είμαστε»
+          </Link>
+          .
         </p>
 
         <Section title="1. Ποιοι είμαστε">
