@@ -645,7 +645,7 @@ function LessonPage() {
   if (phase === "intro") {
     return (
       <main className="min-h-screen bg-background">
-        <section style={{ background: `oklch(${lesson.color})` }} className="px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+        <section className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
           <div className="mx-auto max-w-[1440px]">
             <BrightlyNav active="learn" />
           </div>

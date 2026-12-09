@@ -125,15 +125,15 @@ function SpendPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[oklch(0.57_0.23_292)] text-primary-foreground">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,oklch(0.52_0.24_290),oklch(0.65_0.19_295))]" />
+      <section className="relative overflow-hidden bg-[#160B2E] text-primary-foreground">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,#3B1F80_0%,transparent_55%)]" />
         <div className="relative mx-auto max-w-[1440px] px-6 pb-16 pt-5 lg:px-16">
           <BrightlyNav active="spend" />
           <div className="grid items-center gap-8 pt-16 lg:grid-cols-2 lg:pt-24">
             <div className="max-w-xl">
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Έξοδα</p>
               <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε πού πηγαίνουν τα χρήματά σου.</h1>
-              <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">
+              <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
                 Γράψε τα αληθινά σου έξοδα σε ευρώ και δες κάθε μήνα τι ήταν ανάγκη και τι επιθυμία. Πιο κάτω σχεδιάζεις και την κάρτα του παιχνιδιού σου.
               </p>
               {child ? (

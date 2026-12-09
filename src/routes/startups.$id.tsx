@@ -155,7 +155,7 @@ export default function StartupPage() {
 
   if (loading) return (
     <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-12 pt-5">
+      <section className="text-white bg-[#160B2E] px-6 pb-12 pt-5">
         <div className="mx-auto max-w-[1440px]"><BrightlyNav active="startups" /></div>
       </section>
       <div className="py-24 text-center text-muted-foreground">Φορτώνει…</div>

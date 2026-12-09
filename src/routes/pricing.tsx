@@ -80,13 +80,13 @@ function PricingPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       {/* Hero */}
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-24 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-24 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="pricing" />
           <div className="mx-auto max-w-2xl pb-3 pt-20 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.86_0.1_292)]">{free ? "Δοκιμαστική περίοδος" : "Πακέτα & τιμές"}</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">{free ? "Δοκιμαστική περίοδος" : "Πακέτα & τιμές"}</p>
             <h1 className="mt-5 text-5xl font-black leading-tight sm:text-6xl">Μια πιο έξυπνη αρχή.</h1>
-            <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">
+            <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
               {free
                 ? `🎉 Τώρα όλα είναι δωρεάν ${freeLaunchUntil()}. Δε χρειάζεται κάρτα ούτε συνδρομή.`
                 : "14 μέρες δωρεάν δοκιμή, χωρίς κάρτα. Ακύρωση οποιαδήποτε στιγμή."}
@@ -118,13 +118,13 @@ function PricingPage() {
                   </span>
                 )}
 
-                <p className={`text-sm font-black uppercase tracking-widest ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>
+                <p className={`text-sm font-black uppercase tracking-widest ${plan.highlight ? "text-[#B79BFF]" : "text-muted-foreground"}`}>
                   {plan.name}
                 </p>
 
                 <div className="mt-3 flex items-end gap-1">
                   <span className="text-5xl font-black">€{PRICES[plan.key].year}</span>
-                  <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>/χρόνο</span>
+                  <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[#B79BFF]" : "text-muted-foreground"}`}>/χρόνο</span>
                 </div>
                 <p className={`mt-1 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
                   ή €{PRICES[plan.key].month} τον μήνα
@@ -173,7 +173,7 @@ function PricingPage() {
                   </a>
                 )}
 
-                <p className={`mt-3 text-center text-xs font-semibold ${plan.highlight ? "text-[oklch(0.86_0.1_292)]" : "text-muted-foreground"}`}>
+                <p className={`mt-3 text-center text-xs font-semibold ${plan.highlight ? "text-[#B79BFF]" : "text-muted-foreground"}`}>
                   {free ? "Χωρίς κάρτα · Καμία χρέωση τώρα" : "Ακύρωση οποιαδήποτε στιγμή"}
                 </p>
               </article>

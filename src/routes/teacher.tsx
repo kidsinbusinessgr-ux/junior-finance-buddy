@@ -336,14 +336,14 @@ function TeacherPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.55_0.17_173)] px-6 pb-14 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-14 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav />
           <div className="mx-auto max-w-5xl pt-12">
-            <p className="text-sm font-black uppercase tracking-widest text-[oklch(0.86_0.1_173)]">Πίνακας εκπαιδευτικού</p>
+            <p className="text-sm font-black uppercase tracking-widest text-[#B79BFF]">Πίνακας εκπαιδευτικού</p>
             <h1 className="mt-2 text-4xl font-black sm:text-5xl">Οι τάξεις μου</h1>
             {teacher && (
-              <p className="mt-2 text-lg text-[oklch(0.96_0.02_173)]">
+              <p className="mt-2 text-lg text-[#D9CCFF]">
                 {teacher.name}
                 {teacher.school ? ` · ${teacher.school}` : ""}
               </p>

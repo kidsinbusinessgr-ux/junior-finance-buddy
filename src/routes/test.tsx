@@ -34,13 +34,13 @@ function TestPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-14 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-14 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
           <div className="mx-auto max-w-3xl pt-12 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.86_0.1_292)]">🧪 {TEST_TOTAL} ερωτήσεις · 5 λεπτά</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">🧪 {TEST_TOTAL} ερωτήσεις · 5 λεπτά</p>
             <h1 className="mt-3 text-4xl font-black sm:text-5xl">Τεστ γνώσεων</h1>
-            <p className="mt-3 text-lg text-[oklch(0.96_0.02_292)]">Ένα τεστ πριν από τα μαθήματα και το ίδιο τεστ μετά. Έτσι βλέπεις πόσα έμαθες.</p>
+            <p className="mt-3 text-lg text-[#D9CCFF]">Ένα τεστ πριν από τα μαθήματα και το ίδιο τεστ μετά. Έτσι βλέπεις πόσα έμαθες.</p>
           </div>
         </div>
       </section>

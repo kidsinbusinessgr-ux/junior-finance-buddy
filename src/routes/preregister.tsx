@@ -97,14 +97,14 @@ function PreregisterPage() {
     `flex-1 rounded-xl border-2 p-4 text-left transition-all ${active ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.02_292)]" : "border-[oklch(0.92_0.02_292)] bg-white"}`;
 
   return (
-    <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-16 pt-5 text-primary-foreground lg:px-16">
+    <main className="min-h-screen bg-[#FFF8EC]">
+      <section className="bg-[#160B2E] px-6 pb-16 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="pricing" />
           <div className="mx-auto max-w-2xl pt-14 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.86_0.1_292)]">Σχολική χρονιά 2027–28</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">Σχολική χρονιά 2027–28</p>
             <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">Προεγγραφή</h1>
-            <p className="mt-5 text-lg leading-relaxed text-[oklch(0.96_0.02_292)]">
+            <p className="mt-5 text-lg leading-relaxed text-[#D9CCFF]">
               Η εφαρμογή είναι δωρεάν μέχρι 30 Ιουνίου 2027. Οι εγγραφές για τη νέα χρονιά ανοίγουν την 1η Ιουλίου 2027.
               Με την προεγγραφή κρατάτε θέση και τιμή. Δε χρειάζεται κάρτα και δε χρεώνεται τίποτα τώρα.
             </p>

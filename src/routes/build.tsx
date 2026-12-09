@@ -198,13 +198,13 @@ export default function BuildPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Header */}
-      <section className="bg-[oklch(0.55_0.17_173)] px-6 pb-16 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-16 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="build" />
           <div className="mx-auto max-w-xl pt-16 text-center">
-            <p className="text-sm font-black uppercase tracking-widest text-[oklch(0.86_0.1_173)]">Business plan</p>
+            <p className="text-sm font-black uppercase tracking-widest text-[#B79BFF]">Business plan</p>
             <h1 className="mt-3 text-4xl font-black sm:text-5xl">Φτιάξε τη startup σου</h1>
-            <p className="mt-4 text-lg text-[oklch(0.96_0.02_173)]">Από την ιδέα στο πραγματικό σχέδιο, σε τρεις φάσεις.</p>
+            <p className="mt-4 text-lg text-[#D9CCFF]">Από την ιδέα στο πραγματικό σχέδιο, σε τρεις φάσεις.</p>
           </div>
           <div className="mx-auto mt-8 grid max-w-2xl gap-2 text-left text-sm sm:grid-cols-3">
             {[
@@ -214,7 +214,7 @@ export default function BuildPage() {
             ].map(([n, t, d, now]) => (
               <div key={n as string} className={`rounded-2xl px-4 py-3 ${now ? "bg-white text-foreground" : "bg-white/15"}`}>
                 <p className="font-black">Φάση {n as string} · {t as string}</p>
-                <p className={`mt-0.5 text-xs ${now ? "text-muted-foreground" : "text-[oklch(0.93_0.03_173)]"}`}>{d as string}</p>
+                <p className={`mt-0.5 text-xs ${now ? "text-muted-foreground" : "text-[#D9CCFF]"}`}>{d as string}</p>
               </div>
             ))}
           </div>

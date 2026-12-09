@@ -57,13 +57,13 @@ export default function StartupsPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Header */}
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="startups" />
           <div className="mx-auto max-w-3xl pt-20 text-center">
-            <p className="text-sm font-black uppercase tracking-widest text-[oklch(0.86_0.1_292)]">Student Startups</p>
+            <p className="text-sm font-black uppercase tracking-widest text-[#B79BFF]">Student Startups</p>
             <h1 className="mt-4 text-5xl font-black leading-tight sm:text-6xl">Οι ιδέες μας</h1>
-            <p className="mt-5 text-xl text-[oklch(0.96_0.02_292)]">Startups που έφτιαξαν μαθητές. Επένδυσε εικονικά KidsCoins στις ιδέες που πιστεύεις.</p>
+            <p className="mt-5 text-xl text-[#D9CCFF]">Startups που έφτιαξαν μαθητές. Επένδυσε εικονικά KidsCoins στις ιδέες που πιστεύεις.</p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link to="/build">
                 <Button className="h-12 rounded-full bg-white px-8 font-black text-[oklch(0.57_0.23_292)] hover:bg-white/90">

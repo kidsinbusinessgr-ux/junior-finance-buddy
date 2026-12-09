@@ -323,7 +323,7 @@ function StocksPage() {
       )}
 
       {/* Hero */}
-      <section className="bg-[oklch(0.22_0.05_260)] px-6 pb-16 pt-5 text-white lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-16 pt-5 text-white lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="invest" />
           <div className="mx-auto max-w-2xl pb-2 pt-16 text-center">

@@ -163,13 +163,13 @@ function LearnPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
           <div className="mx-auto max-w-3xl pt-20 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.86_0.1_292)]">2 ενότητες · 12 μαθήματα</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">2 ενότητες · 12 μαθήματα</p>
             <h1 className="mt-5 text-5xl font-black leading-tight sm:text-6xl">Μάθε. Σκέψου. Δράσε.</h1>
-            <p className="mt-6 text-xl leading-relaxed text-[oklch(0.96_0.02_292)]">Χρηματοοικονομική παιδεία και επιχειρηματική σκέψη, με αληθινά παραδείγματα και XP.</p>
+            <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">Χρηματοοικονομική παιδεία και επιχειρηματική σκέψη, με αληθινά παραδείγματα και XP.</p>
             {freeLaunchActive() && (
               <p className="mx-auto mt-5 inline-block rounded-full bg-white/15 px-5 py-2 text-sm font-black">
                 🎉 Είσαι από τους πρώτους! Όλα τα μαθήματα είναι ανοιχτά δωρεάν{FREE_LAUNCH.endsOn ? ` ${freeLaunchUntil()}` : ""}.
