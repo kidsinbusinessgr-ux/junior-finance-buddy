@@ -14,7 +14,10 @@ import { CostingWorkshop } from "@/components/costing-workshop";
 import { PitchWorkshop } from "@/components/pitch-workshop";
 import { JarsWorkshop } from "@/components/jars-workshop";
 import { LegalFormsWorkshop } from "@/components/legal-forms-workshop";
-import { WorkshopBoundary } from "@/components/workshop-boundary";
+import { WorkshopBoundary } from "@/components/workshop-boundary";
+
+// Lesson colours are written like "oklch(0.57_0.23_292)" (Tailwind style); CSS needs spaces.
+const lessonColor = (c: string) => c.replace(/_/g, " ");
 
 // A slide's text: each line on its own; lines that start with "1)", "2)", …
 // become a numbered list, one point under the other.
@@ -645,7 +648,7 @@ function LessonPage() {
   if (phase === "intro") {
     return (
       <main className="min-h-screen bg-background">
-        <section className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+        <section style={{ borderBottom: `6px solid ${lessonColor(lesson.color)}` }} className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
           <div className="mx-auto max-w-[1440px]">
             <BrightlyNav active="learn" />
           </div>
@@ -678,7 +681,7 @@ function LessonPage() {
     const slide = lesson.slides[slideIdx];
     return (
       <main className="min-h-screen bg-background">
-        <section style={{ background: `oklch(${lesson.color})` }} className="px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+        <section style={{ borderBottom: `6px solid ${lessonColor(lesson.color)}` }} className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
           <div className="mx-auto max-w-[1440px]">
             <BrightlyNav active="learn" />
           </div>
@@ -731,7 +734,7 @@ function LessonPage() {
   if (phase === "workshop") {
     return (
       <main className="min-h-screen bg-background">
-        <section style={{ background: `oklch(${lesson.color})` }} className="px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+        <section style={{ borderBottom: `6px solid ${lessonColor(lesson.color)}` }} className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
           <div className="mx-auto max-w-[1440px]">
             <BrightlyNav active="learn" />
           </div>
@@ -760,7 +763,7 @@ function LessonPage() {
   if (phase === "quiz") {
     return (
       <main className="min-h-screen bg-background">
-        <section style={{ background: `oklch(${lesson.color})` }} className="px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+        <section style={{ borderBottom: `6px solid ${lessonColor(lesson.color)}` }} className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
           <div className="mx-auto max-w-[1440px]">
             <BrightlyNav active="learn" />
           </div>
@@ -823,7 +826,7 @@ function LessonPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <section style={{ background: `oklch(${lesson.color})` }} className="px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+      <section style={{ borderBottom: `6px solid ${lessonColor(lesson.color)}` }} className="bg-[#160B2E] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
         </div>
