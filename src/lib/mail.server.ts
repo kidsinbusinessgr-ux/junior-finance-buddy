@@ -51,3 +51,32 @@ export function consentEmail(p: { childName: string; className: string; teacherN
 </div>`;
   return { subject, text, html };
 }
+
+/** The email that asks a parent to confirm their child's use of the book's platform. */
+export function bookConsentEmail(p: { childName: string; link: string }) {
+  const subject = "Επιβεβαίωση για το βιβλίο «Μικροί Επενδυτές, Μεγάλο Μέλλον»";
+  const text = [
+    "Γεια σας,",
+    "",
+    `Το παιδί σας, ${p.childName}, άνοιξε την ψηφιακή πλατφόρμα του βιβλίου «Μικροί Επενδυτές, Μεγάλο Μέλλον» και έγραψε αυτό το email ως email γονέα.`,
+    "",
+    "Κρατάμε μόνο το μικρό όνομα, την ηλικία και αυτό το email. Πατήστε τον σύνδεσμο για να επιβεβαιώσετε ή να ζητήσετε να σβηστούν:",
+    p.link,
+    "",
+    "Αν δεν απαντήσετε μέσα σε 14 ημέρες, σβήνουμε αυτόματα το όνομα, την ηλικία και το email. Το βιβλίο θα συνεχίσει να ανοίγει.",
+    "",
+    "Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.",
+    "",
+    "Kids in Business · kidsinbusinessgr@gmail.com",
+  ].join("\n");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;max-width:560px">
+<p>Γεια σας,</p>
+<p>Το παιδί σας, <b>${esc(p.childName)}</b>, άνοιξε την ψηφιακή πλατφόρμα του βιβλίου <b>«Μικροί Επενδυτές, Μεγάλο Μέλλον»</b> και έγραψε αυτό το email ως email γονέα.</p>
+<p>Κρατάμε μόνο το μικρό όνομα, την ηλικία και αυτό το email. Πατήστε το κουμπί για να επιβεβαιώσετε ή να ζητήσετε να σβηστούν:</p>
+<p style="margin:24px 0"><a href="${esc(p.link)}" style="background:#4B2A86;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold">Δείτε και αποφασίστε</a></p>
+<p style="font-size:13px;color:#555">Αν δεν απαντήσετε μέσα σε 14 ημέρες, σβήνουμε αυτόματα το όνομα, την ηλικία και το email. Το βιβλίο θα συνεχίσει να ανοίγει.</p>
+<p style="font-size:13px;color:#555">Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.</p>
+<p style="font-size:13px;color:#555">Kids in Business · kidsinbusinessgr@gmail.com</p>
+</div>`;
+  return { subject, text, html };
+}

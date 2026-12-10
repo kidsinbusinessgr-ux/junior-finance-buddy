@@ -41,6 +41,7 @@ import { Route as TeacherRouteImport } from './routes/teacher'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as ApiBookConsentRouteImport } from './routes/api/book-consent'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password.'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
@@ -209,6 +210,11 @@ const WalletRoute = WalletRouteImport.update({
   path: '/wallet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBookConsentRoute = ApiBookConsentRouteImport.update({
+  id: '/api/book-consent',
+  path: '/api/book-consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password/',
   path: '/forgot-password/',
@@ -279,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password/': typeof ForgotPasswordRoute
+  '/api/book-consent': typeof ApiBookConsentRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/learn/': typeof LearnIndexRoute
@@ -319,6 +326,7 @@ export interface FileRoutesByTo {
   '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/api/book-consent': typeof ApiBookConsentRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/learn': typeof LearnIndexRoute
@@ -361,6 +369,7 @@ export interface FileRoutesById {
   '/test': typeof TestRoute
   '/wallet': typeof WalletRoute
   '/forgot-password/': typeof ForgotPasswordRoute
+  '/api/book-consent': typeof ApiBookConsentRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/learn/': typeof LearnIndexRoute
@@ -404,6 +413,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/wallet'
     | '/forgot-password/'
+    | '/api/book-consent'
     | '/learn/$lessonId'
     | '/startups/$id'
     | '/learn/'
@@ -444,6 +454,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/wallet'
     | '/forgot-password'
+    | '/api/book-consent'
     | '/learn/$lessonId'
     | '/startups/$id'
     | '/learn'
@@ -485,6 +496,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/wallet'
     | '/forgot-password/'
+    | '/api/book-consent'
     | '/learn/$lessonId'
     | '/startups/$id'
     | '/learn/'
@@ -527,6 +539,7 @@ export interface RootRouteChildren {
   TestRoute: typeof TestRoute
   WalletRoute: typeof WalletRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  ApiBookConsentRoute: typeof ApiBookConsentRoute
   StartupsIdRoute: typeof StartupsIdRoute
   StartupsIndexRoute: typeof StartupsIndexRoute
   ApiCronNewsPushRoute: typeof ApiCronNewsPushRoute
@@ -759,6 +772,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/book-consent': {
+      id: '/api/book-consent'
+      path: '/api/book-consent'
+      fullPath: '/api/book-consent'
+      preLoaderRoute: typeof ApiBookConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forgot-password/': {
       id: '/forgot-password/'
       path: '/forgot-password'
@@ -857,6 +877,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestRoute: TestRoute,
   WalletRoute: WalletRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  ApiBookConsentRoute: ApiBookConsentRoute,
   StartupsIdRoute: StartupsIdRoute,
   StartupsIndexRoute: StartupsIndexRoute,
   ApiCronNewsPushRoute: ApiCronNewsPushRoute,
