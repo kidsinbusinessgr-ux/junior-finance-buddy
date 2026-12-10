@@ -47,7 +47,7 @@ export function FounderPlan<S extends PlanStartup>({ startup, onChange }: { star
     <div className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Το business plan μου</p>
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Το επιχειρηματικό μου σχέδιο</p>
           <h2 className="text-2xl font-black">Συνέχισε το σχέδιό σου</h2>
         </div>
         <p className="text-sm font-bold text-muted-foreground">Η ιδέα ✓ · {count} από 4 βήματα έτοιμα</p>

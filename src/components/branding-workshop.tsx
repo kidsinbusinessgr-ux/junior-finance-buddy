@@ -242,7 +242,7 @@ function NamePart() {
               <input
                 value={n}
                 onChange={(e) => setData((d) => ({ ...d, names: d.names.map((x, k) => (k === i ? e.target.value.slice(0, 40) : x)) }))}
-                placeholder={["π.χ. Γλυκό Κουτί", "π.χ. CupCake Party", "π.χ. Μέντα & Ροζ"][i]}
+                placeholder={["π.χ. Γλυκό Κουτί", "π.χ. CupCake Party", "π.χ. Μέντα και ροζ"][i]}
                 className="mt-1 w-full border-b-2 border-[#f3c9a8] bg-transparent pb-1 text-lg font-black text-[#4a3530] outline-none placeholder:font-normal placeholder:opacity-40"
               />
               <div className="mt-2 space-y-1">
@@ -582,7 +582,7 @@ function AidaPart() {
       <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Η διαφήμισή μου με AIDA</p>
       <p className="mt-3 text-sm leading-relaxed text-[#1f3b6e]">
         Γράψε τα τέσσερα βήματα για τη δική σου επιχείρηση. Όταν τα συμπληρώσεις, θα τα βρεις έτοιμα στη διαφήμιση της εταιρείας σου, στο
-        «Το business plan μου» → «📣 Διαφήμιση».
+        «Το επιχειρηματικό μου σχέδιο» → «📣 Διαφήμιση».
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {AIDA_STEPS.map((s, i) => (

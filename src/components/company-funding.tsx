@@ -49,7 +49,7 @@ function errorText(message: string) {
   if (message.includes("Bank says no")) return "Η τράπεζα δε δανείζει σε εταιρεία με τόσο χαμηλή φήμη.";
   if (message.includes("Loan already open")) return "Έχεις ήδη ένα δάνειο. Πρώτα πρέπει να το ξεπληρώσεις.";
   if (message.includes("bankrupt")) return "Η εταιρεία έχει κλείσει.";
-  return "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.";
+  return "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.";
 }
 
 export function FundingPanel({

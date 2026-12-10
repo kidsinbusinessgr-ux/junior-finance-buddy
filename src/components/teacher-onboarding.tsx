@@ -45,7 +45,7 @@ export function TeacherOnboarding() {
       if (clsErr || !cls) throw new Error("Δε δημιουργήθηκε η τάξη. Δοκίμασε ξανά.");
       setCode(cls.code);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Κάτι δεν πήγε καλά.");
+      setError(e instanceof Error ? e.message : "Παρουσιάστηκε πρόβλημα.");
     } finally {
       setLoading(false);
     }

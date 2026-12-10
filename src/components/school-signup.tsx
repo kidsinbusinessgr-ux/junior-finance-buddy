@@ -135,7 +135,7 @@ const JOIN_ERRORS: Record<Exclude<JoinClassResult, { ok: true }>["reason"], stri
   taken: "Αυτό το όνομα χρήστη υπάρχει ήδη. Διάλεξε άλλο.",
   weak_password: "Ο κωδικός δεν είναι αρκετά δυνατός. " + PASSWORD_HINT,
   bad_words: "Ας κρατήσουμε τα ονόματα ευγενικά 😊",
-  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+  failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
 
 // initialCode: a class code typed on the «Παιδί» tab by mistake, carried over.

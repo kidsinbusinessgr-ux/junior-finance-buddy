@@ -31,7 +31,7 @@ const TRADE_ERRORS: Record<Exclude<MarketTradeResult, { ok: true }>["reason"], s
   no_child: "Μόνο ο λογαριασμός μαθητή μπορεί να επενδύσει KidsCoins.",
   no_price: "Δε βρέθηκε τιμή για αυτή τη μετοχή τώρα. Δοκίμασε ξανά σε λίγο.",
   not_enough: "Δεν έχεις αρκετά KidsCoins.",
-  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+  failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
 
 const FOLLOWED_KEY = "jfb-push-ticker";
@@ -513,7 +513,7 @@ function StocksPage() {
                             className="h-9 rounded-xl px-4 text-xs font-black"
                             style={{ background: "oklch(0.57 0.23 292)" }}
                           >
-                            {trading === q.ticker ? "..." : "Επένδυσε"}
+                            {trading === q.ticker ? "…" : "Επένδυσε"}
                           </Button>
                         </div>
 
@@ -589,7 +589,7 @@ function StocksPage() {
                                       <Tooltip
                                         formatter={(v: number) => {
                                           const chg = ((v - startP) / startP) * 100;
-                                          return [`${fmt(v)} €  (${chg >= 0 ? "+" : ""}${fmt(chg, 1)}% vs αρχή)`, "Τιμή"];
+                                          return [`${fmt(v)} €  (${chg >= 0 ? "+" : ""}${fmt(chg, 1)}% από την αρχή)`, "Τιμή"];
                                         }}
                                         labelFormatter={fmtDate}
                                       />
@@ -750,7 +750,7 @@ function StocksPage() {
                                 <>
                                 {pushStatus === "error" && (
                                   <p className="mb-2 text-xs font-bold text-red-600 dark:text-red-400">
-                                    Κάτι δεν πήγε καλά με τις ειδοποιήσεις. Δοκίμασε ξανά.
+                                    Παρουσιάστηκε πρόβλημα με τις ειδοποιήσεις. Δοκίμασε ξανά.
                                   </p>
                                 )}
                                 <button

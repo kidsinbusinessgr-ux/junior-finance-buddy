@@ -129,7 +129,7 @@ export function BreakEvenChart({ costing }: { costing: Costing }) {
   const be = r.breakEven;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Γράφημα break-even: κόστος και έσοδα ανάλογα με τα κομμάτια που πουλάς">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Γράφημα νεκρού σημείου: κόστος και έσοδα ανάλογα με τα κομμάτια που πουλάς">
       {ticks.map((t) => (
         <g key={t}>
           <line x1={L} x2={W - R} y1={py(yMax * t)} y2={py(yMax * t)} stroke="currentColor" strokeOpacity={0.1} />
@@ -167,7 +167,7 @@ export function BreakEvenChart({ costing }: { costing: Costing }) {
             fontWeight="800"
             fill="#7c4dff"
           >
-            Break-even: {be}
+            Νεκρό σημείο: {be}
           </text>
         </g>
       )}
@@ -193,7 +193,7 @@ export function CostingSummary({ costing }: { costing: Costing }) {
           ["Τιμή", euro(costing.price)],
           ["Κόστος / " + unit, euro(r.unitCost)],
           ["Κέρδος / " + unit, euro(r.profitPerUnit)],
-          ["Break-even", r.breakEven === null ? "—" : `${r.breakEven}`],
+          ["Νεκρό σημείο", r.breakEven === null ? "—" : `${r.breakEven}`],
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl bg-muted/40 p-3">
             <p className="text-xs font-bold text-muted-foreground">{k}</p>
@@ -256,7 +256,7 @@ export function StartupCosting({
     <div className="space-y-5" key={formKey}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-2xl font-black">🧮 Κοστολόγηση και break-even</h3>
+          <h3 className="text-2xl font-black">🧮 Κοστολόγηση και νεκρό σημείο</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Γράψε τι θα πληρώσεις και σε ποια τιμή θα πουλάς. Θα δεις πόσα πρέπει να πουλήσεις για να πάρεις πίσω τα χρήματά σου.
           </p>
@@ -314,7 +314,7 @@ export function StartupCosting({
             aria-label="Άλλαξε την τιμή"
           />
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Κούνησε την μπάρα και δες πώς αλλάζει το break-even.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Κούνησε την μπάρα και δες πώς αλλάζει το νεκρό σημείο.</p>
       </div>
 
       {/* Results */}
@@ -323,7 +323,7 @@ export function StartupCosting({
           ["Κόστη μία φορά", euro(r.fixedTotal)],
           [`Κόστος / ${unit}`, euro(r.unitCost)],
           [`Κέρδος / ${unit}`, euro(r.profitPerUnit)],
-          ["Break-even", r.breakEven === null ? "—" : `${r.breakEven} ${unit}`],
+          ["Νεκρό σημείο", r.breakEven === null ? "—" : `${r.breakEven} ${unit}`],
         ].map(([k, v], i) => (
           <div key={k} className={`rounded-2xl p-3 text-center ${i === 3 ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted/50"}`}>
             <p className={`text-xs font-bold ${i === 3 ? "text-white/80" : "text-muted-foreground"}`}>{k}</p>
@@ -346,7 +346,7 @@ export function StartupCosting({
       <div className="rounded-2xl border bg-card p-4 text-foreground">
         <BreakEvenChart costing={c} />
         <p className="mt-2 text-xs text-muted-foreground">
-          Break-even (νεκρό σημείο) = κόστη μία φορά ÷ κέρδος ανά κομμάτι. Εκεί που η πράσινη γραμμή περνάει πάνω από τη ροζ, αρχίζει το κέρδος.
+          Νεκρό σημείο (break-even) = κόστη μία φορά ÷ κέρδος ανά κομμάτι. Εκεί που η πράσινη γραμμή περνάει πάνω από τη ροζ, αρχίζει το κέρδος.
         </p>
       </div>
 

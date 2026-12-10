@@ -46,7 +46,7 @@ function TestPage() {
       </section>
 
       <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        {error && <p className="text-center text-destructive">Κάτι δεν πήγε καλά. Ανανέωσε τη σελίδα.</p>}
+        {error && <p className="text-center text-destructive">Παρουσιάστηκε πρόβλημα. Ανανέωσε τη σελίδα.</p>}
         {!status && !error && <p className="py-16 text-center text-muted-foreground">Φορτώνει…</p>}
         {status && !status.ok && <NotChild reason={status.reason} />}
         {status?.ok && <TestFlow status={status} onDone={load} />}
@@ -60,7 +60,7 @@ function NotChild({ reason }: { reason: "login" | "not_child" | "waiting_consent
     reason === "waiting_consent"
       ? "Το τεστ ανοίγει μόλις συμφωνήσει ο γονιός σου."
       : reason === "login"
-        ? "Συνδέσου, για να κάνεις το τεστ."
+        ? "Συνδέσου για να κάνεις το τεστ."
         : "Το τεστ είναι για τα παιδιά. Τα αποτελέσματα των μαθητών τα βλέπεις στον πίνακα εκπαιδευτικού.";
   return (
     <div className="rounded-3xl border bg-card p-8 text-center">

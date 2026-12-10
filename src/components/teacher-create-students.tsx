@@ -111,7 +111,7 @@ export function CreateStudents({
       setDeclared(false);
       if (res.created.length) onCreated();
     } catch {
-      setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
+      setError("Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.");
     } finally {
       setBusy(false);
     }

@@ -154,7 +154,7 @@ function ChildDashboard() {
 
           <div className="mt-8">
             <p className="text-sm font-black uppercase tracking-[0.15em] text-[oklch(0.86_0.1_292)]">
-              Καλημέρα
+              Γεια σου
             </p>
             <div className="flex items-center gap-2 mt-1">
             <h1 className="text-4xl font-black">{child.name}</h1>

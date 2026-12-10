@@ -15,14 +15,14 @@ const CREATE_ERRORS: Record<Exclude<CreateStartupResult, { ok: true }>["reason"]
   bad_words: "Ας κρατήσουμε τα κείμενα ευγενικά 😊 Άλλαξε τις λέξεις που δεν ταιριάζουν και δοκίμασε ξανά.",
   too_many: "Έχεις ήδη 3 startups. Εστίασε σε αυτές που έχεις 💪",
   not_enough_coins: `Για να ιδρύσεις την εταιρεία σου χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins μετοχικό κεφάλαιο. Κέρδισέ τα στα κουίζ των μαθημάτων. Το σχέδιό σου μένει αποθηκευμένο.`,
-  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+  failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
 
 export const Route = createFileRoute("/build")({
   head: () => ({
     meta: [
       { title: "Φτιάξε τη startup σου – Kids in Business" },
-      { name: "description", content: "Βήμα βήμα, από την ιδέα στο business plan: πελάτες, ανταγωνισμός, κοστολόγηση με break-even και διαφήμιση." },
+      { name: "description", content: "Βήμα βήμα, από την ιδέα στο επιχειρηματικό σχέδιο: πελάτες, ανταγωνισμός, κοστολόγηση με νεκρό σημείο και διαφήμιση." },
     ],
   }),
   component: BuildPage,
@@ -209,7 +209,7 @@ export default function BuildPage() {
           <div className="mx-auto mt-8 grid max-w-2xl gap-2 text-left text-sm sm:grid-cols-3">
             {[
               ["1", "Η ιδέα", "Πρόβλημα, πελάτες, τι σε κάνει να ξεχωρίζεις", true],
-              ["2", "Το σχέδιο", "Σχεδίασε το προϊόν, κοστολόγησέ το, βρες το break-even", false],
+              ["2", "Το σχέδιο", "Σχεδίασε το προϊόν, κοστολόγησέ το, βρες το νεκρό σημείο", false],
               ["3", "Διαφήμιση και δράση", "Η αφίσα σου, το pitch σου και το πλάνο της εβδομάδας", false],
             ].map(([n, t, d, now]) => (
               <div key={n as string} className={`rounded-2xl px-4 py-3 ${now ? "bg-white text-foreground" : "bg-white/15"}`}>
@@ -412,7 +412,7 @@ export default function BuildPage() {
 
             <div className="rounded-2xl bg-[oklch(0.95_0.05_173)] p-4 text-sm text-[oklch(0.3_0.1_173)]">
               <p className="font-black">Μετά τη δημοσίευση συνεχίζεις στη σελίδα της startup σου:</p>
-              <p className="mt-1">🎨 Σχεδίασε το προϊόν · 🧮 Κοστολόγηση και break-even · 📣 Η διαφήμισή σου · 🗓️ Σχέδιο δράσης</p>
+              <p className="mt-1">🎨 Σχεδίασε το προϊόν · 🧮 Κοστολόγηση και νεκρό σημείο · 📣 Η διαφήμισή σου · 🗓️ Σχέδιο δράσης</p>
             </div>
 
             <div>

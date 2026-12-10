@@ -122,7 +122,7 @@ function Onboarding() {
             Πρόσθεσε παιδί 🧒
           </h1>
           <p className="mb-6 text-center text-[oklch(0.5_0.04_250)]">
-            Μπορείς να προσθέσεις κι άλλα αργότερα.
+            Μπορείς να προσθέσεις και άλλα αργότερα.
           </p>
           <label className="mb-1 block text-sm font-medium text-[oklch(0.4_0.08_250)]">
             Όνομα παιδιού

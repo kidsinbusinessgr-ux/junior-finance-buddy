@@ -154,10 +154,10 @@ export function FounderDecision({
       } else if (res.reason === "already" || res.reason === "stale") {
         await load();
       } else {
-        setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
+        setError("Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.");
       }
     } catch {
-      setError("Κάτι δεν πήγε καλά. Δοκίμασε ξανά.");
+      setError("Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.");
     } finally {
       setSending(false);
     }
@@ -302,7 +302,7 @@ export function FounderReminder() {
       onClick={async () => setState(await subscribeThisBrowser())}
       className="w-full rounded-xl bg-muted px-4 py-2 text-xs font-black hover:bg-muted/70"
     >
-      {state === "error" ? "Κάτι δεν πήγε καλά. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
+      {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
     </button>
   );
 }

@@ -250,7 +250,7 @@ const SAVE_ERRORS: Record<Exclude<SaveDrawingResult, { ok: true }>["reason"], st
   login: "Συνδέσου για να αποθηκεύσεις τη ζωγραφιά σου.",
   not_owner: "Μόνο ο ιδρυτής μπορεί να αλλάξει τη ζωγραφιά.",
   bad_file: "Η ζωγραφιά είναι πολύ μεγάλη. Δοκίμασε με λιγότερο γέμισμα.",
-  failed: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+  failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
 
 export function StartupDrawing({

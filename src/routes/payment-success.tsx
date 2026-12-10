@@ -52,7 +52,7 @@ function PaymentSuccessPage() {
       } catch (err) {
         console.error("Payment verification error:", err);
         setStatus("error");
-        setErrorMsg("Κάτι δεν πήγε καλά στον έλεγχο της πληρωμής. Αν χρεώθηκες, επικοινώνησε μαζί μας.");
+        setErrorMsg("Παρουσιάστηκε πρόβλημα στον έλεγχο της πληρωμής. Αν χρεώθηκες, επικοινώνησε μαζί μας.");
       }
     })();
   }, [session_id]);
@@ -74,7 +74,7 @@ function PaymentSuccessPage() {
           <span className="text-4xl">⚠️</span>
         </div>
         <div>
-          <h1 className="text-3xl font-black">Κάτι δεν πήγε καλά</h1>
+          <h1 className="text-3xl font-black">Παρουσιάστηκε πρόβλημα</h1>
           <p className="mt-3 max-w-sm text-muted-foreground">{errorMsg}</p>
         </div>
         <div className="flex gap-3">

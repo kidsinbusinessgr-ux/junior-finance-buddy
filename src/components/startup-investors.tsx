@@ -120,7 +120,7 @@ export function MyStake({
       setMessage(
         error.message.includes("no cash")
           ? "Η εταιρεία δεν έχει αρκετά μετρητά για να αγοράσει το μερίδιό σου τώρα. Δοκίμασε αργότερα. (Αυτό λέγεται ρευστότητα.)"
-          : "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+          : "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
       );
       return;
     }
@@ -198,7 +198,7 @@ export function FounderMoneyTools({ startup, onChanged }: { startup: ShareNumber
         error.message.includes("No investors") ? "Δεν υπάρχουν ακόμη επενδυτές για να πάρουν μέρισμα."
           : error.message.includes("too soon") ? "Μέρισμα μπορείς να μοιράσεις μία φορά την εβδομάδα."
           : error.message.includes("already open") ? "Υπάρχει ήδη ανοιχτός γύρος."
-          : "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",
+          : "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
       );
       return;
     }

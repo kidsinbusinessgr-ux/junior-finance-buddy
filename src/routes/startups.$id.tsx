@@ -28,7 +28,7 @@ function investErrorText(message: string): string {
   if (message.includes("Own startup")) return "Δεν μπορείς να επενδύσεις στη δική σου startup.";
   if (message.includes("Startup limit")) return `Έχεις φτάσει το όριο των ${INVEST_LIMIT} KidsCoins σε αυτή τη startup. Μοίρασε τα KidsCoins σου και σε άλλες.`;
   if (message.includes("child account")) return "Μόνο ο λογαριασμός παιδιού μπορεί να επενδύσει.";
-  return "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.";
+  return "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.";
 }
 
 export const Route = createFileRoute("/startups/$id")({
@@ -368,7 +368,7 @@ export default function StartupPage() {
             <>
               {child && (
                 <p className="mt-3 text-sm font-bold text-muted-foreground">
-                  Έχεις 🪙 {child.coins}{child.invest_capital > 0 && <> + 🚀 {child.invest_capital} επενδυτικά</>} · Έχεις επενδύσει εδώ {myInvested}/{INVEST_LIMIT}
+                  Έχεις 🪙 {child.coins}{child.invest_capital > 0 && <> + 🚀 {child.invest_capital} για επενδύσεις</>} · Έχεις επενδύσει εδώ {myInvested}/{INVEST_LIMIT}
                 </p>
               )}
               <Button
@@ -402,7 +402,7 @@ export default function StartupPage() {
                 </div>
                 {roundIsOpen && (
                   <p className="mt-2 rounded-xl bg-[oklch(0.96_0.05_70)] px-3 py-2 text-xs font-bold">
-                    🎯 Τώρα τρέχει γύρος χρηματοδότησης («όλα ή τίποτα»). Τα KidsCoins σου φυλάγονται μέχρι να κλείσει:
+                    🎯 Τώρα γίνεται γύρος χρηματοδότησης («όλα ή τίποτα»). Τα KidsCoins σου φυλάγονται μέχρι να κλείσει:
                     αν ο γύρος πιάσει τον στόχο, γίνονται μερίδια· αν όχι, σου επιστρέφονται όλα.
                   </p>
                 )}

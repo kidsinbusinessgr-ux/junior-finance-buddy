@@ -44,7 +44,7 @@ export function summaryRows(info: ActionInfo): [string, string][] {
     ["Τα έξοδά μου", r ? `${euro(r.fixedTotal)} στην αρχή και ${euro(r.unitCost)} για κάθε κομμάτι` : ""],
     [
       "Το κέρδος μου",
-      r && c ? `${euro(r.profitPerUnit)} για κάθε κομμάτι · break-even στα ${r.breakEven ?? "—"}${c.expected ? ` · αν πουλήσω ${c.expected}: ${euro(r.expectedProfit)}` : ""}` : "",
+      r && c ? `${euro(r.profitPerUnit)} για κάθε κομμάτι · νεκρό σημείο στα ${r.breakEven ?? "—"}${c.expected ? ` · αν πουλήσω ${c.expected}: ${euro(r.expectedProfit)}` : ""}` : "",
     ],
   ];
 }
@@ -138,7 +138,7 @@ export function StartupAction({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-2xl font-black">🗓️ Το σχέδιο της δράσης μου</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Όλο το business plan σου σε μία σελίδα, το pitch σου και τι θα κάνεις κάθε ημέρα αυτή την εβδομάδα.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Όλο το επιχειρηματικό σχέδιο σου σε μία σελίδα, το pitch σου και τι θα κάνεις κάθε ημέρα αυτή την εβδομάδα.</p>
         </div>
         <Button variant="outline" className="rounded-full" onClick={() => printPlan(info, a)}>
           <Printer size={16} /> Εκτύπωση
@@ -247,7 +247,7 @@ export function StartupAction({
       >
         <span className="text-4xl">📘</span>
         <span className="text-sm">
-          <b className="block">Θέλεις όλο το business plan σε χαρτί;</b>
+          <b className="block">Θέλεις όλο το επιχειρηματικό σχέδιο σε χαρτί;</b>
           Το Kids in Business Workbook έχει idea board, branding board, όλες τις σελίδες για εκτύπωση και οδηγό για τους γονείς. →
         </span>
       </a>

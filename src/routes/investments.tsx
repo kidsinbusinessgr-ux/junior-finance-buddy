@@ -90,8 +90,8 @@ function InvestmentsPage() {
         <div className="mx-auto max-w-2xl">
           <h1 className="text-3xl font-black">Επενδύσεις</h1>
           <p className="mt-1 text-sm font-bold opacity-90">
-            🪙 {fmt(child.coins)} coins
-            {child.invest_capital > 0 && <> · 🚀 {fmt(child.invest_capital)} επενδυτικά</>}
+            🪙 {fmt(child.coins)} KidsCoins
+            {child.invest_capital > 0 && <> · 🚀 {fmt(child.invest_capital)} για επενδύσεις</>}
           </p>
         </div>
       </header>
@@ -118,7 +118,7 @@ function InvestmentsPage() {
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-black">Οι startups μου</h2>
             {ownStartups.length < 3 && (
-              <Link to="/build" className="text-sm font-black text-[oklch(0.45_0.2_292)]">+ Φτιάξε νέο</Link>
+              <Link to="/build" className="text-sm font-black text-[oklch(0.45_0.2_292)]">+ Φτιάξε νέα</Link>
             )}
           </div>
           {ownStartups.length === 0 ? (

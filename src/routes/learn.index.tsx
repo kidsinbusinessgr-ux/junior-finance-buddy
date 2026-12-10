@@ -12,7 +12,7 @@ export const Route = createFileRoute("/learn/")({
   head: () => ({
     meta: [
       { title: "Μάθε – Kids in Business" },
-      { name: "description", content: "Χρηματοοικονομική παιδεία & Επιχειρηματικότητα για νέους 12–17. Χρήματα, budget, startup mindset, business model, marketing, pricing, pitch." },
+      { name: "description", content: "Χρηματοοικονομική παιδεία και επιχειρηματικότητα για νέους 12–17 ετών: χρήματα, προϋπολογισμός, επιχειρηματική σκέψη, μοντέλο επιχείρησης, marketing, τιμολόγηση και pitch." },
       { property: "og:title", content: "Μάθε – Kids in Business" },
       { property: "og:type", content: "website" },
     ],
@@ -198,7 +198,7 @@ function LearnPage() {
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-3">
               <span className="rounded-full bg-[oklch(0.57_0.23_292)] px-4 py-1 text-xs font-black text-white uppercase tracking-widest">Module 1</span>
-              <h2 className="text-2xl font-black">Χρήματα & Επιχείρηση</h2>
+              <h2 className="text-2xl font-black">Χρήματα και επιχείρηση</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {module1.map((lesson) => (

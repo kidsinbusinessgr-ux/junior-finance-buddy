@@ -33,7 +33,7 @@ function LoginPage() {
     const loginEmail = id.includes("@") ? id : studentEmail(id);
     const { error: authError } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
     if (authError) {
-      setError("Λάθος στοιχεία ή κωδικός. Δοκίμασε ξανά.");
+      setError("Λάθος email, όνομα χρήστη ή κωδικός πρόσβασης. Δοκίμασε ξανά.");
       setLoading(false);
       return;
     }
@@ -121,7 +121,7 @@ function LoginPage() {
               />
             </div>
             <div>
-              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός</label>
+              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός πρόσβασης</label>
               <input
                 type="password"
                 value={password}
