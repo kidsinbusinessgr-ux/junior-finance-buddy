@@ -159,7 +159,7 @@ function AdminPage() {
 
             <section className="mb-6">
               <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-3 ml-1">
-                Pipeline & Αγορά
+                Pipeline και αγορά
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <StatCard emoji="📋" label="Waitlist" value={stats.waitlistCount} sub="εγγεγραμμένοι" />

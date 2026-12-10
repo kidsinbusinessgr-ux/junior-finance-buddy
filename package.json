@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "check:greek": "node scripts/greek-check.cjs --staged",
     "format": "prettier --write ."
   },
   "overrides": {

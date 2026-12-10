@@ -1,0 +1,3 @@
+#!/bin/sh
+# Έλεγχος ελληνικών στις γραμμές που προστίθενται (scripts/greek-check.cjs).
+node scripts/greek-check.cjs --staged || exit 1
