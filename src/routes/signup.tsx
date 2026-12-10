@@ -182,7 +182,7 @@ function ParentSignup() {
   return (
     <div className="bg-white rounded-3xl p-6 ring-1 ring-border shadow-sm">
       <div className="grid grid-cols-3 gap-2 mb-5">
-        {[{ icon: "📚", label: "12 μαθήματα" }, { icon: "🪙", label: "Virtual wallet" }, { icon: "📈", label: "Επενδύσεις" }].map((b) => (
+        {[{ icon: "📚", label: "12 μαθήματα" }, { icon: "🪙", label: "Εικονικό πορτοφόλι" }, { icon: "📈", label: "Επενδύσεις" }].map((b) => (
           <div key={b.label} className="bg-gray-50 rounded-2xl p-3 text-center">
             <p className="text-xl">{b.icon}</p>
             <p className="text-xs font-black text-gray-600 mt-1">{b.label}</p>
@@ -197,7 +197,7 @@ function ParentSignup() {
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required className="w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
         </div>
         <div>
-          <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός</label>
+          <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός πρόσβασης</label>
           <div className="relative">
             <input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Τουλάχιστον 8 χαρακτήρες" title={PASSWORD_HINT} required className="w-full rounded-xl px-4 py-3 pr-12 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
             <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
@@ -280,7 +280,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
     setError("");
     { const problem = passwordProblem(password); if (problem) { setError(problem); return; } }
     if (password !== confirm) { setError("Οι κωδικοί δεν ταιριάζουν."); return; }
-    if (!email.includes("@")) { setError("Χρειάζεσαι ένα έγκυρο email."); return; }
+    if (!email.includes("@")) { setError("Γράψε ένα σωστό email."); return; }
     setLoading(true);
 
     const code = inviteCode.trim().toUpperCase();
@@ -295,7 +295,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
     });
 
     if (authError || !authData.user) {
-      setError(authError ? authErrorMessage(authError) : "Σφάλμα δημιουργίας λογαριασμού.");
+      setError(authError ? authErrorMessage(authError) : "Ο λογαριασμός δε δημιουργήθηκε. Δοκίμασε ξανά.");
       setLoading(false);
       return;
     }
@@ -339,7 +339,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
         <>
           <h2 className="font-black text-gray-800 text-xl mb-2">Μπαίνεις με κωδικό από τον γονιό σου;</h2>
           <p className="text-sm text-gray-400 mb-2">
-            Ζήτα από τον γονιό σου τον <span className="font-bold text-purple-600">κωδικό πρόσβασης</span> (6 γράμματα) που βλέπει στον πίνακά του.
+            Ζήτα από τον γονιό σου τον <span className="font-bold text-purple-600">κωδικό πρόσκλησης</span> (6 γράμματα) που βλέπει στον πίνακά του.
           </p>
           <p className="text-sm text-gray-400 mb-5">
             Έχεις κωδικό τάξης από το σχολείο;{" "}
@@ -351,7 +351,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
           {error && <div className="bg-red-50 text-red-600 text-sm font-semibold rounded-xl px-4 py-3 mb-4">{error}</div>}
           <form onSubmit={handleCodeSubmit} className="space-y-4">
             <div>
-              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός πρόσβασης</label>
+              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός πρόσκλησης</label>
               <input
                 type="text"
                 value={inviteCode}
@@ -370,7 +370,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
       ) : (
         <>
           <h2 className="font-black text-gray-800 text-xl mb-1">Γεια σου, {childName}! 👋</h2>
-          <p className="text-sm text-gray-400 mb-5">Διάλεξε email και κωδικό για να συνδέεσαι με τον δικό σου λογαριασμό.</p>
+          <p className="text-sm text-gray-400 mb-5">Διάλεξε email και κωδικό πρόσβασης για να συνδέεσαι με τον δικό σου λογαριασμό.</p>
           {error && <div className="bg-red-50 text-red-600 text-sm font-semibold rounded-xl px-4 py-3 mb-4">{error}</div>}
           <form onSubmit={handlePasswordSubmit} className="space-y-4">
             <div>
@@ -378,7 +378,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required className="w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
             </div>
             <div>
-              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός</label>
+              <label className="text-sm font-bold text-gray-600 block mb-1">Κωδικός πρόσβασης</label>
               <div className="relative">
                 <input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Τουλάχιστον 8 χαρακτήρες" title={PASSWORD_HINT} required className="w-full rounded-xl px-4 py-3 pr-12 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
                 <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">

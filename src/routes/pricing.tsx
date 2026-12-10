@@ -84,7 +84,7 @@ function PricingPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="pricing" />
           <div className="mx-auto max-w-2xl pb-3 pt-20 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">{free ? "Δοκιμαστική περίοδος" : "Πακέτα & τιμές"}</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">{free ? "Δοκιμαστική περίοδος" : "Πακέτα και τιμές"}</p>
             <h1 className="mt-5 text-5xl font-black leading-tight sm:text-6xl">Μια πιο έξυπνη αρχή.</h1>
             <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
               {free
@@ -215,8 +215,8 @@ function PricingPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 { icon: "📚", title: "12 μαθήματα", desc: "Σύντομα μαθήματα με κουίζ και δραστηριότητες για κάθε επίπεδο." },
-                { icon: "🪙", title: "Virtual Wallet", desc: "Τα παιδιά κερδίζουν, ξοδεύουν και αποταμιεύουν σε ασφαλές περιβάλλον." },
-                { icon: "📈", title: "Investment Sim", desc: "Προσομοίωση επενδύσεων χωρίς πραγματικά χρήματα." },
+                { icon: "🪙", title: "Εικονικό πορτοφόλι", desc: "Τα παιδιά κερδίζουν, ξοδεύουν και αποταμιεύουν σε ασφαλές περιβάλλον." },
+                { icon: "📈", title: "Προσομοίωση επενδύσεων", desc: "Επενδύεις με αληθινές τιμές, χωρίς πραγματικά χρήματα." },
                 { icon: "👨‍👩‍👧", title: "Πίνακας γονιού", desc: "Παρακολούθηση προόδου και εποπτεία δραστηριοτήτων." },
                 { icon: "🚀", title: "Startups", desc: "Το παιδί φτιάχνει τη δική του εταιρεία και παίρνει αποφάσεις κάθε ημέρα." },
                 { icon: "🔒", title: "Ασφαλές", desc: "Χωρίς πραγματικές συναλλαγές ή τραπεζικά δεδομένα." },
@@ -250,7 +250,7 @@ function PricingPage() {
               },
               {
                 q: "Πόσα παιδιά μπορώ να προσθέσω;",
-                a: "Με το πακέτο Ατομικό, 1 παιδί. Με το πακέτο Οικογένεια, μέχρι 4 παιδιά, το καθένα με δικό του προφίλ και πίνακα.",
+                a: "Με το πακέτο «Ένα παιδί», 1 παιδί. Με το πακέτο «Οικογένεια», μέχρι 4 παιδιά, το καθένα με δικό του προφίλ και πίνακα.",
               },
               {
                 q: "Υπάρχουν πραγματικά χρήματα στην εφαρμογή;",
@@ -278,7 +278,7 @@ function PricingPage() {
       {/* Final CTA */}
       <section className="px-6 py-20 text-center">
         <div className="mx-auto max-w-xl">
-          <h2 className="text-4xl font-black sm:text-5xl">Έτοιμος να ξεκινήσεις;</h2>
+          <h2 className="text-4xl font-black sm:text-5xl">Ξεκινάμε;</h2>
           <p className="mt-4 text-lg text-muted-foreground">{free ? `Όλα δωρεάν ${freeLaunchUntil()}.` : "14 ημέρες δωρεάν, χωρίς δέσμευση."}</p>
           <Link
             to="/signup"

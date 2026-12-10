@@ -56,7 +56,7 @@ const PANELS = [
     label: "Φτιάξε startup",
     kicker: "Startup Builder",
     title: "Από την ιδέα ως το pitch, βήμα βήμα.",
-    text: "Βρίσκεις ιδέα, φτιάχνεις Business Model Canvas, λογότυπο και διαφήμιση, υπολογίζεις τιμή και νεκρό σημείο και παρουσιάζεις την εταιρεία σου.",
+    text: "Βρίσκεις ιδέα, φτιάχνεις Business Model Canvas, λογότυπο και διαφήμιση, υπολογίζεις τιμή και νεκρό σημείο. Στο τέλος παρουσιάζεις την εταιρεία σου.",
     points: ["Brainstorming και Business Model Canvas", "Τιμολόγηση και νεκρό σημείο", "Pitch και μορφή εταιρείας"],
     screen: "Λεμονάδα «Φρέσκο»",
     rows: [["Κόστος ανά ποτήρι", "0,40 €"], ["Τιμή πώλησης", "1,00 €"], ["Πάγια έξοδα", "20 €"], ["Νεκρό σημείο", "34 ποτήρια"]],
@@ -283,7 +283,7 @@ function Index() {
                 className="flex min-h-[150px] flex-col gap-2.5 rounded-3xl bg-white p-5 transition hover:-translate-y-1"
               >
                 <p className={`text-sm font-extrabold ${i < 6 ? "text-[#5B21D6]" : "text-[#0F6E64]"}`}>
-                  {i < 6 ? "Χρήματα & Επιχείρηση" : "Startup Builder"} · {i + 1}
+                  {i < 6 ? "Χρήματα και επιχείρηση" : "Startup Builder"} · {i + 1}
                 </p>
                 <p className="text-lg font-extrabold leading-snug">{title}</p>
                 {FREE_LESSONS.includes(i + 1) && <p className="mt-auto text-sm font-bold text-[#0F8A7E]">Δωρεάν για όλους</p>}
