@@ -50,7 +50,7 @@ function PlanChips({ s }: { s: StartupRow }) {
   return (
     <span className="ml-1 inline-flex gap-0.5">
       {steps.map(([e, ok, label]) => (
-        <span key={label} title={`${label}: ${ok ? "έτοιμο" : "όχι ακόμα"}`} className={ok ? "" : "opacity-25 grayscale"}>
+        <span key={label} title={`${label}: ${ok ? "έτοιμο" : "όχι ακόμη"}`} className={ok ? "" : "opacity-25 grayscale"}>
           {e}
         </span>
       ))}
@@ -102,7 +102,7 @@ function ResetPassword({ student, onDone }: { student: Student; onDone: () => vo
 // A student waits until their parent agrees by email (src/lib/consent.functions.ts).
 // The teacher can send the email again, also to a corrected address.
 const RESEND_ERRORS: Record<string, string> = {
-  not_configured: "Η αποστολή email δεν έχει ρυθμιστεί ακόμα. Ενημέρωσε την ομάδα του Kids in Business.",
+  not_configured: "Η αποστολή email δεν έχει ρυθμιστεί ακόμη. Ενημέρωσε την ομάδα του Kids in Business.",
   too_many: "Στάλθηκαν ήδη 5 email. Γράψε μας στο kidsinbusinessgr@gmail.com.",
   too_soon: "Μόλις στάλθηκε. Δοκίμασε ξανά σε 2 λεπτά.",
 };
@@ -167,7 +167,7 @@ function ResendConsent({ student, onDone }: { student: Student; onDone: () => vo
   };
   return (
     <div className="mt-2 rounded-xl bg-[oklch(0.97_0.04_80)] p-3 text-sm">
-      <p className="font-bold">Ο γονιός του μαθητή {student.name} δεν έχει συμφωνήσει ακόμα</p>
+      <p className="font-bold">Ο γονιός του μαθητή {student.name} δεν έχει συμφωνήσει ακόμη</p>
       <p className="mt-1 text-xs text-muted-foreground">
         Στείλε ξανά το email. Αν ο μαθητής έγραψε λάθος διεύθυνση, γράψε τη σωστή. Αλλιώς άφησέ το κενό. Χωρίς απάντηση, ο λογαριασμός
         σβήνεται μετά από 14 ημέρες.
@@ -517,7 +517,7 @@ function TeacherPage() {
                   <div className="mt-6 rounded-3xl border bg-card p-5">
                     <p className="font-black">🏫 Κλείσε θέση για το 2027–28</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Από την 1η Ιουλίου 2027 η εφαρμογή για γυμνάσια και λύκεια κοστίζει €{PRICES.school.secondary} ανά μαθητή τον χρόνο.
+                      Από την 1η Ιουλίου 2027 η εφαρμογή για γυμνάσια και λύκεια κοστίζει {PRICES.school.secondary} € ανά μαθητή τον χρόνο.
                       Τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
                     </p>
                     <a href="/preregister?type=school" className="mt-3 inline-block rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
@@ -533,7 +533,7 @@ function TeacherPage() {
                   </h2>
                   {inClass.length === 0 ? (
                     <p className="py-8 text-center text-sm text-muted-foreground">
-                      Δεν έχει μπει ακόμα κανείς. Δώσε στους μαθητές τον κωδικό {klass.code}.
+                      Δεν έχει μπει ακόμη κανείς. Δώσε στους μαθητές τον κωδικό {klass.code}.
                     </p>
                   ) : (
                     <ul className="mt-3 divide-y">

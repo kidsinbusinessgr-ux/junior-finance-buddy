@@ -366,7 +366,7 @@ export function StartupAd({
             </div>
             {aidaCount === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">
-                Δεν το έχεις γράψει ακόμα. Συμπλήρωσέ το στο{" "}
+                Δεν το έχεις γράψει ακόμη. Συμπλήρωσέ το στο{" "}
                 <Link to="/learn/$lessonId" params={{ lessonId: "9" }} className="font-bold underline">
                   μάθημα 9
                 </Link>{" "}

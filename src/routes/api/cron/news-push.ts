@@ -15,7 +15,7 @@ function priceMessage(
   when: string,
 ): { title: string; body: string } {
   const pct = fmtNumber(Math.abs(changePercent), 1);
-  const price = `€${fmtNumber(priceEur, 2)}`;
+  const price = `${fmtNumber(priceEur, 2)} €`;
   if (changePercent >= 0.1) {
     return {
       title: `📈 Η ${name} ανέβηκε ${pct}% ${when}!`,
@@ -158,7 +158,7 @@ export const Route = createFileRoute("/api/cron/news-push")({
           if (n > 0) {
             const payload = JSON.stringify({
               title: n === 1 ? "📬 1 νέο σχόλιο" : `📬 ${n} νέα σχόλια`,
-              body: "Δες τι έγραψαν οι χρήστες στο Founder Dashboard.",
+              body: "Δες τι έγραψαν οι χρήστες στον Πίνακα ιδρυτή.",
               url: "/admin",
             });
             for (const sub of adminSubs) {

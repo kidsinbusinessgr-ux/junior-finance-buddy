@@ -134,7 +134,7 @@ export function BreakEvenChart({ costing }: { costing: Costing }) {
         <g key={t}>
           <line x1={L} x2={W - R} y1={py(yMax * t)} y2={py(yMax * t)} stroke="currentColor" strokeOpacity={0.1} />
           <text x={L - 6} y={py(yMax * t) + 4} textAnchor="end" fontSize="11" fill="currentColor" opacity={0.6}>
-            €{Math.round(yMax * t)}
+            {Math.round(yMax * t)} €
           </text>
           <text x={px(xMax * t)} y={H - B + 16} textAnchor="middle" fontSize="11" fill="currentColor" opacity={0.6}>
             {Math.round(xMax * t)}

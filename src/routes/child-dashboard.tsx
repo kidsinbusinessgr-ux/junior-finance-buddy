@@ -336,7 +336,7 @@ function ChildDashboard() {
           <div className="mt-4 divide-y divide-border">
             {recentTx.length === 0 && (
               <p className="text-sm text-muted-foreground py-3 text-center">
-                Κανένα KidsCoin ακόμα. Ξεκίνα με ένα μάθημα. 🚀
+                Κανένα KidsCoin ακόμη. Ξεκίνα με ένα μάθημα. 🚀
               </p>
             )}
             {recentTx.map((tx) => (

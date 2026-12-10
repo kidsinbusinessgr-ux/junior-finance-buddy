@@ -23,7 +23,7 @@ export class WorkshopBoundary extends Component<{ children: ReactNode }, { error
       <div className="mx-auto max-w-xl rounded-3xl border bg-card p-8 text-center">
         <p className="text-4xl">🛠️</p>
         <p className="mt-3 text-xl font-black">Το εργαστήριο δε φορτώθηκε</p>
-        <p className="mt-2 text-muted-foreground">Μπορείς να συνεχίσεις στο quiz. Δοκίμασε ξανά αργότερα.</p>
+        <p className="mt-2 text-muted-foreground">Μπορείς να συνεχίσεις στο κουίζ. Δοκίμασε ξανά αργότερα.</p>
         <button
           onClick={() => {
             try {

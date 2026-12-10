@@ -32,7 +32,7 @@ const PANELS = [
     text: "Κάθε μάθημα έχει διαφάνειες, κουίζ και ένα εργαστήριο όπου εφαρμόζεις αμέσως αυτό που έμαθες. Κερδίζεις XP και ανεβαίνεις επίπεδο.",
     points: ["Αξία, ανάγκες και επιθυμίες, αποταμίευση", "Προϋπολογισμός με τα δικά σου νούμερα", "Ο Buddy εξηγεί ό,τι δεν κατάλαβες"],
     screen: "Μάθημα 4 · Ο πρώτος μου προϋπολογισμός",
-    rows: [["Χαρτζιλίκι", "€20"], ["Ανάγκες", "€8"], ["Επιθυμίες", "€6"], ["Αποταμίευση", "€6"]],
+    rows: [["Χαρτζιλίκι", "20 €"], ["Ανάγκες", "8 €"], ["Επιθυμίες", "6 €"], ["Αποταμίευση", "6 €"]],
   },
   {
     label: "Αποταμίευσε",
@@ -59,7 +59,7 @@ const PANELS = [
     text: "Βρίσκεις ιδέα, φτιάχνεις Business Model Canvas, λογότυπο και διαφήμιση, υπολογίζεις τιμή και νεκρό σημείο και παρουσιάζεις την εταιρεία σου.",
     points: ["Brainstorming και Business Model Canvas", "Τιμολόγηση και νεκρό σημείο", "Pitch και μορφή εταιρείας"],
     screen: "Λεμονάδα «Φρέσκο»",
-    rows: [["Κόστος ανά ποτήρι", "€0,40"], ["Τιμή πώλησης", "€1,00"], ["Πάγια έξοδα", "€20"], ["Νεκρό σημείο", "34 ποτήρια"]],
+    rows: [["Κόστος ανά ποτήρι", "0,40 €"], ["Τιμή πώλησης", "1,00 €"], ["Πάγια έξοδα", "20 €"], ["Νεκρό σημείο", "34 ποτήρια"]],
   },
 ] as const;
 
@@ -247,7 +247,7 @@ function Index() {
           </div>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6 rounded-[2rem] bg-white p-6 sm:p-9">
             <label className="flex flex-col gap-2 font-bold">
-              <span>Βάζω στην άκρη κάθε εβδομάδα: <span className="text-2xl font-black text-[#5B21D6]">€{weekly}</span></span>
+              <span>Βάζω στην άκρη κάθε εβδομάδα: <span className="text-2xl font-black text-[#5B21D6]">{weekly} €</span></span>
               <input type="range" min={1} max={20} value={weekly} onChange={(e) => setWeekly(Number(e.target.value))} className="w-full accent-[#7B3FF2]" />
             </label>
             <label className="flex flex-col gap-2 font-bold">
@@ -257,11 +257,11 @@ function Index() {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-[#FFF8EC] p-4">
                 <p className="text-sm text-[#4B3F66]">Στον κουμπαρά</p>
-                <p className="mt-1.5 text-2xl font-black sm:text-3xl">€{fmt(saved)}</p>
+                <p className="mt-1.5 text-2xl font-black sm:text-3xl">{fmt(saved)} €</p>
               </div>
               <div className="rounded-2xl p-4 text-white" style={{ background: INK }}>
                 <p className="text-sm text-[#A893E0]">Με απόδοση 4% τον χρόνο</p>
-                <p className="mt-1.5 text-2xl font-black text-[#2DD4BF] sm:text-3xl">€{fmt(grown)}</p>
+                <p className="mt-1.5 text-2xl font-black text-[#2DD4BF] sm:text-3xl">{fmt(grown)} €</p>
               </div>
             </div>
             <p className="text-xs text-[#6B5F86]">Παράδειγμα για εκπαίδευση, όχι υπόσχεση απόδοσης. Στην εφαρμογή όλα τα χρήματα είναι εικονικά.</p>
@@ -298,9 +298,9 @@ function Index() {
         <div className="mx-auto grid max-w-[1200px] gap-5 lg:grid-cols-2">
           <div className="rounded-[2rem] bg-[#E3F7F4] p-7 sm:p-10">
             <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#0F6E64]">Για γονείς</p>
-            <h3 className="mt-3 text-3xl font-black leading-tight">Βλέπετε την πρόοδο, χωρίς να κάνετε τον δάσκαλο.</h3>
+            <h3 className="mt-3 text-3xl font-black leading-tight">Βλέπεις την πρόοδο, χωρίς να κάνεις τον δάσκαλο.</h3>
             <ul className="mt-5 flex flex-col gap-2 text-lg leading-relaxed">
-              {["Πίνακας γονιού με μαθήματα, στόχους και startup", "Τα έξοδα του μήνα με μια ματιά", "Εσείς δίνετε τη συγκατάθεση, εσείς διαγράφετε με ένα κλικ"].map((t) => (
+              {["Πίνακας γονιού με μαθήματα, στόχους και startup", "Τα έξοδα του μήνα με μια ματιά", "Εσύ δίνεις τη συγκατάθεση, εσύ διαγράφεις με ένα κλικ"].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-1 h-5 w-5 flex-none text-[#0F6E64]" />{t}</li>
               ))}
             </ul>
@@ -312,14 +312,14 @@ function Index() {
           </div>
           <div className="rounded-[2rem] p-7 text-white sm:p-10" style={{ background: INK }}>
             <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#B79BFF]">Για σχολεία</p>
-            <h3 className="mt-3 text-3xl font-black leading-tight">Έτοιμο πρόγραμμα για την τάξη σας.</h3>
+            <h3 className="mt-3 text-3xl font-black leading-tight">Έτοιμο πρόγραμμα για την τάξη σου.</h3>
             <ul className="mt-5 flex flex-col gap-2 text-lg leading-relaxed text-[#D9CCFF]">
-              {["Πίνακας εκπαιδευτικού και κωδικός τάξης", "Τεστ γνώσεων πριν και μετά: βλέπετε τι έμαθαν", "Έντυπο συναίνεσης γονέα, έτοιμο για εκτύπωση"].map((t) => (
+              {["Πίνακας εκπαιδευτικού και κωδικός τάξης", "Τεστ γνώσεων πριν και μετά: βλέπεις τι έμαθαν", "Έντυπο συναίνεσης γονιού, έτοιμο για εκτύπωση"].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-1 h-5 w-5 flex-none text-[#B79BFF]" />{t}</li>
               ))}
             </ul>
             <p className="mt-6 font-bold text-[#FFD166]">
-              €{PRICES.school.secondary} ανά μαθητή τον χρόνο. Τα πρώτα 5 σχολεία έχουν −{PRICES.school.foundingDiscount}% για το 2027–28.
+              {PRICES.school.secondary} € ανά μαθητή τον χρόνο. Τα πρώτα 5 σχολεία έχουν −{PRICES.school.foundingDiscount}% για το 2027–28.
             </p>
             <a href="/preregister?type=school" className="mt-5 inline-block rounded-full bg-white px-7 py-4 font-extrabold" style={{ color: INK }}>
               Προεγγραφή σχολείου
@@ -375,8 +375,8 @@ function Index() {
             {free ? "Δωρεάν μέχρι 30 Ιουνίου 2027." : "Η νέα σχολική χρονιά ξεκινά."}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#D9CCFF] sm:text-xl">
-            Όσοι γράφονται μέχρι τότε κρατούν για 2 χρόνια την τιμή ιδρυτικού μέλους: €{PRICES.one.foundingYear} τον χρόνο αντί €{PRICES.one.year} για ένα παιδί,
-            €{PRICES.family.foundingYear} αντί €{PRICES.family.year} για οικογένεια.
+            Όσοι γράφονται μέχρι τότε κρατούν για 2 χρόνια την τιμή ιδρυτικού μέλους: {PRICES.one.foundingYear} € τον χρόνο αντί {PRICES.one.year} € για ένα παιδί,
+            {PRICES.family.foundingYear} € αντί {PRICES.family.year} € για οικογένεια.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link to={primaryCta.to} className="rounded-full bg-[#7B3FF2] px-8 py-4 font-extrabold text-white hover:bg-[#6A2FE0]">
@@ -423,14 +423,14 @@ function PhoneMockup() {
         </div>
         <div className="rounded-2xl bg-[#1F1240] p-3.5">
           <p className="text-xs text-[#A893E0]">Στόχος αποταμίευσης</p>
-          <p className="mb-2.5 mt-1.5 text-[15px] font-extrabold">Ακουστικά · €45 από €60</p>
+          <p className="mb-2.5 mt-1.5 text-[15px] font-extrabold">Ακουστικά · 45 € από 60 €</p>
           <div className="h-2 rounded-full bg-[#33205F]"><div className="h-2 w-3/4 rounded-full bg-[#FFD166]" /></div>
         </div>
       </div>
       <div className={`${chip} left-0 top-16 hidden xl:block`}>12 μαθήματα<span className={sub}>με κουίζ και εργαστήρια</span></div>
       <div className={`${chip} right-0 top-48 hidden xl:block`}>Επενδύσεις<span className={sub}>με αληθινές τιμές μετοχών</span></div>
       <div className={`${chip} left-2 top-[360px] hidden xl:block`}>Ο Buddy απαντά<span className={sub}>σε ό,τι ρωτήσεις για χρήματα</span></div>
-      <div className={`${chip} bottom-6 right-4 hidden xl:block`}>€0 ρίσκο<span className={sub}>μόνο εικονικά χρήματα</span></div>
+      <div className={`${chip} bottom-6 right-4 hidden xl:block`}>0 € ρίσκο<span className={sub}>μόνο εικονικά χρήματα</span></div>
     </div>
   );
 }

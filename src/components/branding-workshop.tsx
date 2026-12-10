@@ -282,7 +282,7 @@ function NamePart() {
             <p className="mt-1 text-muted-foreground">Το όνομα αλλάζει από τον λογαριασμό του παιδιού.</p>
           ) : startups.length === 0 ? (
             <p className="mt-1 text-muted-foreground">
-              Δεν έχεις ακόμα startup. Όταν τη φτιάξεις στο{" "}
+              Δεν έχεις ακόμη startup. Όταν τη φτιάξεις στο{" "}
               <Link to="/build" className="font-bold underline">
                 «Φτιάξε τη startup σου»
               </Link>
@@ -454,7 +454,7 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
           <p className="mt-1 text-sm text-muted-foreground">Μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (
           <p className="mt-1 text-sm text-muted-foreground">
-            Δεν έχεις ακόμα startup. Το σχέδιό σου μένει εδώ.{" "}
+            Δεν έχεις ακόμη startup. Το σχέδιό σου μένει εδώ.{" "}
             <Link to="/build" className="font-bold underline">
               Φτιάξε τη startup σου
             </Link>{" "}

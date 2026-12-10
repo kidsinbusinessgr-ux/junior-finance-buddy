@@ -220,7 +220,7 @@ function AdminPage() {
                 <p className="mb-3 text-xs font-semibold text-red-600">Δεν ενεργοποιήθηκε. Δοκίμασε σε Chrome ή Edge.</p>
               )}
               {feedback.length === 0 ? (
-                <p className="text-sm text-gray-400 font-semibold">Δεν έχει έρθει ακόμα κανένα σχόλιο.</p>
+                <p className="text-sm text-gray-400 font-semibold">Δεν έχει έρθει ακόμη κανένα σχόλιο.</p>
               ) : (
                 <ul className="divide-y divide-gray-100">
                   {feedback.map((f) => (
@@ -298,9 +298,9 @@ function Preregistrations({ items: initial }: { items: PreregItem[] }) {
     try {
       const res = await setPreregStatus({ data: { id, status } });
       if (res.ok) setItems((all) => all.map((r) => (r.id === id ? { ...r, status } : r)));
-      else setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+      else setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκίμασε ξανά.");
     } catch {
-      setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+      setStatusError("Η αλλαγή δεν αποθηκεύτηκε. Δοκίμασε ξανά.");
     } finally {
       setBusyId(null);
     }
@@ -369,7 +369,7 @@ function Preregistrations({ items: initial }: { items: PreregItem[] }) {
           </ul>
         </>
       )}
-      {items.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία προεγγραφή.</p>}
+      {items.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμη καμία προεγγραφή.</p>}
       <p className="mt-3 text-xs text-gray-400">Τα σχολεία που υπέγραψαν μειώνουν τον δημόσιο μετρητή «Απομένουν Χ από 5» στη σελίδα της προεγγραφής.</p>
     </section>
   );
@@ -392,9 +392,9 @@ function ClassLicences() {
     try {
       const res = await setClassLicence({ data: { classId: c.id, validUntil } });
       if (res.ok) setClasses((all) => (all ?? []).map((x) => (x.id === c.id ? { ...x, valid_until: validUntil } : x)));
-      else setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+      else setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκίμασε ξανά.");
     } catch {
-      setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+      setError("Η αλλαγή δεν αποθηκεύτηκε. Δοκίμασε ξανά.");
     } finally {
       setBusyId(null);
     }
@@ -408,7 +408,7 @@ function ClassLicences() {
         Με άδεια, όλοι οι μαθητές της τάξης βλέπουν όλα τα μαθήματα, και στο σπίτι. Χωρίς άδεια, από την 1/7/2027 βλέπουν μόνο τα δωρεάν μαθήματα (1 και 7).
       </p>
       {classes === null && !error && <p className="mt-3 text-sm text-gray-400">Φόρτωση…</p>}
-      {classes && classes.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμα καμία τάξη.</p>}
+      {classes && classes.length === 0 && <p className="mt-3 text-sm text-gray-400 font-semibold">Δεν υπάρχει ακόμη καμία τάξη.</p>}
       {classes && classes.length > 0 && (
         <ul className="mt-3 divide-y divide-gray-100">
           {classes.map((c) => {
@@ -460,7 +460,7 @@ function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: n
         </span>
       </div>
       {items.length === 0 ? (
-        <p className="text-sm text-gray-400 font-semibold">Δεν έχει γραφτεί ακόμα κανένα παιδί με τον κωδικό του βιβλίου.</p>
+        <p className="text-sm text-gray-400 font-semibold">Δεν έχει γραφτεί ακόμη κανένα παιδί με τον κωδικό του βιβλίου.</p>
       ) : (
         <ul className="divide-y divide-gray-100">
           {items.map((r) => (

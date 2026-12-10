@@ -62,13 +62,13 @@ function PreregisterPage() {
     e.preventDefault();
     setError(null);
     const mail = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return setError("Γράψτε ένα σωστό email.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return setError("Γράψε ένα σωστό email.");
     const count = Number(students);
     if (kind === "school") {
-      if (school.trim().length < 2) return setError("Γράψτε το όνομα του σχολείου.");
-      if (!Number.isInteger(count) || count < 1 || count > 5000) return setError("Γράψτε περίπου πόσοι μαθητές θα συμμετέχουν.");
+      if (school.trim().length < 2) return setError("Γράψε το όνομα του σχολείου.");
+      if (!Number.isInteger(count) || count < 1 || count > 5000) return setError("Γράψε περίπου πόσοι μαθητές θα συμμετέχουν.");
     }
-    if (!consent) return setError("Χρειάζεται η συμφωνία σας για να σας στείλουμε email τον Ιούλιο.");
+    if (!consent) return setError("Χρειάζεται η συμφωνία σου για να σου στείλουμε email τον Ιούλιο.");
 
     setBusy(true);
     // No .select(): visitors who are not signed in cannot read the table back.
@@ -87,7 +87,7 @@ function PreregisterPage() {
     setBusy(false);
     if (dbError && dbError.code !== "23505") {
       console.error("preregistration failed", dbError.message);
-      return setError("Κάτι δεν πήγε καλά. Δοκιμάστε ξανά σε λίγο.");
+      return setError("Υπάρχει πρόβλημα. Δοκίμασε ξανά σε λίγο.");
     }
     // 23505: the same email has already pre-registered, which is fine.
     setDone(true);
@@ -106,7 +106,7 @@ function PreregisterPage() {
             <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">Προεγγραφή</h1>
             <p className="mt-5 text-lg leading-relaxed text-[#D9CCFF]">
               Η εφαρμογή είναι δωρεάν μέχρι 30 Ιουνίου 2027. Οι εγγραφές για τη νέα χρονιά ανοίγουν την 1η Ιουλίου 2027.
-              Με την προεγγραφή κρατάτε θέση και τιμή. Δε χρειάζεται κάρτα και δε χρεώνεται τίποτα τώρα.
+              Με την προεγγραφή κρατάς θέση και τιμή. Δε χρειάζεται κάρτα και δε χρεώνεται τίποτα τώρα.
             </p>
           </div>
         </div>
@@ -117,11 +117,11 @@ function PreregisterPage() {
           {done ? (
             <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-border">
               <p className="text-4xl">🎉</p>
-              <h2 className="mt-3 text-2xl font-black">Η προεγγραφή σας καταχωρίστηκε!</h2>
+              <h2 className="mt-3 text-2xl font-black">Η προεγγραφή σου καταχωρίστηκε!</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {kind === "family"
-                  ? "Τον Ιούλιο 2027 θα σας στείλουμε email με τον σύνδεσμο πληρωμής και την τιμή ιδρυτικού μέλους. Μέχρι τότε όλα μένουν δωρεάν."
-                  : "Θα επικοινωνήσουμε μαζί σας για μια σύντομη γνωριμία και για την προσφορά των σχολείων-ιδρυτών."}
+                  ? "Τον Ιούλιο 2027 θα σου στείλουμε email με τον σύνδεσμο πληρωμής και την τιμή ιδρυτικού μέλους. Μέχρι τότε όλα μένουν δωρεάν."
+                  : "Θα επικοινωνήσουμε μαζί σου για μια σύντομη γνωριμία και για την προσφορά των σχολείων-ιδρυτών."}
               </p>
               <Link to="/" className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-black text-white" style={{ background: purple }}>
                 Επιστροφή στην αρχική
@@ -142,14 +142,14 @@ function PreregisterPage() {
 
               {kind === "family" ? (
                 <div className="flex flex-col gap-3">
-                  <p className="text-sm font-black">Τι σας ενδιαφέρει;</p>
+                  <p className="text-sm font-black">Τι σε ενδιαφέρει;</p>
                   {(["one", "family"] as const).map((p) => (
                     <label key={p} className={`${option(plan === p)} cursor-pointer`}>
                       <input type="radio" name="plan" className="sr-only" checked={plan === p} onChange={() => setPlan(p)} />
                       <p className="font-black">{p === "one" ? "Ένα παιδί" : "Οικογένεια (αδέρφια)"}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Ιδρυτικό μέλος: <b className="text-foreground">€{PRICES[p].foundingYear} τον χρόνο</b> αντί €{PRICES[p].year},
-                        κλειδωμένη τιμή για 2 χρόνια. Ή €{PRICES[p].month} τον μήνα.
+                        Ιδρυτικό μέλος: <b className="text-foreground">{PRICES[p].foundingYear} € τον χρόνο</b> αντί {PRICES[p].year} €,
+                        κλειδωμένη τιμή για 2 χρόνια. Ή {PRICES[p].month} € τον μήνα.
                       </p>
                     </label>
                   ))}
@@ -163,8 +163,8 @@ function PreregisterPage() {
                       <p className="font-black">{p === "primary" ? "Δημοτικό" : "Γυμνάσιο ή Λύκειο"}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {p === "primary"
-                          ? `Το βιβλίο Kids in Business για παιδιά 7–12 ετών: €${PRICES.school.primary} ανά μαθητή τον χρόνο.`
-                          : `Η εφαρμογή Buddy για μαθητές 12–17 ετών: €${PRICES.school.secondary} ανά μαθητή τον χρόνο.`}
+                          ? `Το βιβλίο Kids in Business για παιδιά 7–12 ετών: ${PRICES.school.primary} € ανά μαθητή τον χρόνο.`
+                          : `Η εφαρμογή Buddy για μαθητές 12–17 ετών: ${PRICES.school.secondary} € ανά μαθητή τον χρόνο.`}
                       </p>
                     </label>
                   ))}
@@ -179,18 +179,18 @@ function PreregisterPage() {
               )}
 
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100}
-                placeholder={kind === "school" ? "Όνομα υπεύθυνου (προαιρετικό)" : "Το όνομά σας (προαιρετικό)"} className={input} />
+                placeholder={kind === "school" ? "Όνομα υπεύθυνου (προαιρετικό)" : "Το όνομά σου (προαιρετικό)"} className={input} />
               <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" maxLength={200} placeholder="Email" className={input} />
               {kind === "school" && (
                 <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3}
-                  placeholder="Κάτι που θέλετε να μας πείτε; (προαιρετικό)" className={input} />
+                  placeholder="Κάτι που θέλεις να μας πεις; (προαιρετικό)" className={input} />
               )}
 
               <label className="flex items-start gap-3 text-sm leading-relaxed">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4" />
                 <span>
                   Συμφωνώ να κρατηθεί το email μου για αυτή την προεγγραφή και να μου σταλεί email για τις εγγραφές του 2027–28.
-                  Δείτε την <Link to="/privacy" target="_blank" className="font-bold underline">Πολιτική Απορρήτου</Link>.
+                  Δες την <Link to="/privacy" target="_blank" className="font-bold underline">Πολιτική Απορρήτου</Link>.
                 </span>
               </label>
 
@@ -199,7 +199,7 @@ function PreregisterPage() {
               <button type="submit" disabled={busy} className="rounded-xl py-3.5 text-sm font-black text-white transition-all hover:-translate-y-0.5 disabled:opacity-60" style={{ background: purple }}>
                 {busy ? "Αποστολή…" : "Κάνε προεγγραφή"}
               </button>
-              <p className="text-center text-xs text-muted-foreground">Χωρίς κάρτα · Καμία χρέωση τώρα · Μπορείτε να μην εγγραφείτε τελικά</p>
+              <p className="text-center text-xs text-muted-foreground">Χωρίς κάρτα · Καμία χρέωση τώρα · Μπορείς να μην εγγραφείς τελικά</p>
               <p className="text-center text-xs text-muted-foreground">
                 <Link to="/about" className="font-bold underline">Ποιοι είμαστε και τι κάνουμε με τα δεδομένα</Link>
               </p>

@@ -325,7 +325,7 @@ export function CostingWorkshop() {
           <p className="mt-1 text-sm text-muted-foreground">Η κοστολόγηση μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (
           <p className="mt-1 text-sm text-muted-foreground">
-            Δεν έχεις ακόμα startup. Το φύλλο σου μένει εδώ.{" "}
+            Δεν έχεις ακόμη startup. Το φύλλο σου μένει εδώ.{" "}
             <Link to="/build" className="font-bold underline">
               Φτιάξε τη startup σου
             </Link>{" "}

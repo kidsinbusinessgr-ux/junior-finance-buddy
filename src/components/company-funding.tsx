@@ -116,7 +116,7 @@ export function FundingPanel({
               run(
                 "jfb_pay_company_debt",
                 { p_startup_id: startup.id },
-                startup.cash >= debt ? "💪 Πλήρωσες όλο το χρέος. Η κρίση πέρασε!" : "Πλήρωσες ό,τι είχε το ταμείο. Χρωστάς ακόμα το υπόλοιπο.",
+                startup.cash >= debt ? "💪 Πλήρωσες όλο το χρέος. Η κρίση πέρασε!" : "Πλήρωσες ό,τι είχε το ταμείο. Χρωστάς ακόμη το υπόλοιπο.",
               )
             }
           >

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/investments")({
   component: InvestmentsPage,
 });
 
-// Same rate as the stocks page: 1 coin = €0.10.
+// Same rate as the stocks page: 1 coin = 0.10 €.
 const COIN_TO_EUR = 0.1;
 
 type MarketHolding = { ticker: string; shares: number; coins_invested: number };
@@ -123,7 +123,7 @@ function InvestmentsPage() {
           </div>
           {ownStartups.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              Δεν έχεις ακόμα startup. Φτιάξε τη δική σου και πάρε μια απόφαση κάθε ημέρα.
+              Δεν έχεις ακόμη startup. Φτιάξε τη δική σου και πάρε μια απόφαση κάθε ημέρα.
             </p>
           ) : (
             <div className="mt-3 space-y-2">
@@ -157,7 +157,7 @@ function InvestmentsPage() {
           </div>
           {stockRows.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              Δεν έχεις ακόμα μετοχές. <Link to="/stocks" className="font-black text-[oklch(0.4_0.12_173)]">Διάλεξε την πρώτη σου →</Link>
+              Δεν έχεις ακόμη μετοχές. <Link to="/stocks" className="font-black text-[oklch(0.4_0.12_173)]">Διάλεξε την πρώτη σου →</Link>
             </p>
           ) : (
             <div className="mt-3 space-y-2">

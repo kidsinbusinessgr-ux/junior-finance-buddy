@@ -12,7 +12,7 @@ export function passwordProblem(pw: string): string | null {
   if (!/[0-9]/.test(pw)) missing.push("έναν αριθμό");
   if (!/[^A-Za-z0-9]/.test(pw)) missing.push("ένα σύμβολο (π.χ. ! @ # ?)");
   if (pw.length < 8) return "Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.";
-  if (missing.length) return "Ο κωδικός χρειάζεται ακόμα: " + missing.join(", ") + ".";
+  if (missing.length) return "Ο κωδικός χρειάζεται ακόμη: " + missing.join(", ") + ".";
   return null;
 }
 

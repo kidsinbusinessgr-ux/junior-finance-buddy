@@ -68,7 +68,7 @@ export const getTestStatus = createServerFn({ method: "POST" }).handler(async ()
 
 const submitSchema = z.object({
   kind: z.enum(["pre", "post"]),
-  // One answer per question: an option, or options.length for «Δεν ξέρω ακόμα».
+  // One answer per question: an option, or options.length for «Δεν ξέρω ακόμη».
   answers: z.array(z.number().int().min(0).max(5)).length(TEST_TOTAL),
   confidence: z.number().int().min(1).max(5),
 });
@@ -90,7 +90,7 @@ export const submitTest = createServerFn({ method: "POST" })
       if (!state.pre) return { ok: false, reason: "no_pre" };
       if (!state.postOpen) return { ok: false, reason: "not_open" };
     }
-    // An answer past the options counts as «Δεν ξέρω ακόμα».
+    // An answer past the options counts as «Δεν ξέρω ακόμη».
     const answers = data.answers.map((a, i) => Math.min(a, TEST_QUESTIONS[i]!.options.length));
     const score = scoreTest(answers);
     const { error } = await admin.from("jfb_knowledge_tests" as never).insert({

@@ -193,7 +193,7 @@ function GoalsPage() {
           </div>
         ) : activeGoals.length === 0 ? (
           <div className="text-center py-10 text-gray-400">
-            <p className="font-semibold">Δεν έχεις ακόμα στόχους.</p>
+            <p className="font-semibold">Δεν έχεις ακόμη στόχους.</p>
             <p className="text-sm">Πρόσθεσε έναν: κάτι που θέλεις να αγοράσεις, ένα ταξίδι, μια εμπειρία.</p>
           </div>
         ) : (
@@ -222,7 +222,7 @@ function GoalsPage() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="font-black text-gray-800 text-lg">{pct}%</p>
-                    <p className="text-xs text-gray-400 font-semibold">{eur(remaining)} ακόμα</p>
+                    <p className="text-xs text-gray-400 font-semibold">{eur(remaining)} ακόμη</p>
                   </div>
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-4 mb-3 overflow-hidden">
@@ -410,7 +410,7 @@ function GoalsPage() {
               value={reflection}
               onChange={(e) => setReflection(e.target.value)}
               maxLength={300}
-              placeholder="π.χ. ότι €6 την εβδομάδα φτάνουν, αν τα βάζω στην άκρη μόλις πάρω χαρτζιλίκι"
+              placeholder="π.χ. ότι 6 € την εβδομάδα φτάνουν, αν τα βάζω στην άκρη μόλις πάρω χαρτζιλίκι"
               className="mt-1 min-h-[80px] w-full resize-none rounded-xl border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-800 focus:outline-none"
             />
             <div className="mt-4 flex gap-3">

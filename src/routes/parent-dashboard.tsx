@@ -89,7 +89,7 @@ function ParentDashboard() {
           Τα παιδιά μου
         </h2>
         {children.length === 0 ? (
-          <p className="text-[oklch(0.55_0.04_250)]">Δεν υπάρχουν παιδιά ακόμα.</p>
+          <p className="text-[oklch(0.55_0.04_250)]">Δεν υπάρχουν παιδιά ακόμη.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {children.map((c) => (

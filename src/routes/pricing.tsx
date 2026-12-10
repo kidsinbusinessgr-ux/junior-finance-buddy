@@ -123,14 +123,14 @@ function PricingPage() {
                 </p>
 
                 <div className="mt-3 flex items-end gap-1">
-                  <span className="text-5xl font-black">€{PRICES[plan.key].year}</span>
+                  <span className="text-5xl font-black">{PRICES[plan.key].year} €</span>
                   <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[#B79BFF]" : "text-muted-foreground"}`}>/χρόνο</span>
                 </div>
                 <p className={`mt-1 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
-                  ή €{PRICES[plan.key].month} τον μήνα
+                  ή {PRICES[plan.key].month} € τον μήνα
                 </p>
                 <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-bold ${plan.highlight ? "bg-white/15" : "bg-[oklch(0.97_0.05_91)]"}`}>
-                  🏅 Ιδρυτικό μέλος: €{PRICES[plan.key].foundingYear} τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
+                  🏅 Ιδρυτικό μέλος: {PRICES[plan.key].foundingYear} € τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
                 </p>
 
                 <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
@@ -191,12 +191,12 @@ function PricingPage() {
               <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
                 <p className="font-black">Γυμνάσιο ή Λύκειο</p>
                 <p className="mt-1 text-sm text-muted-foreground">Η εφαρμογή Buddy για μαθητές 12–17 ετών, με πίνακα εκπαιδευτικού και τεστ πριν και μετά.</p>
-                <p className="mt-3 text-2xl font-black">€{PRICES.school.secondary} <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
+                <p className="mt-3 text-2xl font-black">{PRICES.school.secondary} € <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
               </div>
               <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
                 <p className="font-black">Δημοτικό</p>
                 <p className="mt-1 text-sm text-muted-foreground">Το βιβλίο Kids in Business για παιδιά 7–12 ετών, με τις ψηφιακές δραστηριότητές του.</p>
-                <p className="mt-3 text-2xl font-black">€{PRICES.school.primary} <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
+                <p className="mt-3 text-2xl font-black">{PRICES.school.primary} € <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
               </div>
             </div>
             <p className="mt-5 text-center text-sm leading-relaxed">

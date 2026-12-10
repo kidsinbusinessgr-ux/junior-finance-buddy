@@ -153,7 +153,7 @@ export function StartupAction({
           {rows.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-2 sm:grid-cols-[220px_1fr]">
               <dt className="text-xs font-black uppercase tracking-wide text-[oklch(0.55_0.17_350)]">{k}</dt>
-              <dd className={`text-sm ${v ? "" : "italic text-muted-foreground"}`}>{v || "Δεν το έχεις συμπληρώσει ακόμα"}</dd>
+              <dd className={`text-sm ${v ? "" : "italic text-muted-foreground"}`}>{v || "Δεν το έχεις συμπληρώσει ακόμη"}</dd>
             </div>
           ))}
         </dl>

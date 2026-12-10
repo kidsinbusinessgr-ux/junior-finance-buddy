@@ -38,7 +38,7 @@ function KidSummary({ kid }: { kid: Kid }) {
         {kid.avatar} {kid.name}
       </p>
       {s.entries === 0 ? (
-        <p className="mt-1 text-sm text-[oklch(0.5_0.04_250)]">Δεν έχει γράψει ακόμα τίποτα αυτόν τον μήνα.</p>
+        <p className="mt-1 text-sm text-[oklch(0.5_0.04_250)]">Δεν έχει γράψει ακόμη τίποτα αυτόν τον μήνα.</p>
       ) : (
         <>
           <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
@@ -79,7 +79,7 @@ export function ParentLedgerSummary({ kids }: { kids: Kid[] }) {
     <section className="mb-6">
       <h2 className="text-lg font-semibold text-[oklch(0.35_0.08_250)]">📒 Τα χρήματα του μήνα</h2>
       <p className="mb-3 mt-1 text-sm text-[oklch(0.5_0.04_250)]">
-        Το παιδί γράφει μόνο του τα αληθινά του έσοδα και έξοδα σε ευρώ. Εσείς βλέπετε μόνο τα σύνολα, όχι τις εγγραφές μία μία, για να
+        Το παιδί γράφει μόνο του τα αληθινά του έσοδα και έξοδα σε ευρώ. Εσύ βλέπεις μόνο τα σύνολα, όχι τις εγγραφές μία μία, για να
         μάθει να διαχειρίζεται τα χρήματά του με εμπιστοσύνη.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">

@@ -86,7 +86,7 @@ export default function StartupsPage() {
         {!loading && startups.length === 0 && (
           <div className="py-20 text-center">
             <div className="text-6xl">🌱</div>
-            <p className="mt-4 text-xl font-black">Δεν υπάρχουν startups ακόμα.</p>
+            <p className="mt-4 text-xl font-black">Δεν υπάρχουν startups ακόμη.</p>
             <p className="mt-2 text-muted-foreground">Γίνε ο/η πρώτος/η που θα φτιάξει ένα.</p>
             <Link to="/build">
               <Button className="mt-6 h-12 rounded-full px-8 font-black">🚀 Φτιάξε την πρώτη startup</Button>

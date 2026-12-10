@@ -127,7 +127,7 @@ function WalletPage() {
           (coinTx.length === 0 ? (
             <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-border">
               <p className="mb-3 text-4xl">🪙</p>
-              <p className="font-black text-foreground">Καμία κίνηση ακόμα</p>
+              <p className="font-black text-foreground">Καμία κίνηση ακόμη</p>
               <p className="mt-1 text-sm text-muted-foreground">Ξεκίνα με ένα μάθημα.</p>
             </div>
           ) : (

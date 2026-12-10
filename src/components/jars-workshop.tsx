@@ -274,7 +274,7 @@ export function JarsWorkshop() {
         {!balanced && (
           <p className="no-print mt-4 rounded-xl bg-white/80 p-3 text-center text-sm font-bold text-[#c4607e]">
             {sum < st.weekly
-              ? `Μοίρασε όλα τα χρήματα της εβδομάδας: σου μένουν ακόμα ${eur(st.weekly - sum)} για τα βάζα.`
+              ? `Μοίρασε όλα τα χρήματα της εβδομάδας: σου μένουν ακόμη ${eur(st.weekly - sum)} για τα βάζα.`
               : `Έβαλες ${eur(sum - st.weekly)} περισσότερα απ' όσα παίρνεις.`}
           </p>
         )}

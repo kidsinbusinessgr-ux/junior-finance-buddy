@@ -195,7 +195,7 @@ export function FounderMoneyTools({ startup, onChanged }: { startup: ShareNumber
     setBusy(false);
     if (error) {
       setMessage(
-        error.message.includes("No investors") ? "Δεν υπάρχουν ακόμα επενδυτές για να πάρουν μέρισμα."
+        error.message.includes("No investors") ? "Δεν υπάρχουν ακόμη επενδυτές για να πάρουν μέρισμα."
           : error.message.includes("too soon") ? "Μέρισμα μπορείς να μοιράσεις μία φορά την εβδομάδα."
           : error.message.includes("already open") ? "Υπάρχει ήδη ανοιχτός γύρος."
           : "Κάτι δεν πήγε καλά. Δοκίμασε ξανά.",

@@ -275,7 +275,7 @@ export default function BuildPage() {
 
             <div className="rounded-2xl border bg-card p-4">
               <button type="button" onClick={() => setSparksOpen((o) => !o)} className="flex w-full items-center justify-between text-left font-black">
-                <span>💭 Δεν έχεις ιδέα ακόμα; Δες μερικές</span>
+                <span>💭 Δεν έχεις ιδέα ακόμη; Δες μερικές</span>
                 <span className="text-muted-foreground">{sparksOpen ? "−" : "+"}</span>
               </button>
               {sparksOpen && (
@@ -407,7 +407,7 @@ export default function BuildPage() {
               <h2 className="text-2xl font-black">Πού θα το πουλάς και πώς θα πληρώνεσαι;</h2>
               <p className="mt-1 text-muted-foreground">Την ακριβή τιμή θα τη βρεις στη Φάση 2, με την κοστολόγηση.</p>
             </div>
-            <Example>Σε σχολικές εκδηλώσεις και με παραγγελίες από γονείς · €2 το cupcake ή €7 το κουτάκι των τεσσάρων</Example>
+            <Example>Σε σχολικές εκδηλώσεις και με παραγγελίες από γονείς · 2 € το cupcake ή 7 € το κουτάκι των τεσσάρων</Example>
             <Field label="Πωλήσεις" value={form.model} onChange={(v) => set("model", v)} placeholder="Πού πουλάς; Πώς πληρώνει ο πελάτης; Μία φορά, συνδρομή, ανά παραγγελία;" />
 
             <div className="rounded-2xl bg-[oklch(0.95_0.05_173)] p-4 text-sm text-[oklch(0.3_0.1_173)]">

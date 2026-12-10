@@ -392,8 +392,8 @@ function StocksPage() {
                 Ήξερες ότι…
               </p>
               <p className="mt-3 text-lg font-semibold leading-relaxed">
-                Αν είχες αγοράσει μετοχές Apple αξίας €1.000 το 2010, σήμερα θα άξιζαν πάνω από{" "}
-                <span className="font-black text-[oklch(0.8_0.15_150)]">€15.000</span>. 📱
+                Αν είχες αγοράσει μετοχές Apple αξίας 1.000 € το 2010, σήμερα θα άξιζαν πάνω από{" "}
+                <span className="font-black text-[oklch(0.8_0.15_150)]">15.000 €</span>. 📱
               </p>
             </div>
 
@@ -471,7 +471,7 @@ function StocksPage() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="font-black">€{fmt(q.price)}</p>
+                        <p className="font-black">{fmt(q.price)} €</p>
                         <p
                           className={`flex items-center gap-0.5 text-xs font-black ${
                             isUp ? "text-green-600" : "text-red-500"
@@ -541,7 +541,7 @@ function StocksPage() {
                                   <div className="mb-4 grid grid-cols-3 gap-2 text-center text-sm">
                                     <div className="rounded-xl bg-muted p-2.5">
                                       <p className="text-xs text-muted-foreground font-semibold">Πριν από 30 ημέρες</p>
-                                      <p className="font-black mt-0.5">€{fmt(startP)}</p>
+                                      <p className="font-black mt-0.5">{fmt(startP)} €</p>
                                     </div>
                                     <div className={`rounded-xl p-2.5 ${isUp ? "bg-green-50 dark:bg-green-950/30" : "bg-red-50 dark:bg-red-950/30"}`}>
                                       <p className="text-xs text-muted-foreground font-semibold">Αλλαγή μήνα</p>
@@ -551,7 +551,7 @@ function StocksPage() {
                                     </div>
                                     <div className="rounded-xl bg-muted p-2.5">
                                       <p className="text-xs text-muted-foreground font-semibold">Σήμερα</p>
-                                      <p className="font-black mt-0.5">€{fmt(endP)}</p>
+                                      <p className="font-black mt-0.5">{fmt(endP)} €</p>
                                     </div>
                                   </div>
                                 );
@@ -583,13 +583,13 @@ function StocksPage() {
                                         tick={{ fontSize: 10 }}
                                         tickLine={false}
                                         axisLine={false}
-                                        tickFormatter={(v) => `€${v}`}
+                                        tickFormatter={(v) => `${v} €`}
                                         width={55}
                                       />
                                       <Tooltip
                                         formatter={(v: number) => {
                                           const chg = ((v - startP) / startP) * 100;
-                                          return [`€${fmt(v)}  (${chg >= 0 ? "+" : ""}${fmt(chg, 1)}% vs αρχή)`, "Τιμή"];
+                                          return [`${fmt(v)} €  (${chg >= 0 ? "+" : ""}${fmt(chg, 1)}% vs αρχή)`, "Τιμή"];
                                         }}
                                         labelFormatter={fmtDate}
                                       />
@@ -624,7 +624,7 @@ function StocksPage() {
                                 let explanation: string;
                                 if (absChg < 1.5) {
                                   icon = "😐";
-                                  explanation = "Η τιμή έμεινε σχεδόν σταθερή αυτόν τον μήνα· η αγορά δεν έχει πάρει ακόμα θέση.";
+                                  explanation = "Η τιμή έμεινε σχεδόν σταθερή αυτόν τον μήνα· η αγορά δεν έχει πάρει ακόμη θέση.";
                                 } else if (isUp) {
                                   icon = "🚀";
                                   explanation = `Αν είχες επενδύσει 100 🪙 πριν από έναν μήνα, τώρα θα είχες ${simulated} 🪙! Η μετοχή ανέβηκε γιατί οι επενδυτές πιστεύουν ότι η εταιρεία πάει καλά.`;
@@ -802,7 +802,7 @@ function StocksPage() {
                                           {buddy.signal === "buy"
                                             ? "Καλή στιγμή για αγορά!"
                                             : buddy.signal === "wait"
-                                            ? "Περίμενε λίγο ακόμα"
+                                            ? "Περίμενε λίγο ακόμη"
                                             : "Παρακολούθησε την τιμή"}
                                         </span>
                                       </div>
@@ -858,7 +858,7 @@ function StocksPage() {
             {portfolio.length === 0 ? (
               <div className="py-16 text-center">
                 <p className="text-5xl">📭</p>
-                <p className="mt-4 text-lg font-black">Δεν έχεις μετοχές ακόμα</p>
+                <p className="mt-4 text-lg font-black">Δεν έχεις μετοχές ακόμη</p>
                 <p className="mt-2 text-muted-foreground">
                   Πήγαινε στην καρτέλα Αγορά και επένδυσε τα KidsCoins σου.
                 </p>
@@ -898,7 +898,7 @@ function StocksPage() {
                           <div>
                             <p className="font-black">{meta?.name}</p>
                             <p className="text-xs text-muted-foreground">
-                              {h.shares.toFixed(4)} μετοχές · Αγορά €{fmt(h.buyPrice)}
+                              {h.shares.toFixed(4)} μετοχές · Αγορά {fmt(h.buyPrice)} €
                             </p>
                           </div>
                         </div>

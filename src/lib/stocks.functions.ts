@@ -49,7 +49,7 @@ export interface StockHistory {
 
 // Prices come from the shared store in market-data.server.ts (refreshed every
 // few hours to stay inside the free FMP plan). Stocks with no known price yet
-// are left out instead of showing €0.
+// are left out instead of showing 0 €.
 export const getStockQuotes = createServerFn({ method: "GET" }).handler(async () => {
   const { getStoredQuotes, getEurPerUsd } = await import("./market-data.server");
   const [{ quotes: stored, updatedAt }, eurRate] = await Promise.all([

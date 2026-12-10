@@ -13,7 +13,7 @@ export const TEST_VERSION = "v1";
 export const POST_TEST_AFTER_LESSONS = 6;
 
 // The last option of every question: a guess would hide what the child knows.
-export const DONT_KNOW = "Δεν ξέρω ακόμα";
+export const DONT_KNOW = "Δεν ξέρω ακόμη";
 
 export type TestQuestion = {
   id: string;
@@ -133,7 +133,7 @@ export const TEST_TOTAL = TEST_QUESTIONS.length;
 export const CONFIDENCE_QUESTION = "Πόσο σίγουρος ή σίγουρη νιώθεις, όταν παίρνεις αποφάσεις για τα χρήματά σου;";
 export const CONFIDENCE_LABELS = ["😟 Καθόλου", "🙁 Λίγο", "😐 Μέτρια", "🙂 Αρκετά", "😃 Πολύ"];
 
-// answers[i] is the chosen option of question i; options.length means «Δεν ξέρω ακόμα».
+// answers[i] is the chosen option of question i; options.length means «Δεν ξέρω ακόμη».
 export function scoreTest(answers: number[]): number {
   return TEST_QUESTIONS.reduce((s, q, i) => s + (answers[i] === q.correct ? 1 : 0), 0);
 }
