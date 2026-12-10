@@ -86,7 +86,7 @@ function InvestmentsPage() {
 
   return (
     <div className="min-h-screen bg-background pb-28 text-foreground">
-      <header className="bg-[oklch(0.46_0.18_292)] px-5 pb-8 pt-6 text-primary-foreground">
+      <header className="bg-[#160B2E] px-5 pb-8 pt-6 text-primary-foreground">
         <div className="mx-auto max-w-2xl">
           <h1 className="text-3xl font-black">Επενδύσεις</h1>
           <p className="mt-1 text-sm font-bold opacity-90">

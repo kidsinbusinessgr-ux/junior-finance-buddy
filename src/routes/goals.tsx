@@ -138,7 +138,7 @@ function GoalsPage() {
       {/* Header */}
       <div
         className="px-5 pt-12 pb-6"
-        style={{ background: "linear-gradient(135deg, oklch(0.57 0.23 292) 0%, oklch(0.50 0.25 268) 100%)" }}
+        style={{ background: "#160B2E" }}
       >
         <Link to="/child-dashboard" className="mb-4 flex items-center gap-1 text-sm font-bold text-white/70">
           ← Αρχική

@@ -100,7 +100,7 @@ function ChildDashboard() {
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
       {/* Header */}
-      <section className="bg-primary px-5 pb-10 pt-6 text-primary-foreground sm:px-8">
+      <section className="bg-[#160B2E] px-5 pb-10 pt-6 text-primary-foreground sm:px-8">
         <div className="mx-auto max-w-xl">
           <div className="flex items-center justify-between">
             <span className="text-2xl font-black tracking-tight">
