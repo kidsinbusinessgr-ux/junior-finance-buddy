@@ -95,12 +95,12 @@ export function StartupLeaderboard() {
           <p className="text-xs font-black uppercase tracking-widest opacity-90">⭐ Startup της εβδομάδας</p>
           <p className="mt-1 text-2xl font-black">{star.emoji} {star.name}</p>
           <p className="text-sm font-bold opacity-95">
-            +🪙 {star.growth.toLocaleString("el-GR")} αξία σε 7 μέρες · {stageFor(star.valuation).stage.emoji} {stageFor(star.valuation).stage.name}
+            +🪙 {star.growth.toLocaleString("el-GR")} αξία σε 7 ημέρες · {stageFor(star.valuation).stage.emoji} {stageFor(star.valuation).stage.name}
           </p>
         </Link>
       )}
       {streaks.length > 0 && (
-        <Board title="🔥 Σερί CEO" rows={streaks} value={(r) => `${r.ceo_streak} ${r.ceo_streak === 1 ? "μέρα" : "μέρες"}`} />
+        <Board title="🔥 Σερί CEO" rows={streaks} value={(r) => `${r.ceo_streak} ${r.ceo_streak === 1 ? "ημέρα" : "ημέρες"}`} />
       )}
     </div>
   );
@@ -147,7 +147,7 @@ export function SeasonBoard() {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-xl font-black">Σεζόν {monthName}</h2>
           <p className="text-xs font-bold text-muted-foreground">
-            Λήγει σε {daysLeft} {daysLeft === 1 ? "μέρα" : "μέρες"}
+            Λήγει σε {daysLeft} {daysLeft === 1 ? "ημέρα" : "ημέρες"}
           </p>
         </div>
         <p className="mt-1 text-xs text-muted-foreground">

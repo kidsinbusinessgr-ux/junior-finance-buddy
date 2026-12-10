@@ -305,7 +305,7 @@ export function JarsWorkshop() {
               {flash && <span className="animate-pulse text-sm font-black text-[#3fa36b]">{flash}</span>}
             </div>
           )}
-          {!started && <p className="mt-2 text-xs opacity-80">Μοίρασε πρώτα τα χρήματα στα βάζα, και μετά πάτα για να δεις πώς γεμίζουν.</p>}
+          {!started && <p className="mt-2 text-xs opacity-80">Μοίρασε πρώτα τα χρήματα στα βάζα και μετά πάτα για να δεις πώς γεμίζουν.</p>}
         </div>
 
         {/* The year so far */}

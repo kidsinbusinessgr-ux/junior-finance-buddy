@@ -165,7 +165,7 @@ export default function StartupsPage() {
         {closed.length > 0 && (
           <div className="mt-12">
             <h2 className="mb-2 text-2xl font-black">🪦 Έκλεισαν</h2>
-            <p className="mb-6 text-sm text-muted-foreground">Εταιρίες που πτώχευσαν. Και από αυτές μαθαίνουμε.</p>
+            <p className="mb-6 text-sm text-muted-foreground">Εταιρείες που πτώχευσαν. Και από αυτές μαθαίνουμε.</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {closed.map((s) => (
                 <Link key={s.id} to="/startups/$id" params={{ id: s.id }}>

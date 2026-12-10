@@ -251,7 +251,7 @@ export function MoneyPlan({
             </div>
             {expenses.length === 0 ? (
               <p className="bg-white p-4 text-center text-sm" style={{ color: "#8a6f6f" }}>
-                Δεν υπάρχουν έξοδα αυτόν τον μήνα. Γράψε ένα έξοδο από τη φόρμα «Έξοδο», και θα εμφανιστεί εδώ.
+                Δεν υπάρχουν έξοδα αυτόν τον μήνα. Γράψε ένα έξοδο από τη φόρμα «Έξοδο» και θα εμφανιστεί εδώ.
               </p>
             ) : (
               expenses.map((e, i) => (

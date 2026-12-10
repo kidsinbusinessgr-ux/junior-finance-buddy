@@ -540,7 +540,7 @@ function StocksPage() {
                                 return (
                                   <div className="mb-4 grid grid-cols-3 gap-2 text-center text-sm">
                                     <div className="rounded-xl bg-muted p-2.5">
-                                      <p className="text-xs text-muted-foreground font-semibold">Πριν από 30 μέρες</p>
+                                      <p className="text-xs text-muted-foreground font-semibold">Πριν από 30 ημέρες</p>
                                       <p className="font-black mt-0.5">€{fmt(startP)}</p>
                                     </div>
                                     <div className={`rounded-xl p-2.5 ${isUp ? "bg-green-50 dark:bg-green-950/30" : "bg-red-50 dark:bg-red-950/30"}`}>

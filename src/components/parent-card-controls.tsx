@@ -77,7 +77,7 @@ function TeenCard({ child }: { child: ParentChild }) {
           αληθινά ευρώ. Το βιβλίο αυτό είναι προσωπικό και δεν εμφανίζεται στον πίνακά σου.
         </p>
         <p>
-          Εσύ βλέπεις την πρόοδο: επίπεδο {child.level}, {child.xp} XP, 🔥 {child.current_streak} μέρες στη σειρά. Μιλήστε μαζί για τα χρήματα,
+          Εσύ βλέπεις την πρόοδο: επίπεδο {child.level}, {child.xp} XP, 🔥 {child.current_streak} ημέρες στη σειρά. Μιλήστε μαζί για τα χρήματα,
           χωρίς έλεγχο. Αυτό χτίζει εμπιστοσύνη.
         </p>
       </div>
@@ -197,7 +197,7 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
               <button disabled={busy} onClick={saveLimit} className={btnCls}>Αποθήκευση</button>
             </div>
             <p className="mt-1 text-xs text-[oklch(0.5_0.04_250)]">
-              Τις τελευταίες 7 μέρες: {rows ? formatEur(spent) : "…"}
+              Τις τελευταίες 7 ημέρες: {rows ? formatEur(spent) : "…"}
               {child.card_weekly_limit_cents ? ` από ${formatEur(child.card_weekly_limit_cents)}` : ""}. Άφησέ το κενό για να μην υπάρχει όριο.
             </p>
           </div>

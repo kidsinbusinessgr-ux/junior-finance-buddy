@@ -93,7 +93,7 @@ function ValueChart({ points }: { points: number[] }) {
     .join(" ");
   const up = points[points.length - 1]! >= points[0]!;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-16 w-full" preserveAspectRatio="none" aria-label="Η αξία της εταιρείας τις τελευταίες μέρες">
+    <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-16 w-full" preserveAspectRatio="none" aria-label="Η αξία της εταιρείας τις τελευταίες ημέρες">
       <path d={d} fill="none" stroke={up ? "oklch(0.6 0.17 150)" : "oklch(0.6 0.2 25)"} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
     </svg>
   );
@@ -184,7 +184,7 @@ export function FounderDecision({
         </p>
         {streak > 0 && (
           <span className="rounded-full bg-[oklch(0.95_0.08_70)] px-3 py-1 text-xs font-black text-[oklch(0.45_0.14_60)]">
-            🔥 {streak} {streak === 1 ? "μέρα" : "μέρες"} CEO
+            🔥 {streak} {streak === 1 ? "ημέρα" : "ημέρες"} CEO
           </span>
         )}
       </div>
@@ -231,7 +231,7 @@ export function FounderDecision({
           )}
           {(fx["missed"] ?? 0) > 0 && (
             <p className="text-xs font-bold text-[oklch(0.5_0.18_40)]">
-              Έλειψες {fx["missed"]} {fx["missed"] === 1 ? "μέρα" : "μέρες"} και η εταιρεία έχασε λίγη φήμη και πελάτες. Έλα κάθε μέρα.
+              Έλειψες {fx["missed"]} {fx["missed"] === 1 ? "ημέρα" : "ημέρες"} και η εταιρεία έχασε λίγη φήμη και πελάτες. Έλα κάθε ημέρα.
             </p>
           )}
           {(fx["owed"] ?? 0) > 0 && (

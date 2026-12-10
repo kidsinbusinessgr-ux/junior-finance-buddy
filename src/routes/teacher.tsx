@@ -170,7 +170,7 @@ function ResendConsent({ student, onDone }: { student: Student; onDone: () => vo
       <p className="font-bold">Ο γονιός του μαθητή {student.name} δεν έχει συμφωνήσει ακόμα</p>
       <p className="mt-1 text-xs text-muted-foreground">
         Στείλε ξανά το email. Αν ο μαθητής έγραψε λάθος διεύθυνση, γράψε τη σωστή. Αλλιώς άφησέ το κενό. Χωρίς απάντηση, ο λογαριασμός
-        σβήνεται μετά από 14 μέρες.
+        σβήνεται μετά από 14 ημέρες.
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         <input
@@ -411,7 +411,7 @@ function TeacherPage() {
                   <div className="text-sm text-muted-foreground">
                     <p className="font-black text-foreground">Τι είναι ο κωδικός τάξης;</p>
                     <p className="mt-0.5">
-                      Το «κλειδί» της τάξης σου. Όποιος μαθητής τον γράψει στην εγγραφή μπαίνει σε αυτή την τάξη, και τον βλέπεις εδώ, στη λίστα. Να τον
+                      Το «κλειδί» της τάξης σου. Όποιος μαθητής τον γράψει στην εγγραφή μπαίνει σε αυτή την τάξη και τον βλέπεις εδώ, στη λίστα. Να τον
                       δίνεις μόνο στους μαθητές σου και να μην τον δημοσιεύεις.
                     </p>
                     <p className="mt-3 font-black text-foreground">Πώς μπαίνουν οι μαθητές</p>

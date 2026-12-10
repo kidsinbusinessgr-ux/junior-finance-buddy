@@ -18,7 +18,7 @@ export function LessonMoneyPlan() {
         <p className="text-sm font-black uppercase tracking-widest text-[#c4788a]">Εργαστήριο · Προϋπολογισμός</p>
         <h2 className="mt-1 text-3xl font-black">Το πλάνο των χρημάτων μου</h2>
         <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
-          Γράψε το χαρτζιλίκι σου και τον στόχο σου. Μετά πρόσθεσε τα έσοδα και τα έξοδα του μήνα, και δες πόσα σου περισσεύουν για τους 3
+          Γράψε το χαρτζιλίκι σου και τον στόχο σου. Μετά πρόσθεσε τα έσοδα και τα έξοδα του μήνα και δες πόσα σου περισσεύουν για τους 3
           κουμπαράδες σου.
         </p>
       </div>

@@ -99,7 +99,7 @@ export function FundingPanel({
               <>
                 {" "}
                 Πρέπει να το πληρώσεις μέχρι τις <b>{dateGr(startup.crisis_deadline)}</b>
-                {daysUntil(startup.crisis_deadline) >= 0 && ` (σου μένουν ${Math.max(daysUntil(startup.crisis_deadline), 0)} μέρες)`}, αλλιώς η
+                {daysUntil(startup.crisis_deadline) >= 0 && ` (σου μένουν ${Math.max(daysUntil(startup.crisis_deadline), 0)} ημέρες)`}, αλλιώς η
                 εταιρεία πτωχεύει.
               </>
             )}
@@ -246,7 +246,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
       </h3>
       <p className="text-sm">
         {startup.bankrupt_at && <>Στις {dateGr(startup.bankrupt_at)} </>}
-        η {startup.name} έκλεισε, γιατί είχε χρέος που δεν πληρώθηκε μέσα σε 7 μέρες. Η αξία της έγινε 0
+        η {startup.name} έκλεισε, γιατί είχε χρέος που δεν πληρώθηκε μέσα σε 7 ημέρες. Η αξία της έγινε 0
         {startup.legal_form === "atomiki" ? "." : " και οι επενδυτές της έχασαν τα μερίδιά τους."}
       </p>
 
@@ -283,7 +283,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
             <p className="font-black">💡 Τι μαθαίνουμε</p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               <li>Κράτα πάντα χρήματα στο ταμείο για τους λογαριασμούς του μήνα: ενοίκιο, ΦΠΑ, φόρους.</li>
-              <li>Οι μέρες που λείπεις κοστίζουν: η εταιρεία χάνει πελάτες, αλλά τα έξοδα συνεχίζονται.</li>
+              <li>Οι ημέρες που λείπεις κοστίζουν: η εταιρεία χάνει πελάτες, αλλά τα έξοδα συνεχίζονται.</li>
               <li>Σε μια κρίση ζήτα βοήθεια νωρίς: δάνειο, νέο κεφάλαιο ή επενδυτές.</li>
               <li>Πριν από μια μεγάλη αγορά, σκέψου τι θα γίνει αν έρθει ένα απρόοπτο.</li>
             </ul>

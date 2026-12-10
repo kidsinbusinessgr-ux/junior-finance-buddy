@@ -123,7 +123,7 @@ function InvestmentsPage() {
           </div>
           {ownStartups.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              Δεν έχεις ακόμα startup. Φτιάξε τη δική σου και πάρε μια απόφαση κάθε μέρα.
+              Δεν έχεις ακόμα startup. Φτιάξε τη δική σου και πάρε μια απόφαση κάθε ημέρα.
             </p>
           ) : (
             <div className="mt-3 space-y-2">

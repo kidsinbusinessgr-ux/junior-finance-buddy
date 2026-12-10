@@ -89,7 +89,7 @@ function PricingPage() {
             <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
               {free
                 ? `🎉 Τώρα όλα είναι δωρεάν ${freeLaunchUntil()}. Δε χρειάζεται κάρτα ούτε συνδρομή.`
-                : "14 μέρες δωρεάν δοκιμή, χωρίς κάρτα. Ακύρωση οποιαδήποτε στιγμή."}
+                : "14 ημέρες δωρεάν δοκιμή, χωρίς κάρτα. Ακύρωση οποιαδήποτε στιγμή."}
             </p>
           </div>
         </div>
@@ -218,7 +218,7 @@ function PricingPage() {
                 { icon: "🪙", title: "Virtual Wallet", desc: "Τα παιδιά κερδίζουν, ξοδεύουν και αποταμιεύουν σε ασφαλές περιβάλλον." },
                 { icon: "📈", title: "Investment Sim", desc: "Προσομοίωση επενδύσεων χωρίς πραγματικά χρήματα." },
                 { icon: "👨‍👩‍👧", title: "Πίνακας γονιού", desc: "Παρακολούθηση προόδου και εποπτεία δραστηριοτήτων." },
-                { icon: "🚀", title: "Startups", desc: "Το παιδί φτιάχνει τη δική του εταιρεία και παίρνει αποφάσεις κάθε μέρα." },
+                { icon: "🚀", title: "Startups", desc: "Το παιδί φτιάχνει τη δική του εταιρεία και παίρνει αποφάσεις κάθε ημέρα." },
                 { icon: "🔒", title: "Ασφαλές", desc: "Χωρίς πραγματικές συναλλαγές ή τραπεζικά δεδομένα." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3">
@@ -242,7 +242,7 @@ function PricingPage() {
             {[
               {
                 q: "Χρειάζομαι κάρτα για τη δωρεάν δοκιμή;",
-                a: "Όχι. Ξεκινάς χωρίς κάρτα, και οι πρώτες 14 μέρες είναι δωρεάν. Κάρτα θα σου ζητήσουμε μόνο αν αποφασίσεις να συνεχίσεις με συνδρομή.",
+                a: "Όχι. Ξεκινάς χωρίς κάρτα και οι πρώτες 14 ημέρες είναι δωρεάν. Κάρτα θα σου ζητήσουμε μόνο αν αποφασίσεις να συνεχίσεις με συνδρομή.",
               },
               {
                 q: "Μπορώ να αλλάξω πακέτο μετά την εγγραφή;",
@@ -263,7 +263,7 @@ function PricingPage() {
               },
               {
                 q: "Πόσα παιδιά μπορώ να προσθέσω;",
-                a: "Όσα παιδιά έχεις. Το καθένα έχει δικό του προφίλ, και εσύ βλέπεις την πρόοδό τους από τον λογαριασμό γονιού.",
+                a: "Όσα παιδιά έχεις. Το καθένα έχει δικό του προφίλ και εσύ βλέπεις την πρόοδό τους από τον λογαριασμό γονιού.",
               },
             ] : []).map(({ q, a }) => (
               <div key={q} className="rounded-xl bg-card p-6 ring-1 ring-border">
@@ -279,7 +279,7 @@ function PricingPage() {
       <section className="px-6 py-20 text-center">
         <div className="mx-auto max-w-xl">
           <h2 className="text-4xl font-black sm:text-5xl">Έτοιμος να ξεκινήσεις;</h2>
-          <p className="mt-4 text-lg text-muted-foreground">{free ? `Όλα δωρεάν ${freeLaunchUntil()}.` : "14 μέρες δωρεάν, χωρίς δέσμευση."}</p>
+          <p className="mt-4 text-lg text-muted-foreground">{free ? `Όλα δωρεάν ${freeLaunchUntil()}.` : "14 ημέρες δωρεάν, χωρίς δέσμευση."}</p>
           <Link
             to="/signup"
             className="mt-8 inline-flex h-14 items-center justify-center rounded-full px-10 text-base font-black text-white transition-all hover:-translate-y-0.5 active:scale-95"

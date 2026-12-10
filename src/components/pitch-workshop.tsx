@@ -306,7 +306,7 @@ export function PitchWorkshop() {
         {pitch ? (
           <p className={`mt-3 leading-relaxed ${left !== null ? "text-2xl font-bold" : "text-lg"}`}>{pitch}</p>
         ) : (
-          <p className="mt-3 text-muted-foreground">Γράψε τα 5 στοιχεία, και εδώ θα δεις όλο το pitch σου μαζί.</p>
+          <p className="mt-3 text-muted-foreground">Γράψε τα 5 στοιχεία και εδώ θα δεις όλο το pitch σου μαζί.</p>
         )}
         {pitch && (
           <div className="no-print mt-4 flex flex-wrap items-center gap-3">

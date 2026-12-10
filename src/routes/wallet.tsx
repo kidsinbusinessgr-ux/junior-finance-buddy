@@ -31,7 +31,7 @@ function relativeDate(iso: string) {
   const diffDays = Math.floor((Date.now() - d.getTime()) / 86400000);
   if (diffDays === 0) return "Σήμερα";
   if (diffDays === 1) return "Χθες";
-  if (diffDays < 7) return `${diffDays} μέρες πριν`;
+  if (diffDays < 7) return `${diffDays} ημέρες πριν`;
   return d.toLocaleDateString("el-GR", { day: "numeric", month: "short" });
 }
 

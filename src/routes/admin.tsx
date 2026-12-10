@@ -133,14 +133,14 @@ function AdminPage() {
                   emoji="🔥"
                   label="Ενεργά παιδιά"
                   value={stats.activeChildren7d}
-                  sub="τελευταίες 7 μέρες"
+                  sub="τελευταίες 7 ημέρες"
                   highlight
                 />
                 <StatCard
                   emoji="📅"
                   label="Ενεργά παιδιά"
                   value={stats.activeChildren30d}
-                  sub="τελευταίες 30 μέρες"
+                  sub="τελευταίες 30 ημέρες"
                 />
                 <StatCard
                   emoji="🧹"
@@ -187,7 +187,7 @@ function AdminPage() {
                   <StatCard emoji="📖" label="Γονείς από το βιβλίο" value={beta.parentsFromBook} sub="εγγραφές με ?from=book" highlight />
                   <StatCard emoji="✍️" label="Συγκατάθεση γονιού" value={beta.parentsWithConsent} sub="γονείς με αποδοχή απορρήτου" />
                   <StatCard emoji="🚀" label="Startups" value={beta.startups} sub={`${beta.startupsByKids} από παιδιά`} />
-                  <StatCard emoji="🧠" label="Αποφάσεις ιδρυτών" value={beta.decisions} sub={`${beta.decisions7d} τις τελευταίες 7 μέρες`} />
+                  <StatCard emoji="🧠" label="Αποφάσεις ιδρυτών" value={beta.decisions} sub={`${beta.decisions7d} τις τελευταίες 7 ημέρες`} />
                   <StatCard emoji="🤝" label="Επενδύσεις σε γύρους" value={beta.pledges} sub={`${beta.pledgedCoins} KidsCoins`} />
                   <StatCard emoji="📈" label="Παιδιά με μετοχές" value={beta.stockHolders} sub="έχουν τουλάχιστον μία" />
                   <StatCard emoji="📚" label="Μαθήματα" value={beta.lessonsDone} sub="ολοκληρώσεις" />
@@ -259,7 +259,7 @@ function AdminPage() {
                         color="bg-green-500"
                       />
                       <FunnelRow
-                        label="Ενεργά παιδιά (7 μέρες)"
+                        label="Ενεργά παιδιά (7 ημέρες)"
                         value={stats.activeChildren7d}
                         max={maxVal}
                         color="bg-yellow-400"
@@ -456,7 +456,7 @@ function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: n
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-black text-gray-700">📖 Εγγραφές από το βιβλίο</h2>
         <span className="text-xs font-bold text-gray-400">
-          {thisWeek} τις τελευταίες 7 μέρες · {total} συνολικά
+          {thisWeek} τις τελευταίες 7 ημέρες · {total} συνολικά
         </span>
       </div>
       {items.length === 0 ? (
@@ -531,8 +531,8 @@ function SchoolsSection({ s }: { s: SchoolStats }) {
         <StatCard emoji="🧑‍🏫" label="Εκπαιδευτικοί" value={s.teachers} sub={`${s.classes} ${s.classes === 1 ? "τάξη" : "τάξεις"}`} />
         <StatCard emoji="🎒" label="Μαθητές" value={s.students} sub={`${s.newThisMonth} νέοι αυτόν τον μήνα`} highlight />
         <StatCard emoji="✅" label="Συναίνεση γονιού" value={s.consentGiven} sub={pct(s.consentGiven)} />
-        <StatCard emoji="⏳" label="Περιμένουν γονιό" value={s.consentPending} sub="σβήνονται σε 14 μέρες" />
-        <StatCard emoji="🔥" label="Ενεργοί μαθητές" value={s.active7d} sub={`τελευταίες 7 μέρες · ${s.active30d} σε 30`} highlight />
+        <StatCard emoji="⏳" label="Περιμένουν γονιό" value={s.consentPending} sub="σβήνονται σε 14 ημέρες" />
+        <StatCard emoji="🔥" label="Ενεργοί μαθητές" value={s.active7d} sub={`τελευταίες 7 ημέρες · ${s.active30d} σε 30`} highlight />
         <StatCard emoji="📚" label="Μαθήματα" value={s.lessonsDone} sub="ολοκληρώσεις από μαθητές" />
         <StatCard emoji="🚀" label="Startups" value={s.startups} sub={`${s.decisions} αποφάσεις ιδρυτών`} />
         <StatCard emoji="📈" label="Μαθητές με μετοχές" value={s.stockHolders} sub="έχουν τουλάχιστον μία" />

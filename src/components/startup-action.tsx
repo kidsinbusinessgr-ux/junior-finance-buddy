@@ -138,7 +138,7 @@ export function StartupAction({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-2xl font-black">🗓️ Το σχέδιο της δράσης μου</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Όλο το business plan σου σε μία σελίδα, το pitch σου και τι θα κάνεις κάθε μέρα αυτή την εβδομάδα.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Όλο το business plan σου σε μία σελίδα, το pitch σου και τι θα κάνεις κάθε ημέρα αυτή την εβδομάδα.</p>
         </div>
         <Button variant="outline" className="rounded-full" onClick={() => printPlan(info, a)}>
           <Printer size={16} /> Εκτύπωση
@@ -199,7 +199,7 @@ export function StartupAction({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="font-black">📅 Εβδομαδιαίο πλάνο</p>
-            <p className="text-xs text-muted-foreground">Γράψε ένα μικρό βήμα για κάθε μέρα. Τσέκαρέ το όταν το κάνεις.</p>
+            <p className="text-xs text-muted-foreground">Γράψε ένα μικρό βήμα για κάθε ημέρα. Τσέκαρέ το όταν το κάνεις.</p>
           </div>
           <p className="text-sm font-black text-[oklch(0.5_0.15_160)]">{doneDays} / 7 έγιναν</p>
         </div>
