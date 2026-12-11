@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Award } from "lucide-react";
 import { useChild, useCurrentUser } from "@/hooks/useJFB";
 import { CompanyStats, FounderDecision, FounderReminder } from "@/components/startup-company";
-import { FounderMoneyTools, MyStake, SharesInfo, sharePrice } from "@/components/startup-investors";
+import { FounderMoneyTools, MyStake, SharesInfo } from "@/components/startup-investors";
 import { StartupReactions } from "@/components/startup-community";
 import { CostingSummary } from "@/components/startup-costing";
 import { AdPreview } from "@/components/startup-ad";
@@ -18,6 +18,7 @@ import { CompanyBooks } from "@/components/company-books";
 import { BankruptReport, FundingPanel } from "@/components/company-funding";
 import { LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
 import { BusinessModelCanvas } from "@/components/bmc-canvas";
+import { InvestorNumbers, InvestQuiz, StakeScenarios, useStartupNumbers } from "@/components/startup-investor-guide";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
 const INVEST_LIMIT = 200;
@@ -103,6 +104,17 @@ export default function StartupPage() {
   const [selectedCoins, setSelectedCoins] = useState(10);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const numbers = useStartupNumbers(id);
+  // The quiz is passed once per startup on this device.
+  const quizKey = `jfb-invest-quiz-${id}`;
+  const [quizPassed, setQuizPassed] = useState(false);
+  useEffect(() => {
+    setQuizPassed(typeof window !== "undefined" && window.localStorage.getItem(quizKey) === "1");
+  }, [quizKey]);
+  const passQuiz = () => {
+    window.localStorage.setItem(quizKey, "1");
+    setQuizPassed(true);
+  };
 
   const fetchData = async () => {
     const [{ data: s }, { data: inv }] = await Promise.all([
@@ -279,6 +291,7 @@ export default function StartupPage() {
             </>
           )}
           <CompanyStats company={startup} />
+          {numbers.loaded && <InvestorNumbers startup={startup} months={numbers.months} dividends={numbers.dividends} />}
           {atomiki ? (
             <p className="rounded-2xl border bg-card px-5 py-4 text-sm">
               🧑‍💼 <b>Ατομική επιχείρηση:</b> ανήκει ολόκληρη στον ιδρυτή της. Δεν έχει μερίδια, γι' αυτό δε δέχεται επενδυτές.
@@ -406,16 +419,23 @@ export default function StartupPage() {
                     αν ο γύρος πιάσει τον στόχο, γίνονται μερίδια· αν όχι, σου επιστρέφονται όλα.
                   </p>
                 )}
+                <div className="mt-3">
+                  <StakeScenarios startup={startup} coins={selectedCoins} />
+                </div>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Με 🪙 {selectedCoins} παίρνεις περίπου {((selectedCoins / sharePrice(startup)) / (Number(startup.total_shares) + selectedCoins / sharePrice(startup)) * 100).toLocaleString("el-GR", { maximumFractionDigits: 1 })}% της εταιρείας.
-                  Η αξία του μεριδίου σου θα ανεβαίνει ή θα πέφτει ανάλογα με το πώς πάει η εταιρεία.
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
                   {(child?.invest_capital ?? 0) > 0
                     ? "Πρώτα χρησιμοποιούνται τα 🚀 επενδυτικά KidsCoins και μετά τα δικά σου. Μην τα βάλεις όλα σε μία startup."
                     : "Τα KidsCoins φεύγουν από το πορτοφόλι σου. Μην τα βάλεις όλα σε μία startup."}
                 </p>
               </div>
+              {!quizPassed && numbers.loaded && (
+                <InvestQuiz startup={startup} months={numbers.months} coins={selectedCoins} onPassed={passQuiz} />
+              )}
+              {quizPassed && (
+                <p className="rounded-xl bg-[oklch(0.93_0.08_173)] px-4 py-2 text-sm font-bold text-[oklch(0.35_0.12_173)]">
+                  ✅ Διάβασες τα στοιχεία της εταιρείας. Μπορείς να επενδύσεις.
+                </p>
+              )}
               {investError && (
                 <p className="rounded-xl bg-destructive/10 px-4 py-2 text-sm font-bold text-destructive">{investError}</p>
               )}
@@ -423,7 +443,7 @@ export default function StartupPage() {
                 <Button variant="outline" className="flex-1 rounded-full" onClick={() => setInvesting(false)}>Ακύρωση</Button>
                 <Button
                   className="flex-1 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white"
-                  disabled={submitting || selectedCoins > (child?.coins ?? 0) + (child?.invest_capital ?? 0) || myInvested + selectedCoins > INVEST_LIMIT}
+                  disabled={!quizPassed || submitting || selectedCoins > (child?.coins ?? 0) + (child?.invest_capital ?? 0) || myInvested + selectedCoins > INVEST_LIMIT}
                   onClick={handleInvest}
                 >
                   {submitting ? "…" : `Επένδυσε 🪙 ${selectedCoins}`}
