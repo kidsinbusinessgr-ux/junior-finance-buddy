@@ -185,8 +185,8 @@ export const Route = createFileRoute("/api/cron/news-push")({
             payload = JSON.stringify({
               title: `📣 Η ${startup.name} σε χρειάζεται!`,
               body: startup.ceo_streak > 0
-                ? `Η απόφαση της ημέρας σε περιμένει. Κράτα το σερί σου: 🔥 ${startup.ceo_streak}!`
-                : "Η απόφαση της ημέρας σε περιμένει. Δες πώς πάει η εταιρεία σου!",
+                ? `Η αγορά άνοιξε! Διάλεξε την κίνηση της ημέρας και δες την παραγγελία του Buddy. Κράτα το σερί σου: 🔥 ${startup.ceo_streak}!`
+                : "Η αγορά άνοιξε! Διάλεξε την κίνηση της ημέρας και δες την παραγγελία του Buddy.",
               url: `/startups/${startup.id}`,
             });
             reminders++;

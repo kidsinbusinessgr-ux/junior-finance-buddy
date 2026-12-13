@@ -20,6 +20,7 @@ export const CHALLENGE_CARDS: DecisionCard[] = [
   // ── Opportunities ────────────────────────────────────────────────────────
   {
     id: "big-order",
+    retired: true,
     kind: "opportunity",
     emoji: "📦",
     title: "Μια μεγάλη παραγγελία",
@@ -363,6 +364,7 @@ export const CHALLENGE_CARDS: DecisionCard[] = [
   },
   {
     id: "supplier-price",
+    retired: true,
     kind: "surprise",
     emoji: "📈",
     title: "Ο προμηθευτής ανεβάζει τις τιμές",

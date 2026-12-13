@@ -288,7 +288,7 @@ export function FounderReminder() {
   if (state === "subscribed") {
     return (
       <p className="rounded-xl bg-green-50 px-4 py-2 text-xs font-black text-green-700">
-        🔔 Θα σου θυμίζουμε κάθε πρωί την απόφαση της ημέρας.
+        🔔 Θα σου θυμίζουμε κάθε πρωί να ανοίξεις το μαγαζί σου.
       </p>
     );
   }
@@ -304,7 +304,7 @@ export function FounderReminder() {
       onClick={async () => setState(await subscribeThisBrowser())}
       className="w-full rounded-xl bg-muted px-4 py-2 text-xs font-black hover:bg-muted/70"
     >
-      {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
+      {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί να ανοίξω το μαγαζί"}
     </button>
   );
 }
