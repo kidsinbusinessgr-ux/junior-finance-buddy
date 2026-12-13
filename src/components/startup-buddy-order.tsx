@@ -65,8 +65,8 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
   const k = KIND[order.kind];
 
   return (
-    <section className="mt-6 rounded-3xl border-2 border-[oklch(0.7_0.15_292)] bg-[oklch(0.97_0.03_292)] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.5_0.2_292)]">🤖 Παραγγελία από τον Buddy</p>
+    <section className="mt-6 rounded-3xl border-2 border-[#B79BFF] bg-[#EFE7FF] p-6">
+      <p className="text-xs font-black uppercase tracking-widest text-[#5B21D6]">🤖 Παραγγελία από τον Buddy</p>
       <h3 className="mt-1 text-xl font-black">{k.title}</h3>
       <p className="mt-1 text-sm italic text-muted-foreground">«{k.text}»</p>
 
@@ -86,7 +86,7 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
 
       {order.status === "open" ? (
         <>
-          <button onClick={() => setShowSums((v) => !v)} className="mt-3 text-sm font-bold text-[oklch(0.5_0.2_292)] underline">
+          <button onClick={() => setShowSums((v) => !v)} className="mt-3 text-sm font-bold text-[#5B21D6] underline">
             🧮 {showSums ? "Κρύψε τον λογαριασμό" : "Κάνε πρώτα τον λογαριασμό στο χαρτί και μετά πάτα εδώ"}
           </button>
           {showSums && <Sums revenue={revenue} materials={materials} extra={order.extraCost} profit={profit} />}
@@ -94,7 +94,7 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
             <button
               onClick={() => answer(true)}
               disabled={sending || !fits}
-              className="h-11 rounded-full bg-[oklch(0.55_0.2_292)] px-6 font-black text-white disabled:opacity-40"
+              className="h-11 rounded-full bg-[#7B3FF2] px-6 font-black text-white disabled:opacity-40"
             >
               ✅ Δέχομαι
             </button>
@@ -159,7 +159,7 @@ function Row({ label, value, strong }: { label: string; value: number; strong?: 
   return (
     <div className={`flex justify-between ${strong ? "font-black" : ""}`}>
       <span>{label}</span>
-      <span className={value < 0 ? "text-destructive" : strong ? "text-[oklch(0.45_0.13_150)]" : ""}>
+      <span className={value < 0 ? "text-destructive" : strong ? "text-[#0F6E64]" : ""}>
         {value < 0 ? "−" : ""}🪙 {Math.abs(value)}
       </span>
     </div>

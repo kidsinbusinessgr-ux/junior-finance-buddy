@@ -97,8 +97,8 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
 
   const p = view.played;
   return (
-    <div className="rounded-2xl border-2 border-[oklch(0.6_0.15_150)] bg-[oklch(0.98_0.02_150)] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.42_0.12_150)]">🏪 Η αγορά σήμερα</p>
+    <div className="rounded-2xl border-2 border-[#2DD4BF] bg-[#E3F7F4] p-6">
+      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">🏪 Η αγορά σήμερα</p>
 
       <div className="mt-3 rounded-xl bg-white px-4 py-3 text-sm">
         <p className="font-black">📅 Αυτή την εβδομάδα: {view.event.title}</p>
@@ -114,7 +114,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
               <button
                 key={s}
                 onClick={() => chooseSector(s)}
-                className={`rounded-xl border-2 bg-white px-3 py-2 text-left text-sm font-bold hover:border-[oklch(0.6_0.15_150)] ${s === sector ? "border-[oklch(0.6_0.15_150)]" : ""}`}
+                className={`rounded-xl border-2 bg-white px-3 py-2 text-left text-sm font-bold hover:border-[#2DD4BF] ${s === sector ? "border-[#2DD4BF]" : ""}`}
               >
                 {SECTOR_INFO[s].emoji} {SECTOR_INFO[s].name}
               </button>
@@ -162,7 +162,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
             <button onClick={() => changeTeam(-1)} disabled={view.team <= 1} className="rounded-full border-2 px-3 py-1 text-xs font-black disabled:opacity-40">
               − Απόλυση
             </button>
-            <button onClick={() => changeTeam(1)} disabled={view.team >= 10} className="rounded-full border-2 border-[oklch(0.55_0.17_150)] px-3 py-1 text-xs font-black text-[oklch(0.4_0.12_150)] disabled:opacity-40">
+            <button onClick={() => changeTeam(1)} disabled={view.team >= 10} className="rounded-full border-2 border-[#0F8A7E] px-3 py-1 text-xs font-black text-[#0F6E64] disabled:opacity-40">
               + Πρόσληψη
             </button>
           </div>
@@ -211,7 +211,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
                     disabled={blocked || sending}
                     onClick={() => setMove(m)}
                     className={`rounded-xl border-2 bg-white px-4 py-3 text-left text-sm transition-all disabled:opacity-50 ${
-                      move === m ? "border-[oklch(0.55_0.17_150)] ring-2 ring-[oklch(0.85_0.1_150)]" : "hover:border-[oklch(0.6_0.15_150)]"
+                      move === m ? "border-[#0F8A7E] ring-2 ring-[#2DD4BF]" : "hover:border-[#2DD4BF]"
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2 font-black">
@@ -236,7 +236,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
           <button
             disabled={!move || sending || pickSector}
             onClick={play}
-            className="h-12 w-full rounded-full bg-[oklch(0.55_0.17_150)] font-black text-white disabled:opacity-50"
+            className="h-12 w-full rounded-full bg-[#0F8A7E] font-black text-white disabled:opacity-50"
           >
             {sending ? "…" : pickSector ? "Διάλεξε πρώτα κλάδο" : move ? `Άνοιξε το μαγαζί: ${MOVE_INFO[move].emoji} ${MOVE_INFO[move].title}` : "Διάλεξε κίνηση"}
           </button>
@@ -327,7 +327,7 @@ function DayResult({ played }: { played: MarketPlayedRow }) {
         <Tile label="Πιστοί πελάτες" value={`${fmt(Number(played.customers))}`} hint={`+${Number(played.new_customers)} / −${Number(played.left_customers)}`} />
       </div>
       {lost > 0 && (
-        <p className="rounded-xl bg-[oklch(0.96_0.05_70)] px-4 py-2 text-sm font-bold">
+        <p className="rounded-xl bg-[#FFF4D6] px-4 py-2 text-sm font-bold">
           ⚠️ Ήθελαν {fmt(lost)} κομμάτια ακόμη, αλλά η ομάδα σου δεν πρόλαβε. Με περισσότερα άτομα ή εξοπλισμό θα πουλούσες περισσότερα.
         </p>
       )}

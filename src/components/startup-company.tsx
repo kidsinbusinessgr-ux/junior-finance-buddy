@@ -44,7 +44,7 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Αξία εταιρείας</p>
           <p className="text-3xl font-black">🪙 {fmt(company.valuation)}</p>
         </div>
-        <div className="rounded-full bg-[oklch(0.94_0.05_292)] px-4 py-2 text-sm font-black text-[oklch(0.4_0.18_292)]">
+        <div className="rounded-full bg-[#E9DEFF] px-4 py-2 text-sm font-black text-[#5B21D6]">
           {stage.emoji} {stage.name}
         </div>
       </div>
@@ -52,7 +52,7 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
       {next && (
         <div className="mt-3">
           <div className="h-2 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-[oklch(0.57_0.23_292)]" style={{ width: `${progress}%` }} />
+            <div className="h-full rounded-full bg-[#7B3FF2]" style={{ width: `${progress}%` }} />
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
             Επόμενο στάδιο: {next.emoji} {next.name} στα 🪙 {fmt(next.min)}
@@ -96,7 +96,7 @@ function ValueChart({ points }: { points: number[] }) {
   const up = points[points.length - 1]! >= points[0]!;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-16 w-full" preserveAspectRatio="none" aria-label="Η αξία της εταιρείας τις τελευταίες ημέρες">
-      <path d={d} fill="none" stroke={up ? "oklch(0.6 0.17 150)" : "oklch(0.6 0.2 25)"} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+      <path d={d} fill="none" stroke={up ? "#0F8A7E" : "oklch(0.6 0.2 25)"} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -178,14 +178,14 @@ export function FounderDecision({
   const surprise = card.kind === "surprise";
   return (
     <div
-      className={`rounded-2xl border-2 p-6 ${surprise ? "border-[oklch(0.65_0.18_45)] bg-[oklch(0.97_0.03_60)]" : "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.02_292)]"}`}
+      className={`rounded-2xl border-2 p-6 ${surprise ? "border-[#FFD166] bg-[#FFF8EC]" : "border-[#7B3FF2] bg-[#EFE7FF]"}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className={`text-xs font-black uppercase tracking-widest ${surprise ? "text-[oklch(0.5_0.16_45)]" : "text-[oklch(0.45_0.2_292)]"}`}>
+        <p className={`text-xs font-black uppercase tracking-widest ${surprise ? "text-[#4A3388]" : "text-[#5B21D6]"}`}>
           {KIND_LABELS[card.kind] ?? KIND_LABELS["decision"]}
         </p>
         {streak > 0 && (
-          <span className="rounded-full bg-[oklch(0.95_0.08_70)] px-3 py-1 text-xs font-black text-[oklch(0.45_0.14_60)]">
+          <span className="rounded-full bg-[#FFF4D6] px-3 py-1 text-xs font-black text-[#4A3388]">
             🔥 {streak} {streak === 1 ? "ημέρα" : "ημέρες"} CEO
           </span>
         )}
@@ -200,7 +200,7 @@ export function FounderDecision({
               key={i}
               disabled={sending || c.blocked}
               onClick={() => choose(i)}
-              className={`w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition-all hover:border-[oklch(0.57_0.23_292)] disabled:opacity-60 ${c.decline ? "bg-muted text-muted-foreground" : "bg-white"}`}
+              className={`w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition-all hover:border-[#7B3FF2] disabled:opacity-60 ${c.decline ? "bg-muted text-muted-foreground" : "bg-white"}`}
             >
               {c.label}
               {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive">🔒 Δε φτάνει το ταμείο της εταιρείας</span>}
@@ -241,7 +241,7 @@ export function FounderDecision({
               Το ταμείο δεν έφτασε: χρωστάς 🪙 {fx["owed"]}, που θα πληρωθούν στο τέλος του μήνα.
             </p>
           )}
-          <div className="rounded-xl bg-[oklch(0.95_0.05_170)] px-4 py-3 text-sm">
+          <div className="rounded-xl bg-[#E3F7F4] px-4 py-3 text-sm">
             <span className="font-black">💡 Τι μαθαίνουμε: </span>{decided.lesson}
           </div>
           {decided.story && (
@@ -249,7 +249,7 @@ export function FounderDecision({
               <p className="font-black">📖 Στον πραγματικό κόσμο: {decided.story.company}</p>
               <p className="mt-1">{decided.story.text}</p>
               <p className="mt-2">
-                <span className="rounded-full bg-[oklch(0.94_0.05_292)] px-2 py-0.5 text-xs font-black text-[oklch(0.4_0.18_292)]">
+                <span className="rounded-full bg-[#E9DEFF] px-2 py-0.5 text-xs font-black text-[#5B21D6]">
                   {decided.story.concept}
                 </span>
               </p>
@@ -338,7 +338,7 @@ function ValueParts({ startupId, value }: { startupId: string; value: number }) 
 
   return (
     <div className="mt-3">
-      <button onClick={() => setOpen((v) => !v)} className="text-sm font-bold text-[oklch(0.5_0.2_292)] underline">
+      <button onClick={() => setOpen((v) => !v)} className="text-sm font-bold text-[#5B21D6] underline">
         🧮 {open ? "Κρύψε τον λογαριασμό" : "Πώς βγαίνει η αξία;"}
       </button>
       {open && parts && (

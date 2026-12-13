@@ -77,10 +77,10 @@ export function ShoppingBasket() {
   const spent = SHOPPING_BASKET - shop.basketLeft;
 
   return (
-    <section className="mb-10 rounded-3xl border-2 border-[oklch(0.75_0.12_60)] bg-[oklch(0.98_0.03_80)] p-6">
+    <section className="mb-10 rounded-3xl border-2 border-[#FFD166] bg-[#FFF8EC] p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.5_0.13_60)]">🛒 Τα ψώνια της ημέρας</p>
+          <p className="text-xs font-black uppercase tracking-widest text-[#4A3388]">🛒 Τα ψώνια της ημέρας</p>
           <h2 className="mt-1 text-2xl font-black">Είσαι και πελάτης!</h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Κάθε ημέρα έχεις ένα καλάθι με 🪙 {SHOPPING_BASKET} για να ψωνίσεις από τις εταιρείες των άλλων μαθητών. Δεν
@@ -92,7 +92,7 @@ export function ShoppingBasket() {
           <p className="text-xs font-bold text-muted-foreground">Στο καλάθι σου</p>
           <p className="text-3xl font-black">🪙 {shop.basketLeft}</p>
           <div className="mt-1 h-2 w-28 overflow-hidden rounded-full bg-muted">
-            <div className="h-full bg-[oklch(0.7_0.15_60)]" style={{ width: `${(spent / SHOPPING_BASKET) * 100}%` }} />
+            <div className="h-full bg-[#FFD166]" style={{ width: `${(spent / SHOPPING_BASKET) * 100}%` }} />
           </div>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function ShoppingBasket() {
                 </div>
 
                 {item.move && MOVE_BADGE[item.move] && (
-                  <p className="mt-2 inline-block rounded-full bg-[oklch(0.95_0.05_150)] px-3 py-0.5 text-xs font-bold text-[oklch(0.4_0.12_150)]">
+                  <p className="mt-2 inline-block rounded-full bg-[#E3F7F4] px-3 py-0.5 text-xs font-bold text-[#0F6E64]">
                     {MOVE_BADGE[item.move]}
                   </p>
                 )}
@@ -144,14 +144,14 @@ export function ShoppingBasket() {
                   <button
                     onClick={() => buy(item, 1)}
                     disabled={!canBuy(1)}
-                    className="rounded-full bg-[oklch(0.7_0.15_60)] px-4 py-1.5 text-sm font-black text-white disabled:opacity-40"
+                    className="rounded-full bg-[#FFD166] px-4 py-1.5 text-sm font-black text-[#1F1240] disabled:opacity-40"
                   >
                     Αγόρασε 1 · 🪙 {one}
                   </button>
                   <button
                     onClick={() => buy(item, 2)}
                     disabled={!canBuy(2)}
-                    className="rounded-full border-2 border-[oklch(0.7_0.15_60)] px-4 py-1.5 text-sm font-black text-[oklch(0.5_0.13_60)] disabled:opacity-40"
+                    className="rounded-full border-2 border-[#FFD166] px-4 py-1.5 text-sm font-black text-[#1F1240] disabled:opacity-40"
                   >
                     2 · 🪙 {Math.max(Math.round(item.unitPrice * 2), 1)}
                   </button>
@@ -182,7 +182,7 @@ export function ShoppingBasket() {
                 )}
 
                 {note?.id === item.id && (
-                  <p className={`mt-2 text-xs font-bold ${note.good ? "text-[oklch(0.45_0.13_150)]" : "text-destructive"}`}>{note.text}</p>
+                  <p className={`mt-2 text-xs font-bold ${note.good ? "text-[#0F6E64]" : "text-destructive"}`}>{note.text}</p>
                 )}
               </li>
             );

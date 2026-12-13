@@ -136,13 +136,13 @@ function Statement({
       <Line label="Καθαρό αποτέλεσμα" value={profit - tax} strong term="result" />
 
       {b.equipment > 0 && (
-        <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_230)] px-3 py-2">
+        <p className="mt-4 rounded-xl bg-[#EFE7FF] px-3 py-2">
           ⚙️ Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δε μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
           μήνα χάνει το 5% της αξίας του (απόσβεση) και αυτό μετράει ως έξοδο.
         </p>
       )}
       {(b.loan_in > 0 || b.capital_in > 0 || b.debt_paid > 0 || b.loan_paid > 0) && (
-        <div className="mt-4 rounded-xl bg-[oklch(0.95_0.04_292)] px-3 py-2">
+        <div className="mt-4 rounded-xl bg-[#E9DEFF] px-3 py-2">
           <p className="mb-1 text-xs font-black uppercase tracking-wider text-muted-foreground">
             Χρηματοδότηση <TermNote term="funding" label="Τι είναι;" />
           </p>
@@ -153,7 +153,7 @@ function Statement({
         </div>
       )}
       {b.owed > 0 && (
-        <p className="mt-4 rounded-xl bg-[oklch(0.96_0.05_60)] px-3 py-2 font-bold">
+        <p className="mt-4 rounded-xl bg-[#FFF4D6] px-3 py-2 font-bold">
           ⚠️ Από απρόοπτα χρωστάς {c(b.owed)}, γιατί το ταμείο δεν έφτανε. Πληρώνονται με τους λογαριασμούς του μήνα.
         </p>
       )}

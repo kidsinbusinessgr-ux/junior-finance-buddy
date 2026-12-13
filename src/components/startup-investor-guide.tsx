@@ -294,7 +294,7 @@ export function InvestQuiz({
   };
 
   return (
-    <div className="rounded-xl border-2 border-dashed border-[oklch(0.55_0.17_173)] bg-white p-4 text-sm">
+    <div className="rounded-xl border-2 border-dashed border-[#0F8A7E] bg-white p-4 text-sm">
       <p className="font-black">✅ Ξέρω σε τι επενδύω</p>
       <p className="mt-1 text-xs text-muted-foreground">Ένας καλός επενδυτής διαβάζει πρώτα τα στοιχεία. Απάντησε σωστά για να ανοίξει το κουμπί.</p>
       <div className="mt-3 space-y-4">
@@ -313,7 +313,7 @@ export function InvestQuiz({
                       setPicked((p) => p.map((v, i) => (i === qi ? oi : v)));
                     }}
                     className={`rounded-lg border px-3 py-2 text-left transition-colors ${
-                      picked[qi] === oi ? "border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] font-bold" : "hover:bg-muted"
+                      picked[qi] === oi ? "border-[#0F8A7E] bg-[#E3F7F4] font-bold" : "hover:bg-muted"
                     }`}
                   >
                     {o}
@@ -329,7 +329,7 @@ export function InvestQuiz({
         type="button"
         disabled={!allAnswered}
         onClick={check}
-        className="mt-4 w-full rounded-full border-2 border-[oklch(0.55_0.17_173)] py-2 font-black text-[oklch(0.4_0.12_173)] disabled:opacity-40"
+        className="mt-4 w-full rounded-full border-2 border-[#0F8A7E] py-2 font-black text-[#0F6E64] disabled:opacity-40"
       >
         Έλεγξε τις απαντήσεις μου
       </button>
