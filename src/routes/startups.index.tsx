@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useChild } from "@/hooks/useJFB";
 import { MyStartupInvestments } from "@/components/startup-investors";
+import { ShoppingBasket } from "@/components/startup-shop";
 import { SeasonBoard, StartupLeaderboard } from "@/components/startup-community";
 import { stageFor } from "@/lib/startup-stages";
 
@@ -76,6 +77,7 @@ export default function StartupsPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-12">
+        {child && <ShoppingBasket />}
         {child && <MyStartupInvestments childId={child.id} />}
         <SeasonBoard />
         <StartupLeaderboard />

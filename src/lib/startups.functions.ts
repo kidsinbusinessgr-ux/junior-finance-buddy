@@ -436,6 +436,7 @@ export type MarketTodayView = {
   rivals: MarketRival[];
   played: MarketPlayedRow | null;
   recent: MarketDayRow[];
+  students: { units: number; paid: number; buyers: number; likes: number; dislikes: number };
 };
 
 export type MarketTodayResult = { ok: true; market: MarketTodayView } | { ok: false; reason: "login" | "not_owner" | "failed" };
@@ -479,6 +480,21 @@ export const getMarketToday = createServerFn({ method: "POST" })
       .eq("startup_id", data.startupId)
       .eq("day", day)
       .maybeSingle();
+    const { data: buys } = await owned.admin
+      .from("jfb_market_purchases" as never)
+      .select("buyer_child_id, units, paid, rating")
+      .eq("startup_id", data.startupId)
+      .eq("day", day);
+    type Buy = { buyer_child_id: string; units: number; paid: number; rating: number | null };
+    const bought = (buys ?? []) as unknown as Buy[];
+    const ratedBy = new Map(bought.filter((b) => b.rating !== null).map((b) => [b.buyer_child_id, b.rating]));
+    const students = {
+      units: bought.reduce((t, b) => t + b.units, 0),
+      paid: bought.reduce((t, b) => t + b.paid, 0),
+      buyers: new Set(bought.map((b) => b.buyer_child_id)).size,
+      likes: [...ratedBy.values()].filter((r) => r === 1).length,
+      dislikes: [...ratedBy.values()].filter((r) => r === -1).length,
+    };
 
     return {
       ok: true,
@@ -492,6 +508,7 @@ export const getMarketToday = createServerFn({ method: "POST" })
         rivals,
         played: (playedRow as unknown as MarketPlayedRow | null) ?? null,
         recent,
+        students,
       },
     };
   });
@@ -566,4 +583,178 @@ export const changeStartupTeam = createServerFn({ method: "POST" })
       return { ok: false, reason: "failed" };
     }
     return { ok: true };
+  });
+
+// ---------------------------------------------------------------------------
+// «Τα ψώνια της ημέρας»: students are buyers too. Every student has a basket of
+// SHOPPING_BASKET KidsCoins a day (separate from their savings) to spend on the
+// other students' companies.
+
+export const SHOPPING_BASKET = 12;
+export const SHOPPING_MAX_PIECES = 3;
+
+async function currentChild() {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const { getAdminClient, getUserFromRequest } = await import("./supabase-admin.server");
+  const user = await getUserFromRequest(getRequest());
+  if (!user) return { error: "login" as const };
+  const admin = getAdminClient();
+  const { data: child } = await admin.from("jfb_children").select("id").eq("user_id", user.id).maybeSingle();
+  if (!child) return { error: "not_child" as const };
+  return { admin, childId: (child as { id: string }).id };
+}
+
+export type ShopItem = {
+  id: string;
+  name: string;
+  emoji: string;
+  logoUrl: string | null;
+  sector: string;
+  price: number;
+  unitPrice: number;
+  move: string | null;
+  piecesLeft: number;
+  likes: number;
+  dislikes: number;
+  mine: number;
+  myRating: number | null;
+};
+
+export type ShopShelfItem = { day: string; name: string; emoji: string; units: number; paid: number };
+
+export type ShoppingView = { basketLeft: number; items: ShopItem[]; ownStartupId: string | null; shelf: ShopShelfItem[] };
+
+export type ShoppingResult = { ok: true; shop: ShoppingView } | { ok: false; reason: "login" | "not_child" | "failed" };
+
+export const getShoppingToday = createServerFn({ method: "POST" }).handler(async (): Promise<ShoppingResult> => {
+  const me = await currentChild();
+  if ("error" in me) return { ok: false, reason: me.error! };
+  const day = today();
+  const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+
+  const [{ data: companies }, { data: days }, { data: buys }, { data: myBuys }] = await Promise.all([
+    me.admin
+      .from("startups")
+      .select("id, name, emoji, logo_url, sector, price, team, equipment_value, child_id")
+      .is("bankrupt_at" as never, null),
+    me.admin.from("jfb_market_days" as never).select("startup_id, move, unit_price, units").eq("day", day),
+    me.admin
+      .from("jfb_market_purchases" as never)
+      .select("startup_id, buyer_child_id, units, rating, day")
+      .gte("day", weekAgo),
+    me.admin
+      .from("jfb_market_purchases" as never)
+      .select("day, units, paid, startup_id")
+      .eq("buyer_child_id", me.childId)
+      .order("created_at", { ascending: false })
+      .limit(12),
+  ]);
+
+  type Company = { id: string; name: string; emoji: string; logo_url: string | null; sector: string; price: number; team: number; equipment_value: number; child_id: string | null };
+  type Day = { startup_id: string; move: string; unit_price: number; units: number };
+  type Buy = { startup_id: string; buyer_child_id: string; units: number; rating: number | null; day: string };
+  const list = (companies ?? []) as unknown as Company[];
+  const dayRows = new Map(((days ?? []) as unknown as Day[]).map((d) => [d.startup_id, d]));
+  const allBuys = (buys ?? []) as unknown as Buy[];
+  const todayBuys = allBuys.filter((b) => b.day === day);
+  const mySpent = ((myBuys ?? []) as unknown as { day: string; paid: number }[])
+    .filter((b) => b.day === day)
+    .reduce((t, b) => t + b.paid, 0);
+
+  // One rating per buyer, company and day.
+  const ratings = new Map<string, number>();
+  for (const b of allBuys) if (b.rating !== null) ratings.set(`${b.startup_id}|${b.buyer_child_id}|${b.day}`, b.rating);
+
+  const order: Record<string, number> = { ad: 0, offer: 1, bundle: 2 };
+  const items: ShopItem[] = list
+    .filter((c) => c.child_id !== me.childId)
+    .map((c) => {
+      const d = dayRows.get(c.id);
+      const sold = (d?.units ?? 0) + todayBuys.filter((b) => b.startup_id === c.id).reduce((t, b) => t + b.units, 0);
+      const mineRows = todayBuys.filter((b) => b.startup_id === c.id && b.buyer_child_id === me.childId);
+      const rated = [...ratings.entries()].filter(([k]) => k.startsWith(`${c.id}|`));
+      return {
+        id: c.id,
+        name: c.name,
+        emoji: c.emoji,
+        logoUrl: c.logo_url,
+        sector: c.sector,
+        price: c.price,
+        unitPrice: Number(d?.unit_price ?? c.price),
+        move: d?.move ?? null,
+        piecesLeft: Math.max(c.team * 20 + Math.floor(c.equipment_value / 30) - sold, 0),
+        likes: rated.filter(([, r]) => r === 1).length,
+        dislikes: rated.filter(([, r]) => r === -1).length,
+        mine: mineRows.reduce((t, b) => t + b.units, 0),
+        myRating: mineRows.find((b) => b.rating !== null)?.rating ?? null,
+      };
+    })
+    .sort((a, b) => (order[a.move ?? ""] ?? 3) - (order[b.move ?? ""] ?? 3) || b.likes - b.dislikes - (a.likes - a.dislikes));
+
+  const names = new Map(list.map((c) => [c.id, c]));
+  const shelf = ((myBuys ?? []) as unknown as { day: string; units: number; paid: number; startup_id: string }[]).map((b) => ({
+    day: b.day,
+    units: b.units,
+    paid: b.paid,
+    name: names.get(b.startup_id)?.name ?? "—",
+    emoji: names.get(b.startup_id)?.emoji ?? "🏪",
+  }));
+
+  return {
+    ok: true,
+    shop: {
+      basketLeft: Math.max(SHOPPING_BASKET - mySpent, 0),
+      items,
+      ownStartupId: list.find((c) => c.child_id === me.childId)?.id ?? null,
+      shelf,
+    },
+  };
+});
+
+const buySchema = z.object({ startupId: z.string().uuid(), units: z.number().int().min(1).max(SHOPPING_MAX_PIECES) });
+
+export type BuyResult =
+  | { ok: true; paid: number; newCustomer: boolean }
+  | { ok: false; reason: "login" | "not_child" | "no_basket" | "limit" | "sold_out" | "own" | "closed" | "failed" };
+
+export const buyFromStartup = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof buySchema>) => buySchema.parse(data))
+  .handler(async ({ data }): Promise<BuyResult> => {
+    const me = await currentChild();
+    if ("error" in me) return { ok: false, reason: me.error! };
+    const { data: result, error } = await me.admin.rpc("jfb_market_buy" as never, {
+      p_child_id: me.childId,
+      p_startup_id: data.startupId,
+      p_day: today(),
+      p_units: data.units,
+    } as never);
+    if (error) {
+      const m = error.message;
+      if (m.includes("No basket")) return { ok: false, reason: "no_basket" };
+      if (m.includes("Limit")) return { ok: false, reason: "limit" };
+      if (m.includes("Sold out")) return { ok: false, reason: "sold_out" };
+      if (m.includes("Own company")) return { ok: false, reason: "own" };
+      if (m.includes("Bankrupt")) return { ok: false, reason: "closed" };
+      console.error("buy failed", m);
+      return { ok: false, reason: "failed" };
+    }
+    const r = result as unknown as { paid: number; newCustomer: boolean };
+    return { ok: true, paid: r.paid, newCustomer: r.newCustomer };
+  });
+
+const rateSchema = z.object({ startupId: z.string().uuid(), rating: z.union([z.literal(1), z.literal(-1)]) });
+
+export const rateStartupPurchase = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof rateSchema>) => rateSchema.parse(data))
+  .handler(async ({ data }): Promise<{ ok: boolean }> => {
+    const me = await currentChild();
+    if ("error" in me) return { ok: false };
+    const { error } = await me.admin.rpc("jfb_market_rate" as never, {
+      p_child_id: me.childId,
+      p_startup_id: data.startupId,
+      p_day: today(),
+      p_rating: data.rating,
+    } as never);
+    if (error) console.error("rate failed", error.message);
+    return { ok: !error };
   });

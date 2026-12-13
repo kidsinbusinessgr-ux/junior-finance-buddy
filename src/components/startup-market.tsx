@@ -245,6 +245,25 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
         <DayResult played={p} />
       )}
 
+      <div className="mt-4 rounded-xl bg-white px-4 py-3 text-sm">
+        <p className="font-black">🧒 Αγορές από μαθητές σήμερα</p>
+        {view.students.units === 0 ? (
+          <p className="mt-1 text-xs text-muted-foreground">
+            Κανείς ακόμη. Οι μαθητές ψωνίζουν από τη σελίδα Startups. Μια καλή τιμή, μια προσφορά ή μια διαφήμιση τους φέρνει σε σένα.
+          </p>
+        ) : (
+          <p className="mt-1">
+            {fmt(view.students.buyers)} {view.students.buyers === 1 ? "μαθητής αγόρασε" : "μαθητές αγόρασαν"} {fmt(view.students.units)} κομμάτια
+            και πλήρωσαν 🪙 {fmt(view.students.paid)}.
+            {view.students.likes + view.students.dislikes > 0 && (
+              <span className="ml-1 font-bold">
+                👍 {view.students.likes} · 👎 {view.students.dislikes}
+              </span>
+            )}
+          </p>
+        )}
+      </div>
+
       {view.recent.length > (p ? 1 : 0) && (
         <div className="mt-5">
           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Οι τελευταίες ημέρες</p>
