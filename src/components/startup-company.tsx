@@ -62,6 +62,8 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
 
       {history.length > 1 && <ValueChart points={history.map((h) => h.valuation)} />}
 
+      <ValueParts startupId={company.id} value={company.valuation} />
+
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat emoji="👥" label="Πελάτες" value={fmt(company.customers)} />
         <Stat emoji="💰" label="Ταμείο" value={`🪙 ${fmt(company.cash)}`} />
@@ -304,5 +306,68 @@ export function FounderReminder() {
     >
       {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί την απόφαση της ημέρας"}
     </button>
+  );
+}
+
+type ValuePartsData = { owns: number; owes: number; profit30: number; customers: number; reputation: number; value: number };
+
+// «Πώς βγαίνει η αξία;»: the value comes from what the company owns and owes,
+// its profit of the last 30 days, and its loyal customers and reputation.
+function ValueParts({ startupId, value }: { startupId: string; value: number }) {
+  const [open, setOpen] = useState(false);
+  const [parts, setParts] = useState<ValuePartsData | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    supabase
+      .rpc("jfb_company_value_parts" as never, { p_startup_id: startupId } as never)
+      .then(({ data }) => setParts((data as unknown as ValuePartsData | null) ?? null));
+  }, [open, startupId, value]);
+
+  const line = (label: string, n: number, hint?: string) => (
+    <div className="flex items-start justify-between gap-3 py-1">
+      <div>
+        <p>{label}</p>
+        {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      </div>
+      <p className={`whitespace-nowrap font-bold ${n < 0 ? "text-destructive" : ""}`}>
+        {n < 0 ? "−" : "+"}🪙 {fmt(Math.abs(n))}
+      </p>
+    </div>
+  );
+
+  return (
+    <div className="mt-3">
+      <button onClick={() => setOpen((v) => !v)} className="text-sm font-bold text-[oklch(0.5_0.2_292)] underline">
+        🧮 {open ? "Κρύψε τον λογαριασμό" : "Πώς βγαίνει η αξία;"}
+      </button>
+      {open && parts && (
+        <div className="mt-2 rounded-xl bg-muted/50 p-4 text-sm">
+          <p className="text-xs text-muted-foreground">
+            Όπως στον πραγματικό κόσμο, μια εταιρεία αξίζει όσο έχει και όσο κερδίζει. Αν σταματήσει να πουλάει ή πουλάει
+            με ζημιά, η αξία της πέφτει.
+          </p>
+          <div className="mt-2 divide-y">
+            {line("Ό,τι έχει", parts.owns, "Ταμείο και εξοπλισμός")}
+            {parts.owes > 0 && line("Ό,τι χρωστά", -parts.owes, "Χρέη και δάνεια")}
+            {line(
+              "6 × το κέρδος των τελευταίων 30 ημερών",
+              6 * parts.profit30,
+              `Κέρδος 30 ημερών: 🪙 ${fmt(parts.profit30)}. Πωλήσεις χωρίς ΦΠΑ, μείον υλικά, μισθούς, ΕΦΚΑ, κινήσεις και πάγια έξοδα.`,
+            )}
+            {line("Πιστοί πελάτες × 10", 10 * parts.customers, `${fmt(parts.customers)} πελάτες`)}
+            {line("Φήμη × 4", 4 * parts.reputation, `Φήμη ${parts.reputation}/100`)}
+          </div>
+          <div className="mt-2 flex justify-between border-t pt-2 font-black">
+            <span>Αξία εταιρείας</span>
+            <span>🪙 {fmt(parts.value)}</span>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            💡 Η ομάδα δεν ανεβάζει από μόνη της την αξία. Ανεβάζει την αξία μόνο αν φέρνει περισσότερες πωλήσεις από όσα
+            κοστίζει.
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
