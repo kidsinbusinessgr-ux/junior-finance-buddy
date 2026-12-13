@@ -131,7 +131,7 @@ export function StartupAction({
     }
   };
 
-  const input = "w-full rounded-xl border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]";
+  const input = "w-full rounded-xl border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]";
 
   return (
     <div className="space-y-6">
@@ -158,7 +158,7 @@ export function StartupAction({
           ))}
         </dl>
         {missing > 0 && (
-          <p className="mt-3 rounded-xl bg-[oklch(0.97_0.03_80)] p-3 text-xs font-bold">
+          <p className="mt-3 rounded-xl bg-[#EFE7FF] p-3 text-xs font-bold">
             Λείπουν {missing} {missing === 1 ? "απάντηση" : "απαντήσεις"}. Κάνε την κοστολόγηση και τη διαφήμιση, για να γεμίσει όλη η σελίδα.
           </p>
         )}
@@ -181,7 +181,7 @@ export function StartupAction({
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           {aidaPitch ? (
             a.pitch.trim() === aidaPitch ? (
-              <p className="text-xs font-bold text-[oklch(0.42_0.12_173)]">🎯 Έτοιμο από το AIDA σου. Άλλαξέ το όσο θέλεις και πάτησε αποθήκευση.</p>
+              <p className="text-xs font-bold text-[#0F8A7E]">🎯 Έτοιμο από το AIDA σου. Άλλαξέ το όσο θέλεις και πάτησε αποθήκευση.</p>
             ) : (
               <Button variant="outline" size="sm" className="rounded-full font-bold" onClick={() => setA({ ...a, pitch: aidaPitch })}>
                 🎯 Φτιάξε το pitch από το AIDA σου
@@ -201,7 +201,7 @@ export function StartupAction({
             <p className="font-black">📅 Εβδομαδιαίο πλάνο</p>
             <p className="text-xs text-muted-foreground">Γράψε ένα μικρό βήμα για κάθε ημέρα. Τσέκαρέ το όταν το κάνεις.</p>
           </div>
-          <p className="text-sm font-black text-[oklch(0.5_0.15_160)]">{doneDays} / 7 έγιναν</p>
+          <p className="text-sm font-black text-[#0F8A7E]">{doneDays} / 7 έγιναν</p>
         </div>
         <div className="mt-4 space-y-2">
           {a.days.map((d, i) => (
@@ -214,10 +214,10 @@ export function StartupAction({
                   setA(next);
                   if (d.text.trim()) void save(next);
                 }}
-                className="h-5 w-5 shrink-0 accent-[oklch(0.57_0.23_292)]"
+                className="h-5 w-5 shrink-0 accent-[#7B3FF2]"
                 aria-label={`${DAYS[i]}: έγινε`}
               />
-              <span className="w-24 shrink-0 text-sm font-black text-[oklch(0.5_0.2_292)]">{DAYS[i]}</span>
+              <span className="w-24 shrink-0 text-sm font-black text-[#7B3FF2]">{DAYS[i]}</span>
               <input
                 className={`${input} ${d.done ? "line-through opacity-60" : ""}`}
                 maxLength={120}
@@ -231,7 +231,7 @@ export function StartupAction({
       </div>
 
       {msg && (
-        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[oklch(0.93_0.06_173)] text-[oklch(0.3_0.1_173)]" : "bg-destructive/10 text-destructive"}`}>
+        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[#E3F7F4] text-[#0F6E64]" : "bg-destructive/10 text-destructive"}`}>
           {msg.text}
         </p>
       )}
@@ -243,7 +243,7 @@ export function StartupAction({
         href={WORKBOOK_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_350)] bg-[oklch(0.98_0.02_350)] p-4 hover:bg-[oklch(0.96_0.03_350)]"
+        className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_350)] bg-[#EFE7FF] p-4 hover:bg-[#EFE7FF]"
       >
         <span className="text-4xl">📘</span>
         <span className="text-sm">

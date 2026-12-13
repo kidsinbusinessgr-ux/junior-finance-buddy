@@ -58,11 +58,11 @@ export function FounderPlan<S extends PlanStartup>({ startup, onChange }: { star
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`rounded-2xl border-2 px-2 py-3 text-center transition-colors ${tab === t.key ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.03_292)]" : "border-border hover:bg-muted/50"}`}
+            className={`rounded-2xl border-2 px-2 py-3 text-center transition-colors ${tab === t.key ? "border-[#7B3FF2] bg-[#EFE7FF]" : "border-border hover:bg-muted/50"}`}
           >
             <span className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{t.phase}</span>
             <span className="mt-0.5 block text-sm font-black sm:text-base">{t.label}</span>
-            <span className={`mt-1 block text-xs font-bold ${done[t.key] ? "text-[oklch(0.5_0.15_160)]" : "text-muted-foreground"}`}>
+            <span className={`mt-1 block text-xs font-bold ${done[t.key] ? "text-[#0F8A7E]" : "text-muted-foreground"}`}>
               {done[t.key] ? "✓ Έτοιμο" : "Να γίνει"}
             </span>
           </button>

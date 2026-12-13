@@ -97,7 +97,7 @@ function AboutPage() {
           </p>
         </section>
 
-        <section className="rounded-2xl bg-[oklch(0.95_0.04_292)] p-6 text-[15px] leading-relaxed">
+        <section className="rounded-2xl bg-[#EFE7FF] p-6 text-[15px] leading-relaxed">
           <h2 className="text-xl font-black">Ερωτήσεις;</h2>
           <p className="mt-2">
             Γράψε μας στο <span className="select-all font-bold">{CONTACT_EMAIL}</span>. Σου απαντά η ίδια η ομάδα, όχι κάποιο αυτόματο σύστημα.

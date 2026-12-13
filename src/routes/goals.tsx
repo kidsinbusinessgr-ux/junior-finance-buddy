@@ -26,10 +26,10 @@ export const Route = createFileRoute("/goals")({
 
 const EMOJI_PICKER = ["🎯", "🎧", "📱", "💻", "🎮", "✈️", "🎫", "👟", "🛹", "📷", "🎸", "🏋️"];
 const GOAL_COLORS = [
-  "oklch(0.57 0.23 292)",
-  "oklch(0.65 0.20 142)",
+  "#7B3FF2",
+  "#2DD4BF",
   "oklch(0.70 0.18 42)",
-  "oklch(0.65 0.18 214)",
+  "#2DD4BF",
   "oklch(0.68 0.18 20)",
 ];
 const MAX_SUGGESTED = 5;
@@ -60,8 +60,8 @@ function GoalsPage() {
 
   if (authLoading || childLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center" style={{ background: "oklch(0.98 0.01 292)" }}>
-        <Loader2 className="h-8 w-8 animate-spin text-[oklch(0.57_0.23_292)]" />
+      <div className="flex min-h-screen items-center justify-center" style={{ background: "#EFE7FF" }}>
+        <Loader2 className="h-8 w-8 animate-spin text-[#7B3FF2]" />
       </div>
     );
   }
@@ -134,7 +134,7 @@ function GoalsPage() {
   const celebrated = goals.find((g) => g.id === celebrateId);
 
   return (
-    <div className="min-h-screen pb-24" style={{ background: "oklch(0.98 0.01 292)" }}>
+    <div className="min-h-screen pb-24" style={{ background: "#EFE7FF" }}>
       {/* Header */}
       <div
         className="px-5 pt-12 pb-6"
@@ -153,7 +153,7 @@ function GoalsPage() {
                 className="h-3 rounded-full transition-all duration-500"
                 style={{
                   width: totalTarget > 0 ? `${Math.round((totalSaved / totalTarget) * 100)}%` : "0%",
-                  background: "oklch(0.89 0.11 51)",
+                  background: "#FFD166",
                 }}
               />
             </div>
@@ -174,7 +174,7 @@ function GoalsPage() {
           <button
             onClick={() => { setCreateError(""); setShowAddModal(true); }}
             className="text-sm font-bold px-4 py-2 rounded-xl text-white transition-all hover:-translate-y-0.5 active:scale-95"
-            style={{ background: "oklch(0.57 0.23 292)" }}
+            style={{ background: "#7B3FF2" }}
           >
             + Νέος στόχος
           </button>
@@ -189,7 +189,7 @@ function GoalsPage() {
 
         {goalsLoading ? (
           <div className="flex justify-center py-10">
-            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "oklch(0.57 0.23 292)" }} />
+            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "#7B3FF2" }} />
           </div>
         ) : activeGoals.length === 0 ? (
           <div className="text-center py-10 text-gray-400">
@@ -243,10 +243,10 @@ function GoalsPage() {
                       <span
                         className={`rounded-lg px-2 py-1 ${
                           status.tone === "ok"
-                            ? "bg-[oklch(0.96_0.04_160)] text-[oklch(0.42_0.12_160)]"
+                            ? "bg-[#E3F7F4] text-[#0F8A7E]"
                             : status.tone === "behind"
-                              ? "bg-[oklch(0.96_0.05_70)] text-[oklch(0.45_0.12_60)]"
-                              : "bg-[oklch(0.96_0.03_25)] text-[oklch(0.5_0.15_25)]"
+                              ? "bg-[#FFF4D6] text-[#4A3388]"
+                              : "bg-[#EFE7FF] text-[oklch(0.5_0.15_25)]"
                         }`}
                       >
                         {status.text}
@@ -305,7 +305,7 @@ function GoalsPage() {
           <p className="text-sm font-semibold text-gray-600">
             Κάθε στόχος εδώ είναι S.M.A.R.T.: συγκεκριμένος, μετρήσιμος, εφικτός, σχετικός και με ημερομηνία.
           </p>
-          <Link to="/learn/$lessonId" params={{ lessonId: "3" }} className="mt-3 inline-block text-sm font-black" style={{ color: "oklch(0.5 0.2 292)" }}>
+          <Link to="/learn/$lessonId" params={{ lessonId: "3" }} className="mt-3 inline-block text-sm font-black" style={{ color: "#7B3FF2" }}>
             Δες το μάθημα για την αποταμίευση →
           </Link>
         </div>
@@ -338,8 +338,8 @@ function GoalsPage() {
                       onClick={() => setNewGoalEmoji(e)}
                       className="flex h-10 w-10 items-center justify-center rounded-xl text-xl transition-all"
                       style={{
-                        background: newGoalEmoji === e ? "oklch(0.57 0.23 292 / 0.15)" : "oklch(0.97 0.01 292)",
-                        outline: newGoalEmoji === e ? "2px solid oklch(0.57 0.23 292)" : "none",
+                        background: newGoalEmoji === e ? "oklch(0.57 0.23 292 / 0.15)" : "#EFE7FF",
+                        outline: newGoalEmoji === e ? "2px solid #7B3FF2" : "none",
                       }}
                     >
                       {e}
@@ -387,7 +387,7 @@ function GoalsPage() {
                 onClick={() => handleDeposit(depositGoalId)}
                 disabled={!parseEuro(depositAmount) || depositing}
                 className="flex-1 rounded-xl py-3 font-black text-white disabled:opacity-40"
-                style={{ background: "oklch(0.57 0.23 292)" }}
+                style={{ background: "#7B3FF2" }}
               >
                 {depositing ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Βάλε στην άκρη"}
               </button>
@@ -402,7 +402,7 @@ function GoalsPage() {
           <div className="w-full max-w-sm rounded-3xl bg-white p-7 text-center shadow-2xl">
             <p className="mb-3 text-5xl">🏆</p>
             <h3 className="mb-1 text-2xl font-black text-gray-800">Τον πέτυχες</h3>
-            <p className="text-lg font-black" style={{ color: "oklch(0.57 0.23 292)" }}>
+            <p className="text-lg font-black" style={{ color: "#7B3FF2" }}>
               {celebrated?.emoji} {celebrated?.name}
             </p>
             <p className="mt-4 text-left text-sm font-bold text-gray-600">Τι έμαθες πετυχαίνοντας αυτόν τον στόχο;</p>
@@ -421,7 +421,7 @@ function GoalsPage() {
                 onClick={handleReflection}
                 disabled={savingReflection}
                 className="flex-1 rounded-xl py-3 text-sm font-black text-white disabled:opacity-40"
-                style={{ background: "oklch(0.57 0.23 292)" }}
+                style={{ background: "#7B3FF2" }}
               >
                 {savingReflection ? "…" : "Αποθήκευση"}
               </button>

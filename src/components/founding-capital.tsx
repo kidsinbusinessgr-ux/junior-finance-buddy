@@ -10,10 +10,10 @@ export function FoundingCapital({ coins, compact = false }: { coins: number; com
   const ready = missing === 0;
 
   return (
-    <div className="rounded-2xl bg-[oklch(0.96_0.04_85)] p-4 text-[oklch(0.3_0.08_60)] ring-1 ring-[oklch(0.88_0.08_85)]">
+    <div className="rounded-2xl bg-[#FFF4D6] p-4 text-[#4A3388] ring-1 ring-[#FFD166]">
       <p className="font-black">🏢 Μετοχικό κεφάλαιο για την εταιρεία σου</p>
       <div className="mt-2 h-3 overflow-hidden rounded-full bg-white">
-        <div className="h-full rounded-full bg-[oklch(0.7_0.16_70)] transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-[#FFD166] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 text-sm font-bold">
         {ready

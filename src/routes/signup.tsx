@@ -37,7 +37,7 @@ function SignupPage() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-5"
-      style={{ background: "oklch(0.98 0.01 292)" }}
+      style={{ background: "#EFE7FF" }}
     >
       <div className="w-full max-w-sm">
         {/* Back */}
@@ -117,7 +117,7 @@ function SignupPage() {
 
         <p className="text-center text-sm text-gray-400 font-semibold mt-4">
           Έχεις ήδη λογαριασμό;{" "}
-          <Link to="/login" className="font-black" style={{ color: "oklch(0.57 0.23 292)" }}>
+          <Link to="/login" className="font-black" style={{ color: "#7B3FF2" }}>
             Σύνδεση
           </Link>
         </p>
@@ -221,7 +221,7 @@ function ParentSignup() {
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-[oklch(0.57_0.23_292)]"
+            className="mt-1 h-4 w-4 shrink-0 accent-[#7B3FF2]"
           />
           <span>
             Είμαι γονιός ή κηδεμόνας και συμφωνώ με τους{" "}
@@ -230,7 +230,7 @@ function ParentSignup() {
             για τη χρήση της εφαρμογής από το παιδί μου.
           </span>
         </label>
-        <button type="submit" disabled={loading || !consent} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "oklch(0.57 0.23 292)" }}>
+        <button type="submit" disabled={loading || !consent} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "#7B3FF2" }}>
           {loading ? "Δημιουργία…" : "Ξεκίνα δωρεάν →"}
         </button>
       </form>
@@ -362,7 +362,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
                 className="w-full rounded-xl px-4 py-3 border border-gray-200 font-mono font-black text-xl text-center tracking-widest text-purple-700 uppercase focus:outline-none focus:ring-2 focus:ring-purple-300"
               />
             </div>
-            <button type="submit" disabled={loading || inviteCode.length < 6} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "oklch(0.57 0.23 292)" }}>
+            <button type="submit" disabled={loading || inviteCode.length < 6} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "#7B3FF2" }}>
               {loading ? "Αναζήτηση…" : "Συνέχεια →"}
             </button>
           </form>
@@ -391,7 +391,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
               <label className="text-sm font-bold text-gray-600 block mb-1">Επιβεβαίωση</label>
               <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" required className="w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
             </div>
-            <button type="submit" disabled={loading} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "oklch(0.57 0.23 292)" }}>
+            <button type="submit" disabled={loading} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "#7B3FF2" }}>
               {loading ? "Δημιουργία…" : "Δημιούργησε λογαριασμό 🚀"}
             </button>
           </form>

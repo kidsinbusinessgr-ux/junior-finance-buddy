@@ -44,7 +44,7 @@ function StageSwitch({ child, onChanged }: { child: ParentChild; onChanged: () =
   };
   return (
     <div className="mb-4">
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[oklch(0.95_0.02_250)] p-1">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFE7FF] p-1">
         {(
           [
             ["junior", "🧒 Junior", "περίπου 7–11"],
@@ -55,7 +55,7 @@ function StageSwitch({ child, onChanged }: { child: ParentChild; onChanged: () =
             key={id}
             disabled={busy}
             onClick={() => set(id)}
-            className={`rounded-lg py-2 text-sm font-bold disabled:opacity-60 ${child.stage === id ? "bg-white text-[oklch(0.3_0.08_250)] shadow-sm" : "text-[oklch(0.5_0.04_250)]"}`}
+            className={`rounded-lg py-2 text-sm font-bold disabled:opacity-60 ${child.stage === id ? "bg-white text-[#1F1240] shadow-sm" : "text-[#7B3FF2]"}`}
           >
             {label} <span className="block text-[11px] font-normal">{hint}</span>
           </button>
@@ -70,8 +70,8 @@ function TeenCard({ child }: { child: ParentChild }) {
   return (
     <div className="grid gap-5 sm:grid-cols-[220px_1fr]">
       <KibCard color={child.card_color} pattern={child.card_pattern} name={child.name} coins={child.coins} level={child.level} compact />
-      <div className="space-y-2 text-sm text-[oklch(0.4_0.06_250)]">
-        <p className="font-bold text-[oklch(0.3_0.08_250)]">Ο λογαριασμός είναι Teen: την κάρτα τη διαχειρίζεται μόνο το παιδί.</p>
+      <div className="space-y-2 text-sm text-[#5B21D6]">
+        <p className="font-bold text-[#1F1240]">Ο λογαριασμός είναι Teen: την κάρτα τη διαχειρίζεται μόνο το παιδί.</p>
         <p>
           Πληρώνει μετοχές και startups με τα στοιχεία της κάρτας, όπως οι μεγάλοι online, και κρατά το δικό του βιβλίο εσόδων και εξόδων με
           αληθινά ευρώ. Το βιβλίο αυτό είναι προσωπικό και δεν εμφανίζεται στον πίνακά σου.
@@ -85,9 +85,9 @@ function TeenCard({ child }: { child: ParentChild }) {
   );
 }
 
-const inputCls = "w-full rounded-xl border border-[oklch(0.85_0.04_250)] p-2.5 text-[oklch(0.3_0.08_250)]";
-const btnCls = "rounded-xl bg-[oklch(0.55_0.18_250)] px-4 text-sm font-bold text-white disabled:opacity-50";
-const labelCls = "mb-1 block text-sm font-semibold text-[oklch(0.35_0.08_250)]";
+const inputCls = "w-full rounded-xl border border-[#D9CCFF] p-2.5 text-[#1F1240]";
+const btnCls = "rounded-xl bg-[#7B3FF2] px-4 text-sm font-bold text-white disabled:opacity-50";
+const labelCls = "mb-1 block text-sm font-semibold text-[#1F1240]";
 
 function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => void }) {
   const [topup, setTopup] = useState("");
@@ -160,22 +160,22 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
       <div className="grid gap-5 sm:grid-cols-[220px_1fr]">
         <div>
           <KibCard color={child.card_color} pattern={child.card_pattern} name={child.name} coins={child.coins} euroCents={child.card_eur_cents} level={child.level} compact />
-          <p className="mt-2 text-center text-xs text-[oklch(0.5_0.04_250)]">KidsCoins: 🪙 {child.coins} (χωριστά από την κάρτα)</p>
+          <p className="mt-2 text-center text-xs text-[#7B3FF2]">KidsCoins: 🪙 {child.coins} (χωριστά από την κάρτα)</p>
         </div>
         <div className="space-y-4">
           <button
             disabled={busy}
             onClick={toggleLock}
-            className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-colors disabled:opacity-50 ${child.card_parent_locked ? "border-red-300 bg-red-50 text-red-700" : "border-[oklch(0.85_0.04_250)] text-[oklch(0.3_0.08_250)] hover:bg-[oklch(0.97_0.01_250)]"}`}
+            className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-colors disabled:opacity-50 ${child.card_parent_locked ? "border-red-300 bg-red-50 text-red-700" : "border-[#D9CCFF] text-[#1F1240] hover:bg-[#EFE7FF]"}`}
           >
             <span className="flex items-center gap-2">
-              {child.card_parent_locked ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4 text-[oklch(0.55_0.17_173)]" />}
+              {child.card_parent_locked ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4 text-[#0F8A7E]" />}
               {child.card_parent_locked ? "Κλειδωμένη από εσένα" : "Η κάρτα είναι ενεργή"}
             </span>
             <span className="font-bold">{child.card_parent_locked ? "Ξεκλείδωσε" : "Κλείδωσε"}</span>
           </button>
           {child.card_locked && !child.card_parent_locked && (
-            <p className="text-xs text-[oklch(0.5_0.04_250)]">Το παιδί έχει κλειδώσει μόνο του την κάρτα του.</p>
+            <p className="text-xs text-[#7B3FF2]">Το παιδί έχει κλειδώσει μόνο του την κάρτα του.</p>
           )}
 
           <div>
@@ -185,7 +185,7 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
               <input value={note} maxLength={60} onChange={(e) => setNote(e.target.value)} placeholder="Σημείωση, π.χ. Χαρτζιλίκι Δεκεμβρίου" className={inputCls} />
               <button disabled={busy} onClick={load} className={`${btnCls} py-2.5`}>Φόρτωσε</button>
             </div>
-            <p className="mt-1 text-xs text-[oklch(0.5_0.04_250)]">
+            <p className="mt-1 text-xs text-[#7B3FF2]">
               Βάλε στην κάρτα το πραγματικό χαρτζιλίκι του παιδιού. Από αυτό πληρώνει όσα έχεις στη λίστα του Καταστήματος.
             </p>
           </div>
@@ -196,44 +196,44 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
               <input inputMode="decimal" value={limit} onChange={(e) => setLimit(e.target.value)} placeholder="Χωρίς όριο" className={inputCls} />
               <button disabled={busy} onClick={saveLimit} className={btnCls}>Αποθήκευση</button>
             </div>
-            <p className="mt-1 text-xs text-[oklch(0.5_0.04_250)]">
+            <p className="mt-1 text-xs text-[#7B3FF2]">
               Τις τελευταίες 7 ημέρες: {rows ? formatEur(spent) : "…"}
               {child.card_weekly_limit_cents ? ` από ${formatEur(child.card_weekly_limit_cents)}` : ""}. Άφησέ το κενό για να μην υπάρχει όριο.
             </p>
           </div>
-          {msg && <p className={`text-xs font-bold ${msg.ok ? "text-[oklch(0.45_0.12_173)]" : "text-red-600"}`}>{msg.text}</p>}
+          {msg && <p className={`text-xs font-bold ${msg.ok ? "text-[#0F8A7E]" : "text-red-600"}`}>{msg.text}</p>}
         </div>
       </div>
 
-      <div className="mt-5 rounded-xl bg-[oklch(0.98_0.02_80)] p-4">
-        <p className="flex items-center gap-2 text-sm font-semibold text-[oklch(0.35_0.08_250)]">
+      <div className="mt-5 rounded-xl bg-[#EFE7FF] p-4">
+        <p className="flex items-center gap-2 text-sm font-semibold text-[#1F1240]">
           <ShoppingBag className="h-4 w-4" /> Να αγοράσεις
         </p>
         {toBuy.length === 0 ? (
-          <p className="mt-1 text-sm text-[oklch(0.55_0.04_250)]">Δεν περιμένει καμία αγορά.</p>
+          <p className="mt-1 text-sm text-[#7B3FF2]">Δεν περιμένει καμία αγορά.</p>
         ) : (
-          <ul className="mt-2 divide-y divide-[oklch(0.92_0.02_250)]">
+          <ul className="mt-2 divide-y divide-[#EFE7FF]">
             {toBuy.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                <span className="text-[oklch(0.3_0.08_250)]">
+                <span className="text-[#1F1240]">
                   {p.emoji} {p.description} · <b>{formatEur(-p.amount_cents)}</b>
-                  <span className="ml-1 text-xs text-[oklch(0.55_0.04_250)]">
+                  <span className="ml-1 text-xs text-[#7B3FF2]">
                     ({new Date(p.created_at).toLocaleDateString("el-GR", { day: "numeric", month: "short" })})
                   </span>
                 </span>
-                <button onClick={() => markBought(p.id)} className="shrink-0 rounded-full bg-[oklch(0.94_0.06_173)] px-3 py-1 text-xs font-bold text-[oklch(0.35_0.1_173)]">
+                <button onClick={() => markBought(p.id)} className="shrink-0 rounded-full bg-[#E3F7F4] px-3 py-1 text-xs font-bold text-[#0F6E64]">
                   ✓ Το αγόρασα
                 </button>
               </li>
             ))}
           </ul>
         )}
-        <p className="mt-2 text-xs text-[oklch(0.5_0.04_250)]">Το παιδί πλήρωσε ήδη με την κάρτα του. Πάτα «Το αγόρασα» όταν του το πάρεις.</p>
+        <p className="mt-2 text-xs text-[#7B3FF2]">Το παιδί πλήρωσε ήδη με την κάρτα του. Πάτα «Το αγόρασα» όταν του το πάρεις.</p>
       </div>
 
       <button
         onClick={() => setShowStatement((v) => !v)}
-        className="mt-4 w-full rounded-xl border border-[oklch(0.85_0.04_250)] py-2.5 text-sm font-bold text-[oklch(0.4_0.08_250)] hover:bg-[oklch(0.97_0.01_250)]"
+        className="mt-4 w-full rounded-xl border border-[#D9CCFF] py-2.5 text-sm font-bold text-[#5B21D6] hover:bg-[#EFE7FF]"
       >
         {showStatement ? "Κλείσε τη μηνιαία κίνηση" : "Δες τη μηνιαία κίνηση"}
       </button>
@@ -251,10 +251,10 @@ export function ParentCardControls({ children, onChanged }: { children: ParentCh
   if (children.length === 0) return null;
   return (
     <section className="mb-6">
-      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[oklch(0.35_0.08_250)]">
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#1F1240]">
         <CreditCard className="h-5 w-5" /> Η κάρτα του παιδιού
       </h2>
-      <p className="mb-3 text-sm text-[oklch(0.5_0.04_250)]">
+      <p className="mb-3 text-sm text-[#7B3FF2]">
         Στο Junior η κάρτα έχει το πραγματικό χαρτζιλίκι του παιδιού σε ευρώ. Εσύ το φορτώνεις, το παιδί πληρώνει από τη λίστα του Καταστήματος
         και εσύ αγοράζεις ό,τι πλήρωσε. Τα KidsCoins μένουν χωριστά. Στο Teen την κάρτα τη διαχειρίζεται μόνο του.
       </p>
@@ -324,22 +324,22 @@ export function ParentRewards({ parentId }: { parentId: string }) {
 
   return (
     <section className="mb-6 rounded-2xl bg-white p-5 shadow-sm">
-      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[oklch(0.35_0.08_250)]">
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#1F1240]">
         <ShoppingBag className="h-5 w-5" /> Τι μπορεί να αγοράσει με την κάρτα
       </h2>
-      <p className="mb-4 text-sm text-[oklch(0.5_0.04_250)]">
+      <p className="mb-4 text-sm text-[#7B3FF2]">
         Γράψε πράγματα που αγοράζει στην πραγματικότητα, με την πραγματική τους τιμή. Το παιδί πληρώνει από το χαρτζιλίκι της κάρτας του και
         εσύ του τα αγοράζεις. Έτσι μαθαίνει πόσο κοστίζουν και να διαλέγει.
       </p>
       {items.length === 0 ? (
-        <p className="mb-4 text-sm text-[oklch(0.55_0.04_250)]">Η λίστα είναι άδεια.</p>
+        <p className="mb-4 text-sm text-[#7B3FF2]">Η λίστα είναι άδεια.</p>
       ) : (
-        <ul className="mb-4 divide-y divide-[oklch(0.92_0.02_250)]">
+        <ul className="mb-4 divide-y divide-[#EFE7FF]">
           {items.map((r) => (
             <li key={r.id} className="flex items-center justify-between py-2">
-              <span className="text-[oklch(0.3_0.08_250)]">{r.emoji ?? "🛍️"} {r.name}</span>
+              <span className="text-[#1F1240]">{r.emoji ?? "🛍️"} {r.name}</span>
               <span className="flex items-center gap-3">
-                <span className="text-sm font-bold text-[oklch(0.4_0.08_250)]">{formatEur(r.price_cents ?? 0)}</span>
+                <span className="text-sm font-bold text-[#5B21D6]">{formatEur(r.price_cents ?? 0)}</span>
                 <button onClick={() => remove(r.id)} aria-label={`Αφαίρεση: ${r.name}`} className="rounded-lg p-1.5 text-[oklch(0.55_0.15_25)] hover:bg-red-50">
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -356,9 +356,9 @@ export function ParentRewards({ parentId }: { parentId: string }) {
       {error && <p className="mt-2 text-sm font-bold text-red-600">{error}</p>}
 
       {ideas.length > 0 && (
-        <div className="mt-5 border-t border-[oklch(0.92_0.02_250)] pt-4">
-          <p className="text-sm font-semibold text-[oklch(0.35_0.08_250)]">💡 Έτοιμες ιδέες: πάτα μία για να μπει στη λίστα</p>
-          <p className="mt-0.5 text-xs text-[oklch(0.5_0.04_250)]">
+        <div className="mt-5 border-t border-[#EFE7FF] pt-4">
+          <p className="text-sm font-semibold text-[#1F1240]">💡 Έτοιμες ιδέες: πάτα μία για να μπει στη λίστα</p>
+          <p className="mt-0.5 text-xs text-[#7B3FF2]">
             Οι τιμές είναι ενδεικτικές. Για άλλη τιμή, γράψε το πράγμα στη φόρμα από πάνω. Βάλε μικρές και μεγάλες τιμές, ώστε το παιδί να μάθει
             να μαζεύει για κάτι μεγαλύτερο.
           </p>
@@ -368,7 +368,7 @@ export function ParentRewards({ parentId }: { parentId: string }) {
                 key={i.name}
                 disabled={busy}
                 onClick={() => insert(i.name, i.cents, i.emoji)}
-                className="rounded-full border border-[oklch(0.85_0.04_250)] bg-[oklch(0.98_0.01_250)] px-3 py-1.5 text-sm text-[oklch(0.3_0.08_250)] hover:border-[oklch(0.55_0.18_250)] hover:bg-[oklch(0.95_0.03_250)] disabled:opacity-50"
+                className="rounded-full border border-[#D9CCFF] bg-[#EFE7FF] px-3 py-1.5 text-sm text-[#1F1240] hover:border-[#7B3FF2] hover:bg-[#EFE7FF] disabled:opacity-50"
               >
                 {i.emoji} {i.name} · <span className="font-bold">{formatEur(i.cents)}</span>
               </button>

@@ -74,7 +74,7 @@ function LoginPage() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-5"
-      style={{ background: "oklch(0.98 0.01 292)" }}
+      style={{ background: "#EFE7FF" }}
     >
       <div className="w-full max-w-sm">
         {/* Back to home */}
@@ -135,7 +135,7 @@ function LoginPage() {
               type="submit"
               disabled={loading}
               className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95 mt-2"
-              style={{ background: "oklch(0.57 0.23 292)" }}
+              style={{ background: "#7B3FF2" }}
             >
               {loading ? "Σύνδεση…" : "Σύνδεση →"}
             </button>
@@ -149,7 +149,7 @@ function LoginPage() {
 
           <p className="text-center text-sm text-gray-400 font-semibold mt-3">
             Δεν έχεις λογαριασμό;{" "}
-            <Link to="/signup" className="font-black" style={{ color: "oklch(0.57 0.23 292)" }}>
+            <Link to="/signup" className="font-black" style={{ color: "#7B3FF2" }}>
               Εγγραφή
             </Link>
           </p>

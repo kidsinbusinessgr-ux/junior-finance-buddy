@@ -16,7 +16,7 @@ export const Route = createFileRoute("/consent")({
   component: ConsentPage,
 });
 
-const PURPLE = { background: "oklch(0.57 0.23 292)" };
+const PURPLE = { background: "#7B3FF2" };
 
 function ConsentPage() {
   const { t } = Route.useSearch();
@@ -45,9 +45,9 @@ function ConsentPage() {
   };
 
   const box = (children: React.ReactNode) => (
-    <main className="flex min-h-screen items-center justify-center bg-[oklch(0.97_0.02_292)] px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[#EFE7FF] px-4 py-10">
       <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-sm sm:p-8">
-        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.5_0.15_292)]">Kids in Business</p>
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#7B3FF2]">Kids in Business</p>
         {children}
       </div>
     </main>
@@ -96,7 +96,7 @@ function ConsentPage() {
         {info.school ? `, ${info.school}` : ""}) στην εφαρμογή <b>Kids in Business Finance Buddy</b>, για μαθήματα οικονομικού αλφαβητισμού.
       </p>
 
-      <div className="mt-5 space-y-2 rounded-2xl bg-[oklch(0.97_0.02_292)] p-4 text-sm leading-relaxed text-gray-700">
+      <div className="mt-5 space-y-2 rounded-2xl bg-[#EFE7FF] p-4 text-sm leading-relaxed text-gray-700">
         <p className="font-bold text-gray-800">Τι κρατάμε για το παιδί</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>Το μικρό του όνομα με το αρχικό του επωνύμου, ένα εικονίδιο, όνομα χρήστη και κωδικό (κρυπτογραφημένο).</li>
@@ -122,7 +122,7 @@ function ConsentPage() {
           type="checkbox"
           checked={isParent}
           onChange={(e) => setIsParent(e.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-[oklch(0.57_0.23_292)]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#7B3FF2]"
         />
         <span>
           Είμαι γονιός ή κηδεμόνας του παιδιού, διάβασα την Πολιτική Απορρήτου και συμφωνώ να χρησιμοποιεί το παιδί μου την εφαρμογή.

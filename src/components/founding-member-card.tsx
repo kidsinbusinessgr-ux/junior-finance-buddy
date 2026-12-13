@@ -24,12 +24,12 @@ export function FoundingMemberCard({ createdAt, userId }: { createdAt: string | 
   const founding = isFoundingMember(createdAt);
 
   return (
-    <section className="mb-6 rounded-2xl bg-white p-5 shadow-sm ring-2 ring-[oklch(0.85_0.1_292)]">
-      <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.57_0.23_292)]">Σχολική χρονιά 2027–28</p>
-      <h2 className="mt-1 text-lg font-bold text-[oklch(0.3_0.08_250)]">
+    <section className="mb-6 rounded-2xl bg-white p-5 shadow-sm ring-2 ring-[#D9CCFF]">
+      <p className="text-xs font-black uppercase tracking-widest text-[#7B3FF2]">Σχολική χρονιά 2027–28</p>
+      <h2 className="mt-1 text-lg font-bold text-[#1F1240]">
         {founding ? "🏅 Είσαι ιδρυτικό μέλος" : "Τιμές 2027–28"}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[oklch(0.45_0.04_250)]">
+      <p className="mt-2 text-sm leading-relaxed text-[#5B21D6]">
         Η εφαρμογή είναι δωρεάν μέχρι 30 Ιουνίου 2027. Από την 1η Ιουλίου 2027 ανοίγουν οι εγγραφές για τη νέα χρονιά.
         {founding && (
           <>
@@ -39,11 +39,11 @@ export function FoundingMemberCard({ createdAt, userId }: { createdAt: string | 
         )}
       </p>
       {preregistered ? (
-        <p className="mt-3 rounded-xl bg-[oklch(0.95_0.06_150)] px-4 py-2.5 text-sm font-bold text-[oklch(0.35_0.1_150)]">
+        <p className="mt-3 rounded-xl bg-[#E3F7F4] px-4 py-2.5 text-sm font-bold text-[#0F6E64]">
           ✅ Έχεις κάνει προεγγραφή. Τον Ιούλιο θα σου στείλουμε email με τον σύνδεσμο πληρωμής.
         </p>
       ) : preregistered === false ? (
-        <Link to="/preregister" className="mt-3 inline-block rounded-xl bg-[oklch(0.57_0.23_292)] px-4 py-2.5 text-sm font-bold text-white">
+        <Link to="/preregister" className="mt-3 inline-block rounded-xl bg-[#7B3FF2] px-4 py-2.5 text-sm font-bold text-white">
           Κράτησε την τιμή με προεγγραφή, χωρίς κάρτα →
         </Link>
       ) : null}

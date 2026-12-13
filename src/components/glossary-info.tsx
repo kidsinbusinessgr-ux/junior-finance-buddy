@@ -8,7 +8,7 @@ export function InfoButton({ open, onToggle, label = "Τι είναι;" }: { ope
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      className="ml-1 inline-flex items-center rounded-full bg-[oklch(0.94_0.04_292)] px-2 py-0.5 align-middle text-[11px] font-bold normal-case tracking-normal text-[oklch(0.45_0.2_292)] hover:bg-[oklch(0.9_0.07_292)]"
+      className="ml-1 inline-flex items-center rounded-full bg-[#E9DEFF] px-2 py-0.5 align-middle text-[11px] font-bold normal-case tracking-normal text-[#5B21D6] hover:bg-[#E9DEFF]"
     >
       ℹ️ {open ? "Κλείσε" : label}
     </button>
@@ -18,7 +18,7 @@ export function InfoButton({ open, onToggle, label = "Τι είναι;" }: { ope
 export function InfoCard({ term }: { term: GlossaryTerm }) {
   const g = CEO_GLOSSARY[term];
   return (
-    <span className="my-2 block rounded-xl border border-[oklch(0.85_0.07_292)] bg-[oklch(0.97_0.02_292)] px-3 py-2 text-sm font-normal normal-case tracking-normal text-foreground">
+    <span className="my-2 block rounded-xl border border-[#D9CCFF] bg-[#EFE7FF] px-3 py-2 text-sm font-normal normal-case tracking-normal text-foreground">
       <span className="block font-black">📘 {g.title}</span>
       <span className="block mt-1">
         <b>Τι είναι:</b> {g.what}

@@ -49,7 +49,7 @@ export function DeleteAccount({ kids, bare }: { kids?: { id: string; name: strin
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-semibold text-red-700">Διαγραφή λογαριασμού</h2>
-          <p className="text-sm text-[oklch(0.5_0.04_250)]">Σβήνει οριστικά τον λογαριασμό σου και τους λογαριασμούς των παιδιών σου.</p>
+          <p className="text-sm text-[#7B3FF2]">Σβήνει οριστικά τον λογαριασμό σου και τους λογαριασμούς των παιδιών σου.</p>
         </div>
         <button
           onClick={() => setOpen((v) => !v)}

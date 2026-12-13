@@ -20,7 +20,7 @@ export function TestBanner({ childId }: { childId: string | null | undefined }) 
   if (!kind) return null;
 
   return (
-    <div className="mb-10 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.03_292)] p-5">
+    <div className="mb-10 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-[#7B3FF2] bg-[#EFE7FF] p-5">
       <span className="text-4xl">{kind === "pre" ? "🧪" : "🎓"}</span>
       <div className="min-w-[200px] flex-1">
         <p className="text-lg font-black">{kind === "pre" ? "Πριν ξεκινήσεις: το τεστ γνώσεων" : "Το τελικό τεστ άνοιξε!"}</p>

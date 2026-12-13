@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 
 const field = "w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-300";
 const primary = "w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95";
-const PURPLE = { background: "oklch(0.57 0.23 292)" };
+const PURPLE = { background: "#7B3FF2" };
 
 function PasswordInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   const [show, setShow] = useState(false);
@@ -110,7 +110,7 @@ export function TeacherSignup() {
           <PasswordInput value={confirm} onChange={setConfirm} placeholder="••••••••" />
         </div>
         <label htmlFor="teacher-consent" className="flex items-start gap-3 rounded-xl bg-gray-50 p-3 text-sm text-gray-700">
-          <input id="teacher-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[oklch(0.57_0.23_292)]" />
+          <input id="teacher-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#7B3FF2]" />
           <span>
             Είμαι εκπαιδευτικός. Θα χρησιμοποιήσω την εφαρμογή με τους μαθητές μου με τη συγκατάθεση των γονέων τους, όπως ορίζει το σχολείο μου,
             και συμφωνώ με τους{" "}

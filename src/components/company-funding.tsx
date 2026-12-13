@@ -155,7 +155,7 @@ export function FundingPanel({
                     <button
                       key={a}
                       onClick={() => setLoanPick(a)}
-                      className={`rounded-full px-4 py-2 font-black ${loanPick === a ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-white ring-1 ring-border"}`}
+                      className={`rounded-full px-4 py-2 font-black ${loanPick === a ? "bg-[#7B3FF2] text-white" : "bg-white ring-1 ring-border"}`}
                     >
                       {a} 🪙
                     </button>
@@ -239,7 +239,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
   }, [startup.id, isFounder]);
 
   return (
-    <section className="space-y-4 rounded-3xl border-2 border-[oklch(0.6_0.02_260)] bg-[oklch(0.97_0.005_260)] p-6">
+    <section className="space-y-4 rounded-3xl border-2 border-[#4B3F66] bg-[#EFE7FF] p-6">
       <p className="text-4xl">🪦</p>
       <h3 className="text-2xl font-black">
         Η εταιρεία πτώχευσε <Explain term="bankruptcy" />

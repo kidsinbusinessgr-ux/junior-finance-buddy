@@ -79,7 +79,7 @@ function Field({
         {label} {required ? <span className="text-destructive">*</span> : <span className="font-normal text-muted-foreground">(προαιρετικό)</span>}
       </label>
       <textarea
-        className={`${rows} w-full resize-none rounded-xl border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]`}
+        className={`${rows} w-full resize-none rounded-xl border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]`}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -101,7 +101,7 @@ function Example({ children }: { children: ReactNode }) {
 
 function Questions({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-xl bg-[oklch(0.97_0.03_292)] p-4 text-sm">
+    <div className="rounded-xl bg-[#EFE7FF] p-4 text-sm">
       <p className="font-black">{title}</p>
       <ul className="mt-2 space-y-1">
         {items.map((q) => (
@@ -242,8 +242,8 @@ export default function BuildPage() {
             {STEPS.map((s, i) => (
               <div key={i} className="flex flex-1 flex-col items-center gap-1">
                 <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-black transition-all ${
-                  i < step ? "bg-[oklch(0.55_0.17_173)] text-white" :
-                  i === step ? "bg-[oklch(0.57_0.23_292)] text-white" :
+                  i < step ? "bg-[#0F8A7E] text-white" :
+                  i === step ? "bg-[#7B3FF2] text-white" :
                   "bg-muted text-muted-foreground"
                 }`}>
                   {i < step ? "✓" : s.emoji}
@@ -289,7 +289,7 @@ export default function BuildPage() {
                   <p className="text-xs text-muted-foreground sm:col-span-2">
                     Γράψε όλες τις ιδέες σου σε ένα χαρτί, μεγάλες και μικρές. Μετά κράτα αυτή που σε ενθουσιάζει και μπορείς πραγματικά να κάνεις.
                   </p>
-                  <a href={WORKBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[oklch(0.5_0.2_292)] underline sm:col-span-2">
+                  <a href={WORKBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#7B3FF2] underline sm:col-span-2">
                     📘 Περισσότερες ιδέες και σελίδα για brainstorming υπάρχουν στο Kids in Business Workbook
                   </a>
                 </div>
@@ -301,7 +301,7 @@ export default function BuildPage() {
               <div className="flex flex-wrap gap-2">
                 {EMOJIS.map((e) => (
                   <button key={e} type="button" onClick={() => set("emoji", e)}
-                    className={`rounded-xl p-2 text-2xl transition-all ${form.emoji === e ? "bg-[oklch(0.57_0.23_292)] ring-2 ring-[oklch(0.57_0.23_292)]" : "bg-muted hover:bg-muted/70"}`}>
+                    className={`rounded-xl p-2 text-2xl transition-all ${form.emoji === e ? "bg-[#7B3FF2] ring-2 ring-[#7B3FF2]" : "bg-muted hover:bg-muted/70"}`}>
                     {e}
                   </button>
                 ))}
@@ -311,7 +311,7 @@ export default function BuildPage() {
             <div>
               <label className="mb-1 block text-sm font-bold">Όνομα της εταιρείας σου <span className="text-destructive">*</span></label>
               <input
-                className="w-full rounded-xl border bg-background px-4 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]"
+                className="w-full rounded-xl border bg-background px-4 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
                 placeholder="π.χ. Sweet Corner, Paw Walkers, EcoTees…"
                 value={form.name}
                 onChange={(e) => set("name", e.target.value)}
@@ -410,7 +410,7 @@ export default function BuildPage() {
             <Example>Σε σχολικές εκδηλώσεις και με παραγγελίες από γονείς · 2 € το cupcake ή 7 € το κουτάκι των τεσσάρων</Example>
             <Field label="Πωλήσεις" value={form.model} onChange={(v) => set("model", v)} placeholder="Πού πουλάς; Πώς πληρώνει ο πελάτης; Μία φορά, συνδρομή, ανά παραγγελία;" />
 
-            <div className="rounded-2xl bg-[oklch(0.95_0.05_173)] p-4 text-sm text-[oklch(0.3_0.1_173)]">
+            <div className="rounded-2xl bg-[#E3F7F4] p-4 text-sm text-[#0F6E64]">
               <p className="font-black">Μετά τη δημοσίευση συνεχίζεις στη σελίδα της startup σου:</p>
               <p className="mt-1">🎨 Σχεδίασε το προϊόν · 🧮 Κοστολόγηση και νεκρό σημείο · 📣 Η διαφήμισή σου · 🗓️ Σχέδιο δράσης</p>
             </div>
@@ -429,7 +429,7 @@ export default function BuildPage() {
                       key={k}
                       type="button"
                       onClick={() => setForm((x) => ({ ...x, legal_form: k }))}
-                      className={`rounded-2xl border-2 p-4 text-left text-sm ${on ? "border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.04_173)]" : "border-border bg-card"}`}
+                      className={`rounded-2xl border-2 p-4 text-left text-sm ${on ? "border-[#0F8A7E] bg-[#E3F7F4]" : "border-border bg-card"}`}
                     >
                       <p className="font-black">
                         {on ? "✅" : f.emoji} {f.name}
@@ -467,7 +467,7 @@ export default function BuildPage() {
             </Button>
           ) : (
             <Button
-              className="h-12 flex-1 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]"
+              className="h-12 flex-1 rounded-full bg-[#0F8A7E] font-black text-white hover:bg-[#0F8A7E]"
               disabled={!canNext() || submitting || (child?.coins ?? 0) < FOUNDING_CAPITAL}
               onClick={handleSubmit}
             >

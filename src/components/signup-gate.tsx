@@ -10,7 +10,7 @@ import { useCurrentUser } from "@/hooks/useJFB";
 export function SignupCta({ title, text }: { title: string; text?: string }) {
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border bg-card p-6 text-center shadow-xl">
-      <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[oklch(0.95_0.05_292)] text-[oklch(0.5_0.2_292)]">
+      <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#EFE7FF] text-[#7B3FF2]">
         <Lock size={22} />
       </div>
       <p className="mt-3 text-xl font-black">{title}</p>

@@ -22,20 +22,20 @@
 }
 
 :root {
-  --background: oklch(0.975 0.011 292);
-  --foreground: oklch(0.22 0.075 293);
-  --primary: oklch(0.29 0.111 292);
-  --primary-foreground: oklch(0.99 0.004 250);
-  --secondary: oklch(0.925 0.068 292);
-  --secondary-foreground: oklch(0.24 0.08 293);
-  --muted: oklch(0.937 0.04 288);
-  --muted-foreground: oklch(0.55 0.08 291);
-  --accent: oklch(0.75 0.18 173);
-  --accent-foreground: oklch(0.18 0.06 192);
+  --background: #F8F5FF;
+  --foreground: #1F1240;
+  --primary: #7B3FF2;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9DEFF;
+  --secondary-foreground: #1F1240;
+  --muted: #EFE7FF;
+  --muted-foreground: #4B3F66;
+  --accent: #2DD4BF;
+  --accent-foreground: #0F6E64;
   --card: oklch(0.99 0.003 250);
-  --card-foreground: oklch(0.22 0.075 293);
-  --border: oklch(0.84 0.072 290);
-  --ring: oklch(0.73 0.183 292);
+  --card-foreground: #1F1240;
+  --border: #E4DAFF;
+  --ring: #7B3FF2;
 }
 
 @layer base {

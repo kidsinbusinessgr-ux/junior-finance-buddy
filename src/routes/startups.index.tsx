@@ -67,7 +67,7 @@ export default function StartupsPage() {
             <p className="mt-5 text-xl text-[#D9CCFF]">Startups που έφτιαξαν μαθητές. Επένδυσε εικονικά KidsCoins στις ιδέες που πιστεύεις.</p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link to="/build">
-                <Button className="h-12 rounded-full bg-white px-8 font-black text-[oklch(0.57_0.23_292)] hover:bg-white/90">
+                <Button className="h-12 rounded-full bg-white px-8 font-black text-[#7B3FF2] hover:bg-white/90">
                   + Φτιάξε τη δική σου
                 </Button>
               </Link>
@@ -104,9 +104,9 @@ export default function StartupsPage() {
               {top3.map((s, i) => (
                 <Link key={s.id} to="/startups/$id" params={{ id: s.id }}>
                   <div className={`group relative overflow-hidden rounded-2xl border-2 p-5 transition-all hover:-translate-y-1 hover:shadow-xl ${
-                    i === 0 ? "border-[oklch(0.75_0.18_70)] bg-[oklch(0.97_0.04_70)]" :
-                    i === 1 ? "border-[oklch(0.8_0.05_0)] bg-[oklch(0.97_0.01_0)]" :
-                    "border-[oklch(0.78_0.12_55)] bg-[oklch(0.97_0.03_55)]"
+                    i === 0 ? "border-[#FFD166] bg-[#FFF8EC]" :
+                    i === 1 ? "border-[oklch(0.8_0.05_0)] bg-[#EFE7FF]" :
+                    "border-[#FFD166] bg-[#EFE7FF]"
                   }`}>
                     <div className="mb-3 flex items-center gap-2">
                       <span className="text-3xl">{i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"}</span>
@@ -151,7 +151,7 @@ export default function StartupsPage() {
                         <h3 className="font-black">{s.name}</h3>
                         <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{s.solution}</p>
                         <div className="mt-2 flex items-center gap-3 text-xs">
-                          <span className="font-bold text-[oklch(0.55_0.17_173)]">🪙 {s.valuation.toLocaleString("el-GR")} · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
+                          <span className="font-bold text-[#0F8A7E]">🪙 {s.valuation.toLocaleString("el-GR")} · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
                           <span className="text-muted-foreground">by {s.creator_name}</span>
                         </div>
                       </div>

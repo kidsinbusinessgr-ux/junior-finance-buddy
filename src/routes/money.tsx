@@ -44,11 +44,11 @@ function MoneyPage() {
     <main className="min-h-screen bg-background pb-24">
       <section className="bg-[#160B2E] px-5 pb-8 pt-6 text-primary-foreground sm:px-8">
         <div className="mx-auto max-w-3xl">
-          <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[oklch(0.86_0.1_292)]">
+          <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[#D9CCFF]">
             ← Αρχική
           </Link>
           <h1 className="text-3xl font-black">📒 Τα χρήματά μου</h1>
-          <p className="mt-2 text-sm text-[oklch(0.9_0.06_292)]">
+          <p className="mt-2 text-sm text-[#E9DEFF]">
             Το βιβλίο εσόδων και εξόδων σου. Γράφε κάθε φορά που σου μπαίνουν ή που ξοδεύεις χρήματα και στο τέλος του μήνα δες πού πήγαν.
           </p>
         </div>

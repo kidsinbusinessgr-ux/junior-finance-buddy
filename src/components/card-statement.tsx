@@ -116,7 +116,7 @@ export function CardStatement({
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Αρχικό υπόλοιπο", formatEur(s.opening), ""],
-              ["Χαρτζιλίκι", `+${formatEur(s.totalIn)}`, "text-[oklch(0.5_0.15_160)]"],
+              ["Χαρτζιλίκι", `+${formatEur(s.totalIn)}`, "text-[#0F8A7E]"],
               ["Αγορές", `−${formatEur(s.totalOut)}`, "text-[oklch(0.55_0.18_25)]"],
               [isCurrent ? "Υπόλοιπο σήμερα" : "Τελικό υπόλοιπο", formatEur(s.closing), ""],
             ].map(([label, value, cls]) => (
@@ -127,18 +127,18 @@ export function CardStatement({
             ))}
           </div>
 
-          {insight && <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_292)] px-4 py-2.5 text-sm font-semibold text-[oklch(0.4_0.15_292)]">{insight}</p>}
+          {insight && <p className="mt-4 rounded-xl bg-[#EFE7FF] px-4 py-2.5 text-sm font-semibold text-[#5B21D6]">{insight}</p>}
 
           {payments.length > 0 && (
             <div className="mt-5 rounded-xl p-4 ring-1 ring-border">
               <p className="text-sm font-black">Ανάγκη ή επιθυμία;</p>
               <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-muted">
-                <div className="bg-[oklch(0.62_0.14_230)]" style={{ width: pct(need) }} />
-                <div className="bg-[oklch(0.72_0.16_60)]" style={{ width: pct(want) }} />
+                <div className="bg-[#7B3FF2]" style={{ width: pct(need) }} />
+                <div className="bg-[#FFD166]" style={{ width: pct(want) }} />
               </div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.62_0.14_230)]" />Ανάγκες: <b>{formatEur(need)}</b></span>
-                <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.72_0.16_60)]" />Επιθυμίες: <b>{formatEur(want)}</b></span>
+                <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7B3FF2]" />Ανάγκες: <b>{formatEur(need)}</b></span>
+                <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#FFD166]" />Επιθυμίες: <b>{formatEur(want)}</b></span>
                 {open > 0 && <span className="text-muted-foreground">Χωρίς απάντηση: {formatEur(open)}</span>}
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -171,7 +171,7 @@ export function CardStatement({
                             {(["need", "want"] as const).map((k) => {
                               const on = r.spend_kind === k;
                               const label = k === "need" ? "Ανάγκη" : "Επιθυμία";
-                              const onCls = k === "need" ? "bg-[oklch(0.62_0.14_230)] text-white" : "bg-[oklch(0.72_0.16_60)] text-white";
+                              const onCls = k === "need" ? "bg-[#7B3FF2] text-white" : "bg-[#FFD166] text-[#1F1240]";
                               if (forParent) return on ? <span key={k} className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${onCls}`}>{label}</span> : null;
                               return (
                                 <button
@@ -186,19 +186,19 @@ export function CardStatement({
                             {forParent ? (
                               <button
                                 onClick={() => markBought(r)}
-                                className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${r.status === "bought" ? "bg-[oklch(0.94_0.06_173)] text-[oklch(0.35_0.1_173)]" : "bg-[oklch(0.95_0.06_80)] text-[oklch(0.42_0.12_60)]"}`}
+                                className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${r.status === "bought" ? "bg-[#E3F7F4] text-[#0F6E64]" : "bg-[#FFF4D6] text-[#4A3388]"}`}
                               >
                                 {r.status === "bought" ? "✓ Αγοράστηκε" : "Πάτα όταν το αγοράσεις"}
                               </button>
                             ) : (
-                              <span className={`text-[11px] font-bold ${r.status === "bought" ? "text-[oklch(0.45_0.12_173)]" : "text-muted-foreground"}`}>
+                              <span className={`text-[11px] font-bold ${r.status === "bought" ? "text-[#0F8A7E]" : "text-muted-foreground"}`}>
                                 {r.status === "bought" ? "✓ Το πήρες" : "⏳ Περιμένει τον γονιό σου"}
                               </span>
                             )}
                           </div>
                         )}
                       </td>
-                      <td className={`whitespace-nowrap py-2 text-right font-bold ${r.amount_cents > 0 ? "text-[oklch(0.5_0.15_160)]" : "text-[oklch(0.55_0.18_25)]"}`}>
+                      <td className={`whitespace-nowrap py-2 text-right font-bold ${r.amount_cents > 0 ? "text-[#0F8A7E]" : "text-[oklch(0.55_0.18_25)]"}`}>
                         {r.amount_cents > 0 ? "+" : "−"}{formatEur(Math.abs(r.amount_cents))}
                       </td>
                     </tr>

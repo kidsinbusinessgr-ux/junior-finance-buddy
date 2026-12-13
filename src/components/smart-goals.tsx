@@ -142,7 +142,7 @@ export function SmartLesson() {
             key={item.letter}
             onClick={() => setOpen(i)}
             className={`rounded-2xl px-1 py-4 text-center transition-all sm:py-5 ${
-              open === i ? "bg-[oklch(0.57_0.23_292)] text-white shadow-lg" : "bg-card text-foreground shadow-sm hover:-translate-y-0.5"
+              open === i ? "bg-[#7B3FF2] text-white shadow-lg" : "bg-card text-foreground shadow-sm hover:-translate-y-0.5"
             }`}
             aria-pressed={open === i}
           >
@@ -153,24 +153,24 @@ export function SmartLesson() {
       </div>
 
       <div className="mt-4 rounded-2xl bg-card p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-bold uppercase tracking-widest text-[oklch(0.57_0.23_292)]">
+        <p className="text-sm font-bold uppercase tracking-widest text-[#7B3FF2]">
           {s.letter} · {s.en} · {s.el}
         </p>
         <h3 className="mt-2 text-2xl font-black">{s.question}</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">{s.explain}</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-[oklch(0.96_0.03_25)] p-4">
+          <div className="rounded-xl bg-[#EFE7FF] p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-[oklch(0.5_0.15_25)]">Αόριστο</p>
             <p className="mt-1 font-semibold">«{s.bad.replace(/.$/, "")}».</p>
           </div>
-          <div className="rounded-xl bg-[oklch(0.96_0.04_160)] p-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-[oklch(0.45_0.13_160)]">SMART</p>
+          <div className="rounded-xl bg-[#E3F7F4] p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#0F8A7E]">SMART</p>
             <p className="mt-1 font-semibold">«{s.good.replace(/.$/, "")}».</p>
           </div>
         </div>
         <div className="mt-5 flex justify-between text-sm font-bold">
           <button onClick={() => setOpen((open + 4) % 5)} className="text-muted-foreground hover:text-foreground">← Προηγούμενο</button>
-          <button onClick={() => setOpen((open + 1) % 5)} className="text-[oklch(0.57_0.23_292)]">Επόμενο →</button>
+          <button onClick={() => setOpen((open + 1) % 5)} className="text-[#7B3FF2]">Επόμενο →</button>
         </div>
       </div>
 
@@ -192,10 +192,10 @@ export function SmartLesson() {
                       onClick={() => setAnswers((a) => a.map((v, k) => (k === qi ? oi : v)))}
                       className={`w-full rounded-xl px-4 py-3 text-left text-sm font-semibold ring-1 transition-all ${
                         right
-                          ? "bg-[oklch(0.96_0.04_160)] ring-[oklch(0.6_0.13_160)]"
+                          ? "bg-[#E3F7F4] ring-[#2DD4BF]"
                           : chosen
-                            ? "bg-[oklch(0.96_0.03_25)] ring-[oklch(0.65_0.15_25)]"
-                            : "bg-background ring-border hover:ring-[oklch(0.57_0.23_292)]"
+                            ? "bg-[#EFE7FF] ring-[oklch(0.65_0.15_25)]"
+                            : "bg-background ring-border hover:ring-[#7B3FF2]"
                       }`}
                     >
                       {opt}
@@ -223,7 +223,7 @@ export function SmartLesson() {
           ["Γιόρτασε και σκέψου", "Όταν τον πετύχεις, γιόρτασέ το και γράψε τι έμαθες. Αυτό χτίζει αυτοπεποίθηση για τον επόμενο, πιο μεγάλο στόχο."],
         ].map(([title, copy], i) => (
           <div key={title} className="rounded-2xl bg-card p-6 shadow-sm">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[oklch(0.57_0.23_292)] text-sm font-black text-white">{i + 1}</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7B3FF2] text-sm font-black text-white">{i + 1}</span>
             <h3 className="mt-3 text-lg font-black">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy}</p>
           </div>
@@ -389,12 +389,12 @@ export function GoalCardBuilder({
   const isMoney = d.kind === "money";
   const minDate = isoDate(addWeeks(1 / 7));
 
-  const field = "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 font-semibold text-gray-800 focus:border-[oklch(0.57_0.23_292)] focus:outline-none";
+  const field = "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 font-semibold text-gray-800 focus:border-[#7B3FF2] focus:outline-none";
   const label = "mb-1 flex items-center gap-2 text-sm font-bold text-gray-600";
   const tag = (l: string) => (
     <span
       className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-black ${
-        checks[l as keyof typeof checks] ? "bg-[oklch(0.62_0.17_160)] text-white" : "bg-gray-100 text-gray-400"
+        checks[l as keyof typeof checks] ? "bg-[#0F8A7E] text-white" : "bg-gray-100 text-gray-400"
       }`}
     >
       {checks[l as keyof typeof checks] ? <Check className="h-3 w-3" /> : l}
@@ -483,7 +483,7 @@ export function GoalCardBuilder({
                 <button
                   type="button"
                   onClick={() => setD((x) => ({ ...x, deadline: isoDate(p.reachBy as Date) }))}
-                  className="rounded-xl bg-[oklch(0.57_0.23_292/0.1)] px-3 py-2 text-xs font-bold text-[oklch(0.45_0.2_292)]"
+                  className="rounded-xl bg-[oklch(0.57_0.23_292/0.1)] px-3 py-2 text-xs font-bold text-[#5B21D6]"
                 >
                   Βάλε {formatDate(p.reachBy)}
                 </button>
@@ -494,7 +494,7 @@ export function GoalCardBuilder({
 
         {/* The plan, worked out */}
         {isMoney && p.price > 0 && (
-          <div className="mt-5 rounded-xl bg-[oklch(0.57_0.23_292)] p-4 text-sm text-white">
+          <div className="mt-5 rounded-xl bg-[#7B3FF2] p-4 text-sm text-white">
             {p.left === 0 ? (
               <p className="font-bold">Έχεις ήδη όλο το ποσό. Βάλε έναν πιο φιλόδοξο στόχο.</p>
             ) : p.weeksNeeded === null ? (
@@ -543,7 +543,7 @@ export function GoalCardBuilder({
                   }
                 }
               }}
-              className="rounded-full bg-[oklch(0.57_0.23_292)] px-6 py-3 text-sm font-black text-white disabled:opacity-40"
+              className="rounded-full bg-[#7B3FF2] px-6 py-3 text-sm font-black text-white disabled:opacity-40"
             >
               {saving ? "Αποθήκευση…" : mode === "app" ? "Δημιουργία στόχου" : "Πρόσθεσέ τον στους στόχους μου →"}
             </button>
@@ -571,7 +571,7 @@ export function GoalCardBuilder({
                 </li>
               ))}
             </ul>
-            {allDone && <p className="mt-3 rounded-lg bg-[oklch(0.96_0.04_160)] p-3 text-sm font-bold text-[oklch(0.4_0.12_160)]">Ο στόχος σου είναι SMART.</p>}
+            {allDone && <p className="mt-3 rounded-lg bg-[#E3F7F4] p-3 text-sm font-bold text-[#0F6E64]">Ο στόχος σου είναι SMART.</p>}
           </div>
           <div className="rounded-2xl bg-card p-5 shadow-sm">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Δεν ξέρεις από πού να ξεκινήσεις;</p>
@@ -580,7 +580,7 @@ export function GoalCardBuilder({
                 <button
                   key={ex.what}
                   onClick={() => setD({ ...EMPTY, name: d.name, ...ex, deadline: "" })}
-                  className="block w-full rounded-xl bg-background px-3 py-2 text-left text-sm font-semibold ring-1 ring-border hover:ring-[oklch(0.57_0.23_292)]"
+                  className="block w-full rounded-xl bg-background px-3 py-2 text-left text-sm font-semibold ring-1 ring-border hover:ring-[#7B3FF2]"
                 >
                   {ex.what}
                   {ex.price ? <span className="text-muted-foreground"> · {ex.price} €</span> : null}

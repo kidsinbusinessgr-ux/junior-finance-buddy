@@ -108,7 +108,7 @@ function PricingPage() {
                 key={plan.key}
                 className={`relative flex flex-col rounded-2xl p-8 shadow-sm ${
                   plan.highlight
-                    ? "bg-[oklch(0.57_0.23_292)] text-primary-foreground ring-2 ring-[oklch(0.57_0.23_292)]"
+                    ? "bg-[#7B3FF2] text-primary-foreground ring-2 ring-[#7B3FF2]"
                     : "bg-card ring-1 ring-border"
                 }`}
               >
@@ -126,14 +126,14 @@ function PricingPage() {
                   <span className="text-5xl font-black">{PRICES[plan.key].year} €</span>
                   <span className={`mb-1.5 text-sm font-semibold ${plan.highlight ? "text-[#B79BFF]" : "text-muted-foreground"}`}>/χρόνο</span>
                 </div>
-                <p className={`mt-1 text-sm font-semibold ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
+                <p className={`mt-1 text-sm font-semibold ${plan.highlight ? "text-[#E9DEFF]" : "text-muted-foreground"}`}>
                   ή {PRICES[plan.key].month} € τον μήνα
                 </p>
-                <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-bold ${plan.highlight ? "bg-white/15" : "bg-[oklch(0.97_0.05_91)]"}`}>
+                <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-bold ${plan.highlight ? "bg-white/15" : "bg-[#FFF8EC]"}`}>
                   🏅 Ιδρυτικό μέλος: {PRICES[plan.key].foundingYear} € τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
                 </p>
 
-                <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-[oklch(0.93_0.04_292)]" : "text-muted-foreground"}`}>
+                <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-[#E9DEFF]" : "text-muted-foreground"}`}>
                   {plan.description}
                 </p>
 
@@ -142,7 +142,7 @@ function PricingPage() {
                     <li key={f} className="flex items-start gap-2.5 text-sm font-semibold">
                       <Check
                         size={16}
-                        className={`mt-0.5 shrink-0 ${plan.highlight ? "text-white" : "text-[oklch(0.57_0.23_292)]"}`}
+                        className={`mt-0.5 shrink-0 ${plan.highlight ? "text-white" : "text-[#7B3FF2]"}`}
                       />
                       {f}
                     </li>
@@ -154,8 +154,8 @@ function PricingPage() {
                     to="/preregister"
                     className={`mt-8 block rounded-xl py-3.5 text-center text-sm font-black transition-all hover:-translate-y-0.5 active:scale-95 ${
                       plan.highlight
-                        ? "bg-white text-[oklch(0.57_0.23_292)]"
-                        : "bg-[oklch(0.57_0.23_292)] text-white"
+                        ? "bg-white text-[#7B3FF2]"
+                        : "bg-[#7B3FF2] text-white"
                     }`}
                   >
                     Κάνε προεγγραφή →
@@ -165,8 +165,8 @@ function PricingPage() {
                     href={checkoutHref(plan.href)}
                     className={`mt-8 block rounded-xl py-3.5 text-center text-sm font-black transition-all hover:-translate-y-0.5 active:scale-95 ${
                       plan.highlight
-                        ? "bg-white text-[oklch(0.57_0.23_292)]"
-                        : "bg-[oklch(0.57_0.23_292)] text-white"
+                        ? "bg-white text-[#7B3FF2]"
+                        : "bg-[#7B3FF2] text-white"
                     }`}
                   >
                     Εγγραφή →
@@ -188,12 +188,12 @@ function PricingPage() {
           <div className="mb-16 rounded-2xl bg-card p-8 ring-1 ring-border">
             <h2 className="text-center text-2xl font-black">🏫 Για σχολεία</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
+              <div className="rounded-xl bg-[#EFE7FF] p-5">
                 <p className="font-black">Γυμνάσιο ή Λύκειο</p>
                 <p className="mt-1 text-sm text-muted-foreground">Η εφαρμογή Buddy για μαθητές 12–17 ετών, με πίνακα εκπαιδευτικού και τεστ πριν και μετά.</p>
                 <p className="mt-3 text-2xl font-black">{PRICES.school.secondary} € <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
               </div>
-              <div className="rounded-xl bg-[oklch(0.97_0.02_292)] p-5">
+              <div className="rounded-xl bg-[#EFE7FF] p-5">
                 <p className="font-black">Δημοτικό</p>
                 <p className="mt-1 text-sm text-muted-foreground">Το βιβλίο Kids in Business για παιδιά 7–12 ετών, με τις ψηφιακές δραστηριότητές του.</p>
                 <p className="mt-3 text-2xl font-black">{PRICES.school.primary} € <span className="text-sm font-semibold text-muted-foreground">ανά μαθητή τον χρόνο</span></p>
@@ -203,7 +203,7 @@ function PricingPage() {
               🏅 Τα πρώτα 5 σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
             </p>
             <div className="mt-5 text-center">
-              <a href="/preregister?type=school" className="inline-block rounded-xl px-6 py-3 text-sm font-black text-white" style={{ background: "oklch(0.57 0.23 292)" }}>
+              <a href="/preregister?type=school" className="inline-block rounded-xl px-6 py-3 text-sm font-black text-white" style={{ background: "#7B3FF2" }}>
                 Προεγγραφή σχολείου →
               </a>
             </div>
@@ -235,7 +235,7 @@ function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-[oklch(0.985_0.015_91)] px-6 py-20 lg:px-16">
+      <section className="bg-[#EFE7FF] px-6 py-20 lg:px-16">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-center text-3xl font-black">Συχνές ερωτήσεις</h2>
           <div className="mt-10 flex flex-col gap-6">
@@ -283,7 +283,7 @@ function PricingPage() {
           <Link
             to="/signup"
             className="mt-8 inline-flex h-14 items-center justify-center rounded-full px-10 text-base font-black text-white transition-all hover:-translate-y-0.5 active:scale-95"
-            style={{ background: "oklch(0.57 0.23 292)" }}
+            style={{ background: "#7B3FF2" }}
           >
             Δημιούργησε λογαριασμό →
           </Link>

@@ -327,13 +327,13 @@ function StocksPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="invest" />
           <div className="mx-auto max-w-2xl pb-2 pt-16 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.75_0.12_260)]">
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#A893E0]">
               Επενδύσεις
             </p>
             <h1 className="mt-4 text-5xl font-black leading-tight sm:text-6xl">
               Μάθε. Επένδυσε.<br />Δες πώς μεγαλώνουν.
             </h1>
-            <p className="mt-5 text-lg text-[oklch(0.85_0.04_260)]">
+            <p className="mt-5 text-lg text-[#D9CCFF]">
               Αληθινές τιμές αγοράς · Εικονικά KidsCoins · 100% εκπαιδευτικό
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-black">
@@ -353,7 +353,7 @@ function StocksPage() {
               onClick={() => setTab(t)}
               className={`flex-1 py-4 text-sm font-black transition-colors ${
                 tab === t
-                  ? "border-b-2 border-[oklch(0.57_0.23_292)] text-foreground"
+                  ? "border-b-2 border-[#7B3FF2] text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -387,13 +387,13 @@ function StocksPage() {
               </div>
             ))}
 
-            <div className="rounded-2xl bg-[oklch(0.22_0.05_260)] p-6 text-white">
-              <p className="text-sm font-black uppercase tracking-widest text-[oklch(0.75_0.12_260)]">
+            <div className="rounded-2xl bg-[#1F1240] p-6 text-white">
+              <p className="text-sm font-black uppercase tracking-widest text-[#A893E0]">
                 Ήξερες ότι…
               </p>
               <p className="mt-3 text-lg font-semibold leading-relaxed">
                 Αν είχες αγοράσει μετοχές Apple αξίας 1.000 € το 2010, σήμερα θα άξιζαν πάνω από{" "}
-                <span className="font-black text-[oklch(0.8_0.15_150)]">15.000 €</span>. 📱
+                <span className="font-black text-[#2DD4BF]">15.000 €</span>. 📱
               </p>
             </div>
 
@@ -401,7 +401,7 @@ function StocksPage() {
               <Button
                 onClick={() => setTab("📊 Αγορά")}
                 className="h-12 rounded-full px-10 font-black"
-                style={{ background: "oklch(0.57 0.23 292)" }}
+                style={{ background: "#7B3FF2" }}
               >
                 Δες τις μετοχές →
               </Button>
@@ -433,7 +433,7 @@ function StocksPage() {
 
             {loadingQuotes && (
               <div className="flex justify-center py-12">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[oklch(0.57_0.23_292)] border-t-transparent" />
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#7B3FF2] border-t-transparent" />
               </div>
             )}
 
@@ -453,8 +453,8 @@ function StocksPage() {
                     onClick={() => setSelectedTicker(q.ticker)}
                     className={`cursor-pointer rounded-2xl p-4 ring-1 transition-all ${
                       isSelected
-                        ? "sm:col-span-2 bg-[oklch(0.96_0.02_260)] ring-[oklch(0.57_0.23_292)]"
-                        : "bg-card ring-border hover:ring-[oklch(0.57_0.23_292)/50]"
+                        ? "sm:col-span-2 bg-[#EFE7FF] ring-[#7B3FF2]"
+                        : "bg-card ring-border hover:ring-[#7B3FF2/50]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -505,13 +505,13 @@ function StocksPage() {
                               }))
                             }
                             placeholder="KidsCoins 🪙"
-                            className="h-9 flex-1 rounded-xl border border-border bg-background px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]"
+                            className="h-9 flex-1 rounded-xl border border-border bg-background px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
                           />
                           <Button
                             onClick={() => handleInvest(q.ticker)}
                             disabled={trading !== null}
                             className="h-9 rounded-xl px-4 text-xs font-black"
-                            style={{ background: "oklch(0.57 0.23 292)" }}
+                            style={{ background: "#7B3FF2" }}
                           >
                             {trading === q.ticker ? "…" : "Επένδυσε"}
                           </Button>
@@ -525,7 +525,7 @@ function StocksPage() {
                               <p className="text-xs text-muted-foreground">Πραγματικές τιμές κλεισίματος</p>
                             </div>
                             {loadingHistory && (
-                              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[oklch(0.57_0.23_292)] border-t-transparent" />
+                              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7B3FF2] border-t-transparent" />
                             )}
                           </div>
 
@@ -559,7 +559,7 @@ function StocksPage() {
 
                               {/* Area chart */}
                               {(() => {
-                                const stockColor = q.color ?? "oklch(0.57 0.23 292)";
+                                const stockColor = q.color ?? "#7B3FF2";
                                 const startP = history.history[0].close;
                                 return (
                                   <ResponsiveContainer width="100%" height={200}>
@@ -770,15 +770,15 @@ function StocksPage() {
                             <div className="mt-4 rounded-2xl p-4 ring-1"
                               style={{
                                 background: buddy?.signal === "buy"
-                                  ? "oklch(0.97 0.05 140)"
+                                  ? "#E3F7F4"
                                   : buddy?.signal === "wait"
                                   ? "oklch(0.97 0.05 25)"
-                                  : "oklch(0.97 0.03 260)",
+                                  : "#EFE7FF",
                                 borderColor: buddy?.signal === "buy"
-                                  ? "oklch(0.55 0.18 140)"
+                                  ? "#0F8A7E"
                                   : buddy?.signal === "wait"
                                   ? "oklch(0.60 0.18 25)"
-                                  : "oklch(0.57 0.23 292)",
+                                  : "#7B3FF2",
                               }}
                             >
                               <div className="flex items-start gap-3">
@@ -865,7 +865,7 @@ function StocksPage() {
                 <Button
                   onClick={() => setTab("📊 Αγορά")}
                   className="mt-6 rounded-full px-8 font-black"
-                  style={{ background: "oklch(0.57 0.23 292)" }}
+                  style={{ background: "#7B3FF2" }}
                 >
                   Αγορά μετοχών →
                 </Button>

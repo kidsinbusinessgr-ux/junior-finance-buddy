@@ -6,7 +6,7 @@
 import { formatEur } from "@/lib/euro";
 
 export const CARD_COLORS = [
-  { id: "purple", label: "Μωβ", bg: "linear-gradient(135deg,oklch(0.45 0.22 290),oklch(0.62 0.2 300))" },
+  { id: "purple", label: "Μωβ", bg: "linear-gradient(135deg,#5B21D6,#7B3FF2)" },
   { id: "midnight", label: "Μεσάνυχτα", bg: "linear-gradient(135deg,#0f172a,#1e3a8a)" },
   { id: "graphite", label: "Γραφίτης", bg: "linear-gradient(135deg,#18181b,#52525b)" },
   { id: "ocean", label: "Ωκεανός", bg: "linear-gradient(135deg,#0e7490,#2563eb)" },

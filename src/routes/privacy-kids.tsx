@@ -43,7 +43,7 @@ function KidsPrivacyPage() {
       </section>
 
       <article className="mx-auto max-w-3xl space-y-5 px-6 py-12">
-        <p className="rounded-2xl bg-[oklch(0.95_0.04_292)] p-5 text-[16px] leading-relaxed">
+        <p className="rounded-2xl bg-[#EFE7FF] p-5 text-[16px] leading-relaxed">
           Εδώ σου εξηγούμε με απλά λόγια τι ξέρει η εφαρμογή για σένα, ποιος το βλέπει και τι μπορείς να κάνεις. Αν κάτι δεν καταλαβαίνεις,
           ρώτα τον γονιό ή τον εκπαιδευτικό σου.
         </p>
@@ -132,7 +132,7 @@ function KidsPrivacyPage() {
         </Card>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-sm">
-          <Link to="/privacy" className="font-black text-[oklch(0.45_0.2_292)]">
+          <Link to="/privacy" className="font-black text-[#5B21D6]">
             Η πλήρης πολιτική απορρήτου, για γονείς →
           </Link>
           <span className="text-muted-foreground">Τελευταία ενημέρωση: 6 Δεκεμβρίου 2026</span>

@@ -20,9 +20,9 @@ export const Route = createFileRoute("/wallet")({
 type Tab = "history" | "statement";
 
 function txIcon(type: string) {
-  if (type === "lesson") return { Icon: BookOpen, color: "bg-[oklch(0.88_0.1_292)]" };
-  if (type === "investment") return { Icon: TrendingUp, color: "bg-[oklch(0.76_0.15_173)]" };
-  if (type === "dividend") return { Icon: Coins, color: "bg-[oklch(0.89_0.11_51)]" };
+  if (type === "lesson") return { Icon: BookOpen, color: "bg-[#D9CCFF]" };
+  if (type === "investment") return { Icon: TrendingUp, color: "bg-[#2DD4BF]" };
+  if (type === "dividend") return { Icon: Coins, color: "bg-[#FFD166]" };
   return { Icon: Star, color: "bg-secondary" };
 }
 
@@ -79,11 +79,11 @@ function WalletPage() {
     <div className="min-h-screen bg-background pb-24 text-foreground">
       <section className="bg-[#160B2E] px-5 pb-8 pt-6 text-primary-foreground sm:px-8">
         <div className="mx-auto max-w-xl">
-          <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[oklch(0.86_0.1_292)]">
+          <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[#D9CCFF]">
             ← Αρχική
           </Link>
           <h1 className="text-3xl font-black">🪙 KidsCoins</h1>
-          <p className="mt-2 text-sm text-[oklch(0.92_0.05_292)]">
+          <p className="mt-2 text-sm text-[#E9DEFF]">
             Τα νομίσματα του παιχνιδιού. Τα κερδίζεις με τα μαθήματα και τις αποφάσεις σου και τα χρησιμοποιείς για μετοχές και startups.
             Δεν είναι ευρώ και δεν αλλάζουν σε ευρώ.
           </p>
@@ -91,10 +91,10 @@ function WalletPage() {
             <KibCard color={child.card_color} pattern={child.card_pattern} name={child.name} coins={child.coins} level={child.level} />
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm font-bold text-[oklch(0.86_0.1_292)]">
+            <div className="text-sm font-bold text-[#D9CCFF]">
               {weekEarned > 0 && <p>+{weekEarned} 🪙 αυτή την εβδομάδα</p>}
-              {weekSpent < 0 && <p className="mt-1 text-[oklch(0.76_0.15_292)]">{weekSpent} 🪙 σε επενδύσεις</p>}
-              {weekEarned === 0 && weekSpent === 0 && <p className="text-[oklch(0.76_0.15_292)]">Καμία κίνηση αυτή την εβδομάδα</p>}
+              {weekSpent < 0 && <p className="mt-1 text-[#A893E0]">{weekSpent} 🪙 σε επενδύσεις</p>}
+              {weekEarned === 0 && weekSpent === 0 && <p className="text-[#A893E0]">Καμία κίνηση αυτή την εβδομάδα</p>}
             </div>
             <Link to="/spend" hash="card" className="rounded-full bg-white/15 px-4 py-2 text-sm font-bold text-white hover:bg-white/25">
               Άλλαξε σχέδιο κάρτας
@@ -143,7 +143,7 @@ function WalletPage() {
                       <p className="text-sm font-bold leading-tight">{tx.description}</p>
                       <p className="mt-0.5 text-xs text-muted-foreground">{relativeDate(tx.created_at)}</p>
                     </div>
-                    <p className={`text-sm font-black ${tx.amount > 0 ? "text-[oklch(0.45_0.18_142)]" : "text-destructive"}`}>
+                    <p className={`text-sm font-black ${tx.amount > 0 ? "text-[#0F8A7E]" : "text-destructive"}`}>
                       {tx.amount > 0 ? "+" : ""}
                       {tx.amount} 🪙
                     </p>

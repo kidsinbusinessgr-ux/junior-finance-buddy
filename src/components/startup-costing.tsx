@@ -45,7 +45,7 @@ function MoneyInput({ value, onChange, label }: { value: number; onChange: (n: n
         }}
         onBlur={() => setText(show(value))}
         placeholder="0"
-        className="w-full rounded-lg border bg-background py-2 pl-7 pr-2 text-right text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]"
+        className="w-full rounded-lg border bg-background py-2 pl-7 pr-2 text-right text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
       />
     </div>
   );
@@ -77,7 +77,7 @@ function CostList({
               maxLength={40}
               onChange={(e) => onChange(items.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
               placeholder={placeholder}
-              className="min-w-0 flex-1 rounded-lg border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]"
+              className="min-w-0 flex-1 rounded-lg border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
             />
             <MoneyInput
               key={`${i}-${items.length}`}
@@ -101,7 +101,7 @@ function CostList({
           <button
             type="button"
             onClick={() => onChange([...items, { name: "", eur: 0 }])}
-            className="inline-flex items-center gap-1 text-sm font-bold text-[oklch(0.5_0.2_292)]"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#7B3FF2]"
           >
             <Plus size={16} /> Πρόσθεσε
           </button>
@@ -280,7 +280,7 @@ export function StartupCosting({
           maxLength={30}
           onChange={(e) => setC({ ...c, unit: e.target.value })}
           placeholder="π.χ. cupcake, βόλτα σκύλου, μπλουζάκι"
-          className="w-full rounded-xl border bg-background px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]"
+          className="w-full rounded-xl border bg-background px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
         />
       </div>
 
@@ -310,7 +310,7 @@ export function StartupCosting({
             step={0.1}
             value={c.price}
             onChange={(e) => setC({ ...c, price: Number(e.target.value) })}
-            className="min-w-[160px] flex-1 accent-[oklch(0.57_0.23_292)]"
+            className="min-w-[160px] flex-1 accent-[#7B3FF2]"
             aria-label="Άλλαξε την τιμή"
           />
         </div>
@@ -325,7 +325,7 @@ export function StartupCosting({
           [`Κέρδος / ${unit}`, euro(r.profitPerUnit)],
           ["Νεκρό σημείο", r.breakEven === null ? "—" : `${r.breakEven} ${unit}`],
         ].map(([k, v], i) => (
-          <div key={k} className={`rounded-2xl p-3 text-center ${i === 3 ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted/50"}`}>
+          <div key={k} className={`rounded-2xl p-3 text-center ${i === 3 ? "bg-[#7B3FF2] text-white" : "bg-muted/50"}`}>
             <p className={`text-xs font-bold ${i === 3 ? "text-white/80" : "text-muted-foreground"}`}>{k}</p>
             <p className="mt-1 text-lg font-black">{v}</p>
           </div>
@@ -337,7 +337,7 @@ export function StartupCosting({
           ⚠️ Με αυτή την τιμή χάνεις χρήματα σε κάθε {unit}. Η τιμή πρέπει να είναι μεγαλύτερη από το κόστος του ({euro(r.unitCost)}).
         </p>
       ) : r.breakEven !== null && r.fixedTotal > 0 ? (
-        <p className="rounded-xl bg-[oklch(0.95_0.05_173)] p-4 text-sm text-[oklch(0.3_0.1_173)]">
+        <p className="rounded-xl bg-[#E3F7F4] p-4 text-sm text-[#0F6E64]">
           Κάθε {unit} σου αφήνει <b>{euro(r.profitPerUnit)}</b>. Για να πάρεις πίσω τα <b>{euro(r.fixedTotal)}</b> που θα ξοδέψεις στην αρχή,
           πρέπει να πουλήσεις <b>{r.breakEven}</b>. Από εκεί και πέρα, κάθε πώληση είναι κέρδος.
         </p>
@@ -365,7 +365,7 @@ export function StartupCosting({
           <span className="text-sm text-muted-foreground">{unit}</span>
         </div>
         {c.expected > 0 && (
-          <p className={`mt-3 text-sm font-bold ${r.expectedProfit >= 0 ? "text-[oklch(0.45_0.14_160)]" : "text-destructive"}`}>
+          <p className={`mt-3 text-sm font-bold ${r.expectedProfit >= 0 ? "text-[#0F8A7E]" : "text-destructive"}`}>
             {r.expectedProfit >= 0
               ? `Αν πουλήσεις ${c.expected}, θα έχεις κέρδος ${euro(r.expectedProfit)}. 🎉`
               : `Αν πουλήσεις ${c.expected}, θα έχεις ζημιά ${euro(-r.expectedProfit)}. Χρειάζεσαι περισσότερες πωλήσεις ή άλλη τιμή.`}
@@ -374,7 +374,7 @@ export function StartupCosting({
       </div>
 
       {msg && (
-        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[oklch(0.93_0.06_173)] text-[oklch(0.3_0.1_173)]" : "bg-destructive/10 text-destructive"}`}>
+        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[#E3F7F4] text-[#0F6E64]" : "bg-destructive/10 text-destructive"}`}>
           {msg.text}
         </p>
       )}

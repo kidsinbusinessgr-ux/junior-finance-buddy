@@ -31,7 +31,7 @@ export function CardDetails({ card, name }: { card: MyCard | null; name?: string
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl bg-gradient-to-br from-[oklch(0.4_0.18_290)] to-[oklch(0.55_0.2_300)] p-4 text-white shadow">
+        <div className="rounded-2xl bg-gradient-to-br from-[#5B21D6] to-[#7B3FF2] p-4 text-white shadow">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Μπροστά · Prepaid</p>
           <p className="mt-3 font-mono text-lg font-bold tracking-wider">
             {show ? groupNumber(card.number) : `${hidden(groupNumber(card.number.slice(0, 12)))} ${card.number.slice(12)}`}
@@ -44,7 +44,7 @@ export function CardDetails({ card, name }: { card: MyCard | null; name?: string
             </span>
           </div>
         </div>
-        <div className="rounded-2xl bg-gradient-to-br from-[oklch(0.3_0.05_290)] to-[oklch(0.42_0.08_290)] p-4 text-white shadow">
+        <div className="rounded-2xl bg-gradient-to-br from-[#1F1240] to-[#5B21D6] p-4 text-white shadow">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Πίσω</p>
           <div className="mt-3 h-6 bg-black/60" />
           <div className="mt-2 flex items-center justify-end gap-2">
@@ -55,7 +55,7 @@ export function CardDetails({ card, name }: { card: MyCard | null; name?: string
       </div>
       <button
         onClick={() => setShow((v) => !v)}
-        className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[oklch(0.45_0.15_290)] hover:underline"
+        className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#5B21D6] hover:underline"
       >
         {show ? <EyeOff size={14} /> : <Eye size={14} />} {show ? "Κρύψε τα στοιχεία" : "Δείξε τα στοιχεία"}
       </button>
@@ -76,7 +76,7 @@ const CHECK_ERRORS: Record<string, string> = {
 };
 
 const input =
-  "w-full rounded-xl border border-border bg-background p-3 font-mono text-lg tracking-wider outline-none focus:border-[oklch(0.55_0.2_290)]";
+  "w-full rounded-xl border border-border bg-background p-3 font-mono text-lg tracking-wider outline-none focus:border-[#7B3FF2]";
 
 export function CardCheckout({
   amount,
@@ -165,7 +165,7 @@ export function CardCheckout({
       >
         {/* Address bar: real checkouts start with checking the address. */}
         <div className="flex items-center gap-2 rounded-t-3xl border-b bg-muted/60 px-4 py-2.5">
-          <Lock size={14} className="text-[oklch(0.55_0.17_150)]" />
+          <Lock size={14} className="text-[#0F8A7E]" />
           <span className="flex-1 truncate font-mono text-xs text-muted-foreground">https://pay.kidsinbusiness.gr</span>
           <button onClick={() => !busy && onClose(false)} aria-label="Κλείσιμο" className="rounded-full p-1 hover:bg-muted">
             <X size={16} />
@@ -211,7 +211,7 @@ export function CardCheckout({
                 </div>
               </div>
 
-              <button onClick={() => setHelp((v) => !v)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[oklch(0.45_0.15_290)] hover:underline">
+              <button onClick={() => setHelp((v) => !v)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#5B21D6] hover:underline">
                 <CreditCard size={15} /> {help ? "Κρύψε την κάρτα μου" : "Πού βρίσκω τα στοιχεία; Δες την κάρτα σου"}
               </button>
               {help && (
@@ -220,7 +220,7 @@ export function CardCheckout({
                 </div>
               )}
 
-              <div className="mt-4 rounded-2xl bg-[oklch(0.96_0.04_150)] p-3 text-xs text-[oklch(0.32_0.08_150)]">
+              <div className="mt-4 rounded-2xl bg-[#E3F7F4] p-3 text-xs text-[#0F6E64]">
                 <p className="flex items-center gap-1.5 font-bold">
                   <ShieldCheck size={14} /> Πριν πληρώσεις, έλεγξε:
                 </p>
@@ -235,7 +235,7 @@ export function CardCheckout({
               <button
                 disabled={!ready || busy}
                 onClick={checkDetails}
-                className="mt-4 w-full rounded-full bg-[oklch(0.55_0.2_290)] py-3.5 font-black text-white disabled:opacity-50"
+                className="mt-4 w-full rounded-full bg-[#7B3FF2] py-3.5 font-black text-white disabled:opacity-50"
               >
                 {busy ? "Έλεγχος…" : `Πλήρωσε 🪙 ${amount}`}
               </button>
@@ -264,7 +264,7 @@ export function CardCheckout({
               <button
                 disabled={typed.length !== 6 || busy}
                 onClick={confirmCode}
-                className="mt-4 w-full rounded-full bg-[oklch(0.55_0.2_290)] py-3.5 font-black text-white disabled:opacity-50"
+                className="mt-4 w-full rounded-full bg-[#7B3FF2] py-3.5 font-black text-white disabled:opacity-50"
               >
                 {busy ? "Πληρωμή…" : "Επιβεβαίωση"}
               </button>

@@ -34,16 +34,16 @@ function ParentDashboard() {
             ? "Αυτός ο λογαριασμός δεν είναι λογαριασμός γονιού."
             : null;
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[oklch(0.97_0.01_250)] p-6">
+      <div className="flex min-h-screen items-center justify-center bg-[#EFE7FF] p-6">
         {message === null ? (
-          <p className="text-[oklch(0.5_0.04_250)]">Φόρτωση…</p>
+          <p className="text-[#7B3FF2]">Φόρτωση…</p>
         ) : (
           <div className="max-w-sm rounded-2xl bg-white p-6 text-center shadow-sm">
             <p className="text-3xl">👋</p>
-            <p className="mt-3 text-[oklch(0.35_0.08_250)]">{message}</p>
+            <p className="mt-3 text-[#1F1240]">{message}</p>
             <div className="mt-5 flex flex-col gap-2">
               {parentState === "child" && (
-                <button onClick={() => navigate({ to: "/child-dashboard" })} className="rounded-xl bg-[oklch(0.55_0.18_250)] py-2.5 text-sm font-bold text-white">
+                <button onClick={() => navigate({ to: "/child-dashboard" })} className="rounded-xl bg-[#7B3FF2] py-2.5 text-sm font-bold text-white">
                   Πήγαινε στην αρχική του παιδιού
                 </button>
               )}
@@ -52,7 +52,7 @@ function ParentDashboard() {
                   await supabase.auth.signOut();
                   navigate({ to: "/login" });
                 }}
-                className="rounded-xl border border-[oklch(0.85_0.04_250)] py-2.5 text-sm font-bold text-[oklch(0.4_0.08_250)]"
+                className="rounded-xl border border-[#D9CCFF] py-2.5 text-sm font-bold text-[#5B21D6]"
               >
                 {parentState === "signed_out" ? "Σύνδεση" : "Αποσύνδεση και σύνδεση ως γονιός"}
               </button>
@@ -64,16 +64,16 @@ function ParentDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[oklch(0.97_0.01_250)] px-4 pb-24">
+    <div className="min-h-screen bg-[#EFE7FF] px-4 pb-24">
       {/* Header */}
-      <div className="sticky top-0 z-10 flex items-center justify-between bg-[oklch(0.97_0.01_250)] py-4">
+      <div className="sticky top-0 z-10 flex items-center justify-between bg-[#EFE7FF] py-4">
         <button
           onClick={() => navigate({ to: "/" })}
-          className="rounded-full bg-white p-2 shadow text-[oklch(0.4_0.1_250)]"
+          className="rounded-full bg-white p-2 shadow text-[#5B21D6]"
         >
           ←
         </button>
-        <h1 className="text-xl font-bold text-[oklch(0.3_0.08_250)]">
+        <h1 className="text-xl font-bold text-[#1F1240]">
           👨‍👩‍👧 {parent.name}
         </h1>
         <div className="w-10" />
@@ -85,11 +85,11 @@ function ParentDashboard() {
       <TeacherLink />
 
       <section className="mb-6">
-        <h2 className="mb-3 text-lg font-semibold text-[oklch(0.35_0.08_250)]">
+        <h2 className="mb-3 text-lg font-semibold text-[#1F1240]">
           Τα παιδιά μου
         </h2>
         {children.length === 0 ? (
-          <p className="text-[oklch(0.55_0.04_250)]">Δεν υπάρχουν παιδιά ακόμη.</p>
+          <p className="text-[#7B3FF2]">Δεν υπάρχουν παιδιά ακόμη.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {children.map((c) => (
@@ -99,8 +99,8 @@ function ParentDashboard() {
               >
                 <span className="text-3xl">{c.avatar}</span>
                 <div className="flex-1">
-                  <p className="font-semibold text-[oklch(0.3_0.08_250)]">{c.name}</p>
-                  <p className="text-sm text-[oklch(0.5_0.04_250)]">
+                  <p className="font-semibold text-[#1F1240]">{c.name}</p>
+                  <p className="text-sm text-[#7B3FF2]">
                     🪙 {c.coins} · 🔥 {c.current_streak} · {levelEmoji(c.level)} Lv {c.level}
                     {c.invest_capital > 0 && <> · 🚀 {c.invest_capital} επενδυτικά</>}
                   </p>

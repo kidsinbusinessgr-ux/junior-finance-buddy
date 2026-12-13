@@ -45,18 +45,18 @@ function PrivacyPage() {
       </section>
 
       <article className="mx-auto max-w-3xl space-y-10 px-6 py-12">
-        <p className="rounded-2xl bg-[oklch(0.95_0.04_292)] p-5 text-[15px] leading-relaxed">
+        <p className="rounded-2xl bg-[#EFE7FF] p-5 text-[15px] leading-relaxed">
           Η εφαρμογή απευθύνεται σε παιδιά και είναι φτιαγμένη ώστε να κρατά όσο το δυνατόν λιγότερα προσωπικά δεδομένα. Για κάθε παιδί
           υπάρχει πάντα η συγκατάθεση ενός γονιού ή κηδεμόνα. Τα KidsCoins είναι εικονικά: δε γίνονται πραγματικές αγορές μετοχών και η
           εφαρμογή δε μετακινεί πραγματικά χρήματα.
         </p>
-        <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_292)] p-4 text-[15px]">
+        <p className="rounded-2xl border-2 border-dashed border-[#A893E0] p-4 text-[15px]">
           👧🧒 Υπάρχει και{" "}
-          <Link to="/privacy-kids" className="font-black text-[oklch(0.45_0.2_292)] underline">
+          <Link to="/privacy-kids" className="font-black text-[#5B21D6] underline">
             εκδοχή για παιδιά
           </Link>
           , με απλά λόγια. Διαβάστε τη μαζί με το παιδί σας. Τα βασικά σε μία σελίδα θα βρείτε στο{" "}
-          <Link to="/about" className="font-black text-[oklch(0.45_0.2_292)] underline">
+          <Link to="/about" className="font-black text-[#5B21D6] underline">
             «Ποιοι είμαστε»
           </Link>
           .
@@ -295,8 +295,8 @@ function PrivacyPage() {
         </Section>
 
         <div className="flex flex-wrap gap-4 border-t pt-6">
-          <Link to="/terms" className="font-black text-[oklch(0.45_0.2_292)]">Όροι Χρήσης →</Link>
-          <Link to="/signup" className="font-black text-[oklch(0.45_0.2_292)]">← Πίσω στην εγγραφή</Link>
+          <Link to="/terms" className="font-black text-[#5B21D6]">Όροι Χρήσης →</Link>
+          <Link to="/signup" className="font-black text-[#5B21D6]">← Πίσω στην εγγραφή</Link>
         </div>
       </article>
     </main>

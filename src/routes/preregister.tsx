@@ -20,8 +20,8 @@ export const Route = createFileRoute("/preregister")({
 });
 
 type Kind = "family" | "school";
-const input = "w-full rounded-xl border border-[oklch(0.88_0.03_292)] bg-white px-4 py-3 text-sm outline-none focus:border-[oklch(0.57_0.23_292)]";
-const purple = "oklch(0.57 0.23 292)";
+const input = "w-full rounded-xl border border-[#E4DAFF] bg-white px-4 py-3 text-sm outline-none focus:border-[#7B3FF2]";
+const purple = "#7B3FF2";
 
 function PreregisterPage() {
   const [kind, setKind] = useState<Kind>("family");
@@ -94,7 +94,7 @@ function PreregisterPage() {
   }
 
   const option = (active: boolean) =>
-    `flex-1 rounded-xl border-2 p-4 text-left transition-all ${active ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.02_292)]" : "border-[oklch(0.92_0.02_292)] bg-white"}`;
+    `flex-1 rounded-xl border-2 p-4 text-left transition-all ${active ? "border-[#7B3FF2] bg-[#EFE7FF]" : "border-[#EFE7FF] bg-white"}`;
 
   return (
     <main className="min-h-screen bg-[#FFF8EC]">
@@ -168,7 +168,7 @@ function PreregisterPage() {
                       </p>
                     </label>
                   ))}
-                  <p className="rounded-xl bg-[oklch(0.97_0.05_91)] p-4 text-sm leading-relaxed">
+                  <p className="rounded-xl bg-[#FFF8EC] p-4 text-sm leading-relaxed">
                     🏅 <b>Σχολεία-ιδρυτές:</b> τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν
                     έκπτωση {PRICES.school.foundingDiscount}% για το 2027–28 και κλειδωμένη τιμή για 2 χρόνια.
                     {spots !== null && <> Απομένουν <b>{spots} από {FOUNDING_SCHOOL_SPOTS}</b> θέσεις.</>}

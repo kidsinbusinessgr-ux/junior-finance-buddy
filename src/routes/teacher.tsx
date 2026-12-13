@@ -94,7 +94,7 @@ function ResetPassword({ student, onDone }: { student: Student; onDone: () => vo
         </Button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{PASSWORD_HINT}</p>
-      {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-[oklch(0.45_0.14_160)]" : "text-destructive"}`}>{msg.text}</p>}
+      {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-[#0F8A7E]" : "text-destructive"}`}>{msg.text}</p>}
     </div>
   );
 }
@@ -166,7 +166,7 @@ function ResendConsent({ student, onDone }: { student: Student; onDone: () => vo
     }
   };
   return (
-    <div className="mt-2 rounded-xl bg-[oklch(0.97_0.04_80)] p-3 text-sm">
+    <div className="mt-2 rounded-xl bg-[#FFF8EC] p-3 text-sm">
       <p className="font-bold">Ο γονιός του μαθητή {student.name} δεν έχει συμφωνήσει ακόμη</p>
       <p className="mt-1 text-xs text-muted-foreground">
         Στείλε ξανά το email. Αν ο μαθητής έγραψε λάθος διεύθυνση, γράψε τη σωστή. Αλλιώς άφησέ το κενό. Χωρίς απάντηση, ο λογαριασμός
@@ -187,7 +187,7 @@ function ResendConsent({ student, onDone }: { student: Student; onDone: () => vo
           Κλείσιμο
         </Button>
       </div>
-      {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-[oklch(0.45_0.14_160)]" : "text-destructive"}`}>{msg.text}</p>}
+      {msg && <p className={`mt-2 font-bold ${msg.ok ? "text-[#0F8A7E]" : "text-destructive"}`}>{msg.text}</p>}
     </div>
   );
 }
@@ -375,7 +375,7 @@ function TeacherPage() {
                     setSelected(c.id);
                     setResetFor(null);
                   }}
-                  className={`rounded-full border-2 px-4 py-2 text-sm font-black ${selected === c.id ? "border-[oklch(0.55_0.17_173)] bg-[oklch(0.95_0.05_173)]" : "border-border"}`}
+                  className={`rounded-full border-2 px-4 py-2 text-sm font-black ${selected === c.id ? "border-[#0F8A7E] bg-[#E3F7F4]" : "border-border"}`}
                 >
                   {c.name}
                 </button>
@@ -403,7 +403,7 @@ function TeacherPage() {
                 <div className="mt-6 grid gap-4 rounded-3xl border bg-card p-6 sm:grid-cols-[auto_1fr] sm:items-center">
                   <div className="text-center">
                     <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Κωδικός τάξης</p>
-                    <p className="mt-1 font-mono text-4xl font-black tracking-[0.25em] text-[oklch(0.5_0.2_292)]">{klass.code}</p>
+                    <p className="mt-1 font-mono text-4xl font-black tracking-[0.25em] text-[#7B3FF2]">{klass.code}</p>
                     <Button size="sm" variant="ghost" className="mt-1 rounded-full" onClick={copyCode}>
                       <Copy size={14} /> {copied ? "Αντιγράφηκε!" : "Αντιγραφή"}
                     </Button>
@@ -505,7 +505,7 @@ function TeacherPage() {
                     <p className="mt-2 text-xs text-muted-foreground">Ο μέσος όρος μετρά μόνο τους μαθητές που έκαναν και τα δύο τεστ.</p>
                   )}
                   {freeLaunchActive() && !klass.post_test_open && (
-                    <p className="mt-3 rounded-2xl bg-[oklch(0.97_0.05_91)] p-3 text-sm">
+                    <p className="mt-3 rounded-2xl bg-[#FFF8EC] p-3 text-sm">
                       📅 Η δοκιμαστική περίοδος τελειώνει στις 30 Ιουνίου 2027. Άνοιξε το τελικό τεστ πριν από τότε, για να δεις τι έμαθαν οι μαθητές σου.
                     </p>
                   )}
@@ -553,7 +553,7 @@ function TeacherPage() {
                               {k.parent_consent === "pending" && (
                                 <button
                                   onClick={() => setConsentFor(consentFor === k.id ? null : k.id)}
-                                  className="rounded-full bg-[oklch(0.95_0.06_80)] px-3 py-1 text-xs font-bold text-[oklch(0.42_0.12_60)]"
+                                  className="rounded-full bg-[#FFF4D6] px-3 py-1 text-xs font-bold text-[#4A3388]"
                                 >
                                   ⏳ Περιμένει γονιό
                                 </button>
@@ -643,7 +643,7 @@ function ClassLicenceNote({ classId }: { classId: string }) {
   if (!until || until < new Date().toISOString().slice(0, 10)) return null;
   const date = new Date(`${until}T12:00:00`).toLocaleDateString("el-GR", { day: "numeric", month: "long", year: "numeric" });
   return (
-    <p className="mt-6 rounded-3xl bg-[oklch(0.95_0.06_150)] p-4 text-sm font-bold text-[oklch(0.35_0.1_150)]">
+    <p className="mt-6 rounded-3xl bg-[#E3F7F4] p-4 text-sm font-bold text-[#0F6E64]">
       ✅ Η τάξη έχει άδεια σχολείου μέχρι {date}. Οι μαθητές της βλέπουν όλα τα μαθήματα, και στο σπίτι.
     </p>
   );

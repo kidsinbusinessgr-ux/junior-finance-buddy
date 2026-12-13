@@ -99,17 +99,17 @@ function InvestmentsPage() {
       <main className="mx-auto max-w-2xl space-y-6 px-5 py-6">
         {/* The two ways to invest */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <Link to="/stocks" className="rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.04_173)] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <Link to="/stocks" className="rounded-2xl border-2 border-[#0F8A7E] bg-[#E3F7F4] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
             <p className="text-2xl">📈</p>
             <p className="mt-2 text-lg font-black">Αληθινές μετοχές</p>
             <p className="mt-1 text-sm text-muted-foreground">25 γνωστές εταιρείες με πραγματικές τιμές αγοράς.</p>
-            <p className="mt-3 text-sm font-black text-[oklch(0.4_0.12_173)]">Δες τις μετοχές →</p>
+            <p className="mt-3 text-sm font-black text-[#0F6E64]">Δες τις μετοχές →</p>
           </Link>
-          <Link to="/startups" className="rounded-2xl border-2 border-[oklch(0.57_0.23_292)] bg-[oklch(0.96_0.03_292)] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <Link to="/startups" className="rounded-2xl border-2 border-[#7B3FF2] bg-[#EFE7FF] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
             <p className="text-2xl">🚀</p>
             <p className="mt-2 text-lg font-black">Startups φίλων</p>
             <p className="mt-1 text-sm text-muted-foreground">Επένδυσε στις ιδέες άλλων παιδιών και δες αν θα πετύχουν.</p>
-            <p className="mt-3 text-sm font-black text-[oklch(0.45_0.2_292)]">Δες τις startups →</p>
+            <p className="mt-3 text-sm font-black text-[#5B21D6]">Δες τις startups →</p>
           </Link>
         </div>
 
@@ -118,7 +118,7 @@ function InvestmentsPage() {
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-black">Οι startups μου</h2>
             {ownStartups.length < 3 && (
-              <Link to="/build" className="text-sm font-black text-[oklch(0.45_0.2_292)]">+ Φτιάξε νέα</Link>
+              <Link to="/build" className="text-sm font-black text-[#5B21D6]">+ Φτιάξε νέα</Link>
             )}
           </div>
           {ownStartups.length === 0 ? (
@@ -136,7 +136,7 @@ function InvestmentsPage() {
                     <span className="font-bold">{s.emoji} {s.name} · {stage.emoji} {stage.name}</span>
                     <span className="text-right">
                       <span className="font-black">🪙 {fmt(s.valuation)}</span>
-                      {waiting && <span className="ml-2 rounded-full bg-[oklch(0.95_0.08_70)] px-2 py-0.5 text-xs font-black text-[oklch(0.45_0.14_60)]">Απόφαση σε περιμένει</span>}
+                      {waiting && <span className="ml-2 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-xs font-black text-[#4A3388]">Απόφαση σε περιμένει</span>}
                     </span>
                   </Link>
                 );
@@ -157,7 +157,7 @@ function InvestmentsPage() {
           </div>
           {stockRows.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              Δεν έχεις ακόμη μετοχές. <Link to="/stocks" className="font-black text-[oklch(0.4_0.12_173)]">Διάλεξε την πρώτη σου →</Link>
+              Δεν έχεις ακόμη μετοχές. <Link to="/stocks" className="font-black text-[#0F6E64]">Διάλεξε την πρώτη σου →</Link>
             </p>
           ) : (
             <div className="mt-3 space-y-2">
@@ -176,7 +176,7 @@ function InvestmentsPage() {
 
         {/* Startup stakes */}
         {pledged > 0 && (
-          <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] px-5 py-4 text-sm font-bold">
+          <p className="rounded-2xl border-2 border-dashed border-[#FFD166] bg-[#EFE7FF] px-5 py-4 text-sm font-bold">
             ⏳ Έχεις δεσμεύσει 🪙 {fmt(pledged)} σε γύρους χρηματοδότησης. Αν πετύχουν, γίνονται μερίδια· αν όχι, σου επιστρέφονται.
           </p>
         )}

@@ -68,7 +68,7 @@ function TierProgress({ level, xp }: { level: number; xp: number }) {
       {next ? (
         <>
           <div className="mt-3 h-2 rounded-full bg-muted">
-            <div className="h-2 rounded-full bg-[oklch(0.57_0.23_292)]" style={{ width: `${pct}%` }} />
+            <div className="h-2 rounded-full bg-[#7B3FF2]" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             Σου λείπουν {Math.max(0, needXp - xp)} XP για την κάρτα {next.label} (επίπεδο {next.minLevel}). Κερδίζεις XP από τα μαθήματα.
@@ -131,14 +131,14 @@ function SpendPage() {
           <BrightlyNav active="spend" />
           <div className="grid items-center gap-8 pt-16 lg:grid-cols-2 lg:pt-24">
             <div className="max-w-xl">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[oklch(0.91_0.07_292)]">Έξοδα</p>
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#E9DEFF]">Έξοδα</p>
               <h1 className="text-5xl font-black leading-tight sm:text-6xl">Μάθε πού πηγαίνουν τα χρήματά σου.</h1>
               <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
                 Γράψε τα αληθινά σου έξοδα σε ευρώ και δες κάθε μήνα τι ήταν ανάγκη και τι επιθυμία. Πιο κάτω σχεδιάζεις και την κάρτα του παιχνιδιού σου.
               </p>
               {child ? (
                 <Link to="/money">
-                  <Button className="mt-8 h-14 rounded-full bg-white px-10 text-base font-black text-[oklch(0.45_0.22_290)] hover:bg-white/90">
+                  <Button className="mt-8 h-14 rounded-full bg-white px-10 text-base font-black text-[#5B21D6] hover:bg-white/90">
                     📒 Γράψε τα έξοδά σου
                   </Button>
                 </Link>
@@ -175,7 +175,7 @@ function SpendPage() {
                   <Button
                     onClick={save}
                     disabled={saving || !changed}
-                    className="h-12 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]"
+                    className="h-12 rounded-full bg-[#0F8A7E] font-black text-white hover:bg-[#0F8A7E]"
                   >
                     {saving ? "Αποθήκευση…" : saved && !changed ? (
                       <span className="flex items-center gap-2"><Check className="h-4 w-4" /> Αποθηκεύτηκε</span>
@@ -183,7 +183,7 @@ function SpendPage() {
                   </Button>
                   {saved && !changed && (
                     <p className="text-center text-sm text-muted-foreground">
-                      Θα τη βρεις στα <Link to="/wallet" className="font-bold text-[oklch(0.5_0.2_292)] underline">KidsCoins</Link>.
+                      Θα τη βρεις στα <Link to="/wallet" className="font-bold text-[#7B3FF2] underline">KidsCoins</Link>.
                     </p>
                   )}
                   {error && <p className="rounded-xl bg-destructive/10 px-4 py-2 text-sm font-bold text-destructive">{error}</p>}
@@ -229,7 +229,7 @@ function SpendPage() {
                         className="flex flex-col items-center gap-1.5 disabled:cursor-not-allowed"
                       >
                         <span
-                          className={`relative flex aspect-[1.586] w-full items-center justify-center rounded-lg transition-all ${color === c.id ? "ring-4 ring-[oklch(0.57_0.23_292)] ring-offset-2" : locked ? "" : "hover:scale-105"}`}
+                          className={`relative flex aspect-[1.586] w-full items-center justify-center rounded-lg transition-all ${color === c.id ? "ring-4 ring-[#7B3FF2] ring-offset-2" : locked ? "" : "hover:scale-105"}`}
                           style={{ background: c.bg }}
                         >
                           {locked && (
@@ -253,7 +253,7 @@ function SpendPage() {
                       onClick={() => pick(() => setPattern(p.id))}
                       className="flex flex-col items-center gap-1.5"
                     >
-                      <span className={`w-full rounded-xl transition-all ${pattern === p.id ? "ring-4 ring-[oklch(0.57_0.23_292)] ring-offset-2" : "hover:scale-105"}`}>
+                      <span className={`w-full rounded-xl transition-all ${pattern === p.id ? "ring-4 ring-[#7B3FF2] ring-offset-2" : "hover:scale-105"}`}>
                         <KibCardSwatch color={color} pattern={p.id} />
                       </span>
                       <span className="text-xs font-semibold text-muted-foreground">{p.label}</span>
@@ -267,7 +267,7 @@ function SpendPage() {
       </section>
 
       {/* What the card does */}
-      <section className="bg-[oklch(0.985_0.015_91)] px-6 py-20 lg:px-16">
+      <section className="bg-[#EFE7FF] px-6 py-20 lg:px-16">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="font-bold uppercase tracking-[0.15em] text-[oklch(0.56_0.15_35)]">Πώς δουλεύει</p>
@@ -276,7 +276,7 @@ function SpendPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FACTS.map(({ Icon, title, copy }) => (
               <div key={title} className="rounded-xl bg-card p-6 shadow-sm">
-                <Icon className="h-6 w-6 text-[oklch(0.5_0.2_292)]" />
+                <Icon className="h-6 w-6 text-[#7B3FF2]" />
                 <h3 className="mt-4 text-xl font-black">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{copy}</p>
               </div>

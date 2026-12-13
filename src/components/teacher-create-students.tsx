@@ -135,7 +135,7 @@ export function CreateStudents({
 
       {open && (
         <div className="mt-4 space-y-4">
-          <div className="rounded-2xl bg-[oklch(0.97_0.03_80)] p-4 text-sm">
+          <div className="rounded-2xl bg-[#EFE7FF] p-4 text-sm">
             <p className="font-black">1. Συναίνεση των γονέων</p>
             <p className="mt-1">
               Για παιδιά κάτω των 15 ετών χρειάζεται συναίνεση γονέα ή κηδεμόνα (GDPR άρθρο 8, ν. 4624/2019 άρθρο 21). Μοίρασε το έντυπο, μάζεψέ
@@ -164,7 +164,7 @@ export function CreateStudents({
               onChange={(e) => setNames(e.target.value)}
               rows={8}
               placeholder={"Μαρία Κ.\nΝίκος Π.\nΕλένη Σ."}
-              className="mt-2 w-full resize-y rounded-xl border bg-background p-3 text-sm outline-none focus:ring-2 focus:ring-[oklch(0.55_0.17_173)]"
+              className="mt-2 w-full resize-y rounded-xl border bg-background p-3 text-sm outline-none focus:ring-2 focus:ring-[#0F8A7E]"
             />
             <p className="text-right text-xs text-muted-foreground">{list.length} ονόματα</p>
           </div>
@@ -189,7 +189,7 @@ export function CreateStudents({
           </Button>
 
           {result && (
-            <div className="rounded-2xl border-2 border-[oklch(0.55_0.17_173)] p-4">
+            <div className="rounded-2xl border-2 border-[#0F8A7E] p-4">
               {result.created.length > 0 && (
                 <>
                   <p className="font-black">

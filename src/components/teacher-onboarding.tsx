@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 // school, and the first class, which gets its code for the students.
 
 const input =
-  "mb-4 w-full rounded-2xl border border-[oklch(0.85_0.04_250)] p-4 text-lg text-[oklch(0.3_0.08_250)] outline-none focus:border-[oklch(0.55_0.18_250)]";
+  "mb-4 w-full rounded-2xl border border-[#D9CCFF] p-4 text-lg text-[#1F1240] outline-none focus:border-[#7B3FF2]";
 
 export function TeacherOnboarding() {
   const navigate = useNavigate();
@@ -55,18 +55,18 @@ export function TeacherOnboarding() {
     return (
       <div className="w-full max-w-sm text-center">
         <p className="text-5xl">🏫</p>
-        <h1 className="mt-4 text-3xl font-bold text-[oklch(0.3_0.08_250)]">Η τάξη σου είναι έτοιμη!</h1>
-        <p className="mt-3 text-[oklch(0.5_0.04_250)]">Δώσε αυτόν τον κωδικό στους μαθητές σου:</p>
-        <p className="mx-auto mt-4 w-fit rounded-2xl bg-white px-8 py-4 font-mono text-4xl font-black tracking-[0.3em] text-[oklch(0.5_0.2_292)] shadow-sm">
+        <h1 className="mt-4 text-3xl font-bold text-[#1F1240]">Η τάξη σου είναι έτοιμη!</h1>
+        <p className="mt-3 text-[#7B3FF2]">Δώσε αυτόν τον κωδικό στους μαθητές σου:</p>
+        <p className="mx-auto mt-4 w-fit rounded-2xl bg-white px-8 py-4 font-mono text-4xl font-black tracking-[0.3em] text-[#7B3FF2] shadow-sm">
           {code}
         </p>
-        <p className="mt-4 text-sm text-[oklch(0.5_0.04_250)]">
+        <p className="mt-4 text-sm text-[#7B3FF2]">
           Οι μαθητές πάνε στο buddy.kidsinbusiness.gr → Εγγραφή → Σχολείο → «Είμαι μαθητής», γράφουν τον κωδικό και διαλέγουν όνομα χρήστη και
           κωδικό. Δε χρειάζονται email.
         </p>
         <button
           onClick={() => navigate({ to: "/teacher" })}
-          className="mt-8 w-full rounded-2xl bg-[oklch(0.55_0.18_250)] py-4 text-lg font-bold text-white"
+          className="mt-8 w-full rounded-2xl bg-[#7B3FF2] py-4 text-lg font-bold text-white"
         >
           Πίνακας τάξεων →
         </button>
@@ -76,19 +76,19 @@ export function TeacherOnboarding() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="mb-2 text-center text-3xl font-bold text-[oklch(0.3_0.08_250)]">Καλώς ήρθες! 👩‍🏫</h1>
-      <p className="mb-8 text-center text-[oklch(0.5_0.04_250)]">Ας φτιάξουμε την πρώτη σου τάξη.</p>
-      <label className="mb-1 block text-sm font-medium text-[oklch(0.4_0.08_250)]">Το όνομά σου (όπως θα το βλέπουν οι μαθητές)</label>
+      <h1 className="mb-2 text-center text-3xl font-bold text-[#1F1240]">Καλώς ήρθες! 👩‍🏫</h1>
+      <p className="mb-8 text-center text-[#7B3FF2]">Ας φτιάξουμε την πρώτη σου τάξη.</p>
+      <label className="mb-1 block text-sm font-medium text-[#5B21D6]">Το όνομά σου (όπως θα το βλέπουν οι μαθητές)</label>
       <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="π.χ. κ. Παπαδοπούλου" className={input} />
-      <label className="mb-1 block text-sm font-medium text-[oklch(0.4_0.08_250)]">Σχολείο (προαιρετικό)</label>
+      <label className="mb-1 block text-sm font-medium text-[#5B21D6]">Σχολείο (προαιρετικό)</label>
       <input value={school} onChange={(e) => setSchool(e.target.value)} maxLength={80} placeholder="π.χ. 3ο Γυμνάσιο Ρόδου" className={input} />
-      <label className="mb-1 block text-sm font-medium text-[oklch(0.4_0.08_250)]">Όνομα τάξης</label>
+      <label className="mb-1 block text-sm font-medium text-[#5B21D6]">Όνομα τάξης</label>
       <input value={className} onChange={(e) => setClassName(e.target.value)} maxLength={60} placeholder="π.χ. Β2 · Όμιλος Επιχειρηματικότητας" className={input} />
       {error && <p className="mb-3 text-sm text-red-500">{error}</p>}
       <button
         disabled={!name.trim() || !className.trim() || loading}
         onClick={create}
-        className="w-full rounded-2xl bg-[oklch(0.55_0.18_250)] py-4 text-lg font-bold text-white disabled:opacity-50"
+        className="w-full rounded-2xl bg-[#7B3FF2] py-4 text-lg font-bold text-white disabled:opacity-50"
       >
         {loading ? "…" : "Φτιάξε την τάξη →"}
       </button>
@@ -115,7 +115,7 @@ export function TeacherLink() {
   return (
     <button
       onClick={() => navigate({ to: "/teacher" })}
-      className="mb-4 w-full rounded-2xl bg-[oklch(0.95_0.05_173)] p-4 text-left font-bold text-[oklch(0.3_0.1_173)]"
+      className="mb-4 w-full rounded-2xl bg-[#E3F7F4] p-4 text-left font-bold text-[#0F6E64]"
     >
       🏫 Οι τάξεις μου: κωδικοί, μαθητές και πρόοδος →
     </button>

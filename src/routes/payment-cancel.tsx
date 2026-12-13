@@ -25,7 +25,7 @@ function PaymentCancelPage() {
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link to="/pricing">
-          <Button className="h-12 rounded-full px-10 font-black" style={{ background: "oklch(0.57 0.23 292)" }}>
+          <Button className="h-12 rounded-full px-10 font-black" style={{ background: "#7B3FF2" }}>
             ← Επιστροφή στις τιμές
           </Button>
         </Link>

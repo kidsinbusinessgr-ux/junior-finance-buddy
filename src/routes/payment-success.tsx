@@ -60,7 +60,7 @@ function PaymentSuccessPage() {
   if (status === "loading") {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
-        <Loader2 size={48} className="animate-spin text-[oklch(0.57_0.23_292)]" />
+        <Loader2 size={48} className="animate-spin text-[#7B3FF2]" />
         <p className="text-lg font-black">Επαλήθευση πληρωμής…</p>
         <p className="text-muted-foreground">Περίμενε λίγα δευτερόλεπτα.</p>
       </main>
@@ -95,12 +95,12 @@ function PaymentSuccessPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-6 text-center">
-      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[oklch(0.92_0.08_292)]">
-        <CheckCircle size={48} className="text-[oklch(0.57_0.23_292)]" />
+      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#E9DEFF]">
+        <CheckCircle size={48} className="text-[#7B3FF2]" />
       </div>
 
       <div>
-        <p className="text-sm font-black uppercase tracking-[0.17em] text-[oklch(0.57_0.23_292)]">
+        <p className="text-sm font-black uppercase tracking-[0.17em] text-[#7B3FF2]">
           Η πληρωμή ολοκληρώθηκε
         </p>
         <h1 className="mt-3 text-4xl font-black sm:text-5xl">Καλώς ήρθες στο Premium! 🎉</h1>
@@ -111,7 +111,7 @@ function PaymentSuccessPage() {
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link to="/learn">
-          <Button className="h-12 rounded-full px-10 font-black" style={{ background: "oklch(0.57 0.23 292)" }}>
+          <Button className="h-12 rounded-full px-10 font-black" style={{ background: "#7B3FF2" }}>
             Ξεκίνα τα μαθήματα →
           </Button>
         </Link>

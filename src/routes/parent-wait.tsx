@@ -44,9 +44,9 @@ function ParentWaitPage() {
           μπορείς να ξαναμπείς με τον κωδικό τάξης.
         </p>
       </div>
-      {still && <p className="text-sm font-bold text-[oklch(0.5_0.15_60)]">Ακόμη περιμένουμε. Δοκίμασε ξανά λίγο αργότερα.</p>}
+      {still && <p className="text-sm font-bold text-[#4A3388]">Ακόμη περιμένουμε. Δοκίμασε ξανά λίγο αργότερα.</p>}
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button onClick={check} disabled={checking} className="h-12 rounded-full px-8 font-black" style={{ background: "oklch(0.57 0.23 292)" }}>
+        <Button onClick={check} disabled={checking} className="h-12 rounded-full px-8 font-black" style={{ background: "#7B3FF2" }}>
           {checking ? "Έλεγχος…" : "Συμφώνησε; Έλεγξε ξανά"}
         </Button>
         <Button

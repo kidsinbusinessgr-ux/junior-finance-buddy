@@ -268,7 +268,7 @@ function MindMapPart() {
               <p className="font-black text-[#4a3530]">⭐ Η καλύτερη ιδέα σου: {best.text || "…"}</p>
               <Link
                 to="/build"
-                className="mt-3 inline-flex rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2.5 text-sm font-black text-white"
+                className="mt-3 inline-flex rounded-full bg-[#0F8A7E] px-5 py-2.5 text-sm font-black text-white"
               >
                 Φτιάξε τη startup σου με αυτή την ιδέα →
               </Link>

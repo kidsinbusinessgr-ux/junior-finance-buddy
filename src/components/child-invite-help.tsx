@@ -19,10 +19,10 @@ export function ChildAccessInfo({
   const [copied, setCopied] = useState(false);
 
   if (username) {
-    return <p className="mt-1 text-xs text-[oklch(0.5_0.04_250)]">🏫 Μαθητής τάξης · συνδέεται με το όνομα χρήστη @{username}</p>;
+    return <p className="mt-1 text-xs text-[#7B3FF2]">🏫 Μαθητής τάξης · συνδέεται με το όνομα χρήστη @{username}</p>;
   }
   if (hasOwnLogin) {
-    return <p className="mt-1 text-xs font-bold text-[oklch(0.45_0.14_160)]">✓ Έχει δικό του λογαριασμό και συνδέεται μόνο του.</p>;
+    return <p className="mt-1 text-xs font-bold text-[#0F8A7E]">✓ Έχει δικό του λογαριασμό και συνδέεται μόνο του.</p>;
   }
   if (!code) return null;
 
@@ -37,7 +37,7 @@ export function ChildAccessInfo({
   };
 
   return (
-    <div className="mt-2 rounded-xl bg-purple-50 p-3 text-xs text-[oklch(0.35_0.08_290)]">
+    <div className="mt-2 rounded-xl bg-purple-50 p-3 text-xs text-[#1F1240]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-bold">🔑 Κωδικός σύνδεσης:</span>
         <span className="rounded-lg bg-white px-2 py-0.5 font-mono text-sm font-black tracking-widest text-purple-600">{code}</span>
@@ -68,7 +68,7 @@ export function ChildAccessInfo({
           <li>Από εκεί και πέρα το παιδί συνδέεται μόνο του, με αυτό το email και τον κωδικό του.</li>
         </ol>
       )}
-      <p className="mt-1.5 text-[11px] text-[oklch(0.5_0.04_250)]">Ο κωδικός χρησιμοποιείται μία φορά. Μην τον δίνεις σε άλλους.</p>
+      <p className="mt-1.5 text-[11px] text-[#7B3FF2]">Ο κωδικός χρησιμοποιείται μία φορά. Μην τον δίνεις σε άλλους.</p>
     </div>
   );
 }

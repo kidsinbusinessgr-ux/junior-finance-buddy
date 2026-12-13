@@ -276,7 +276,7 @@ function NamePart() {
       </div>
 
       {chosenName && (
-        <div className="no-print mt-5 rounded-2xl bg-[oklch(0.96_0.03_173)] p-4 text-sm">
+        <div className="no-print mt-5 rounded-2xl bg-[#EFE7FF] p-4 text-sm">
           <p className="font-black">🚀 Δώσε το όνομα στη startup σου</p>
           {!child ? (
             <p className="mt-1 text-muted-foreground">Το όνομα αλλάζει από τον λογαριασμό του παιδιού.</p>
@@ -305,7 +305,7 @@ function NamePart() {
                 <button
                   onClick={rename}
                   disabled={busy}
-                  className="rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2 font-black text-white disabled:opacity-50"
+                  className="rounded-full bg-[#0F8A7E] px-5 py-2 font-black text-white disabled:opacity-50"
                 >
                   {busy ? "…" : `Άλλαξε το όνομα από «${current?.name ?? ""}» σε «${chosenName}»`}
                 </button>
@@ -448,7 +448,7 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
       <SaveNote signedIn={art.signedIn} saved={art.saved} />
       <p className="mt-1 text-center text-xs text-muted-foreground">Πάτα «💾 Αποθήκευση» κάτω από τον πίνακα για να κρατήσεις τη ζωγραφιά σου.</p>
 
-      <div className="no-print mt-5 rounded-2xl bg-[oklch(0.96_0.03_173)] p-4">
+      <div className="no-print mt-5 rounded-2xl bg-[#EFE7FF] p-4">
         <p className="font-black">🚀 Βάλ' το στη startup σου</p>
         {!child ? (
           <p className="mt-1 text-sm text-muted-foreground">Μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
@@ -476,7 +476,7 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
               <button
                 onClick={putOnStartup}
                 disabled={busy || !art.data.png || !target}
-                className="rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2.5 text-sm font-black text-white disabled:opacity-50"
+                className="rounded-full bg-[#0F8A7E] px-5 py-2.5 text-sm font-black text-white disabled:opacity-50"
               >
                 {busy ? "…" : startups.length === 1 ? `Βάλ' το στη «${startups[0].name}»` : "Βάλ' το στη startup"}
               </button>
@@ -487,7 +487,7 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
               )}
             </div>
             {!art.data.png && <p className="mt-2 text-xs text-muted-foreground">Πρώτα σχεδίασε και αποθήκευσε.</p>}
-            {msg && <p className={`mt-2 text-sm font-bold ${msg.ok ? "text-[oklch(0.45_0.14_160)]" : "text-red-600"}`}>{msg.text}</p>}
+            {msg && <p className={`mt-2 text-sm font-bold ${msg.ok ? "text-[#0F8A7E]" : "text-red-600"}`}>{msg.text}</p>}
           </>
         )}
       </div>

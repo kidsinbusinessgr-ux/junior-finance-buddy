@@ -53,7 +53,7 @@ function AdminPage() {
                 type="button"
                 onClick={async () => { await supabase.auth.signOut(); window.location.href = "/login"; }}
                 className="mt-5 inline-block w-full py-3 rounded-xl font-black text-white"
-                style={{ background: "oklch(0.57 0.23 292)" }}
+                style={{ background: "#7B3FF2" }}
               >
                 Σύνδεση με άλλο λογαριασμό →
               </button>
@@ -63,7 +63,7 @@ function AdminPage() {
             <Link
               to="/login"
               className="mt-5 inline-block w-full py-3 rounded-xl font-black text-white"
-              style={{ background: "oklch(0.57 0.23 292)" }}
+              style={{ background: "#7B3FF2" }}
             >
               Σύνδεση →
             </Link>

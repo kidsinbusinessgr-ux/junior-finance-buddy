@@ -54,7 +54,7 @@ export function StartupReactions({ startupId, canReact, isFounder = false }: { s
               disabled={!canReact || busy}
               title={EMOJI_LABELS[e]}
               className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-black transition-all ${
-                c?.mine ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.95_0.04_292)]" : "bg-background hover:bg-muted"
+                c?.mine ? "border-[#7B3FF2] bg-[#EFE7FF]" : "bg-background hover:bg-muted"
               } disabled:cursor-default`}
             >
               <span className="text-lg">{e}</span>
@@ -91,7 +91,7 @@ export function StartupLeaderboard() {
     <div className="mb-10 space-y-4">
       {star && (
         <Link to="/startups/$id" params={{ id: star.id }}
-          className="block rounded-2xl bg-gradient-to-r from-[oklch(0.75_0.17_70)] to-[oklch(0.7_0.2_30)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5">
+          className="block rounded-2xl bg-gradient-to-r from-[#FFD166] to-[oklch(0.7_0.2_30)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5">
           <p className="text-xs font-black uppercase tracking-widest opacity-90">⭐ Startup της εβδομάδας</p>
           <p className="mt-1 text-2xl font-black">{star.emoji} {star.name}</p>
           <p className="text-sm font-bold opacity-95">
@@ -143,7 +143,7 @@ export function SeasonBoard() {
 
   return (
     <div className="mb-10 space-y-4">
-      <div className="rounded-2xl border-2 border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] p-5">
+      <div className="rounded-2xl border-2 border-[#FFD166] bg-[#EFE7FF] p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-xl font-black">Σεζόν {monthName}</h2>
           <p className="text-xs font-bold text-muted-foreground">

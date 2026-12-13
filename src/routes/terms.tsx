@@ -41,7 +41,7 @@ function TermsPage() {
       </section>
 
       <article className="mx-auto max-w-3xl space-y-10 px-6 py-12">
-        <p className="rounded-2xl bg-[oklch(0.95_0.04_292)] p-5 text-[15px] leading-relaxed">
+        <p className="rounded-2xl bg-[#EFE7FF] p-5 text-[15px] leading-relaxed">
           Με λίγα λόγια: η εφαρμογή μαθαίνει στα παιδιά πώς να διαχειρίζονται τα χρήματα και πώς να στήνουν μια επιχείρηση, με εικονικά
           KidsCoins. Δεν είναι τράπεζα, δεν κάνει πραγματικές επενδύσεις και δε δίνει οικονομικές συμβουλές. Τον λογαριασμό του παιδιού τον
           έχει πάντα υπό την ευθύνη του ένας γονιός ή ένας εκπαιδευτικός.
@@ -239,7 +239,7 @@ function TermsPage() {
 
         <Section title="Υπόδειγμα δήλωσης υπαναχώρησης">
           <p>Συμπληρώστε και στείλτε το μόνο αν θέλετε να υπαναχωρήσετε από τη σύμβαση.</p>
-          <div className="space-y-2 rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_292)] p-5 text-foreground">
+          <div className="space-y-2 rounded-2xl border-2 border-dashed border-[#A893E0] p-5 text-foreground">
             <p>
               Προς: Kids in Business{companyLine() ? `, ${companyLine()}` : ""}, email: {CONTACT_EMAIL}
             </p>
@@ -255,10 +255,10 @@ function TermsPage() {
         </Section>
 
         <div className="flex flex-wrap gap-4 border-t pt-6">
-          <Link to="/privacy" className="font-black text-[oklch(0.45_0.2_292)]">
+          <Link to="/privacy" className="font-black text-[#5B21D6]">
             Πολιτική Απορρήτου →
           </Link>
-          <Link to="/signup" className="font-black text-[oklch(0.45_0.2_292)]">
+          <Link to="/signup" className="font-black text-[#5B21D6]">
             ← Πίσω στην εγγραφή
           </Link>
         </div>

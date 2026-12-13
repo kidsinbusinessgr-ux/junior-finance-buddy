@@ -337,7 +337,7 @@ export function StartupAd({
     }
   };
 
-  const input = "w-full rounded-xl border bg-background px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[oklch(0.57_0.23_292)]";
+  const input = "w-full rounded-xl border bg-background px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]";
 
   return (
     <div className="space-y-5">
@@ -351,14 +351,14 @@ export function StartupAd({
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         {/* Form */}
         <div className="space-y-4">
-          <div className="rounded-2xl bg-[oklch(0.97_0.03_28)] p-4">
+          <div className="rounded-2xl bg-[#EFE7FF] p-4">
             <p className="font-black">🎯 Το AIDA σου από το μάθημα 9</p>
             <div className="mt-2 flex gap-1.5">
               {AIDA_STEPS.map((s) => (
                 <span
                   key={s.key}
                   title={s.greek}
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg text-lg font-black ${aida[s.key].trim() ? "bg-[oklch(0.55_0.17_173)] text-white" : "bg-white text-muted-foreground ring-1 ring-border"}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg text-lg font-black ${aida[s.key].trim() ? "bg-[#0F8A7E] text-white" : "bg-white text-muted-foreground ring-1 ring-border"}`}
                 >
                   {s.letter}
                 </span>
@@ -373,7 +373,7 @@ export function StartupAd({
                 (εργαστήριο → «🎯 AIDA») και θα έρθει εδώ.
               </p>
             ) : aidaInAd ? (
-              <p className="mt-2 text-sm font-bold text-[oklch(0.42_0.12_173)]">✅ Η διαφήμισή σου ακολουθεί το AIDA που έγραψες.</p>
+              <p className="mt-2 text-sm font-bold text-[#0F8A7E]">✅ Η διαφήμισή σου ακολουθεί το AIDA που έγραψες.</p>
             ) : (
               <Button variant="outline" className="mt-3 rounded-full font-bold" onClick={applyAida}>
                 🎯 Βάλε το AIDA στη διαφήμιση
@@ -389,7 +389,7 @@ export function StartupAd({
                   key={f}
                   type="button"
                   onClick={() => set("format", f)}
-                  className={`rounded-xl border-2 px-2 py-2 text-sm font-black ${d.format === f ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.97_0.03_292)]" : "border-border"}`}
+                  className={`rounded-xl border-2 px-2 py-2 text-sm font-black ${d.format === f ? "border-[#7B3FF2] bg-[#EFE7FF]" : "border-border"}`}
                 >
                   {SIZES[f].label}
                 </button>
@@ -466,7 +466,7 @@ export function StartupAd({
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[oklch(0.97_0.03_80)] p-4 text-sm">
+      <div className="rounded-2xl bg-[#EFE7FF] p-4 text-sm">
         <p className="font-black">Πού θα τη δείξεις;</p>
         <p className="mt-1 text-muted-foreground">
           Στον πίνακα ανακοινώσεων του σχολείου, στο μαγαζί της γειτονιάς (ρώτα πρώτα), στους φίλους και στην οικογένεια, ή στα social media με τη
@@ -475,7 +475,7 @@ export function StartupAd({
       </div>
 
       {msg && (
-        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[oklch(0.93_0.06_173)] text-[oklch(0.3_0.1_173)]" : "bg-destructive/10 text-destructive"}`}>
+        <p className={`rounded-xl p-3 text-sm font-bold ${msg.ok ? "bg-[#E3F7F4] text-[#0F6E64]" : "bg-destructive/10 text-destructive"}`}>
           {msg.text}
         </p>
       )}

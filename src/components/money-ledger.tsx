@@ -184,7 +184,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
 
   return (
     <div className="space-y-5">
-      <p className="flex items-start gap-2 rounded-2xl bg-[oklch(0.96_0.03_150)] p-4 text-sm text-[oklch(0.32_0.08_150)]">
+      <p className="flex items-start gap-2 rounded-2xl bg-[#EFE7FF] p-4 text-sm text-[#0F6E64]">
         <Lock size={16} className="mt-0.5 shrink-0" />
         <span>
           Εδώ γράφεις τα <b>αληθινά</b> σου χρήματα, σε ευρώ: ό,τι σου μπαίνει και ό,τι ξοδεύεις. Δεν είναι τα KidsCoins του παιχνιδιού. Τις
@@ -211,17 +211,17 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
       {/* Summary */}
       {full && (<>
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-2xl bg-[oklch(0.95_0.05_150)] p-3 text-center">
-          <p className="text-xs font-bold text-[oklch(0.4_0.1_150)]">Έσοδα</p>
-          <p className="mt-1 font-black text-[oklch(0.35_0.12_150)]">{euroCents(stats.income)}</p>
+        <div className="rounded-2xl bg-[#E3F7F4] p-3 text-center">
+          <p className="text-xs font-bold text-[#0F6E64]">Έσοδα</p>
+          <p className="mt-1 font-black text-[#0F6E64]">{euroCents(stats.income)}</p>
         </div>
         <div className="rounded-2xl bg-[oklch(0.95_0.04_25)] p-3 text-center">
           <p className="text-xs font-bold text-[oklch(0.45_0.12_25)]">Έξοδα</p>
           <p className="mt-1 font-black text-[oklch(0.45_0.16_25)]">{euroCents(stats.spent)}</p>
         </div>
-        <div className="rounded-2xl bg-[oklch(0.94_0.05_292)] p-3 text-center">
-          <p className="text-xs font-bold text-[oklch(0.45_0.12_292)]">Έμειναν</p>
-          <p className={`mt-1 font-black ${stats.left < 0 ? "text-red-600" : "text-[oklch(0.4_0.18_292)]"}`}>{euroCents(stats.left)}</p>
+        <div className="rounded-2xl bg-[#E9DEFF] p-3 text-center">
+          <p className="text-xs font-bold text-[#5B21D6]">Έμειναν</p>
+          <p className={`mt-1 font-black ${stats.left < 0 ? "text-red-600" : "text-[#5B21D6]"}`}>{euroCents(stats.left)}</p>
         </div>
       </div>
 
@@ -322,7 +322,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
           className={`${field} mt-3 text-sm`}
         />
         {error && <p className="mt-2 text-sm font-bold text-red-600">{error}</p>}
-        {saved && !error && <p className="mt-2 text-sm font-bold text-[oklch(0.45_0.14_150)]">✓ {saved}</p>}
+        {saved && !error && <p className="mt-2 text-sm font-bold text-[#0F8A7E]">✓ {saved}</p>}
         <button
           disabled={busy}
           onClick={add}
@@ -411,7 +411,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
                 {budget !== null && (
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
                     <div
-                      className={`h-full rounded-full ${over ? "bg-red-500" : pct >= 80 ? "bg-amber-500" : "bg-[oklch(0.6_0.17_150)]"}`}
+                      className={`h-full rounded-full ${over ? "bg-red-500" : pct >= 80 ? "bg-amber-500" : "bg-[#2DD4BF]"}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -449,7 +449,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
                     {e.note ? ` · ${e.note}` : ""}
                   </p>
                 </div>
-                <span className={`shrink-0 font-black ${e.kind === "income" ? "text-[oklch(0.45_0.14_150)]" : "text-[oklch(0.5_0.16_25)]"}`}>
+                <span className={`shrink-0 font-black ${e.kind === "income" ? "text-[#0F8A7E]" : "text-[oklch(0.5_0.16_25)]"}`}>
                   {e.kind === "income" ? "+" : "−"}
                   {euroCents(e.amount_cents)}
                 </span>

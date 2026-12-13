@@ -178,7 +178,7 @@ export default function StartupPage() {
 
   if (notFound || !startup) return (
     <main className="min-h-screen bg-background">
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-12 pt-5">
+      <section className="bg-[#7B3FF2] px-6 pb-12 pt-5">
         <div className="mx-auto max-w-[1440px]"><BrightlyNav active="startups" /></div>
       </section>
       <div className="py-24 text-center">
@@ -217,7 +217,7 @@ export default function StartupPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="bg-[oklch(0.57_0.23_292)] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
+      <section className="bg-[#7B3FF2] px-6 pb-20 pt-5 text-primary-foreground lg:px-16">
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="startups" />
           <div className="mx-auto max-w-2xl pt-16 text-center">
@@ -227,7 +227,7 @@ export default function StartupPage() {
               <div className="text-7xl">{startup.emoji}</div>
             )}
             <h1 className="mt-4 text-5xl font-black sm:text-6xl">{startup.name}</h1>
-            <p className="mt-3 text-lg text-[oklch(0.9_0.04_292)]">by {startup.creator_name}</p>
+            <p className="mt-3 text-lg text-[#E9DEFF]">by {startup.creator_name}</p>
             <p id="startup-form" className="mt-2 inline-block scroll-mt-24 rounded-full bg-white/15 px-3 py-1 text-sm font-bold">
               {LEGAL_FORMS[form].emoji} {LEGAL_FORMS[form].name}
             </p>
@@ -241,11 +241,11 @@ export default function StartupPage() {
             )}
 
             {/* Coins */}
-            <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-2xl bg-[oklch(0.45_0.18_292)] px-8 py-4">
+            <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-2xl bg-[#5B21D6] px-8 py-4">
               <span className="text-3xl">🪙</span>
               <div className="text-left">
                 <p className="text-3xl font-black">{startup.coins_raised.toLocaleString()}</p>
-                <p className="text-xs text-[oklch(0.82_0.08_292)]">εικονικά KidsCoins · {totalInvestors} επενδυτές</p>
+                <p className="text-xs text-[#D9CCFF]">εικονικά KidsCoins · {totalInvestors} επενδυτές</p>
               </div>
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function StartupPage() {
       <section className="mx-auto max-w-2xl px-6 py-12">
         {/* Success banner */}
         {success && (
-          <div className="mb-8 flex items-center gap-3 rounded-2xl bg-[oklch(0.93_0.08_173)] px-5 py-4 text-[oklch(0.35_0.12_173)]">
+          <div className="mb-8 flex items-center gap-3 rounded-2xl bg-[#E3F7F4] px-5 py-4 text-[#0F6E64]">
             <span className="text-2xl">🎉</span>
             <div>
               <p className="font-black">Επένδυσες επιτυχώς!</p>
@@ -317,7 +317,7 @@ export default function StartupPage() {
               legalForm={form}
             />}
           {child && startup.child_id !== child.id && myPledged > 0 && (
-            <p className="rounded-2xl border-2 border-dashed border-[oklch(0.75_0.17_70)] bg-[oklch(0.98_0.03_80)] px-5 py-4 text-sm font-bold">
+            <p className="rounded-2xl border-2 border-dashed border-[#FFD166] bg-[#EFE7FF] px-5 py-4 text-sm font-bold">
               ⏳ Έχεις δεσμεύσει 🪙 {myPledged} στον γύρο χρηματοδότησης. Αν πιάσει τον στόχο, θα γίνουν μερίδια· αν όχι, θα σου επιστραφούν.
             </p>
           )}
@@ -365,13 +365,13 @@ export default function StartupPage() {
         </div>
 
         {/* Invest CTA */}
-        {!bankrupt && !atomiki && <div className="mt-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-6">
+        {!bankrupt && !atomiki && <div className="mt-10 rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-6">
           <h3 className="text-xl font-black">Πιστεύεις σε αυτή την ιδέα;</h3>
           <p className="mt-1 text-muted-foreground">Επένδυσε εικονικά KidsCoins και δείξε ότι πιστεύεις στην ιδέα.</p>
 
           {!userLoading && !userId ? (
             <Link to="/login">
-              <Button className="mt-4 h-12 w-full rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]">
+              <Button className="mt-4 h-12 w-full rounded-full bg-[#0F8A7E] font-black text-white hover:bg-[#0F8A7E]">
                 Συνδέσου για να επενδύσεις →
               </Button>
             </Link>
@@ -389,7 +389,7 @@ export default function StartupPage() {
                 </p>
               )}
               <Button
-                className="mt-4 h-12 w-full rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]"
+                className="mt-4 h-12 w-full rounded-full bg-[#0F8A7E] font-black text-white hover:bg-[#0F8A7E]"
                 disabled={!child || myInvested >= INVEST_LIMIT}
                 onClick={() => { setInvesting(true); setSuccess(false); setInvestError(null); }}
               >
@@ -409,7 +409,7 @@ export default function StartupPage() {
                         onClick={() => setSelectedCoins(c)}
                         className={`flex-1 rounded-xl py-3 text-sm font-black transition-all disabled:cursor-not-allowed disabled:opacity-40 ${
                           selectedCoins === c
-                            ? "bg-[oklch(0.55_0.17_173)] text-white"
+                            ? "bg-[#0F8A7E] text-white"
                             : "border bg-background hover:bg-muted"
                         }`}>
                         🪙 {c}
@@ -418,7 +418,7 @@ export default function StartupPage() {
                   })}
                 </div>
                 {roundIsOpen && (
-                  <p className="mt-2 rounded-xl bg-[oklch(0.96_0.05_70)] px-3 py-2 text-xs font-bold">
+                  <p className="mt-2 rounded-xl bg-[#FFF4D6] px-3 py-2 text-xs font-bold">
                     🎯 Τώρα γίνεται γύρος χρηματοδότησης («όλα ή τίποτα»). Τα KidsCoins σου φυλάγονται μέχρι να κλείσει:
                     αν ο γύρος πιάσει τον στόχο, γίνονται μερίδια· αν όχι, σου επιστρέφονται όλα.
                   </p>
@@ -436,7 +436,7 @@ export default function StartupPage() {
                 <InvestQuiz startup={startup} months={numbers.months} coins={selectedCoins} onPassed={passQuiz} />
               )}
               {quizPassed && (
-                <p className="rounded-xl bg-[oklch(0.93_0.08_173)] px-4 py-2 text-sm font-bold text-[oklch(0.35_0.12_173)]">
+                <p className="rounded-xl bg-[#E3F7F4] px-4 py-2 text-sm font-bold text-[#0F6E64]">
                   ✅ Διάβασες τα στοιχεία της εταιρείας. Μπορείς να επενδύσεις.
                 </p>
               )}
@@ -446,7 +446,7 @@ export default function StartupPage() {
               <div className="flex gap-3">
                 <Button variant="outline" className="flex-1 rounded-full" onClick={() => setInvesting(false)}>Ακύρωση</Button>
                 <Button
-                  className="flex-1 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white"
+                  className="flex-1 rounded-full bg-[#0F8A7E] font-black text-white"
                   disabled={!quizPassed || submitting || selectedCoins > (child?.coins ?? 0) + (child?.invest_capital ?? 0) || myInvested + selectedCoins > INVEST_LIMIT}
                   onClick={handleInvest}
                 >
@@ -461,13 +461,13 @@ export default function StartupPage() {
         {investments.length > 0 && (
           <div className="mt-8">
             <h3 className="mb-4 flex items-center gap-2 font-black">
-              <Award size={18} className="text-[oklch(0.75_0.18_70)]" /> Επενδυτές
+              <Award size={18} className="text-[#FFD166]" /> Επενδυτές
             </h3>
             <div className="space-y-2">
               {investments.map((inv) => (
                 <div key={inv.id} className="flex items-center justify-between rounded-xl border bg-card px-4 py-3 text-sm">
                   <span className="font-bold">{inv.investor_name}</span>
-                  <span className="font-black text-[oklch(0.55_0.17_173)]">🪙 {inv.coins}</span>
+                  <span className="font-black text-[#0F8A7E]">🪙 {inv.coins}</span>
                 </div>
               ))}
             </div>

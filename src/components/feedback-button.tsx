@@ -44,7 +44,7 @@ export function FeedbackButton() {
       <button
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        className="fixed bottom-[86px] left-4 z-[9998] rounded-full bg-white px-3 py-2 text-xs font-black text-[oklch(0.45_0.2_292)] shadow-lg ring-1 ring-[oklch(0.85_0.06_292)] transition hover:scale-105"
+        className="fixed bottom-[86px] left-4 z-[9998] rounded-full bg-white px-3 py-2 text-xs font-black text-[#5B21D6] shadow-lg ring-1 ring-[#D9CCFF] transition hover:scale-105"
       >
         💬 Η γνώμη σου
       </button>
@@ -70,7 +70,7 @@ export function FeedbackButton() {
                 onChange={(e) => setText(e.target.value)}
                 maxLength={1000}
                 rows={4}
-                className="w-full resize-none rounded-xl border border-gray-200 p-2 text-sm outline-none focus:border-[oklch(0.57_0.23_292)]"
+                className="w-full resize-none rounded-xl border border-gray-200 p-2 text-sm outline-none focus:border-[#7B3FF2]"
                 placeholder="Γράψε εδώ…"
               />
               {state === "error" && <p className="mt-1 text-xs font-semibold text-red-600">Δε στάλθηκε. Δοκίμασε ξανά σε λίγο.</p>}
@@ -80,7 +80,7 @@ export function FeedbackButton() {
                 onClick={send}
                 disabled={!text.trim() || state === "sending"}
                 className="mt-2 w-full rounded-xl py-2 text-sm font-black text-white disabled:opacity-50"
-                style={{ background: "oklch(0.57 0.23 292)" }}
+                style={{ background: "#7B3FF2" }}
               >
                 {state === "sending" ? "Αποστολή…" : "Στείλε"}
               </button>

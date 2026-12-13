@@ -34,29 +34,29 @@ function KidSummary({ kid }: { kid: Kid }) {
 
   return (
     <div className="rounded-2xl bg-white p-4 shadow-sm">
-      <p className="font-semibold text-[oklch(0.3_0.08_250)]">
+      <p className="font-semibold text-[#1F1240]">
         {kid.avatar} {kid.name}
       </p>
       {s.entries === 0 ? (
-        <p className="mt-1 text-sm text-[oklch(0.5_0.04_250)]">Δεν έχει γράψει ακόμη τίποτα αυτόν τον μήνα.</p>
+        <p className="mt-1 text-sm text-[#7B3FF2]">Δεν έχει γράψει ακόμη τίποτα αυτόν τον μήνα.</p>
       ) : (
         <>
           <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
             <div>
-              <p className="text-[oklch(0.5_0.04_250)]">Έσοδα</p>
-              <p className="font-black text-[oklch(0.35_0.12_150)]">{euroCents(s.income)}</p>
+              <p className="text-[#7B3FF2]">Έσοδα</p>
+              <p className="font-black text-[#0F6E64]">{euroCents(s.income)}</p>
             </div>
             <div>
-              <p className="text-[oklch(0.5_0.04_250)]">Έξοδα</p>
+              <p className="text-[#7B3FF2]">Έξοδα</p>
               <p className="font-black text-[oklch(0.45_0.16_25)]">{euroCents(s.spent)}</p>
             </div>
             <div>
-              <p className="text-[oklch(0.5_0.04_250)]">Έμειναν</p>
-              <p className="font-black text-[oklch(0.4_0.18_292)]">{euroCents(s.income - s.spent)}</p>
+              <p className="text-[#7B3FF2]">Έμειναν</p>
+              <p className="font-black text-[#5B21D6]">{euroCents(s.income - s.spent)}</p>
             </div>
           </div>
           {s.spent > 0 && (
-            <p className="mt-2 text-sm text-[oklch(0.5_0.04_250)]">
+            <p className="mt-2 text-sm text-[#7B3FF2]">
               ✅ Ανάγκες {euroCents(s.needs)} · ✨ Επιθυμίες {euroCents(s.wants)}
               {s.topCategory && (
                 <>
@@ -66,7 +66,7 @@ function KidSummary({ kid }: { kid: Kid }) {
               )}
             </p>
           )}
-          <p className="mt-1 text-xs text-[oklch(0.6_0.03_250)]">{s.entries} εγγραφές αυτόν τον μήνα</p>
+          <p className="mt-1 text-xs text-[#4B3F66]">{s.entries} εγγραφές αυτόν τον μήνα</p>
         </>
       )}
     </div>
@@ -77,8 +77,8 @@ export function ParentLedgerSummary({ kids }: { kids: Kid[] }) {
   if (kids.length === 0) return null;
   return (
     <section className="mb-6">
-      <h2 className="text-lg font-semibold text-[oklch(0.35_0.08_250)]">📒 Τα χρήματα του μήνα</h2>
-      <p className="mb-3 mt-1 text-sm text-[oklch(0.5_0.04_250)]">
+      <h2 className="text-lg font-semibold text-[#1F1240]">📒 Τα χρήματα του μήνα</h2>
+      <p className="mb-3 mt-1 text-sm text-[#7B3FF2]">
         Το παιδί γράφει μόνο του τα αληθινά του έσοδα και έξοδα σε ευρώ. Εσύ βλέπεις μόνο τα σύνολα, όχι τις εγγραφές μία μία, για να
         μάθει να διαχειρίζεται τα χρήματά του με εμπιστοσύνη.
       </p>

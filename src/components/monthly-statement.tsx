@@ -148,7 +148,7 @@ export function MonthlyStatement({
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Αρχικό υπόλοιπο", fmt(s.opening), ""],
-              ["Μπήκαν", signed(s.totalIn), "text-[oklch(0.5_0.15_160)]"],
+              ["Μπήκαν", signed(s.totalIn), "text-[#0F8A7E]"],
               ["Βγήκαν", fmt(s.totalOut), "text-[oklch(0.55_0.18_25)]"],
               [isCurrent ? "Υπόλοιπο σήμερα" : "Τελικό υπόλοιπο", fmt(s.closing), ""],
             ].map(([label, value, cls]) => (
@@ -159,7 +159,7 @@ export function MonthlyStatement({
             ))}
           </div>
 
-          {insight && <p className="mt-4 rounded-xl bg-[oklch(0.95_0.04_292)] px-4 py-2.5 text-sm font-semibold text-[oklch(0.4_0.15_292)]">{insight}</p>}
+          {insight && <p className="mt-4 rounded-xl bg-[#EFE7FF] px-4 py-2.5 text-sm font-semibold text-[#5B21D6]">{insight}</p>}
 
           {(() => {
             const cards = s.month.filter(isCardPayment);
@@ -175,12 +175,12 @@ export function MonthlyStatement({
               <div className="mt-5 rounded-xl ring-1 ring-border p-4">
                 <p className="text-sm font-black">Πληρωμές με κάρτα: ανάγκη ή επιθυμία;</p>
                 <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-muted">
-                  <div className="bg-[oklch(0.62_0.14_230)]" style={{ width: pct(need) }} />
-                  <div className="bg-[oklch(0.72_0.16_60)]" style={{ width: pct(want) }} />
+                  <div className="bg-[#7B3FF2]" style={{ width: pct(need) }} />
+                  <div className="bg-[#FFD166]" style={{ width: pct(want) }} />
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.62_0.14_230)]" />Ανάγκες: <b>{fmt(need)} 🪙</b></span>
-                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[oklch(0.72_0.16_60)]" />Επιθυμίες: <b>{fmt(want)} 🪙</b></span>
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7B3FF2]" />Ανάγκες: <b>{fmt(need)} 🪙</b></span>
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#FFD166]" />Επιθυμίες: <b>{fmt(want)} 🪙</b></span>
                   {open > 0 && <span className="text-muted-foreground">Χωρίς απάντηση: {fmt(open)} 🪙</span>}
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
@@ -198,7 +198,7 @@ export function MonthlyStatement({
           {(s.ins.length > 0 || s.outs.length > 0) && (
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {[
-                ["Από πού μπήκαν", s.ins, s.totalIn, "bg-[oklch(0.7_0.14_160)]"],
+                ["Από πού μπήκαν", s.ins, s.totalIn, "bg-[#2DD4BF]"],
                 ["Πού πήγαν", s.outs, s.totalOut, "bg-[oklch(0.68_0.17_25)]"],
               ].map(([title, rows, total, bar]) => (
                 <div key={title as string}>
@@ -244,7 +244,7 @@ export function MonthlyStatement({
                             {(["need", "want"] as const).map((k) => {
                               const on = kindOf(t) === k;
                               const label = k === "need" ? "Ανάγκη" : "Επιθυμία";
-                              const onCls = k === "need" ? "bg-[oklch(0.62_0.14_230)] text-white" : "bg-[oklch(0.72_0.16_60)] text-white";
+                              const onCls = k === "need" ? "bg-[#7B3FF2] text-white" : "bg-[#FFD166] text-[#1F1240]";
                               return forParent ? (
                                 on && <span key={k} className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${onCls}`}>{label}</span>
                               ) : (
@@ -263,7 +263,7 @@ export function MonthlyStatement({
                           <span className="hidden text-xs text-muted-foreground print:inline"> ({kindOf(t) === "need" ? "ανάγκη" : "επιθυμία"})</span>
                         )}
                       </td>
-                      <td className={`whitespace-nowrap py-2 text-right font-bold ${t.amount > 0 ? "text-[oklch(0.5_0.15_160)]" : "text-[oklch(0.55_0.18_25)]"}`}>
+                      <td className={`whitespace-nowrap py-2 text-right font-bold ${t.amount > 0 ? "text-[#0F8A7E]" : "text-[oklch(0.55_0.18_25)]"}`}>
                         {signed(t.amount)}
                       </td>
                     </tr>

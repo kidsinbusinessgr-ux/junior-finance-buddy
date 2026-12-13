@@ -87,7 +87,7 @@ export function LegalFormsWorkshop() {
 
   return (
     <div className="space-y-6 rounded-3xl bg-card p-4 shadow-sm ring-1 ring-border sm:p-6">
-      <p className="text-center text-sm font-black uppercase tracking-widest text-[oklch(0.5_0.17_250)]">Εργαστήριο · Ποια μορφή ταιριάζει;</p>
+      <p className="text-center text-sm font-black uppercase tracking-widest text-[#7B3FF2]">Εργαστήριο · Ποια μορφή ταιριάζει;</p>
 
       <div className="space-y-4">
         {STORIES.map((s, i) => {
@@ -130,7 +130,7 @@ export function LegalFormsWorkshop() {
         </p>
       </div>
 
-      <div className="rounded-2xl bg-[oklch(0.96_0.03_250)] p-4">
+      <div className="rounded-2xl bg-[#EFE7FF] p-4">
         <p className="font-black">🧮 Υπολόγισε τον φόρο: ατομική επιχείρηση ή ΙΚΕ;</p>
         <label className="mt-3 block text-sm font-bold">
           Κέρδος τον χρόνο: {eur(profit)}

@@ -177,13 +177,13 @@ function LearnPage() {
             )}
 
             {/* Progress bar */}
-            <div className="mx-auto mt-8 max-w-sm rounded-xl bg-[oklch(0.45_0.18_292)] p-5">
+            <div className="mx-auto mt-8 max-w-sm rounded-xl bg-[#5B21D6] p-5">
               <div className="flex items-center justify-between text-sm font-bold">
-                <span className="flex items-center gap-2"><Star size={16} className="text-[oklch(0.85_0.18_70)]" /> {totalXP} XP</span>
+                <span className="flex items-center gap-2"><Star size={16} className="text-[#FFD166]" /> {totalXP} XP</span>
                 <span>{totalAvailable}/{allLessons.length} διαθέσιμα</span>
               </div>
-              <div className="mt-3 h-3 overflow-hidden rounded-full bg-[oklch(0.36_0.13_292)]">
-                <div className="h-full rounded-full bg-[oklch(0.85_0.18_70)] transition-all" style={{ width: `${(totalAvailable / allLessons.length) * 100}%` }} />
+              <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#5B21D6]">
+                <div className="h-full rounded-full bg-[#FFD166] transition-all" style={{ width: `${(totalAvailable / allLessons.length) * 100}%` }} />
               </div>
             </div>
           </div>
@@ -197,7 +197,7 @@ function LearnPage() {
           {/* Module 1 */}
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-3">
-              <span className="rounded-full bg-[oklch(0.57_0.23_292)] px-4 py-1 text-xs font-black text-white uppercase tracking-widest">Module 1</span>
+              <span className="rounded-full bg-[#7B3FF2] px-4 py-1 text-xs font-black text-white uppercase tracking-widest">Module 1</span>
               <h2 className="text-2xl font-black">Χρήματα και επιχείρηση</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +209,7 @@ function LearnPage() {
                   <div className="flex items-start justify-between">
                     <span className="text-4xl">{lesson.emoji}</span>
                     {lesson.unlocked ? (
-                      <span className="flex items-center gap-1 rounded-full bg-[oklch(0.88_0.1_55)] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
+                      <span className="flex items-center gap-1 rounded-full bg-[#FFD166] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
                         <Star size={10} /> +{lesson.xp} XP
                       </span>
                     ) : (
@@ -220,7 +220,7 @@ function LearnPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.desc}</p>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="flex items-center gap-1 text-xs text-muted-foreground"><BookOpenCheck size={12} /> {lesson.duration}</span>
-                    {lesson.completed && <Award size={16} className="text-[oklch(0.55_0.17_173)]" />}
+                    {lesson.completed && <Award size={16} className="text-[#0F8A7E]" />}
                   </div>
                   {lesson.unlocked && (
                     <Link to="/learn/$lessonId" params={{ lessonId: String(lesson.id) }}>
@@ -243,7 +243,7 @@ function LearnPage() {
           {/* Module 2 */}
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-3">
-              <span className="rounded-full bg-[oklch(0.55_0.17_173)] px-4 py-1 text-xs font-black text-white uppercase tracking-widest">Module 2</span>
+              <span className="rounded-full bg-[#0F8A7E] px-4 py-1 text-xs font-black text-white uppercase tracking-widest">Module 2</span>
               <h2 className="text-2xl font-black">Startup Builder</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,7 +255,7 @@ function LearnPage() {
                   <div className="flex items-start justify-between">
                     <span className="text-4xl">{lesson.emoji}</span>
                     {lesson.unlocked ? (
-                      <span className="flex items-center gap-1 rounded-full bg-[oklch(0.88_0.1_55)] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
+                      <span className="flex items-center gap-1 rounded-full bg-[#FFD166] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
                         <Star size={10} /> +{lesson.xp} XP
                       </span>
                     ) : (
@@ -266,7 +266,7 @@ function LearnPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.desc}</p>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="flex items-center gap-1 text-xs text-muted-foreground"><BookOpenCheck size={12} /> {lesson.duration}</span>
-                    {lesson.completed && <Award size={16} className="text-[oklch(0.55_0.17_173)]" />}
+                    {lesson.completed && <Award size={16} className="text-[#0F8A7E]" />}
                   </div>
                   {lesson.unlocked && (
                     <Link to="/learn/$lessonId" params={{ lessonId: String(lesson.id) }}>
@@ -288,17 +288,17 @@ function LearnPage() {
 
           {/* Investment Simulator Feature Card */}
           <Link to="/stocks" className="mt-4 block">
-            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[oklch(0.22_0.05_240)] to-[oklch(0.15_0.08_260)] p-8 text-white shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl">
+            <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1F1240] to-[#1F1240] p-8 text-white shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-br from-[oklch(0.4_0.2_280/0.3)] to-transparent" />
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <span className="text-5xl">📈</span>
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.17em] text-[oklch(0.75_0.15_280)]">Νέο · Διαδραστικό</p>
+                    <p className="text-xs font-black uppercase tracking-[0.17em] text-[#A893E0]">Νέο · Διαδραστικό</p>
                     <h2 className="text-2xl font-black sm:text-3xl">Επενδύσεις με αληθινές τιμές</h2>
                   </div>
                 </div>
-                <p className="mt-4 max-w-xl text-[oklch(0.9_0.03_260)] leading-relaxed">
+                <p className="mt-4 max-w-xl text-[#EFE7FF] leading-relaxed">
                   Μάθε τι είναι μετοχές, δες <strong>πραγματικές τιμές</strong> από Apple, Netflix, Roblox και άλλες εταιρείες που ξέρεις και χρησιμοποίησε τα εικονικά KidsCoins σου για να εξασκηθείς στο να επενδύεις.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -306,7 +306,7 @@ function LearnPage() {
                   <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">🎮 Εικονικό χαρτοφυλάκιο</span>
                   <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">💡 Μαθήματα επενδύσεων</span>
                 </div>
-                <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[oklch(0.6_0.22_280)] px-6 py-3 font-black text-white transition-all group-hover:bg-[oklch(0.65_0.22_280)]">
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#7B3FF2] px-6 py-3 font-black text-white transition-all group-hover:bg-[#7B3FF2]">
                   Ξεκίνα τώρα →
                 </div>
               </div>

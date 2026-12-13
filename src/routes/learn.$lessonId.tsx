@@ -16,7 +16,7 @@ import { JarsWorkshop } from "@/components/jars-workshop";
 import { LegalFormsWorkshop } from "@/components/legal-forms-workshop";
 import { WorkshopBoundary } from "@/components/workshop-boundary";
 
-// Lesson colours are written like "oklch(0.57_0.23_292)" (Tailwind style); CSS needs spaces.
+// Lesson colours are written like "#7B3FF2" (Tailwind style); CSS needs spaces.
 const lessonColor = (c: string) => c.replace(/_/g, " ");
 
 // A slide's text: each line on its own; lines that start with "1)", "2)", …
@@ -99,7 +99,7 @@ const lessons: Record<string, Lesson> = {
     title: "Γιατί ένα διαμάντι αξίζει περισσότερο από το νερό;",
     emoji: "💰",
     xp: 100,
-    color: "oklch(0.57_0.23_292)",
+    color: "#7B3FF2",
     slides: [
       {
         heading: "Το παράδοξο: το νερό και το διαμάντι",
@@ -158,7 +158,7 @@ const lessons: Record<string, Lesson> = {
     title: "Ανάγκες και επιθυμίες",
     emoji: "🛒",
     xp: 150,
-    color: "oklch(0.55_0.17_173)",
+    color: "#0F8A7E",
     slides: [
       {
         heading: "Η παγίδα του FOMO",
@@ -277,7 +277,7 @@ const lessons: Record<string, Lesson> = {
     title: "Ο πρώτος μου προϋπολογισμός",
     emoji: "📊",
     xp: 200,
-    color: "oklch(0.57_0.23_292)",
+    color: "#7B3FF2",
     workshop: "moneyplan",
     slides: [
       {
@@ -337,7 +337,7 @@ const lessons: Record<string, Lesson> = {
     title: "Τι είναι επιχείρηση;",
     emoji: "🏪",
     xp: 200,
-    color: "oklch(0.55_0.17_173)",
+    color: "#0F8A7E",
     slides: [
       {
         heading: "Επιχείρηση σημαίνει λύση σε ένα πρόβλημα",
@@ -396,7 +396,7 @@ const lessons: Record<string, Lesson> = {
     title: "Χρήματα και ευτυχία",
     emoji: "😊",
     xp: 250,
-    color: "oklch(0.57_0.23_292)",
+    color: "#7B3FF2",
     slides: [
       {
         heading: "Τι λέει η επιστήμη για τα χρήματα και την ευτυχία",
@@ -455,7 +455,7 @@ const lessons: Record<string, Lesson> = {
     title: "Brainstorming: βρες την ιδέα σου",
     emoji: "💡",
     xp: 200,
-    color: "oklch(0.57_0.23_292)",
+    color: "#7B3FF2",
     workshop: "brainstorm",
     slides: [
       { heading: "Το πρόβλημα είναι η ιδέα", body: "Κάθε επιτυχημένη επιχείρηση λύνει ένα πρόβλημα:\n• Airbnb: τα ξενοδοχεία ήταν ακριβά και γέμιζαν όταν γινόταν ένα μεγάλο συνέδριο.\n• Uber: οι ιδρυτές της δεν έβρισκαν εύκολα ταξί.\nΡώτα τον εαυτό σου:\n1) Τι με εκνευρίζει;\n2) Τι μου λείπει στην καθημερινότητά μου;\nΕκεί κρύβεται η ιδέα.", emoji: "🔍" },
@@ -469,7 +469,7 @@ const lessons: Record<string, Lesson> = {
     ],
   },
   "8": {
-    id: 8, title: "Business Model Canvas", emoji: "🗺️", xp: 250, color: "oklch(0.55_0.17_173)", workshop: "bmc",
+    id: 8, title: "Business Model Canvas", emoji: "🗺️", xp: 250, color: "#0F8A7E", workshop: "bmc",
     slides: [
       { heading: "Ένα επιχειρηματικό σχέδιο σε μία σελίδα", body: "Το Business Model Canvas (BMC) δείχνει όλη την επιχείρησή σου σε εννέα κουτιά.\n• Αντί για: ένα επιχειρηματικό σχέδιο 50 σελίδων.\n• Σε βάζει: να σκεφτείς τα βασικά σε μισή ώρα.\nΤο χρησιμοποιούν μικρές και μεγάλες εταιρείες σε όλο τον κόσμο.", emoji: "📋" },
       { heading: "Τα εννέα κουτιά, με τη σειρά", body: "Τα συμπληρώνουμε πάντα με αυτή τη σειρά:\n1) Τμήματα πελατών: για ποιον το φτιάχνεις;\n2) Πρόταση αξίας: γιατί να διαλέξουν εσένα;\n3) Κανάλια: πώς σε βρίσκουν;\n4) Σχέσεις με πελάτες: πώς τους κρατάς κοντά;\n5) Ροές εσόδων: ποιος πληρώνει και πόσο;\n6) Βασικοί πόροι: τι χρειάζεσαι;\n7) Βασικές δραστηριότητες: τι κάνεις κάθε ημέρα;\n8) Βασικοί συνεργάτες: ποιος σε βοηθάει;\n9) Δομή κόστους: πού ξοδεύεις χρήματα;\nΞεκινάμε από τους πελάτες, γιατί όλα τα άλλα εξαρτώνται από αυτούς.", emoji: "🔲" },
@@ -501,7 +501,7 @@ const lessons: Record<string, Lesson> = {
     ],
   },
   "10": {
-    id: 10, title: "Τιμολόγηση και νεκρό σημείο", emoji: "💹", xp: 300, color: "oklch(0.57_0.23_292)", workshop: "costing",
+    id: 10, title: "Τιμολόγηση και νεκρό σημείο", emoji: "💹", xp: 300, color: "#7B3FF2", workshop: "costing",
     slides: [
       { heading: "Πώς ορίζεις την τιμή", body: "Τρεις τρόποι:\nΑ) Κόστος και περιθώριο (cost-plus): υπολογίζεις το κόστος και προσθέτεις το κέρδος που θέλεις. Π.χ. κόστος 3 € και 50% κέρδος δίνουν τιμή 4,50 €.\nΒ) Ανταγωνισμός: κοιτάς τι χρεώνουν οι άλλοι.\nΓ) Αξία: χρεώνεις με βάση το πόσο αξίζει η λύση για τον πελάτη. Αν, για παράδειγμα, του γλιτώνεις 100 €, μπορείς άνετα να χρεώσεις 30 €.", emoji: "💰" },
       { heading: "Το νεκρό σημείο (break-even)", body: "Νεκρό σημείο είναι το σημείο όπου ούτε χάνεις ούτε κερδίζεις.\nΤύπος: νεκρό σημείο = σταθερό κόστος ÷ (τιμή − μεταβλητό κόστος ανά τεμάχιο)\nΠαράδειγμα:\n1) Σταθερό κόστος: 200 € τον μήνα.\n2) Τιμή: 10 € το τεμάχιο.\n3) Κόστος ανά προϊόν: 4 €.\n4) Νεκρό σημείο: 200 ÷ (10 − 4) ≈ 33,3, άρα χρειάζεσαι 34 πωλήσεις τον μήνα.", emoji: "📊" },
@@ -514,7 +514,7 @@ const lessons: Record<string, Lesson> = {
     ],
   },
   "11": {
-    id: 11, title: "Pitch: πούλησε την ιδέα σου", emoji: "🎤", xp: 300, color: "oklch(0.55_0.17_173)", workshop: "pitch",
+    id: 11, title: "Pitch: πούλησε την ιδέα σου", emoji: "🎤", xp: 300, color: "#0F8A7E", workshop: "pitch",
     slides: [
       { heading: "Τι είναι ένα pitch", body: "Pitch είναι η σύντομη παρουσίαση της ιδέας σου σε κάποιον που μπορεί να επενδύσει ή να αγοράσει.\n• Χρόνος: περίπου δύο λεπτά ή δέκα διαφάνειες.\n• Στόχος: όχι να τα εξηγήσεις όλα, αλλά να πουν «θέλω να μάθω περισσότερα».\nΠαράδειγμα: το pitch της Airbnb το 2009 είχε μόλις δέκα διαφάνειες και η εταιρεία πήρε τα πρώτα 600.000 δολάρια από επενδυτές.", emoji: "🚀" },
       { heading: "Η δομή του pitch (δέκα διαφάνειες)", body: "1) Πρόβλημα\n2) Λύση\n3) Αγορά\n4) Προϊόν\n5) Πώς βγάζεις χρήματα\n6) Ανταγωνισμός\n7) Marketing\n8) Ομάδα\n9) Αριθμοί\n10) Τι ζητάς", emoji: "📑" },
@@ -527,7 +527,7 @@ const lessons: Record<string, Lesson> = {
     ],
   },
   "12": {
-    id: 12, title: "Ποια μορφή εταιρείας;", emoji: "⚖️", xp: 250, color: "oklch(0.5_0.17_250)", workshop: "forms",
+    id: 12, title: "Ποια μορφή εταιρείας;", emoji: "⚖️", xp: 250, color: "#7B3FF2", workshop: "forms",
     slides: [
       { heading: "Τι είναι η «μορφή» μιας επιχείρησης", body: "Όταν ξεκινάς μια επιχείρηση, διαλέγεις και τη νομική της μορφή. Η μορφή απαντά σε τρεις ερωτήσεις:\n1) Πόσοι είναι οι ιδρυτές;\n2) Αν η επιχείρηση χρωστάει, χάνει ο ιδρυτής και τα δικά του χρήματα; Αυτό λέγεται ευθύνη.\n3) Πόσο φόρο πληρώνει στο κέρδος;", emoji: "⚖️" },
       { heading: "Ευθύνη: περιορισμένη ή απεριόριστη;", body: "Φαντάσου ότι η επιχείρηση έχει έναν δικό της κουμπαρά.\n• Περιορισμένη ευθύνη: αν η επιχείρηση χρωστάει, χάνεται μόνο ο κουμπαράς της. Τα χρήματα του ιδρυτή μένουν ασφαλή.\n• Απεριόριστη ευθύνη: αν ο κουμπαράς αδειάσει, το χρέος πληρώνεται και από τα χρήματα του ιδρυτή, ακόμη και από το σπίτι του.\nΓι' αυτό πολλοί επιχειρηματίες προτιμούν μορφές με περιορισμένη ευθύνη.", emoji: "🐷" },
@@ -657,7 +657,7 @@ function LessonPage() {
           <div className="text-8xl">{lesson.emoji}</div>
           <h1 className="mt-6 text-4xl font-black">{lesson.title}</h1>
           <div className="mt-6 flex justify-center gap-6 text-sm font-bold">
-            <span className="flex items-center gap-1 rounded-full bg-[oklch(0.88_0.1_55)] px-3 py-1.5 text-[oklch(0.35_0.12_35)]">
+            <span className="flex items-center gap-1 rounded-full bg-[#FFD166] px-3 py-1.5 text-[oklch(0.35_0.12_35)]">
               <Star size={14} /> {lesson.xp} XP
             </span>
             <span className="flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-secondary-foreground">
@@ -784,7 +784,7 @@ function LessonPage() {
               {currentQ.options.map((opt, i) => {
                 let style = "border-border bg-background hover:border-primary hover:bg-secondary";
                 if (answered) {
-                  if (i === currentQ.correct) style = "border-[oklch(0.55_0.17_173)] bg-[oklch(0.93_0.06_173)] text-[oklch(0.2_0.08_173)]";
+                  if (i === currentQ.correct) style = "border-[#0F8A7E] bg-[#E3F7F4] text-[#0F6E64]";
                   else if (i === selected && i !== currentQ.correct) style = "border-destructive bg-[oklch(0.95_0.04_25)] text-destructive";
                   else style = "border-border bg-background opacity-50";
                 }
@@ -804,7 +804,7 @@ function LessonPage() {
               })}
             </div>
             {answered && (
-              <div className={`mt-5 rounded-xl p-4 text-sm font-bold leading-relaxed ${selected === currentQ.correct ? "bg-[oklch(0.93_0.06_173)] text-[oklch(0.2_0.08_173)]" : "bg-[oklch(0.95_0.04_25)] text-destructive"}`}>
+              <div className={`mt-5 rounded-xl p-4 text-sm font-bold leading-relaxed ${selected === currentQ.correct ? "bg-[#E3F7F4] text-[#0F6E64]" : "bg-[oklch(0.95_0.04_25)] text-destructive"}`}>
                 {selected === currentQ.correct ? `✅ ${currentQ.explain}` : `❌ Λάθος! ${currentQ.explain.replace(/^(Σωστά|Ακριβώς|Μπράβο)[.!]?\s*/u, "")}`}
               </div>
             )}
@@ -839,8 +839,8 @@ function LessonPage() {
         <p className="mt-3 text-lg text-muted-foreground">
           {score} / {totalQuestions} σωστές απαντήσεις
         </p>
-        <div className="mx-auto mt-8 max-w-xs rounded-2xl bg-[oklch(0.88_0.1_55)] px-6 py-5">
-          <p className="text-sm font-black uppercase tracking-widest text-[oklch(0.45_0.13_50)]">Κέρδισες</p>
+        <div className="mx-auto mt-8 max-w-xs rounded-2xl bg-[#FFD166] px-6 py-5">
+          <p className="text-sm font-black uppercase tracking-widest text-[#4A3388]">Κέρδισες</p>
           <p className="mt-1 text-5xl font-black text-[oklch(0.35_0.12_35)]">
             +{reward.state === "saved" ? reward.gain : earnedXP} XP
           </p>
@@ -858,7 +858,7 @@ function LessonPage() {
         <div className="mt-8 rounded-xl border bg-card p-5 text-left">
           {lesson.questions.map((q, i) => (
             <div key={i} className={`flex items-start gap-3 py-2 ${i < lesson.questions.length - 1 ? "border-b" : ""}`}>
-              {wrongAnswers.includes(i) ? <XCircle size={18} className="mt-0.5 shrink-0 text-destructive" /> : <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[oklch(0.55_0.17_173)]" />}
+              {wrongAnswers.includes(i) ? <XCircle size={18} className="mt-0.5 shrink-0 text-destructive" /> : <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#0F8A7E]" />}
               <p className="text-sm">{q.q}</p>
             </div>
           ))}

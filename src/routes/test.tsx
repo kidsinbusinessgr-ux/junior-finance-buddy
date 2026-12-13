@@ -174,7 +174,7 @@ function Questions({ kind, onSubmitted }: { kind: Kind; onSubmitted: (r: Extract
         <span>{kind === "pre" ? "Πρώτο τεστ" : "Τελικό τεστ"}</span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full bg-[oklch(0.57_0.23_292)] transition-all" style={{ width: `${(step / TEST_TOTAL) * 100}%` }} />
+        <div className="h-full rounded-full bg-[#7B3FF2] transition-all" style={{ width: `${(step / TEST_TOTAL) * 100}%` }} />
       </div>
 
       <p className="mt-6 text-xl font-black leading-snug">{q ? q.text : CONFIDENCE_QUESTION}</p>
@@ -186,7 +186,7 @@ function Questions({ kind, onSubmitted }: { kind: Kind; onSubmitted: (r: Extract
                 key={opt}
                 onClick={() => setAnswers((a) => a.map((v, j) => (j === step - 1 ? i : v)))}
                 className={`rounded-2xl border-2 px-4 py-3 text-left font-bold transition-colors ${
-                  chosen === i ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.95_0.04_292)]" : "border-border hover:bg-muted/50"
+                  chosen === i ? "border-[#7B3FF2] bg-[#EFE7FF]" : "border-border hover:bg-muted/50"
                 } ${i === q.options.length ? "text-muted-foreground" : ""}`}
               >
                 {opt}
@@ -197,7 +197,7 @@ function Questions({ kind, onSubmitted }: { kind: Kind; onSubmitted: (r: Extract
                 key={label}
                 onClick={() => setConfidence(i + 1)}
                 className={`rounded-2xl border-2 px-4 py-3 text-left font-bold transition-colors ${
-                  chosen === i + 1 ? "border-[oklch(0.57_0.23_292)] bg-[oklch(0.95_0.04_292)]" : "border-border hover:bg-muted/50"
+                  chosen === i + 1 ? "border-[#7B3FF2] bg-[#EFE7FF]" : "border-border hover:bg-muted/50"
                 }`}
               >
                 {label}
@@ -235,7 +235,7 @@ function Scores({ pre, post }: { pre: number; post: number }) {
           {pre}/{TEST_TOTAL}
         </p>
       </div>
-      <div className="rounded-2xl bg-[oklch(0.95_0.05_173)] p-4">
+      <div className="rounded-2xl bg-[#E3F7F4] p-4">
         <p className="text-xs font-bold text-muted-foreground">Μετά</p>
         <p className="mt-1 text-3xl font-black">
           {post}/{TEST_TOTAL}
@@ -278,7 +278,7 @@ function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }
           const r = result.review![i]!;
           const ok = r.chosen === r.correct;
           return (
-            <li key={q.id} className={`rounded-2xl border p-4 ${ok ? "border-[oklch(0.8_0.1_160)] bg-[oklch(0.97_0.03_160)]" : "bg-muted/40"}`}>
+            <li key={q.id} className={`rounded-2xl border p-4 ${ok ? "border-[#2DD4BF] bg-[#EFE7FF]" : "bg-muted/40"}`}>
               <p className="font-bold">
                 {ok ? "✅" : "💡"} {q.text}
               </p>

@@ -29,7 +29,7 @@ export function MyCanvasPanel() {
   }, [open]);
 
   return (
-    <section className="border-b bg-[oklch(0.97_0.02_173)] px-4 py-4 sm:px-6">
+    <section className="border-b bg-[#EFE7FF] px-4 py-4 sm:px-6">
       <div className="mx-auto max-w-[1280px]">
         <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
@@ -42,7 +42,7 @@ export function MyCanvasPanel() {
           </div>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="shrink-0 rounded-full bg-[oklch(0.55_0.17_173)] px-5 py-2.5 text-sm font-black text-white"
+            className="shrink-0 rounded-full bg-[#0F8A7E] px-5 py-2.5 text-sm font-black text-white"
           >
             {open ? "Κλείσε το canvas" : "Δες το canvas σου"}
           </button>

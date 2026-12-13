@@ -631,14 +631,14 @@ export function StartupDrawing({
   };
 
   return (
-    <div className="rounded-2xl border-2 border-[oklch(0.57_0.23_292)] bg-card p-4 sm:p-5">
+    <div className="rounded-2xl border-2 border-[#7B3FF2] bg-card p-4 sm:p-5">
       <h3 className="text-lg font-black">{title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
       {stamp && (
         <button
           type="button"
           onClick={putStamp}
-          className="mt-3 inline-flex h-9 items-center gap-2 rounded-full bg-[oklch(0.95_0.05_292)] px-4 text-sm font-black text-[oklch(0.45_0.2_292)] hover:bg-[oklch(0.92_0.07_292)]"
+          className="mt-3 inline-flex h-9 items-center gap-2 rounded-full bg-[#EFE7FF] px-4 text-sm font-black text-[#5B21D6] hover:bg-[#E9DEFF]"
         >
           <img src={stamp.src} alt="" className="h-6 w-6 rounded bg-white object-contain" /> {stamp.label}
         </button>
@@ -657,7 +657,7 @@ export function StartupDrawing({
             key={label}
             type="button"
             onClick={() => playTune(t)}
-            className={`h-8 rounded-full px-3 text-sm font-bold ${tune === t ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+            className={`h-8 rounded-full px-3 text-sm font-bold ${tune === t ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
           >
             {label}
           </button>
@@ -678,7 +678,7 @@ export function StartupDrawing({
         ))}
         {/* Any colour: the device's own colour palette */}
         <label
-          className={`relative flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-sm font-bold ${!eraser && !COLORS.includes(color) ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`relative flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-sm font-bold ${!eraser && !COLORS.includes(color) ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
           title="Διάλεξε όποιο χρώμα θέλεις"
         >
           <span
@@ -700,14 +700,14 @@ export function StartupDrawing({
         <button
           type="button"
           onClick={() => setTool("move")}
-          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "move" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "move" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
           ✋ Μετακίνηση
         </button>
         <button
           type="button"
           onClick={() => setTool("brush")}
-          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "brush" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "brush" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
           🖌️ Πινέλο
         </button>
@@ -717,7 +717,7 @@ export function StartupDrawing({
             type="button"
             aria-label={`Πάχος ${s}`}
             onClick={() => pickSize(s)}
-            className={`flex h-9 w-9 items-center justify-center rounded-xl ${size === s ? "bg-[oklch(0.57_0.23_292)]" : "bg-muted"}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-xl ${size === s ? "bg-[#7B3FF2]" : "bg-muted"}`}
           >
             <span className="rounded-full bg-foreground" style={{ width: s / 1.5 + 3, height: s / 1.5 + 3, backgroundColor: size === s ? "#fff" : undefined }} />
           </button>
@@ -725,14 +725,14 @@ export function StartupDrawing({
         <button
           type="button"
           onClick={() => toggle("bucket")}
-          className={`h-9 rounded-xl px-3 text-sm font-bold ${bucket ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${bucket ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
           🪣 Γέμισμα
         </button>
         <button
           type="button"
           onClick={() => toggle("eraser")}
-          className={`h-9 rounded-xl px-3 text-sm font-bold ${eraser ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${eraser ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
           🧽 Γόμα
         </button>
@@ -750,7 +750,7 @@ export function StartupDrawing({
             title={s.label}
             aria-label={s.label}
             onClick={() => toggle(s.tool)}
-            className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl font-black ${tool === s.tool ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl font-black ${tool === s.tool ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
           >
             {s.icon}
           </button>
@@ -770,7 +770,7 @@ export function StartupDrawing({
                 setSticker(s);
                 setTool((cur) => (cur === "sticker" && sticker === s ? "brush" : "sticker"));
               }}
-              className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl ${tool === "sticker" && sticker === s ? "bg-[oklch(0.57_0.23_292)]" : "bg-muted"}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-xl text-xl ${tool === "sticker" && sticker === s ? "bg-[#7B3FF2]" : "bg-muted"}`}
             >
               {s}
             </button>
@@ -788,12 +788,12 @@ export function StartupDrawing({
           placeholder="Γράψε μια λέξη, π.χ. το όνομα του προϊόντος"
           onFocus={() => setTool("text")}
           onChange={(e) => { setText(e.target.value); setTool("text"); }}
-          className={`h-9 min-w-0 flex-1 rounded-xl border-2 bg-background px-3 text-sm ${tool === "text" ? "border-[oklch(0.57_0.23_292)]" : "border-muted"}`}
+          className={`h-9 min-w-0 flex-1 rounded-xl border-2 bg-background px-3 text-sm ${tool === "text" ? "border-[#7B3FF2]" : "border-muted"}`}
         />
         <button
           type="button"
           onClick={() => toggle("text")}
-          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "text" ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+          className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "text" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
           🔤 Κείμενο
         </button>
@@ -805,7 +805,7 @@ export function StartupDrawing({
             key={f.label}
             type="button"
             onClick={() => pickFont(i)}
-            className={`h-9 rounded-xl px-3 ${font === i ? "bg-[oklch(0.57_0.23_292)] text-white" : "bg-muted"}`}
+            className={`h-9 rounded-xl px-3 ${font === i ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
             style={{ font: fontCss(i, 15) }}
           >
             {f.label}
@@ -853,8 +853,8 @@ export function StartupDrawing({
       </div>
 
       {selected !== null && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[oklch(0.96_0.03_292)] px-3 py-2">
-          <span className="flex-1 text-xs font-bold text-[oklch(0.45_0.2_292)]">
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#EFE7FF] px-3 py-2">
+          <span className="flex-1 text-xs font-bold text-[#5B21D6]">
             ✋ Σύρε το όπου θέλεις. Με δύο δάχτυλα το μεγαλώνεις ή το μικραίνεις{selected !== null && !texts[selected]?.shape && " (στον υπολογιστή, με τις τελίτσες πάχους)"}.{selected !== null && texts[selected]?.shape
               ? " Μπορείς να του αλλάξεις και χρώμα ή πάχος και να το γεμίσεις με το 🪣."
               : selected !== null && !texts[selected]?.sticker && " Μπορείς να του αλλάξεις και χρώμα ή γράμματα."}
@@ -862,7 +862,7 @@ export function StartupDrawing({
           <button type="button" onClick={deleteSelected} className="h-8 rounded-full bg-white px-3 text-sm font-bold">
             🗑️ Σβήσε το
           </button>
-          <button type="button" onClick={() => setSelected(null)} className="h-8 rounded-full bg-[oklch(0.57_0.23_292)] px-3 text-sm font-bold text-white">
+          <button type="button" onClick={() => setSelected(null)} className="h-8 rounded-full bg-[#7B3FF2] px-3 text-sm font-bold text-white">
             ✔️ Έτοιμο
           </button>
         </div>
@@ -877,7 +877,7 @@ export function StartupDrawing({
           </Button>
         )}
         <Button
-          className="h-11 flex-1 rounded-full bg-[oklch(0.55_0.17_173)] font-black text-white hover:bg-[oklch(0.48_0.17_173)]"
+          className="h-11 flex-1 rounded-full bg-[#0F8A7E] font-black text-white hover:bg-[#0F8A7E]"
           onClick={handleSave}
           disabled={saving || !dirty}
         >

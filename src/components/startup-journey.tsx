@@ -50,11 +50,11 @@ export function StartupJourney({
               <button
                 type="button"
                 onClick={() => onOpen(s.lesson)}
-                className="flex h-full w-full flex-col gap-1 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)] p-3 text-left text-sm transition-colors hover:bg-[oklch(0.92_0.05_173)]"
+                className="flex h-full w-full flex-col gap-1 rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-3 text-left text-sm transition-colors hover:bg-[#E3F7F4]"
               >
                 <span className="text-xl">✅</span>
                 <span className="font-black">{s.label}</span>
-                <span className="text-xs font-bold text-[oklch(0.42_0.12_173)]">Δες το →</span>
+                <span className="text-xs font-bold text-[#0F8A7E]">Δες το →</span>
               </button>
             ) : (
               <Link
@@ -62,8 +62,8 @@ export function StartupJourney({
                 params={{ lessonId: String(s.lesson) }}
                 className={`flex h-full flex-col gap-1 rounded-2xl border-2 p-3 text-sm transition-colors ${
                   s.done
-                    ? "border-[oklch(0.55_0.17_173)] bg-[oklch(0.96_0.03_173)]"
-                    : "border-dashed border-border hover:border-[oklch(0.57_0.23_292)] hover:bg-[oklch(0.97_0.02_292)]"
+                    ? "border-[#0F8A7E] bg-[#EFE7FF]"
+                    : "border-dashed border-border hover:border-[#7B3FF2] hover:bg-[#EFE7FF]"
                 }`}
               >
                 <span className="text-xl">{s.done ? "✅" : s.emoji}</span>

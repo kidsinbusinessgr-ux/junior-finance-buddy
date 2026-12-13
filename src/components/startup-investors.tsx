@@ -54,12 +54,12 @@ export function SharesInfo({ startup }: { startup: ShareNumbers }) {
         </div>
       </div>
       {open && (
-        <div className="mt-4 rounded-xl bg-[oklch(0.96_0.05_70)] p-4">
+        <div className="mt-4 rounded-xl bg-[#FFF4D6] p-4">
           <p className="text-sm font-black">
             🎯 Γύρος χρηματοδότησης: 🪙 {fmt(startup.round_raised)} / {fmt(goal)}
           </p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white">
-            <div className="h-full rounded-full bg-[oklch(0.7_0.17_70)]" style={{ width: `${Math.min(100, (startup.round_raised / goal) * 100)}%` }} />
+            <div className="h-full rounded-full bg-[#FFD166]" style={{ width: `${Math.min(100, (startup.round_raised / goal) * 100)}%` }} />
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
             Λήγει σε {daysLeft(startup.round_ends_at!)} {daysLeft(startup.round_ends_at!) === 1 ? "ημέρα" : "ημέρες"}. «Όλα ή τίποτα»: αν πιάσει τον στόχο, τα KidsCoins γίνονται μερίδια και η εταιρεία κερδίζει φήμη· αν όχι, επιστρέφονται σε όσους επένδυσαν.
@@ -134,8 +134,8 @@ export function MyStake({
   };
 
   return (
-    <div className="rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.97_0.03_173)] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.4_0.12_173)]">💼 Το μερίδιό σου</p>
+    <div className="rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-6">
+      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">💼 Το μερίδιό σου</p>
       <div className="mt-3 grid grid-cols-3 gap-3 text-center">
         <div>
           <p className="text-xs text-muted-foreground">Κατέχεις</p>
@@ -162,7 +162,7 @@ export function MyStake({
           <p className="text-center text-sm font-bold">Θα πάρεις 🪙 {fmt(value)} και δε θα έχεις πια μερίδιο. Σίγουρα;</p>
           <div className="flex gap-2">
             <button onClick={() => setConfirming(false)} className="flex-1 rounded-full border-2 bg-white py-2 text-sm font-black">Όχι</button>
-            <button onClick={sell} disabled={busy} className="flex-1 rounded-full bg-[oklch(0.55_0.17_173)] py-2 text-sm font-black text-white disabled:opacity-60">
+            <button onClick={sell} disabled={busy} className="flex-1 rounded-full bg-[#0F8A7E] py-2 text-sm font-black text-white disabled:opacity-60">
               {busy ? "…" : "Ναι, πούλησε"}
             </button>
           </div>
@@ -283,7 +283,7 @@ export function MyStartupInvestments({ childId }: { childId: string }) {
   const gain = totalValue - totalInvested;
 
   return (
-    <div className="mb-10 rounded-2xl border-2 border-[oklch(0.55_0.17_173)] bg-[oklch(0.97_0.03_173)] p-5">
+    <div className="mb-10 rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-black">Οι επενδύσεις μου</h2>
         <p className={`text-sm font-black ${gain >= 0 ? "text-green-700" : "text-red-600"}`}>

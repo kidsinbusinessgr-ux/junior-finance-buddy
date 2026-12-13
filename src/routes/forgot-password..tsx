@@ -34,14 +34,14 @@ function ForgotPasswordPage() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-5"
-      style={{ background: "oklch(0.98 0.01 292)" }}
+      style={{ background: "#EFE7FF" }}
     >
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg"
-            style={{ background: "oklch(0.57 0.23 292)" }}
+            style={{ background: "#7B3FF2" }}
           >
             🏦
           </div>
@@ -61,7 +61,7 @@ function ForgotPasswordPage() {
               <a
                 href="/login"
                 className="text-sm font-black"
-                style={{ color: "oklch(0.57 0.23 292)" }}
+                style={{ color: "#7B3FF2" }}
               >
                 ← Πίσω στη σύνδεση
               </a>
@@ -95,14 +95,14 @@ function ForgotPasswordPage() {
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95"
-                  style={{ background: "oklch(0.57 0.23 292)" }}
+                  style={{ background: "#7B3FF2" }}
                 >
                   {loading ? "Αποστολή…" : "Αποστολή συνδέσμου →"}
                 </button>
               </form>
 
               <p className="text-center text-sm text-gray-400 font-semibold mt-5">
-                <a href="/login" className="font-black" style={{ color: "oklch(0.57 0.23 292)" }}>
+                <a href="/login" className="font-black" style={{ color: "#7B3FF2" }}>
                   ← Πίσω στη σύνδεση
                 </a>
               </p>

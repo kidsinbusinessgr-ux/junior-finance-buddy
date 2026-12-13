@@ -88,21 +88,21 @@ export function PolicyUpdate() {
         </ul>
         <p className="mt-4 text-sm">
           Διαβάστε τα πλήρη κείμενα:{" "}
-          <a href="/privacy" target="_blank" rel="noreferrer" className="font-bold text-[oklch(0.45_0.2_292)] underline">
+          <a href="/privacy" target="_blank" rel="noreferrer" className="font-bold text-[#5B21D6] underline">
             Πολιτική Απορρήτου
           </a>
           ,{" "}
-          <a href="/terms" target="_blank" rel="noreferrer" className="font-bold text-[oklch(0.45_0.2_292)] underline">
+          <a href="/terms" target="_blank" rel="noreferrer" className="font-bold text-[#5B21D6] underline">
             Όροι Χρήσης
           </a>{" "}
           και{" "}
-          <a href="/privacy-kids" target="_blank" rel="noreferrer" className="font-bold text-[oklch(0.45_0.2_292)] underline">
+          <a href="/privacy-kids" target="_blank" rel="noreferrer" className="font-bold text-[#5B21D6] underline">
             η εκδοχή για τα παιδιά
           </a>
           .
         </p>
 
-        <label className="mt-5 flex items-start gap-3 rounded-2xl bg-[oklch(0.96_0.03_292)] p-4 text-sm">
+        <label className="mt-5 flex items-start gap-3 rounded-2xl bg-[#EFE7FF] p-4 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
           <span>
             {status.role === "teacher"
@@ -111,7 +111,7 @@ export function PolicyUpdate() {
           </span>
         </label>
         {teacherWithStudents && (
-          <label className="mt-3 flex items-start gap-3 rounded-2xl bg-[oklch(0.96_0.03_292)] p-4 text-sm">
+          <label className="mt-3 flex items-start gap-3 rounded-2xl bg-[#EFE7FF] p-4 text-sm">
             <input type="checkbox" checked={inform} onChange={(e) => setInform(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
             <span>
               Θα ενημερώσω τους γονείς των {status.schoolStudents === 1 ? "μαθητών" : `${status.schoolStudents} μαθητών`} μου για τις αλλαγές.
@@ -124,7 +124,7 @@ export function PolicyUpdate() {
         <button
           onClick={accept}
           disabled={!ready || busy}
-          className="mt-5 w-full rounded-2xl bg-[oklch(0.57_0.23_292)] py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
+          className="mt-5 w-full rounded-2xl bg-[#7B3FF2] py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
         >
           {busy ? "Αποθήκευση…" : "Συμφωνώ και συνεχίζω"}
         </button>

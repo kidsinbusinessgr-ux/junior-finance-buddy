@@ -68,7 +68,7 @@ function ChildDashboard() {
 
   if (childLoading || !child) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: "oklch(0.98 0.01 292)" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "#EFE7FF" }}>
         <div className="text-center">
           <div className="text-4xl mb-3 animate-pulse">🪙</div>
           <p className="font-bold text-gray-400">Φόρτωση…</p>
@@ -113,7 +113,7 @@ function ChildDashboard() {
             <div className="relative">
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="relative grid h-10 w-10 place-items-center rounded-full bg-[oklch(0.46_0.18_292)] text-primary-foreground hover:bg-[oklch(0.42_0.18_292)] transition-colors"
+                className="relative grid h-10 w-10 place-items-center rounded-full bg-[#5B21D6] text-primary-foreground hover:bg-[#5B21D6] transition-colors"
               >
                 <Bell size={18} />
                 {unreadCount > 0 && (
@@ -127,7 +127,7 @@ function ChildDashboard() {
                   <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
                     <span className="font-semibold text-sm text-gray-700">Ειδοποιήσεις</span>
                     {unreadCount > 0 && (
-                      <button onClick={() => markRead()} className="text-xs font-bold text-[oklch(0.5_0.2_292)] hover:underline">
+                      <button onClick={() => markRead()} className="text-xs font-bold text-[#7B3FF2] hover:underline">
                         Τα διάβασα όλα
                       </button>
                     )}
@@ -153,13 +153,13 @@ function ChildDashboard() {
           </div>
 
           <div className="mt-8">
-            <p className="text-sm font-black uppercase tracking-[0.15em] text-[oklch(0.86_0.1_292)]">
+            <p className="text-sm font-black uppercase tracking-[0.15em] text-[#D9CCFF]">
               Γεια σου
             </p>
             <div className="flex items-center gap-2 mt-1">
             <h1 className="text-4xl font-black">{child.name}</h1>
             {streak > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.88_0.12_60)] px-2.5 py-1 text-sm font-black text-[oklch(0.45_0.2_50)]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD166] px-2.5 py-1 text-sm font-black text-[#4A3388]">
                 🔥 {streak}
               </span>
             )}
@@ -167,21 +167,21 @@ function ChildDashboard() {
 
             {/* Coins + Level */}
             <div className="mt-6 flex items-end gap-5">
-              <div className="rounded-2xl bg-[oklch(0.46_0.18_292)] px-5 py-4">
-                <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.86_0.1_292)]">KidsCoins</p>
+              <div className="rounded-2xl bg-[#5B21D6] px-5 py-4">
+                <p className="text-xs font-black uppercase tracking-widest text-[#D9CCFF]">KidsCoins</p>
                 <p className="mt-1 text-4xl font-black">🪙 {child.coins}</p>
               </div>
-              <div className="flex-1 rounded-2xl bg-[oklch(0.46_0.18_292)] px-5 py-4">
+              <div className="flex-1 rounded-2xl bg-[#5B21D6] px-5 py-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.86_0.1_292)]">
+                  <p className="text-xs font-black uppercase tracking-widest text-[#D9CCFF]">
                     Επίπεδο {child.level}
                   </p>
-                  <span className="flex items-center gap-1 text-xs font-black text-[oklch(0.86_0.1_292)]">
+                  <span className="flex items-center gap-1 text-xs font-black text-[#D9CCFF]">
                     <Zap size={12} /> {child.xp}/{xpNext} XP
                   </span>
                 </div>
                 <p className="mt-1 text-sm font-black">{levelName}</p>
-                <Progress value={xpPct} className="mt-2 h-2 bg-[oklch(0.36_0.13_292)]" />
+                <Progress value={xpPct} className="mt-2 h-2 bg-[#5B21D6]" />
               </div>
             </div>
           </div>
@@ -192,27 +192,27 @@ function ChildDashboard() {
 
         {/* Savings Goal */}
         {activeGoal && (
-          <section className="mt-6 rounded-2xl bg-[oklch(0.76_0.15_173)] p-5 text-[oklch(0.17_0.065_195)]">
+          <section className="mt-6 rounded-2xl bg-[#2DD4BF] p-5 text-[#0F6E64]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-widest text-[oklch(0.35_0.12_175)]">
+                <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">
                   Στόχος αποταμίευσης
                 </p>
                 <h2 className="mt-1 text-xl font-black">
                   {activeGoal.emoji} {activeGoal.name}
                 </h2>
               </div>
-              <PiggyBank size={24} className="text-[oklch(0.35_0.12_175)]" />
+              <PiggyBank size={24} className="text-[#0F6E64]" />
             </div>
             <div className="mt-4 flex items-end justify-between">
               <p className="text-3xl font-black">{euroCents(activeGoal.saved_cents)}</p>
-              <p className="pb-1 font-bold text-[oklch(0.35_0.12_175)]">
+              <p className="pb-1 font-bold text-[#0F6E64]">
                 από {euroCents(activeGoal.target_cents)}
               </p>
             </div>
             <Progress
               value={Math.min(100, Math.round((activeGoal.saved_cents / activeGoal.target_cents) * 100))}
-              className="mt-2 h-3 bg-[oklch(0.95_0.08_105)]"
+              className="mt-2 h-3 bg-[#FFF4D6]"
             />
             <p className="mt-2 text-sm font-bold">
               {Math.min(100, Math.round((activeGoal.saved_cents / activeGoal.target_cents) * 100))}% του στόχου. Λείπουν{" "}
@@ -224,9 +224,9 @@ function ChildDashboard() {
         {!activeGoal && (
           <Link
             to="/goals"
-            className="mt-6 flex items-center gap-3 rounded-2xl bg-[oklch(0.92_0.08_105)] p-5 ring-1 ring-[oklch(0.80_0.12_142)] transition-transform hover:-translate-y-0.5 block"
+            className="mt-6 flex items-center gap-3 rounded-2xl bg-[#FFF4D6] p-5 ring-1 ring-[#2DD4BF] transition-transform hover:-translate-y-0.5 block"
           >
-            <Target size={24} className="text-[oklch(0.45_0.15_142)]" />
+            <Target size={24} className="text-[#0F8A7E]" />
             <div>
               <p className="font-black text-gray-800">Βάλε στόχο αποταμίευσης</p>
               <p className="text-sm text-gray-500">Κάτι που θέλεις να αγοράσεις</p>
@@ -257,7 +257,7 @@ function ChildDashboard() {
           </Link>
           <Link
             to="/learn"
-            className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.88_0.1_292)] p-5 transition-transform hover:-translate-y-0.5"
+            className="flex flex-col gap-2 rounded-2xl bg-[#D9CCFF] p-5 transition-transform hover:-translate-y-0.5"
           >
             <BookOpen size={22} className="text-primary" />
             <p className="font-black text-foreground">Μάθε</p>
@@ -265,7 +265,7 @@ function ChildDashboard() {
           </Link>
           <Link
             to="/investments"
-            className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.89_0.11_51)] p-5 transition-transform hover:-translate-y-0.5"
+            className="flex flex-col gap-2 rounded-2xl bg-[#FFD166] p-5 transition-transform hover:-translate-y-0.5"
           >
             <TrendingUp size={22} className="text-[oklch(0.55_0.18_37)]" />
             <p className="font-black text-foreground">Επένδυσε</p>
@@ -273,17 +273,17 @@ function ChildDashboard() {
           </Link>
           <Link
             to="/wallet"
-            className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.86_0.09_214)] p-5 transition-transform hover:-translate-y-0.5"
+            className="flex flex-col gap-2 rounded-2xl bg-[#2DD4BF] p-5 transition-transform hover:-translate-y-0.5"
           >
-            <Wallet size={22} className="text-[oklch(0.4_0.14_214)]" />
+            <Wallet size={22} className="text-[#0F6E64]" />
             <p className="font-black text-foreground">KidsCoins</p>
             <p className="text-xs text-muted-foreground">Τα νομίσματα του παιχνιδιού</p>
           </Link>
           <Link
             to="/goals"
-            className="flex flex-col gap-2 rounded-2xl bg-[oklch(0.92_0.08_105)] p-5 transition-transform hover:-translate-y-0.5"
+            className="flex flex-col gap-2 rounded-2xl bg-[#FFF4D6] p-5 transition-transform hover:-translate-y-0.5"
           >
-            <Target size={22} className="text-[oklch(0.45_0.15_142)]" />
+            <Target size={22} className="text-[#0F8A7E]" />
             <p className="font-black text-foreground">Στόχοι</p>
             <p className="text-xs text-muted-foreground">Αποταμίευση σε ευρώ</p>
           </Link>
@@ -293,7 +293,7 @@ function ChildDashboard() {
         <section className="mt-6 rounded-2xl bg-card p-5 ring-1 ring-border">
           <div className="flex items-center justify-between">
             <h2 className="font-black">Επιτεύγματα</h2>
-            <span className="text-xs font-bold text-[oklch(0.7_0.2_60)]">
+            <span className="text-xs font-bold text-[#FFD166]">
               {earnedBadges.length}/{allBadges.length} ξεκλειδωμένα
             </span>
           </div>
@@ -304,7 +304,7 @@ function ChildDashboard() {
                 <div
                   key={badge.key}
                   className={`flex shrink-0 flex-col items-center gap-1 rounded-xl px-4 py-3 ${
-                    isDone ? "bg-[oklch(0.88_0.1_292)]" : "bg-secondary opacity-40"
+                    isDone ? "bg-[#D9CCFF]" : "bg-secondary opacity-40"
                   }`}
                   title={badge.description_gr}
                 >
@@ -312,7 +312,7 @@ function ChildDashboard() {
                   <span className="text-[10px] font-black text-center leading-tight max-w-[64px]">
                     {badge.name_gr.replace("!", "")}
                   </span>
-                  {isDone && <Star size={10} className="text-[oklch(0.6_0.2_60)]" fill="oklch(0.6 0.2 60)" />}
+                  {isDone && <Star size={10} className="text-[#FFD166]" fill="#FFD166" />}
                 </div>
               );
             })}
@@ -341,7 +341,7 @@ function ChildDashboard() {
             )}
             {recentTx.map((tx) => (
               <div key={tx.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[oklch(0.93_0.03_292)] text-lg">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EFE7FF] text-lg">
                   {txIcon[tx.type] ?? "🪙"}
                 </span>
                 <p className="min-w-0 flex-1 text-sm font-bold leading-tight">{tx.description}</p>

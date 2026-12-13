@@ -612,9 +612,9 @@ export function useSpendingAnalytics(childId: string | null | undefined) {
       savingsRate,
       monthLabel,
       bySource: [
-        { label: "Χαρτζιλίκι", amount: sources.allowance, color: "oklch(0.65 0.2 292)" },
-        { label: "Δουλειές", amount: sources.chore, color: "oklch(0.65 0.18 170)" },
-        { label: "Άλλο", amount: sources.other_in, color: "oklch(0.65 0.18 60)" },
+        { label: "Χαρτζιλίκι", amount: sources.allowance, color: "#7B3FF2" },
+        { label: "Δουλειές", amount: sources.chore, color: "#2DD4BF" },
+        { label: "Άλλο", amount: sources.other_in, color: "#FFD166" },
       ].filter((s) => s.amount > 0),
     });
     setLoading(false);
