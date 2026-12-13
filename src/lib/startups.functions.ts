@@ -484,7 +484,8 @@ export const getMarketToday = createServerFn({ method: "POST" })
       .from("jfb_market_purchases" as never)
       .select("buyer_child_id, units, paid, rating")
       .eq("startup_id", data.startupId)
-      .eq("day", day);
+      .eq("day", day)
+      .not("buyer_child_id", "is", null);
     type Buy = { buyer_child_id: string; units: number; paid: number; rating: number | null };
     const bought = (buys ?? []) as unknown as Buy[];
     const ratedBy = new Map(bought.filter((b) => b.rating !== null).map((b) => [b.buyer_child_id, b.rating]));
@@ -757,4 +758,94 @@ export const rateStartupPurchase = createServerFn({ method: "POST" })
     } as never);
     if (error) console.error("rate failed", error.message);
     return { ok: !error };
+  });
+
+// ---------------------------------------------------------------------------
+// «Παραγγελία από τον Buddy»: every day Buddy offers the company an order.
+// The founder decides whether it is worth it.
+
+export type BuddyOrderView = {
+  kind: "bulk" | "rush" | "custom" | "trap";
+  units: number;
+  unitPrice: number;
+  unitCost: number;
+  extraCost: number;
+  reputation: number;
+  status: "open" | "accepted" | "declined";
+  profit: number | null;
+  piecesFree: number;
+  marketPrice: number;
+};
+
+export type BuddyOrderResult = { ok: true; order: BuddyOrderView | null } | { ok: false; reason: "login" | "not_owner" | "failed" };
+
+async function buddyOrderView(admin: Awaited<ReturnType<typeof ownStartup>> extends infer R ? (R extends { admin: infer A } ? A : never) : never, startupId: string) {
+  const day = today();
+  const { data: o, error } = await admin.rpc("jfb_buddy_order" as never, { p_startup_id: startupId, p_day: day } as never);
+  if (error) throw new Error(error.message);
+  const row = o as unknown as {
+    startup_id: string | null; kind: BuddyOrderView["kind"]; units: number; unit_price: number; unit_cost: number;
+    extra_cost: number; reputation: number; status: BuddyOrderView["status"]; profit: number | null;
+  } | null;
+  if (!row?.startup_id) return null;
+  const [{ data: s }, { data: md }, { data: buys }] = await Promise.all([
+    admin.from("startups").select("price, team, equipment_value").eq("id", startupId).single(),
+    admin.from("jfb_market_days" as never).select("units").eq("startup_id", startupId).eq("day", day).maybeSingle(),
+    admin.from("jfb_market_purchases" as never).select("units").eq("startup_id", startupId).eq("day", day),
+  ]);
+  const st = s as { price: number; team: number; equipment_value: number } | null;
+  const used = Number((md as { units?: number } | null)?.units ?? 0) +
+    ((buys ?? []) as unknown as { units: number }[]).reduce((t, b) => t + b.units, 0);
+  return {
+    kind: row.kind,
+    units: row.units,
+    unitPrice: row.unit_price,
+    unitCost: row.unit_cost,
+    extraCost: row.extra_cost,
+    reputation: row.reputation,
+    status: row.status,
+    profit: row.status === "open" ? null : row.profit,
+    piecesFree: st ? Math.max(st.team * 20 + Math.floor(st.equipment_value / 30) - used, 0) : 0,
+    marketPrice: st?.price ?? 0,
+  } satisfies BuddyOrderView;
+}
+
+export const getBuddyOrder = createServerFn({ method: "POST" })
+  .inputValidator((data: { startupId: string }) => idSchema.parse(data))
+  .handler(async ({ data }): Promise<BuddyOrderResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    try {
+      return { ok: true, order: await buddyOrderView(owned.admin, data.startupId) };
+    } catch (e) {
+      console.error("buddy order failed", e);
+      return { ok: false, reason: "failed" };
+    }
+  });
+
+const answerOrderSchema = z.object({ startupId: z.string().uuid(), accept: z.boolean() });
+
+export type AnswerOrderResult =
+  | { ok: true; order: BuddyOrderView | null }
+  | { ok: false; reason: "login" | "not_owner" | "no_capacity" | "no_cash" | "already" | "failed" };
+
+export const answerBuddyOrder = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof answerOrderSchema>) => answerOrderSchema.parse(data))
+  .handler(async ({ data }): Promise<AnswerOrderResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    const { error } = await owned.admin.rpc("jfb_buddy_answer" as never, {
+      p_startup_id: data.startupId,
+      p_day: today(),
+      p_accept: data.accept,
+    } as never);
+    if (error) {
+      const m = error.message;
+      if (m.includes("No capacity")) return { ok: false, reason: "no_capacity" };
+      if (m.includes("No cash")) return { ok: false, reason: "no_cash" };
+      if (m.includes("Already answered")) return { ok: false, reason: "already" };
+      console.error("buddy answer failed", m);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true, order: await buddyOrderView(owned.admin, data.startupId) };
   });
