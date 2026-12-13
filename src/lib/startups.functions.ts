@@ -396,3 +396,174 @@ export const renameStartup = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+// ── Η αγορά (phase 1) ─────────────────────────────────────────────────────────
+// The founder's daily move in the shared market. Sales are worked out in the
+// database (jfb_market_day) from all active companies, never in the browser.
+
+export type MarketEvent = { code: string; title: string; body: string; sector: string | null };
+
+export type MarketRival = { name: string; emoji: string; sector: string; price: number; playedToday: boolean };
+
+export type MarketDayRow = {
+  day: string;
+  move: string;
+  buyers: number;
+  units: number;
+  lost_units: number;
+  revenue: number;
+  materials: number;
+  wages: number;
+  move_cost: number;
+  share: number;
+};
+
+export type MarketPlayedRow = MarketDayRow & {
+  price: number;
+  market_buyers: number;
+  customers: number;
+  new_customers: number;
+  left_customers: number;
+};
+
+export type MarketTodayView = {
+  event: MarketEvent;
+  sector: string;
+  price: number;
+  cash: number;
+  capacity: number;
+  team: number;
+  rivals: MarketRival[];
+  played: MarketPlayedRow | null;
+  recent: MarketDayRow[];
+};
+
+export type MarketTodayResult = { ok: true; market: MarketTodayView } | { ok: false; reason: "login" | "not_owner" | "failed" };
+
+export const getMarketToday = createServerFn({ method: "POST" })
+  .inputValidator((data: { startupId: string }) => idSchema.parse(data))
+  .handler(async ({ data }): Promise<MarketTodayResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    const day = today();
+    const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+
+    const [{ data: me }, { data: ev }, { data: others }, { data: days }] = await Promise.all([
+      owned.admin.from("startups").select("sector, price, cash, team, equipment_value").eq("id", data.startupId).single(),
+      owned.admin.rpc("jfb_market_event" as never, { p_day: day } as never),
+      owned.admin
+        .from("startups")
+        .select("id, name, emoji, sector, price, last_market_date, last_decision_date, created_at")
+        .is("bankrupt_at" as never, null)
+        .neq("id", data.startupId),
+      owned.admin
+        .from("jfb_market_days" as never)
+        .select("day, move, buyers, units, lost_units, revenue, materials, wages, move_cost, share")
+        .eq("startup_id", data.startupId)
+        .order("day", { ascending: false })
+        .limit(7),
+    ]);
+    const m = me as { sector: string; price: number; cash: number; team: number; equipment_value: number } | null;
+    const event = ((ev ?? []) as MarketEvent[])[0];
+    if (!m || !event) return { ok: false, reason: "failed" };
+
+    type Other = { name: string; emoji: string; sector: string; price: number; last_market_date: string | null; last_decision_date: string | null; created_at: string };
+    const rivals = ((others ?? []) as unknown as Other[])
+      .filter((o) => [o.last_market_date, o.last_decision_date, o.created_at.slice(0, 10)].some((d) => d && d >= weekAgo))
+      .map((o) => ({ name: o.name, emoji: o.emoji, sector: o.sector, price: o.price, playedToday: o.last_market_date === day }));
+
+    const recent = (days ?? []) as unknown as MarketDayRow[];
+    const { data: playedRow } = await owned.admin
+      .from("jfb_market_days" as never)
+      .select("*")
+      .eq("startup_id", data.startupId)
+      .eq("day", day)
+      .maybeSingle();
+
+    return {
+      ok: true,
+      market: {
+        event,
+        sector: m.sector,
+        price: m.price,
+        cash: m.cash,
+        capacity: m.team * 20 + Math.floor(m.equipment_value / 30),
+        team: m.team,
+        rivals,
+        played: (playedRow as unknown as MarketPlayedRow | null) ?? null,
+        recent,
+      },
+    };
+  });
+
+const moveSchema = z.object({
+  startupId: z.string().uuid(),
+  move: z.enum(["ad", "offer", "bundle", "improve", "care", "rest"]),
+  price: z.number().int().min(1).max(20),
+});
+
+export type MarketMoveResult =
+  | { ok: true; result: Record<string, number | string> }
+  | { ok: false; reason: "login" | "not_owner" | "already" | "no_cash" | "closed" | "failed" };
+
+export const playMarketMove = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof moveSchema>) => moveSchema.parse(data))
+  .handler(async ({ data }): Promise<MarketMoveResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    const { data: result, error } = await owned.admin.rpc("jfb_market_day" as never, {
+      p_startup_id: data.startupId,
+      p_day: today(),
+      p_move: data.move,
+      p_price: data.price,
+    } as never);
+    if (error) {
+      if (error.message.includes("Already played")) return { ok: false, reason: "already" };
+      if (error.message.includes("No cash")) return { ok: false, reason: "no_cash" };
+      if (error.message.includes("Bankrupt")) return { ok: false, reason: "closed" };
+      console.error("market move failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true, result: result as unknown as Record<string, number | string> };
+  });
+
+const sectorSchema = z.object({
+  startupId: z.string().uuid(),
+  sector: z.enum(["food", "eco", "fun", "learn", "style", "tech", "other"]),
+});
+
+export const setStartupSector = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof sectorSchema>) => sectorSchema.parse(data))
+  .handler(async ({ data }): Promise<{ ok: boolean }> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false };
+    const { error } = await owned.admin
+      .from("startups")
+      .update({ sector: data.sector } as never)
+      .eq("id", data.startupId);
+    if (error) console.error("sector save failed", error.message);
+    return { ok: !error };
+  });
+
+const teamSchema = z.object({ startupId: z.string().uuid(), delta: z.union([z.literal(1), z.literal(-1)]) });
+
+export type ChangeTeamResult = { ok: true } | { ok: false; reason: "login" | "not_owner" | "no_cash" | "limit" | "failed" };
+
+// Hire or let go one person (costs 10: training, or compensation).
+export const changeStartupTeam = createServerFn({ method: "POST" })
+  .inputValidator((data: z.infer<typeof teamSchema>) => teamSchema.parse(data))
+  .handler(async ({ data }): Promise<ChangeTeamResult> => {
+    const owned = await ownStartup(data.startupId);
+    if ("error" in owned) return { ok: false, reason: owned.error! };
+    const { error } = await owned.admin.rpc("jfb_change_team" as never, {
+      p_startup_id: data.startupId,
+      p_delta: data.delta,
+    } as never);
+    if (error) {
+      if (error.message.includes("No cash")) return { ok: false, reason: "no_cash" };
+      if (error.message.includes("Team limit")) return { ok: false, reason: "limit" };
+      console.error("team change failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });

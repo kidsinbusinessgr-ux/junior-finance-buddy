@@ -18,6 +18,7 @@ import { CompanyBooks } from "@/components/company-books";
 import { BankruptReport, FundingPanel } from "@/components/company-funding";
 import { LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
 import { BusinessModelCanvas } from "@/components/bmc-canvas";
+import { MarketPanel } from "@/components/startup-market";
 import { InvestorNumbers, InvestQuiz, StakeScenarios, useStartupNumbers } from "@/components/startup-investor-guide";
 
 // Most a child can put into one startup in total (same as jfb_startup_invest_limit()).
@@ -286,6 +287,7 @@ export default function StartupPage() {
           {bankrupt && <BankruptReport startup={startup} isFounder={isFounder} />}
           {child && startup.child_id === child.id && !bankrupt && (
             <>
+              <MarketPanel startupId={startup.id} onDone={fetchData} />
               <FounderDecision startupId={startup.id} streak={startup.ceo_streak} onDone={fetchData} />
               <FounderReminder />
             </>

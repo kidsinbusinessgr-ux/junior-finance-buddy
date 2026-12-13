@@ -14,6 +14,7 @@ type Books = {
   vat: number;
   wages: number;
   efka: number;
+  materials: number;
   other: number;
   setup: number;
   rent: number;
@@ -107,7 +108,7 @@ function Statement({
   const interest = open ? interestDue : b.interest;
   const net = b.sales - b.vat;
   const profit = open
-    ? net - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi - dep - interest
+    ? net - (b.materials ?? 0) - b.wages - b.efka + b.other - b.setup - fixed.rent - fixed.power - fixed.accountant - gemi - dep - interest
     : (b.profit ?? 0);
   const tax = open ? profitTax(legalForm, profit) : b.tax;
 
@@ -119,6 +120,7 @@ function Statement({
       <Line label="Καθαρές πωλήσεις" value={net} strong term="net" />
 
       <p className="mb-1 mt-4 text-xs font-black uppercase tracking-wider text-muted-foreground">Έξοδα</p>
+      {(b.materials ?? 0) > 0 && <Line label="Υλικά" value={-b.materials} hint="για τα κομμάτια που πουλήθηκαν" term="materials" />}
       <Line label="Μισθοί" value={-b.wages} term="wages" />
       <Line label="ΕΦΚΑ" value={-b.efka} hint="εισφορές εργαζομένων" term="efka" />
       {b.other !== 0 && <Line label="Αποφάσεις της ημέρας" value={b.other} term="decisions" />}
@@ -217,7 +219,7 @@ export function CompanyBooks({
     ? rows
     : [
         {
-          month: thisMonth, sales: 0, vat: 0, wages: 0, efka: 0, other: 0, setup: 0, rent: 0, power: 0,
+          month: thisMonth, sales: 0, vat: 0, wages: 0, efka: 0, materials: 0, other: 0, setup: 0, rent: 0, power: 0,
           accountant: 0, gemi: 0, profit: null, tax: 0, carried: 0, fine: 0, paid: 0, unpaid: 0, closed_at: null,
           equipment: 0, depreciation: 0, owed: 0, loan_in: 0, loan_paid: 0, interest: 0, capital_in: 0, debt_paid: 0,
         },
