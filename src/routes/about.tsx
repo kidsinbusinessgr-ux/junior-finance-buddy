@@ -58,9 +58,18 @@ function AboutPage() {
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <p className="text-2xl">📖</p>
-              <p className="mt-2 font-black text-foreground">Το βιβλίο</p>
-              <p className="mt-1 text-sm">Για παιδιά 7–12 ετών (δημοτικό), με τις ψηφιακές δραστηριότητές του στο app.kidsinbusiness.gr.</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-2xl">📖</p>
+                <span className="rounded-full bg-[#DFF5E1] px-3 py-1 text-xs font-black text-[#1E6B2E]">Διαθέσιμο τώρα</span>
+              </div>
+              <p className="mt-2 font-black text-foreground">Το βιβλίο «Μικροί Επενδυτές, Μεγάλο Μέλλον»</p>
+              <p className="mt-1 text-sm">
+                Κυκλοφόρησε! Για παιδιά 7–12 ετών (δημοτικό), με τις ψηφιακές δραστηριότητές του στο{" "}
+                <a href="https://app.kidsinbusiness.gr" target="_blank" rel="noopener noreferrer" className="font-bold text-foreground underline">
+                  app.kidsinbusiness.gr
+                </a>
+                .
+              </p>
               <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-primary underline">
                 🛒 Αγόρασε το βιβλίο
               </a>
