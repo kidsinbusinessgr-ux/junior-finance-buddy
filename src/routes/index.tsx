@@ -331,10 +331,11 @@ function Index() {
         <div className="mx-auto mt-5 flex max-w-[1200px] flex-wrap items-center gap-6 rounded-[2rem] bg-[#FFF4D6] p-7 sm:p-10">
           <img src="/book-badge.png" alt="Μικροί Επενδυτές, Μεγάλο Μέλλον" className="mx-auto w-36 flex-none sm:w-44" />
           <div className="min-w-0 flex-[1_1_320px]">
-            <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#9A6B00]">Για μικρότερα παιδιά, 7–12 ετών</p>
+            <span className="inline-block rounded-full bg-[#DFF5E1] px-4 py-1.5 text-sm font-black text-[#1E6B2E]">📖 Διαθέσιμο τώρα</span>
+            <p className="mt-3 text-sm font-extrabold uppercase tracking-[0.16em] text-[#9A6B00]">Για μικρότερα παιδιά, 7–12 ετών</p>
             <h3 className="mt-2 text-3xl font-black leading-tight">Το βιβλίο «Μικροί Επενδυτές, Μεγάλο Μέλλον»</h3>
             <p className="mt-3 text-lg leading-relaxed text-[#5A4A2A]">
-              Για παιδιά του δημοτικού: 16 κεφάλαια σε 4 νησιά, με κουίζ και νομίσματα στο app.kidsinbusiness.gr. Ο κωδικός μέσα στο βιβλίο ξεκλειδώνει όλα τα κεφάλαια.
+              Κυκλοφόρησε! Για παιδιά του δημοτικού: 16 κεφάλαια σε 4 νησιά, με κουίζ και νομίσματα στο app.kidsinbusiness.gr. Ο κωδικός μέσα στο βιβλίο ξεκλειδώνει όλα τα κεφάλαια.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="rounded-full px-7 py-4 font-extrabold text-white" style={{ background: INK }}>
