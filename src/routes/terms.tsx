@@ -16,7 +16,7 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
 });
 
-const CONTACT_EMAIL = "kidsinbusinessgr@gmail.com";
+const CONTACT_EMAIL = "info@kidsinbusiness.gr";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/privacy-kids")({
   component: KidsPrivacyPage,
 });
 
-const CONTACT_EMAIL = "kidsinbusinessgr@gmail.com";
+const CONTACT_EMAIL = "info@kidsinbusiness.gr";
 
 function Card({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) {
   return (
@@ -55,6 +55,7 @@ function KidsPrivacyPage() {
             <li>
               Τι κάνεις στην εφαρμογή: τα KidsCoins σου, τους στόχους σου, τα μαθήματα και το XP, τις επενδύσεις σου και τη startup σου.
             </li>
+            <li>Τις απαντήσεις και το σκορ σου στο τεστ γνώσεων, πριν και μετά τα μαθήματα. Δεν είναι βαθμός.</li>
             <li>Ό,τι γράφεις και ζωγραφίζεις στα εργαστήρια των μαθημάτων.</li>
             <li>Αν τα χρησιμοποιείς, το χαρτζιλίκι σου και όσα σημειώνεις για τα έσοδα και τα έξοδά σου.</li>
           </ul>
@@ -70,7 +71,8 @@ function KidsPrivacyPage() {
               <b>Εσύ και ο γονιός σου</b> βλέπετε το πορτοφόλι, τους στόχους, τα μαθήματα και το χαρτζιλίκι σου.
             </li>
             <li>
-              <b>Ο εκπαιδευτικός σου</b>, αν μπήκες με την τάξη σου, βλέπει την πρόοδό σου: XP, μαθήματα, στόχους και startup.
+              <b>Ο εκπαιδευτικός σου</b>, αν μπήκες με την τάξη σου, βλέπει την πρόοδό σου: XP, μαθήματα, τεστ γνώσεων, στόχους και
+              startup.
             </li>
             <li>
               <b>Όλοι όσοι συνδέονται στην εφαρμογή</b> βλέπουν τη startup σου: το όνομα, την ιδέα, τη ζωγραφιά, το λογότυπο, τη διαφήμιση
@@ -78,6 +80,13 @@ function KidsPrivacyPage() {
             </li>
           </ul>
           <p>Δεν πουλάμε τα στοιχεία σου σε κανέναν και δε σου δείχνουμε διαφημίσεις.</p>
+        </Card>
+
+        <Card emoji="📊" title="Γιατί μετράμε">
+          <p>
+            Η εφαρμογή είναι ακόμη σε δοκιμή. Μετράμε, για παράδειγμα, πόσα παιδιά κάνουν μαθήματα και πόσο βελτιώνονται στο τεστ, για να
+            την κάνουμε καλύτερη. Όταν δείχνουμε τους αριθμούς σε άλλους, δε γράφουμε ποτέ το όνομά σου.
+          </p>
         </Card>
 
         <Card emoji="🤖" title="Ο Buddy">
@@ -135,7 +144,7 @@ function KidsPrivacyPage() {
           <Link to="/privacy" className="font-black text-[#5B21D6]">
             Η πλήρης πολιτική απορρήτου, για γονείς →
           </Link>
-          <span className="text-muted-foreground">Τελευταία ενημέρωση: 6 Δεκεμβρίου 2026</span>
+          <span className="text-muted-foreground">Τελευταία ενημέρωση: 30 Δεκεμβρίου 2026</span>
         </div>
       </article>
     </main>

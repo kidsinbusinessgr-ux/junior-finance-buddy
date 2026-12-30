@@ -38,7 +38,7 @@ export function consentEmail(p: { childName: string; className: string; teacherN
     "",
     "Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.",
     "",
-    "Kids in Business · kidsinbusinessgr@gmail.com",
+    "Kids in Business · info@kidsinbusiness.gr",
   ].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;max-width:560px">
 <p>Γεια σας,</p>
@@ -47,7 +47,7 @@ export function consentEmail(p: { childName: string; className: string; teacherN
 <p style="margin:24px 0"><a href="${esc(p.link)}" style="background:#7c3aed;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold">Δείτε και αποφασίστε</a></p>
 <p style="font-size:13px;color:#555">Μέχρι να απαντήσετε, το παιδί δεν μπορεί να χρησιμοποιήσει την εφαρμογή. Αν δεν απαντήσετε μέσα σε 14 ημέρες, ο λογαριασμός διαγράφεται αυτόματα.</p>
 <p style="font-size:13px;color:#555">Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.</p>
-<p style="font-size:13px;color:#555">Kids in Business · kidsinbusinessgr@gmail.com</p>
+<p style="font-size:13px;color:#555">Kids in Business · info@kidsinbusiness.gr</p>
 </div>`;
   return { subject, text, html };
 }
@@ -67,7 +67,7 @@ export function bookConsentEmail(p: { childName: string; link: string }) {
     "",
     "Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.",
     "",
-    "Kids in Business · kidsinbusinessgr@gmail.com",
+    "Kids in Business · info@kidsinbusiness.gr",
   ].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;max-width:560px">
 <p>Γεια σας,</p>
@@ -76,7 +76,7 @@ export function bookConsentEmail(p: { childName: string; link: string }) {
 <p style="margin:24px 0"><a href="${esc(p.link)}" style="background:#4B2A86;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold">Δείτε και αποφασίστε</a></p>
 <p style="font-size:13px;color:#555">Αν δεν απαντήσετε μέσα σε 14 ημέρες, σβήνουμε αυτόματα το όνομα, την ηλικία και το email. Το βιβλίο θα συνεχίσει να ανοίγει.</p>
 <p style="font-size:13px;color:#555">Αν δε γνωρίζετε τίποτα για αυτό, απλώς αγνοήστε το μήνυμα.</p>
-<p style="font-size:13px;color:#555">Kids in Business · kidsinbusinessgr@gmail.com</p>
+<p style="font-size:13px;color:#555">Kids in Business · info@kidsinbusiness.gr</p>
 </div>`;
   return { subject, text, html };
 }
