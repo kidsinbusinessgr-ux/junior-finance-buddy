@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -187,7 +188,7 @@ export function CostingSummary({ costing }: { costing: Costing }) {
   const unit = costing.unit || "κομμάτι";
   return (
     <div className="rounded-2xl border bg-card p-6">
-      <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">🧮 Κοστολόγηση</h3>
+      <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">Κοστολόγηση</h3>
       <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
         {[
           ["Τιμή", euro(costing.price)],
@@ -243,7 +244,7 @@ export function StartupCosting({
         onSaved(clean);
         setMsg({ ok: true, text: "Αποθηκεύτηκε! Οι επενδυτές βλέπουν τώρα τα νούμερά σου." });
       } else {
-        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά 😊" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
+        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
       }
     } catch {
       setMsg({ ok: false, text: "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
@@ -256,7 +257,7 @@ export function StartupCosting({
     <div className="space-y-5" key={formKey}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-2xl font-black">🧮 Κοστολόγηση και νεκρό σημείο</h3>
+          <h3 className="text-2xl font-black">Κοστολόγηση και νεκρό σημείο</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Γράψε τι θα πληρώσεις και σε ποια τιμή θα πουλάς. Θα δεις πόσα πρέπει να πουλήσεις για να πάρεις πίσω τα χρήματά σου.
           </p>
@@ -269,7 +270,7 @@ export function StartupCosting({
             setFormKey((k) => k + 1);
           }}
         >
-          Δες παράδειγμα 🧁
+          Δες παράδειγμα
         </Button>
       </div>
 
@@ -334,7 +335,7 @@ export function StartupCosting({
 
       {r.profitPerUnit <= 0 && (c.price > 0 || r.unitCost > 0) ? (
         <p className="rounded-xl bg-[oklch(0.95_0.04_25)] p-4 text-sm font-bold text-destructive">
-          ⚠️ Με αυτή την τιμή χάνεις χρήματα σε κάθε {unit}. Η τιμή πρέπει να είναι μεγαλύτερη από το κόστος του ({euro(r.unitCost)}).
+          <Glyph e="⚠️" /> Με αυτή την τιμή χάνεις χρήματα σε κάθε {unit}. Η τιμή πρέπει να είναι μεγαλύτερη από το κόστος του ({euro(r.unitCost)}).
         </p>
       ) : r.breakEven !== null && r.fixedTotal > 0 ? (
         <p className="rounded-xl bg-[#E3F7F4] p-4 text-sm text-[#0F6E64]">
@@ -367,7 +368,7 @@ export function StartupCosting({
         {c.expected > 0 && (
           <p className={`mt-3 text-sm font-bold ${r.expectedProfit >= 0 ? "text-[#0F8A7E]" : "text-destructive"}`}>
             {r.expectedProfit >= 0
-              ? `Αν πουλήσεις ${c.expected}, θα έχεις κέρδος ${euro(r.expectedProfit)}. 🎉`
+              ? `Αν πουλήσεις ${c.expected}, θα έχεις κέρδος ${euro(r.expectedProfit)}.`
               : `Αν πουλήσεις ${c.expected}, θα έχεις ζημιά ${euro(-r.expectedProfit)}. Χρειάζεσαι περισσότερες πωλήσεις ή άλλη τιμή.`}
           </p>
         )}
@@ -379,7 +380,7 @@ export function StartupCosting({
         </p>
       )}
       <Button onClick={save} disabled={saving || c.price <= 0} className="h-12 w-full rounded-full font-black">
-        {saving ? "Αποθήκευση…" : "💾 Αποθήκευσε την κοστολόγηση"}
+        {saving ? "Αποθήκευση…" : "Αποθήκευσε την κοστολόγηση"}
       </Button>
     </div>
   );

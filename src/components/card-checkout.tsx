@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { CreditCard, Eye, EyeOff, Lock, ShieldCheck, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -178,7 +179,7 @@ export function CardCheckout({
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Πληρωμή σε</p>
               <p className="truncate font-black">{merchant}</p>
             </div>
-            <p className="shrink-0 text-2xl font-black">🪙 {amount}</p>
+            <p className="shrink-0 text-2xl font-black"><Coin /> {amount}</p>
           </div>
 
           {step === "details" ? (
@@ -237,15 +238,15 @@ export function CardCheckout({
                 onClick={checkDetails}
                 className="mt-4 w-full rounded-full bg-[#7B3FF2] py-3.5 font-black text-white disabled:opacity-50"
               >
-                {busy ? "Έλεγχος…" : `Πλήρωσε 🪙 ${amount}`}
+                {busy ? "Έλεγχος…" : `Πλήρωσε ${amount} KidsCoins`}
               </button>
             </>
           ) : (
             <>
               <div className="mt-5 rounded-2xl border bg-background p-4 shadow-sm">
-                <p className="text-xs font-bold text-muted-foreground">📲 Μήνυμα από KidsBank · τώρα</p>
+                <p className="text-xs font-bold text-muted-foreground">Μήνυμα από KidsBank · τώρα</p>
                 <p className="mt-1 text-sm">
-                  Κωδικός για πληρωμή 🪙 {amount} σε «{merchant}»: <span className="font-mono text-lg font-black tracking-widest">{code}</span>.
+                  Κωδικός για πληρωμή <Coin /> {amount} σε «{merchant}»: <span className="font-mono text-lg font-black tracking-widest">{code}</span>.
                   Μην τον δώσεις σε κανέναν.
                 </p>
               </div>

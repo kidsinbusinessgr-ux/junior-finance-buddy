@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
@@ -134,7 +135,7 @@ const JOIN_ERRORS: Record<Exclude<JoinClassResult, { ok: true }>["reason"], stri
   full: "Η τάξη είναι γεμάτη. Ρώτα τον εκπαιδευτικό σου.",
   taken: "Αυτό το όνομα χρήστη υπάρχει ήδη. Διάλεξε άλλο.",
   weak_password: "Ο κωδικός δεν είναι αρκετά δυνατός. " + PASSWORD_HINT,
-  bad_words: "Ας κρατήσουμε τα ονόματα ευγενικά 😊",
+  bad_words: "Ας κρατήσουμε τα ονόματα ευγενικά",
   failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
 
@@ -225,7 +226,7 @@ export function StudentJoin({ initialCode = "" }: { initialCode?: string }) {
   return (
     <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-border">
       <div className="mb-5 rounded-2xl bg-purple-50 p-4 text-sm">
-        <p className="font-black text-purple-700">🏫 {klass?.class_name}</p>
+        <p className="font-black text-purple-700"><Glyph e="🏫" /> {klass?.class_name}</p>
         <p className="text-purple-600">
           {klass?.teacher_name}
           {klass?.school ? ` · ${klass.school}` : ""}
@@ -299,7 +300,7 @@ export function StudentJoin({ initialCode = "" }: { initialCode?: string }) {
           </p>
         </div>
         <button type="submit" disabled={loading} className={primary} style={PURPLE}>
-          {loading ? "Δημιουργία…" : "Μπες στην τάξη 🚀"}
+          {loading ? "Δημιουργία…" : "Μπες στην τάξη"}
         </button>
         <Button type="button" variant="ghost" className="w-full" onClick={() => { setStep("code"); setError(""); }}>
           ← Άλλος κωδικός

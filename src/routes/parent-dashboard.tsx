@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   useParentState,
@@ -39,7 +40,7 @@ function ParentDashboard() {
           <p className="text-[#7B3FF2]">Φόρτωση…</p>
         ) : (
           <div className="max-w-sm rounded-2xl bg-white p-6 text-center shadow-sm">
-            <p className="text-3xl">👋</p>
+            <p className="text-3xl"><Glyph e="👋" /></p>
             <p className="mt-3 text-[#1F1240]">{message}</p>
             <div className="mt-5 flex flex-col gap-2">
               {parentState === "child" && (
@@ -74,7 +75,7 @@ function ParentDashboard() {
           ←
         </button>
         <h1 className="text-xl font-bold text-[#1F1240]">
-          👨‍👩‍👧 {parent.name}
+          <Glyph e="👨‍👩‍👧" /> {parent.name}
         </h1>
         <div className="w-10" />
       </div>
@@ -101,8 +102,8 @@ function ParentDashboard() {
                 <div className="flex-1">
                   <p className="font-semibold text-[#1F1240]">{c.name}</p>
                   <p className="text-sm text-[#7B3FF2]">
-                    🪙 {c.coins} · 🔥 {c.current_streak} · {levelEmoji(c.level)} Lv {c.level}
-                    {c.invest_capital > 0 && <> · 🚀 {c.invest_capital} επενδυτικά</>}
+                    <Coin /> {c.coins} · <Glyph e="🔥" /> {c.current_streak} · Lv {c.level}
+                    {c.invest_capital > 0 && <> · <Glyph e="🚀" /> {c.invest_capital} επενδυτικά</>}
                   </p>
                   <ChildAccessInfo
                     name={c.name}

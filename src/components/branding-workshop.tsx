@@ -29,12 +29,12 @@ type Note = { text: string; image: string | null };
 type BrandBoard = { answers: string[]; image: string | null; legacy: Note[] };
 
 const STICKIES = [
-  { q: "🎨 Τα χρώματά μου", hint: "π.χ. ροζ και μέντα", bg: "#fff3a8" },
-  { q: "💬 3 λέξεις για την εταιρεία μου", hint: "π.χ. γλυκιά, χαρούμενη, φρέσκια", bg: "#ffd1dc" },
-  { q: "😊 Πώς θέλω να νιώθει ο πελάτης", hint: "π.χ. ότι πήρε ένα δώρο", bg: "#c9f0ff" },
-  { q: "🎯 Σε ποιον μιλάω", hint: "π.χ. γονείς με μικρά παιδιά", bg: "#d4f7c5" },
-  { q: "🗣️ Αν ήταν άνθρωπος, πώς θα μιλούσε;", hint: "π.χ. αστεία και φιλικά", bg: "#ffe0b8" },
-  { q: "⭐ Ένα brand που μου αρέσει και γιατί", hint: "π.χ. LEGO, γιατί είναι παιχνιδιάρικο", bg: "#e6d9ff" },
+  { q: "Τα χρώματά μου", hint: "π.χ. ροζ και μέντα", bg: "#fff3a8" },
+  { q: "3 λέξεις για την εταιρεία μου", hint: "π.χ. γλυκιά, χαρούμενη, φρέσκια", bg: "#ffd1dc" },
+  { q: "Πώς θέλω να νιώθει ο πελάτης", hint: "π.χ. ότι πήρε ένα δώρο", bg: "#c9f0ff" },
+  { q: "Σε ποιον μιλάω", hint: "π.χ. γονείς με μικρά παιδιά", bg: "#d4f7c5" },
+  { q: "Αν ήταν άνθρωπος, πώς θα μιλούσε;", hint: "π.χ. αστεία και φιλικά", bg: "#ffe0b8" },
+  { q: "Ένα brand που μου αρέσει και γιατί", hint: "π.χ. LEGO, γιατί είναι παιχνιδιάρικο", bg: "#e6d9ff" },
 ] as const;
 const TILT = [-3, 2, -2, 3, -1, 2];
 
@@ -72,7 +72,7 @@ function BrandingBoardPart() {
 
   return (
     <div className="rounded-3xl bg-[#bfeaea] p-4 sm:p-6">
-      <p className="text-center text-2xl font-black text-[#c4607e] sm:text-3xl">📌 Το Branding Board μου</p>
+      <p className="text-center text-2xl font-black text-[#c4607e] sm:text-3xl">Το Branding Board μου</p>
       <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#1f3b6e]">
         Πριν δώσεις όνομα και φτιάξεις λογότυπο, σκέψου ποια αίσθηση θέλεις να αφήνει η εταιρεία σου. Γράψε σε κάθε post-it λίγες λέξεις ή βάλε
         emoji. Δεν υπάρχουν λάθος απαντήσεις!
@@ -132,7 +132,7 @@ function BrandingBoardPart() {
       )}
 
       {err && <p className="mt-2 text-sm font-bold text-red-600">{err}</p>}
-      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">👉 Επόμενο βήμα: «🏷️ Βρες το όνομα», με τις λέξεις από τα post-it σου.</p>
+      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">Επόμενο βήμα: «Βρες το όνομα», με τις λέξεις από τα post-it σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -194,7 +194,7 @@ function NamePart() {
       const res = await renameStartup({ data: { startupId: target, name: chosenName } });
       if (res.ok) {
         setStartups((l) => l.map((s) => (s.id === target ? { ...s, name: chosenName } : s)));
-        setMsg({ ok: true, text: `🎉 Η εταιρεία σου λέγεται τώρα «${chosenName}».` });
+        setMsg({ ok: true, text: `Η εταιρεία σου λέγεται τώρα «${chosenName}».` });
       } else {
         setMsg({
           ok: false,
@@ -214,7 +214,7 @@ function NamePart() {
 
   return (
     <div className="rounded-3xl bg-[#fff3e0] p-4 sm:p-6">
-      <p className="text-center text-2xl font-black text-[#c4631f] sm:text-3xl">🏷️ Βρες το όνομα</p>
+      <p className="text-center text-2xl font-black text-[#c4631f] sm:text-3xl">Βρες το όνομα</p>
       <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-[#4a3530]">
         Ένα καλό όνομα μένει εύκολα στη μνήμη, λέγεται εύκολα και δείχνει κάτι από αυτό που κάνεις. Γράψε 3 ιδέες, έλεγξέ τες και διάλεξε μία.
       </p>
@@ -262,13 +262,13 @@ function NamePart() {
                   </label>
                 ))}
               </div>
-              <p className="mt-2 text-xs font-bold text-muted-foreground">{"⭐".repeat(score) || "—"} {score}/3</p>
+              <p className="mt-2 text-xs font-bold text-muted-foreground">{"★".repeat(score) || "—"} {score}/3</p>
               <button
                 disabled={n.trim().length < 2}
                 onClick={() => setData((d) => ({ ...d, chosen: i }))}
                 className={`no-print mt-2 w-full rounded-full px-3 py-2 text-sm font-black disabled:opacity-40 ${isChosen ? "bg-[#f08a4b] text-white" : "bg-[#ffe0c7] text-[#c4631f]"}`}
               >
-                {isChosen ? "✅ Αυτό διάλεξα" : "Διαλέγω αυτό"}
+                {isChosen ? "Αυτό διάλεξα" : "Διαλέγω αυτό"}
               </button>
             </div>
           );
@@ -277,7 +277,7 @@ function NamePart() {
 
       {chosenName && (
         <div className="no-print mt-5 rounded-2xl bg-[#EFE7FF] p-4 text-sm">
-          <p className="font-black">🚀 Δώσε το όνομα στη startup σου</p>
+          <p className="font-black">Δώσε το όνομα στη startup σου</p>
           {!child ? (
             <p className="mt-1 text-muted-foreground">Το όνομα αλλάζει από τον λογαριασμό του παιδιού.</p>
           ) : startups.length === 0 ? (
@@ -300,7 +300,7 @@ function NamePart() {
                 </select>
               )}
               {current && current.name === chosenName ? (
-                <span className="font-bold text-green-700">✅ Η startup σου έχει ήδη αυτό το όνομα.</span>
+                <span className="font-bold text-green-700">Η startup σου έχει ήδη αυτό το όνομα.</span>
               ) : (
                 <button
                   onClick={rename}
@@ -316,7 +316,7 @@ function NamePart() {
         </div>
       )}
 
-      <p className="no-print mt-4 text-sm font-bold text-[#4a3530]">👉 Επόμενο βήμα: «🎯 AIDA», το μήνυμα της διαφήμισής σου.</p>
+      <p className="no-print mt-4 text-sm font-bold text-[#4a3530]">Επόμενο βήμα: «AIDA», το μήνυμα της διαφήμισής σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -336,7 +336,7 @@ type MyStartup = { id: string; name: string; emoji: string; logo_url: string | n
 
 const ART = {
   logo: {
-    title: "🎨 Το λογότυπό μου",
+    title: "Το λογότυπό μου",
     intro: "Σχεδίασε το σήμα της επιχείρησής σου: λίγα χρώματα, ένα σχήμα ή ένα γράμμα και το όνομα, αν χωράει. Ένα καλό λογότυπο το θυμάσαι με μια ματιά.",
     width: 600,
     height: 600,
@@ -344,7 +344,7 @@ const ART = {
     done: "Το λογότυπο μπήκε",
   },
   ad: {
-    title: "📣 Η διαφήμισή μου",
+    title: "Η διαφήμισή μου",
     intro: "Φτιάξε μια αφίσα για το προϊόν σου: τι είναι, γιατί να το πάρει κάποιος, πόσο κοστίζει και πού θα το βρει. Χωρίς τηλέφωνα και διευθύνσεις.",
     width: 600,
     height: 800,
@@ -415,7 +415,7 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
     <div className="mx-auto max-w-2xl">
       {hasAida && (
         <div className="no-print mb-4 rounded-2xl bg-[#fde9d9] p-4 text-sm text-[#1f3b6e]">
-          <p className="font-black">🎯 Το AIDA σου, για να το βάλεις στην αφίσα</p>
+          <p className="font-black">Το AIDA σου, για να το βάλεις στην αφίσα</p>
           <ul className="mt-2 space-y-1">
             {AIDA_STEPS.filter((s) => aida.data[s.key].trim()).map((s) => (
               <li key={s.key}>
@@ -446,10 +446,10 @@ function ArtPart({ kind }: { kind: "logo" | "ad" }) {
         />
       )}
       <SaveNote signedIn={art.signedIn} saved={art.saved} />
-      <p className="mt-1 text-center text-xs text-muted-foreground">Πάτα «💾 Αποθήκευση» κάτω από τον πίνακα για να κρατήσεις τη ζωγραφιά σου.</p>
+      <p className="mt-1 text-center text-xs text-muted-foreground">Πάτα «Αποθήκευση» κάτω από τον πίνακα για να κρατήσεις τη ζωγραφιά σου.</p>
 
       <div className="no-print mt-5 rounded-2xl bg-[#EFE7FF] p-4">
-        <p className="font-black">🚀 Βάλ' το στη startup σου</p>
+        <p className="font-black">Βάλ' το στη startup σου</p>
         {!child ? (
           <p className="mt-1 text-sm text-muted-foreground">Μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (
@@ -536,11 +536,11 @@ function AdPlanPart() {
       </p>
       <div className="mt-4 space-y-4 rounded-2xl bg-[#f0fafa] p-4">
         <div>
-          <p className="font-black text-[#1f3b6e]">📍 Πού θα σε δουν οι πελάτες σου;</p>
+          <p className="font-black text-[#1f3b6e]">Πού θα σε δουν οι πελάτες σου;</p>
           <Chips all={WHERE} chosen={data.where} onToggle={toggle("where")} />
         </div>
         <label className="block">
-          <span className="font-black text-[#1f3b6e]">💬 Τι θα τους πεις; Το μήνυμά σου σε μία πρόταση</span>
+          <span className="font-black text-[#1f3b6e]">Τι θα τους πεις; Το μήνυμά σου σε μία πρόταση</span>
           <input
             value={data.message}
             onChange={(e) => setData((d) => ({ ...d, message: e.target.value.slice(0, 200) }))}
@@ -549,11 +549,11 @@ function AdPlanPart() {
           />
         </label>
         <div>
-          <p className="font-black text-[#1f3b6e]">🛍️ Πώς θα αγοράσουν από εσένα;</p>
+          <p className="font-black text-[#1f3b6e]">Πώς θα αγοράσουν από εσένα;</p>
           <Chips all={BUY} chosen={data.buy} onToggle={toggle("buy")} />
         </div>
         <label className="block">
-          <span className="font-black text-[#1f3b6e]">📝 Οι ιδέες μου</span>
+          <span className="font-black text-[#1f3b6e]">Οι ιδέες μου</span>
           <textarea
             value={data.ideas}
             onChange={(e) => setData((d) => ({ ...d, ideas: e.target.value.slice(0, 1500) }))}
@@ -582,7 +582,7 @@ function AidaPart() {
       <p className="text-center text-3xl font-black text-[#c4607e] sm:text-4xl">Η διαφήμισή μου με AIDA</p>
       <p className="mt-3 text-sm leading-relaxed text-[#1f3b6e]">
         Γράψε τα τέσσερα βήματα για τη δική σου επιχείρηση. Όταν τα συμπληρώσεις, θα τα βρεις έτοιμα στη διαφήμιση της εταιρείας σου, στο
-        «Το επιχειρηματικό μου σχέδιο» → «📣 Διαφήμιση».
+        «Το επιχειρηματικό μου σχέδιο» → «Διαφήμιση».
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {AIDA_STEPS.map((s, i) => (
@@ -626,11 +626,11 @@ function AidaPart() {
             <p className="mx-auto mt-3 inline-block rounded-full bg-[#c4607e] px-5 py-2 text-sm font-black text-white">{data.action}</p>
           )}
           <p className="mt-3 text-sm font-bold text-[#1f3b6e]">
-            {filled === 4 ? "✅ Έτοιμο! Και τα τέσσερα βήματα είναι στη θέση τους." : `Συμπλήρωσες ${filled} από 4 βήματα.`}
+            {filled === 4 ? "Έτοιμο! Και τα τέσσερα βήματα είναι στη θέση τους." : `Συμπλήρωσες ${filled} από 4 βήματα.`}
           </p>
         </div>
       )}
-      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">👉 Επόμενο βήμα: «🎨 Λογότυπο», με το όνομα και τα χρώματά σου.</p>
+      <p className="no-print mt-4 text-sm font-bold text-[#1f3b6e]">Επόμενο βήμα: «Λογότυπο», με το όνομα και τα χρώματά σου.</p>
       <div className="no-print">
         <SaveNote signedIn={signedIn} saved={saved} />
       </div>
@@ -698,12 +698,12 @@ function ExamplesPart() {
 // In the order a founder works: the idea, the name, the message, the logo,
 // other businesses' ads for ideas, and last their own ad.
 const TABS = [
-  ["board", "📌 Branding Board"],
-  ["name", "🏷️ Βρες το όνομα"],
-  ["aida", "🎯 AIDA"],
-  ["logo", "🎨 Λογότυπο"],
-  ["examples", "🔍 Παραδείγματα"],
-  ["ad", "📣 Διαφήμιση"],
+  ["board", "Branding Board"],
+  ["name", "Βρες το όνομα"],
+  ["aida", "AIDA"],
+  ["logo", "Λογότυπο"],
+  ["examples", "Παραδείγματα"],
+  ["ad", "Διαφήμιση"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 

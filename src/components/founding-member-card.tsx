@@ -27,7 +27,7 @@ export function FoundingMemberCard({ createdAt, userId }: { createdAt: string | 
     <section className="mb-6 rounded-2xl bg-white p-5 shadow-sm ring-2 ring-[#D9CCFF]">
       <p className="text-xs font-black uppercase tracking-widest text-[#7B3FF2]">Σχολική χρονιά 2027–28</p>
       <h2 className="mt-1 text-lg font-bold text-[#1F1240]">
-        {founding ? "🏅 Είσαι ιδρυτικό μέλος" : "Τιμές 2027–28"}
+        {founding ? "Είσαι ιδρυτικό μέλος" : "Τιμές 2027–28"}
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-[#5B21D6]">
         Η εφαρμογή είναι δωρεάν μέχρι 30 Ιουνίου 2027. Από την 1η Ιουλίου 2027 ανοίγουν οι εγγραφές για τη νέα χρονιά.
@@ -40,7 +40,7 @@ export function FoundingMemberCard({ createdAt, userId }: { createdAt: string | 
       </p>
       {preregistered ? (
         <p className="mt-3 rounded-xl bg-[#E3F7F4] px-4 py-2.5 text-sm font-bold text-[#0F6E64]">
-          ✅ Έχεις κάνει προεγγραφή. Τον Ιούλιο θα σου στείλουμε email με τον σύνδεσμο πληρωμής.
+          Έχεις κάνει προεγγραφή. Τον Ιούλιο θα σου στείλουμε email με τον σύνδεσμο πληρωμής.
         </p>
       ) : preregistered === false ? (
         <Link to="/preregister" className="mt-3 inline-block rounded-xl bg-[#7B3FF2] px-4 py-2.5 text-sm font-bold text-white">

@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -71,7 +72,7 @@ function PaymentSuccessPage() {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-100">
-          <span className="text-4xl">⚠️</span>
+          <span className="text-4xl"><Glyph e="⚠️" /></span>
         </div>
         <div>
           <h1 className="text-3xl font-black">Παρουσιάστηκε πρόβλημα</h1>
@@ -103,7 +104,7 @@ function PaymentSuccessPage() {
         <p className="text-sm font-black uppercase tracking-[0.17em] text-[#7B3FF2]">
           Η πληρωμή ολοκληρώθηκε
         </p>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">Καλώς ήρθες στο Premium! 🎉</h1>
+        <h1 className="mt-3 text-4xl font-black sm:text-5xl">Καλώς ήρθες στο Premium!</h1>
         <p className="mt-4 max-w-md text-lg text-muted-foreground">
           Η συνδρομή σου ενεργοποιήθηκε. Τώρα έχεις πρόσβαση σε όλα τα μαθήματα και τα εργαλεία.
         </p>

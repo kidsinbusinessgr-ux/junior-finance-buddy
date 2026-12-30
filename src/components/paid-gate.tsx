@@ -21,7 +21,7 @@ export function PaidGate({ children, isPaid, loading = false }: PaidGateProps) {
         <p className="mt-2 text-center text-sm font-black text-foreground">Συνδρομή απαιτείται</p>
         <Link to="/pricing">
           <Button size="sm" className="mt-3 h-9 rounded-full px-5 text-xs font-black">
-            🔓 Ξεκλείδωσε
+            Ξεκλείδωσε
           </Button>
         </Link>
       </div>

@@ -81,7 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   if (newVersion) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <p className="text-center text-sm font-bold text-muted-foreground">🔄 Ήρθε νέα έκδοση της εφαρμογής. Φορτώνει…</p>
+        <p className="text-center text-sm font-bold text-muted-foreground">Ήρθε νέα έκδοση της εφαρμογής. Φορτώνει…</p>
       </div>
     );
   }

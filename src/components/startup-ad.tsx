@@ -198,7 +198,7 @@ function drawAd(canvas: HTMLCanvasElement, d: AdDesign, info: AdInfo, img: HTMLI
   if (d.where) {
     ctx.fillStyle = t.ink;
     ctx.font = `700 42px ${FONT}`;
-    ctx.fillText(wrap(ctx, `📍 ${d.where}`, inner, 1)[0] ?? "", W / 2, y + 40);
+    ctx.fillText(wrap(ctx, `${d.where}`, inner, 1)[0] ?? "", W / 2, y + 40);
   }
 
   ctx.globalAlpha = 0.55;
@@ -256,7 +256,7 @@ body{margin:0;display:flex;justify-content:center}img{max-width:100%;max-height:
 export function AdPreview({ design, info }: { design: AdDesign; info: AdInfo }) {
   return (
     <div className="rounded-2xl border bg-card p-6">
-      <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">📣 Η διαφήμιση</h3>
+      <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">Η διαφήμιση</h3>
       <AdCanvas design={design} info={info} className="mx-auto block max-h-[560px] w-auto max-w-full rounded-xl shadow-md" />
     </div>
   );
@@ -328,7 +328,7 @@ export function StartupAd({
         onSaved(clean);
         setMsg({ ok: true, text: "Αποθηκεύτηκε! Η διαφήμιση φαίνεται τώρα στη σελίδα της εταιρείας σου." });
       } else {
-        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά 😊" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
+        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
       }
     } catch {
       setMsg({ ok: false, text: "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
@@ -342,7 +342,7 @@ export function StartupAd({
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-2xl font-black">📣 Η διαφήμισή σου</h3>
+        <h3 className="text-2xl font-black">Η διαφήμισή σου</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Ένα καταπληκτικό προϊόν δεν πουλάει αν δεν το ξέρει κανείς. Φτιάξε μια αφίσα ή ένα post που λέει σε λίγες λέξεις γιατί να το αγοράσουν.
         </p>
@@ -352,7 +352,7 @@ export function StartupAd({
         {/* Form */}
         <div className="space-y-4">
           <div className="rounded-2xl bg-[#EFE7FF] p-4">
-            <p className="font-black">🎯 Το AIDA σου από το μάθημα 9</p>
+            <p className="font-black">Το AIDA σου από το μάθημα 9</p>
             <div className="mt-2 flex gap-1.5">
               {AIDA_STEPS.map((s) => (
                 <span
@@ -370,13 +370,13 @@ export function StartupAd({
                 <Link to="/learn/$lessonId" params={{ lessonId: "9" }} className="font-bold underline">
                   μάθημα 9
                 </Link>{" "}
-                (εργαστήριο → «🎯 AIDA») και θα έρθει εδώ.
+                (εργαστήριο → «AIDA») και θα έρθει εδώ.
               </p>
             ) : aidaInAd ? (
-              <p className="mt-2 text-sm font-bold text-[#0F8A7E]">✅ Η διαφήμισή σου ακολουθεί το AIDA που έγραψες.</p>
+              <p className="mt-2 text-sm font-bold text-[#0F8A7E]">Η διαφήμισή σου ακολουθεί το AIDA που έγραψες.</p>
             ) : (
               <Button variant="outline" className="mt-3 rounded-full font-bold" onClick={applyAida}>
-                🎯 Βάλε το AIDA στη διαφήμιση
+                Βάλε το AIDA στη διαφήμιση
               </Button>
             )}
           </div>
@@ -480,7 +480,7 @@ export function StartupAd({
         </p>
       )}
       <Button onClick={save} disabled={saving || !d.headline.trim()} className="h-12 w-full rounded-full font-black">
-        {saving ? "Αποθήκευση…" : "💾 Αποθήκευσε τη διαφήμιση"}
+        {saving ? "Αποθήκευση…" : "Αποθήκευσε τη διαφήμιση"}
       </Button>
     </div>
   );

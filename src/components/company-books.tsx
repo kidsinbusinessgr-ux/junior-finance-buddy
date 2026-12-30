@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { MONTHLY_COSTS, profitTax, type LegalForm } from "@/lib/ceo";
@@ -44,7 +45,7 @@ const DEPRECIATION_RATE = 0.05;
 const monthName = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("el-GR", { month: "long", year: "numeric" });
 
-const c = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n)} 🪙`;
+const c = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n)} KidsCoins`;
 
 function Line({
   label,
@@ -137,7 +138,7 @@ function Statement({
 
       {b.equipment > 0 && (
         <p className="mt-4 rounded-xl bg-[#EFE7FF] px-3 py-2">
-          ⚙️ Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δε μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
+          Αυτόν τον μήνα αγόρασες εξοπλισμό {c(b.equipment)}. Είναι επένδυση, γι' αυτό δε μετράει ολόκληρος ως έξοδο του μήνα. Κάθε
           μήνα χάνει το 5% της αξίας του (απόσβεση) και αυτό μετράει ως έξοδο.
         </p>
       )}
@@ -146,15 +147,15 @@ function Statement({
           <p className="mb-1 text-xs font-black uppercase tracking-wider text-muted-foreground">
             Χρηματοδότηση <TermNote term="funding" label="Τι είναι;" />
           </p>
-          {b.loan_in > 0 && <Line label="🏦 Δάνειο από την τράπεζα" value={b.loan_in} hint="δεν είναι έσοδο, θα το επιστρέψεις" term="loan" />}
-          {b.capital_in > 0 && <Line label="🏢 Νέο κεφάλαιο από τον ιδρυτή" value={b.capital_in} hint="δεν είναι έσοδο" term="capital" />}
+          {b.loan_in > 0 && <Line label="Δάνειο από την τράπεζα" value={b.loan_in} hint="δεν είναι έσοδο, θα το επιστρέψεις" term="loan" />}
+          {b.capital_in > 0 && <Line label="Νέο κεφάλαιο από τον ιδρυτή" value={b.capital_in} hint="δεν είναι έσοδο" term="capital" />}
           {b.loan_paid > 0 && <Line label="Δόση δανείου (κεφάλαιο)" value={-b.loan_paid} />}
           {b.debt_paid > 0 && <Line label="Πληρωμή παλιού χρέους" value={-b.debt_paid} />}
         </div>
       )}
       {b.owed > 0 && (
         <p className="mt-4 rounded-xl bg-[#FFF4D6] px-3 py-2 font-bold">
-          ⚠️ Από απρόοπτα χρωστάς {c(b.owed)}, γιατί το ταμείο δεν έφτανε. Πληρώνονται με τους λογαριασμούς του μήνα.
+          <Glyph e="⚠️" /> Από απρόοπτα χρωστάς {c(b.owed)}, γιατί το ταμείο δεν έφτανε. Πληρώνονται με τους λογαριασμούς του μήνα.
         </p>
       )}
       {!open && (
@@ -169,7 +170,7 @@ function Statement({
           </p>
           {b.unpaid > 0 && (
             <p className="mt-1 font-bold text-[oklch(0.5_0.18_25)]">
-              ⚠️ Το ταμείο δεν έφτασε. Χρωστάς {c(b.unpaid)} και η φήμη σου έπεσε. Έχεις 7 ημέρες να το πληρώσεις, αλλιώς η εταιρεία πτωχεύει.{" "}
+              <Glyph e="⚠️" /> Το ταμείο δεν έφτασε. Χρωστάς {c(b.unpaid)} και η φήμη σου έπεσε. Έχεις 7 ημέρες να το πληρώσεις, αλλιώς η εταιρεία πτωχεύει.{" "}
               <TermNote term="debt" label="Χρέος και πρόστιμο" /> <TermNote term="bankruptcy" label="Πτώχευση" />
             </p>
           )}
@@ -230,7 +231,7 @@ export function CompanyBooks({
   return (
     <section className="rounded-3xl border bg-card p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-black">📊 Τα βιβλία της εταιρείας</h3>
+        <h3 className="text-lg font-black">Τα βιβλία της εταιρείας</h3>
         {list.length > 1 && (
           <select
             value={pick}

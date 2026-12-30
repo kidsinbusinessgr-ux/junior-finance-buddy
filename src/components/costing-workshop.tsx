@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Plus, Printer, Trash2, X } from "lucide-react";
@@ -276,7 +277,7 @@ export function CostingWorkshop() {
 
       {/* Pricing help */}
       <div className="no-print mt-4 space-y-3 rounded-2xl bg-card p-4 ring-1 ring-border">
-        <p className="font-black">💡 Πώς διαλέγεις την τιμή</p>
+        <p className="font-black">Πώς διαλέγεις την τιμή</p>
         {cost > 0 ? (
           <>
             <p className="text-sm text-muted-foreground">Ξεκίνα από το κόστος και πρόσθεσε το κέρδος που θέλεις:</p>
@@ -301,7 +302,7 @@ export function CostingWorkshop() {
           <p className="text-sm text-muted-foreground">Γράψε πρώτα τα υλικά και το κόστος τους. Αν ένα υλικό φτάνει για πολλά κομμάτια, γράψε για πόσα και το διαιρούμε εμείς.</p>
         )}
         {price > 0 && profit <= 0 && (
-          <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700">⚠️ Με αυτή την τιμή χάνεις χρήματα σε κάθε κομμάτι. Η τιμή πρέπει να είναι μεγαλύτερη από το κόστος.</p>
+          <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700"><Glyph e="⚠️" /> Με αυτή την τιμή χάνεις χρήματα σε κάθε κομμάτι. Η τιμή πρέπει να είναι μεγαλύτερη από το κόστος.</p>
         )}
         {price > 0 && profit > 0 && (
           <p className="flex flex-wrap items-center gap-1 text-sm">
@@ -320,7 +321,7 @@ export function CostingWorkshop() {
 
       {/* To the startup */}
       <div className="no-print mt-4 rounded-2xl bg-[#EFE7FF] p-4">
-        <p className="font-black">🚀 Βάλ' το στη startup σου</p>
+        <p className="font-black">Βάλ' το στη startup σου</p>
         {!child ? (
           <p className="mt-1 text-sm text-muted-foreground">Η κοστολόγηση μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (

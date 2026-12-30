@@ -1,7 +1,8 @@
 import { FREE_LAUNCH, freeLaunchActive, freeLaunchUntil } from "@/lib/launch";
 import { isFreeLesson } from "@/lib/plans-2027";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, BookOpenCheck, CircleHelp, Lock, Star } from "lucide-react";
+import { Award, BookOpenCheck, ChartLine, CircleHelp, Lock, Star } from "lucide-react";
+import { LessonIcon } from "@/components/lesson-icon";
 import { BrightlyNav } from "@/components/brightly-nav";
 import { Button } from "@/components/ui/button";
 import { PaidGate } from "@/components/paid-gate";
@@ -29,7 +30,6 @@ const MODULE_1 = [
     duration: "5 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "💰",
   },
   {
     id: 2,
@@ -39,7 +39,6 @@ const MODULE_1 = [
     duration: "6 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🛒",
   },
   {
     id: 3,
@@ -49,7 +48,6 @@ const MODULE_1 = [
     duration: "6 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🐷",
   },
   {
     id: 4,
@@ -59,7 +57,6 @@ const MODULE_1 = [
     duration: "7 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "📊",
   },
   {
     id: 5,
@@ -69,7 +66,6 @@ const MODULE_1 = [
     duration: "7 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🏪",
   },
   {
     id: 6,
@@ -79,7 +75,6 @@ const MODULE_1 = [
     duration: "8 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "😊",
   },
   {
     id: 13,
@@ -89,7 +84,6 @@ const MODULE_1 = [
     duration: "9 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🛡️",
   },
   {
     id: 14,
@@ -99,7 +93,6 @@ const MODULE_1 = [
     duration: "9 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "📈",
   },
 ];
 
@@ -112,7 +105,6 @@ const MODULE_2 = [
     duration: "7 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "💡",
   },
   {
     id: 8,
@@ -122,7 +114,6 @@ const MODULE_2 = [
     duration: "8 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🗺️",
   },
   {
     id: 9,
@@ -132,7 +123,6 @@ const MODULE_2 = [
     duration: "8 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "📣",
   },
   {
     id: 10,
@@ -142,7 +132,6 @@ const MODULE_2 = [
     duration: "9 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "💹",
   },
   {
     id: 11,
@@ -152,7 +141,6 @@ const MODULE_2 = [
     duration: "9 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "🎤",
   },
   {
     id: 12,
@@ -162,7 +150,6 @@ const MODULE_2 = [
     duration: "9 λεπτά",
     unlocked: true,
     completed: false,
-    emoji: "⚖️",
   },
 ];
 
@@ -192,7 +179,7 @@ function LearnPage() {
             <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">Χρηματοοικονομική παιδεία και επιχειρηματική σκέψη, με αληθινά παραδείγματα και XP.</p>
             {freeLaunchActive() && (
               <p className="mx-auto mt-5 inline-block rounded-full bg-white/15 px-5 py-2 text-sm font-black">
-                🎉 Είσαι από τους πρώτους! Όλα τα μαθήματα είναι ανοιχτά δωρεάν{FREE_LAUNCH.endsOn ? ` ${freeLaunchUntil()}` : ""}.
+                Είσαι από τους πρώτους! Όλα τα μαθήματα είναι ανοιχτά δωρεάν{FREE_LAUNCH.endsOn ? ` ${freeLaunchUntil()}` : ""}.
               </p>
             )}
 
@@ -227,7 +214,7 @@ function LearnPage() {
                   className={`rounded-xl border p-6 transition-all ${lesson.unlocked ? "bg-card shadow-sm hover:-translate-y-1 hover:shadow-md" : "bg-muted opacity-60"}`}
                 >
                   <div className="flex items-start justify-between">
-                    <span className="text-4xl">{lesson.emoji}</span>
+                    <LessonIcon id={lesson.id} size={32} />
                     {lesson.unlocked ? (
                       <span className="flex items-center gap-1 rounded-full bg-[#FFD166] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
                         <Star size={10} /> +{lesson.xp} XP
@@ -273,7 +260,7 @@ function LearnPage() {
                   className={`rounded-xl border p-6 transition-all ${lesson.unlocked ? "bg-card shadow-sm hover:-translate-y-1 hover:shadow-md" : "bg-muted opacity-60"}`}
                 >
                   <div className="flex items-start justify-between">
-                    <span className="text-4xl">{lesson.emoji}</span>
+                    <LessonIcon id={lesson.id} size={32} />
                     {lesson.unlocked ? (
                       <span className="flex items-center gap-1 rounded-full bg-[#FFD166] px-2 py-1 text-xs font-black text-[oklch(0.35_0.12_35)]">
                         <Star size={10} /> +{lesson.xp} XP
@@ -312,7 +299,7 @@ function LearnPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[oklch(0.4_0.2_280/0.3)] to-transparent" />
               <div className="relative">
                 <div className="flex items-center gap-3">
-                  <span className="text-5xl">📈</span>
+                  <ChartLine size={40} strokeWidth={1.5} className="shrink-0 text-[#A893E0]" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-black uppercase tracking-[0.17em] text-[#A893E0]">Νέο · Διαδραστικό</p>
                     <h2 className="text-2xl font-black sm:text-3xl">Επενδύσεις με αληθινές τιμές</h2>
@@ -322,9 +309,9 @@ function LearnPage() {
                   Μάθε τι είναι μετοχές, δες <strong>πραγματικές τιμές</strong> από Apple, Netflix, Roblox και άλλες εταιρείες που ξέρεις και χρησιμοποίησε τα εικονικά KidsCoins σου για να εξασκηθείς στο να επενδύεις.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">📊 Γραφήματα 30 ημερών</span>
-                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">🎮 Εικονικό χαρτοφυλάκιο</span>
-                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">💡 Μαθήματα επενδύσεων</span>
+                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">Γραφήματα 30 ημερών</span>
+                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">Εικονικό χαρτοφυλάκιο</span>
+                  <span className="rounded-full bg-[oklch(1_0_0/0.1)] px-4 py-1.5 text-sm font-bold">Μαθήματα επενδύσεων</span>
                 </div>
                 <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#7B3FF2] px-6 py-3 font-black text-white transition-all group-hover:bg-[#7B3FF2]">
                   Ξεκίνα τώρα →

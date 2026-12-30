@@ -139,7 +139,7 @@ function SpendPage() {
               {child ? (
                 <Link to="/money">
                   <Button className="mt-8 h-14 rounded-full bg-white px-10 text-base font-black text-[#5B21D6] hover:bg-white/90">
-                    📒 Γράψε τα έξοδά σου
+                    Γράψε τα έξοδά σου
                   </Button>
                 </Link>
               ) : (

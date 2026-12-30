@@ -1,3 +1,4 @@
+import { ClipboardList } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ export function TestBanner({ childId }: { childId: string | null | undefined }) 
 
   return (
     <div className="mb-10 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-[#7B3FF2] bg-[#EFE7FF] p-5">
-      <span className="text-4xl">{kind === "pre" ? "🧪" : "🎓"}</span>
+      <ClipboardList size={32} strokeWidth={1.5} className="shrink-0 text-primary" aria-hidden="true" />
       <div className="min-w-[200px] flex-1">
         <p className="text-lg font-black">{kind === "pre" ? "Πριν ξεκινήσεις: το τεστ γνώσεων" : "Το τελικό τεστ άνοιξε!"}</p>
         <p className="text-sm text-muted-foreground">

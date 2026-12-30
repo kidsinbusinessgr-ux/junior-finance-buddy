@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, KeyRound, Plus, Trash2, Users } from "lucide-react";
@@ -431,7 +432,7 @@ function TeacherPage() {
                     </p>
                     <p className="mt-3 font-black text-foreground">Πώς μπαίνουν οι μαθητές</p>
                     <ol className="mt-1 list-decimal space-y-0.5 pl-5">
-                      <li>buddy.kidsinbusiness.gr → Εγγραφή → 🏫 Σχολείο → «Είμαι μαθητής».</li>
+                      <li>buddy.kidsinbusiness.gr → Εγγραφή → Σχολείο → «Είμαι μαθητής».</li>
                       <li>Γράφουν τον κωδικό τάξης {klass.code}.</li>
                       <li>Διαλέγουν όνομα, όνομα χρήστη και κωδικό. Δε χρειάζονται email.</li>
                       <li>Την επόμενη φορά συνδέονται με το όνομα χρήστη τους.</li>
@@ -454,8 +455,8 @@ function TeacherPage() {
                     <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
                       {(
                         [
-                          ["junior", "🧒 Junior"],
-                          ["teen", "🧑 Teen"],
+                          ["junior", "Junior"],
+                          ["teen", "Teen"],
                         ] as const
                       ).map(([id, label]) => (
                         <button
@@ -493,7 +494,7 @@ function TeacherPage() {
                 <div className="mt-6 rounded-3xl border bg-card p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-[220px] flex-1">
-                      <p className="font-black">🧪 Τεστ γνώσεων πριν και μετά</p>
+                      <p className="font-black">Τεστ γνώσεων πριν και μετά</p>
                       <p className="mt-1 text-sm text-muted-foreground">
                         Οι μαθητές κάνουν ένα τεστ {TEST_TOTAL} ερωτήσεων πριν από τα μαθήματα, από τη σελίδα «Μαθήματα». Το ίδιο τεστ ανοίγει στο τέλος,
                         όταν το ανοίξεις εσύ ή όταν ένας μαθητής ολοκληρώσει και τα {POST_TEST_AFTER_LESSONS} μαθήματα.
@@ -533,7 +534,7 @@ function TeacherPage() {
                   )}
                   {freeLaunchActive() && !klass.post_test_open && (
                     <p className="mt-3 rounded-2xl bg-[#FFF8EC] p-3 text-sm">
-                      📅 Η δοκιμαστική περίοδος τελειώνει στις 30 Ιουνίου 2027. Άνοιξε το τελικό τεστ πριν από τότε, για να δεις τι έμαθαν οι μαθητές σου.
+                      Η δοκιμαστική περίοδος τελειώνει στις 30 Ιουνίου 2027. Άνοιξε το τελικό τεστ πριν από τότε, για να δεις τι έμαθαν οι μαθητές σου.
                     </p>
                   )}
                 </div>
@@ -542,7 +543,7 @@ function TeacherPage() {
 
                 {freeLaunchActive() && (
                   <div className="mt-6 rounded-3xl border bg-card p-5">
-                    <p className="font-black">🏫 Κλείσε θέση για το 2027–28</p>
+                    <p className="font-black">Κλείσε θέση για το 2027–28</p>
                     <p className="mt-1 text-sm text-muted-foreground">
                       Από την 1η Ιουλίου 2027 η εφαρμογή για γυμνάσια και λύκεια κοστίζει {PRICES.school.secondary} € ανά μαθητή τον χρόνο.
                       Τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
@@ -571,7 +572,7 @@ function TeacherPage() {
                           <li key={k.id} className="py-3">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                               <span className="flex min-w-[180px] flex-1 items-center gap-2">
-                                <span className="text-2xl">{k.avatar ?? "🧒"}</span>
+                                <span className="text-2xl">{k.avatar ?? <Glyph e="🧒" />}</span>
                                 <span>
                                   <span className="block font-black">{k.name}</span>
                                   {k.username && <span className="block text-xs text-muted-foreground">@{k.username}</span>}
@@ -582,24 +583,24 @@ function TeacherPage() {
                                   onClick={() => setConsentFor(consentFor === k.id ? null : k.id)}
                                   className="rounded-full bg-[#FFF4D6] px-3 py-1 text-xs font-bold text-[#4A3388]"
                                 >
-                                  ⏳ Περιμένει γονιό
+                                  <Glyph e="⏳" /> Περιμένει γονιό
                                 </button>
                               )}
                               {k.parent_consent === "school" && (
                                 <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground" title="Συναίνεση γονέα που φυλάσσει το σχολείο">
-                                  🏫 Συναίνεση σχολείου
+                                  Συναίνεση σχολείου
                                 </span>
                               )}
                               <span className="text-sm">
                                 <b>{k.xp}</b> XP · επίπεδο {k.level}
                               </span>
                               <span className="text-sm">
-                                📚 {lessons[k.id] ?? 0}/{TOTAL_LESSONS}
+                                <Glyph e="📚" /> {lessons[k.id] ?? 0}/{TOTAL_LESSONS}
                               </span>
                               <span className="text-sm" title="Τεστ γνώσεων: πριν → μετά">
-                                🧪 {tests[k.id]?.pre != null ? `${tests[k.id]!.pre} → ${tests[k.id]?.post ?? "…"}` : "—"}
+                                <Glyph e="🧪" /> {tests[k.id]?.pre != null ? `${tests[k.id]!.pre} → ${tests[k.id]?.post ?? "…"}` : "—"}
                               </span>
-                              <span className="text-sm">🎯 {g ? `${g.done} ✓ · ${g.active} ενεργοί` : "—"}</span>
+                              <span className="text-sm"><Glyph e="🎯" /> {g ? `${g.done} ✓ · ${g.active} ενεργοί` : "—"}</span>
                               <span className="min-w-[160px] text-sm">
                                 {st ? (
                                   <Link to="/startups/$id" params={{ id: st.id }} className="font-bold underline">
@@ -671,7 +672,7 @@ function ClassLicenceNote({ classId }: { classId: string }) {
   const date = new Date(`${until}T12:00:00`).toLocaleDateString("el-GR", { day: "numeric", month: "long", year: "numeric" });
   return (
     <p className="mt-6 rounded-3xl bg-[#E3F7F4] p-4 text-sm font-bold text-[#0F6E64]">
-      ✅ Η τάξη έχει άδεια σχολείου μέχρι {date}. Οι μαθητές της βλέπουν όλα τα μαθήματα, και στο σπίτι.
+      Η τάξη έχει άδεια σχολείου μέχρι {date}. Οι μαθητές της βλέπουν όλα τα μαθήματα, και στο σπίτι.
     </p>
   );
 }

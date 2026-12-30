@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { Link } from "@tanstack/react-router";
 import { useLessonProgress } from "@/hooks/useJFB";
 import { readPlan } from "@/lib/startup-plan";
@@ -35,7 +36,7 @@ export function StartupJourney({
   return (
     <div className="rounded-3xl border bg-card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-lg font-black">🧭 Το ταξίδι της startup σου</p>
+        <p className="text-lg font-black">Το ταξίδι της startup σου</p>
         <p className="text-sm font-bold text-muted-foreground">
           {count} από {steps.length} βήματα
         </p>
@@ -52,7 +53,7 @@ export function StartupJourney({
                 onClick={() => onOpen(s.lesson)}
                 className="flex h-full w-full flex-col gap-1 rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-3 text-left text-sm transition-colors hover:bg-[#E3F7F4]"
               >
-                <span className="text-xl">✅</span>
+                <span className="text-xl"><Glyph e="✅" /></span>
                 <span className="font-black">{s.label}</span>
                 <span className="text-xs font-bold text-[#0F8A7E]">Δες το →</span>
               </button>
@@ -66,7 +67,7 @@ export function StartupJourney({
                     : "border-dashed border-border hover:border-[#7B3FF2] hover:bg-[#EFE7FF]"
                 }`}
               >
-                <span className="text-xl">{s.done ? "✅" : s.emoji}</span>
+                <span className="text-xl"><Glyph e={s.done ? "✅" : s.emoji} /></span>
                 <span className="font-black">{s.label}</span>
                 <span className="text-xs text-muted-foreground">{s.done ? `Μάθημα ${s.lesson} ✓` : `Μάθημα ${s.lesson} →`}</span>
               </Link>

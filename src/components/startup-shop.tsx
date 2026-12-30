@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -17,9 +18,9 @@ import { SECTOR_INFO, type Sector } from "@/lib/startup-market";
 const fmt = (n: number) => n.toLocaleString("el-GR", { maximumFractionDigits: 2 });
 
 const MOVE_BADGE: Record<string, string> = {
-  ad: "📣 Διαφημίζεται σήμερα",
-  offer: "🏷️ Προσφορά −20%",
-  bundle: "🎁 Πακέτο: φθηνότερα τα κομμάτια",
+  ad: "Διαφημίζεται σήμερα",
+  offer: "Προσφορά −20%",
+  bundle: "Πακέτο: φθηνότερα τα κομμάτια",
 };
 
 const BUY_ERRORS: Record<string, string> = {
@@ -58,7 +59,7 @@ export function ShoppingBasket() {
       setNote({
         id: item.id,
         good: true,
-        text: `Αγόρασες ${units} ${units === 1 ? "κομμάτι" : "κομμάτια"} και πλήρωσες 🪙 ${res.paid}.${res.newCustomer ? " Μπήκες στους πιστούς πελάτες της!" : ""} Πες τη γνώμη σου παρακάτω.`,
+        text: `Αγόρασες ${units} ${units === 1 ? "κομμάτι" : "κομμάτια"} και πλήρωσες ${res.paid} KidsCoins.${res.newCustomer ? " Μπήκες στους πιστούς πελάτες της!" : ""} Πες τη γνώμη σου παρακάτω.`,
       });
       await load();
     } else {
@@ -80,17 +81,17 @@ export function ShoppingBasket() {
     <section className="mb-10 rounded-3xl border-2 border-[#FFD166] bg-[#FFF8EC] p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-[#4A3388]">🛒 Τα ψώνια της ημέρας</p>
+          <p className="text-xs font-black uppercase tracking-widest text-[#4A3388]">Τα ψώνια της ημέρας</p>
           <h2 className="mt-1 text-2xl font-black">Είσαι και πελάτης!</h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Κάθε ημέρα έχεις ένα καλάθι με 🪙 {SHOPPING_BASKET} για να ψωνίσεις από τις εταιρείες των άλλων μαθητών. Δεν
+            Κάθε ημέρα έχεις ένα καλάθι με <Coin /> {SHOPPING_BASKET} για να ψωνίσεις από τις εταιρείες των άλλων μαθητών. Δεν
             πειράζει τις οικονομίες σου. Ό,τι δεν ξοδέψεις χάνεται στο τέλος της ημέρας. Σύγκρινε τιμές, προσφορές και
             γνώμες, όπως ένας πραγματικός πελάτης.
           </p>
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 text-center">
           <p className="text-xs font-bold text-muted-foreground">Στο καλάθι σου</p>
-          <p className="text-3xl font-black">🪙 {shop.basketLeft}</p>
+          <p className="text-3xl font-black"><Coin /> {shop.basketLeft}</p>
           <div className="mt-1 h-2 w-28 overflow-hidden rounded-full bg-muted">
             <div className="h-full bg-[#FFD166]" style={{ width: `${(spent / SHOPPING_BASKET) * 100}%` }} />
           </div>
@@ -123,13 +124,13 @@ export function ShoppingBasket() {
                       {item.name}
                     </Link>
                     <p className="text-xs text-muted-foreground">
-                      {sector ? `${sector.emoji} ${sector.name}` : ""}
-                      {item.likes + item.dislikes > 0 && ` · 👍 ${item.likes} · 👎 ${item.dislikes}`}
+                      {sector ? sector.name : ""}
+                      {item.likes + item.dislikes > 0 && ` · ${item.likes} · ${item.dislikes}`}
                     </p>
                   </div>
                   <div className="text-right">
-                    {cheaper && <p className="text-xs text-muted-foreground line-through">🪙 {item.price}</p>}
-                    <p className="text-lg font-black">🪙 {fmt(item.unitPrice)}</p>
+                    {cheaper && <p className="text-xs text-muted-foreground line-through"><Coin /> {item.price}</p>}
+                    <p className="text-lg font-black"><Coin /> {fmt(item.unitPrice)}</p>
                     <p className="text-[10px] text-muted-foreground">το κομμάτι</p>
                   </div>
                 </div>
@@ -146,14 +147,14 @@ export function ShoppingBasket() {
                     disabled={!canBuy(1)}
                     className="rounded-full bg-[#FFD166] px-4 py-1.5 text-sm font-black text-[#1F1240] disabled:opacity-40"
                   >
-                    Αγόρασε 1 · 🪙 {one}
+                    Αγόρασε 1 · <Coin /> {one}
                   </button>
                   <button
                     onClick={() => buy(item, 2)}
                     disabled={!canBuy(2)}
                     className="rounded-full border-2 border-[#FFD166] px-4 py-1.5 text-sm font-black text-[#1F1240] disabled:opacity-40"
                   >
-                    2 · 🪙 {Math.max(Math.round(item.unitPrice * 2), 1)}
+                    2 · <Coin /> {Math.max(Math.round(item.unitPrice * 2), 1)}
                   </button>
                   <span className="text-xs text-muted-foreground">
                     {item.piecesLeft === 0 ? "Εξαντλήθηκε" : `Έμειναν ${fmt(item.piecesLeft)}`}
@@ -167,15 +168,15 @@ export function ShoppingBasket() {
                       <>
                         <span className="text-muted-foreground">Σου άρεσε;</span>
                         <button onClick={() => rate(item, 1)} disabled={busy !== null} className="rounded-full border px-2 py-0.5">
-                          👍
+                          <Glyph e="👍" />
                         </button>
                         <button onClick={() => rate(item, -1)} disabled={busy !== null} className="rounded-full border px-2 py-0.5">
-                          👎
+                          <Glyph e="👎" />
                         </button>
                       </>
                     ) : (
                       <span className="text-muted-foreground">
-                        Η γνώμη σου: {item.myRating === 1 ? "👍" : "👎"}. Μετράει στη φήμη της εταιρείας.
+                        Η γνώμη σου: {item.myRating === 1 ? <Glyph e="👍" /> : <Glyph e="👎" />}. Μετράει στη φήμη της εταιρείας.
                       </span>
                     )}
                   </div>
@@ -192,11 +193,11 @@ export function ShoppingBasket() {
 
       {shop.shelf.length > 0 && (
         <div className="mt-5">
-          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">🧺 Το ράφι σου</p>
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Το ράφι σου</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {shop.shelf.map((s, i) => (
               <span key={i} className="rounded-full bg-white px-3 py-1 text-xs">
-                {s.emoji} {s.name} ×{s.units} · 🪙 {s.paid} · {s.day.slice(8, 10)}/{s.day.slice(5, 7)}
+                {s.emoji} {s.name} ×{s.units} · <Coin /> {s.paid} · {s.day.slice(8, 10)}/{s.day.slice(5, 7)}
               </span>
             ))}
           </div>
@@ -204,7 +205,7 @@ export function ShoppingBasket() {
       )}
 
       <p className="mt-4 text-xs text-muted-foreground">
-        💡 Ό,τι πληρώνεις γίνεται έσοδο για την εταιρεία. Της κοστίζει όμως υλικά για κάθε κομμάτι. Η γνώμη σου ανεβάζει ή
+        Ό,τι πληρώνεις γίνεται έσοδο για την εταιρεία. Της κοστίζει όμως υλικά για κάθε κομμάτι. Η γνώμη σου ανεβάζει ή
         κατεβάζει τη φήμη της.
       </p>
     </section>

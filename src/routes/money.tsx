@@ -47,7 +47,7 @@ function MoneyPage() {
           <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[#D9CCFF]">
             ← Αρχική
           </Link>
-          <h1 className="text-3xl font-black">📒 Τα χρήματά μου</h1>
+          <h1 className="text-3xl font-black">Τα χρήματά μου</h1>
           <p className="mt-2 text-sm text-[#E9DEFF]">
             Το βιβλίο εσόδων και εξόδων σου. Γράφε κάθε φορά που σου μπαίνουν ή που ξοδεύεις χρήματα και στο τέλος του μήνα δες πού πήγαν.
           </p>

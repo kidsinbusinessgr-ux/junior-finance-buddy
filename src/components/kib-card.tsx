@@ -162,7 +162,7 @@ export function KibCard({
           </div>
           <div className="text-right">
             <p className="text-[10px] uppercase tracking-wider opacity-70">Υπόλοιπο</p>
-            <p className={`font-black ${compact ? "text-xl" : "text-2xl"}`}>{euroCents !== undefined ? (euroCents === null ? "—" : formatEur(euroCents)) : coins === null ? "—" : `🪙 ${coins}`}</p>
+            <p className={`font-black ${compact ? "text-xl" : "text-2xl"}`}>{euroCents !== undefined ? (euroCents === null ? "—" : formatEur(euroCents)) : coins === null ? "—" : `${coins} KidsCoins`}</p>
           </div>
         </div>
       </div>

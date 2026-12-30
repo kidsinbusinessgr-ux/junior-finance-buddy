@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { useState, useEffect } from "react";
 import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -82,7 +83,7 @@ function WalletPage() {
           <Link to="/child-dashboard" className="mb-6 flex items-center gap-2 text-sm font-bold text-[#D9CCFF]">
             ← Αρχική
           </Link>
-          <h1 className="text-3xl font-black">🪙 KidsCoins</h1>
+          <h1 className="text-3xl font-black"><Coin /> KidsCoins</h1>
           <p className="mt-2 text-sm text-[#E9DEFF]">
             Τα νομίσματα του παιχνιδιού. Τα κερδίζεις με τα μαθήματα και τις αποφάσεις σου και τα χρησιμοποιείς για μετοχές και startups.
             Δεν είναι ευρώ και δεν αλλάζουν σε ευρώ.
@@ -92,8 +93,8 @@ function WalletPage() {
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="text-sm font-bold text-[#D9CCFF]">
-              {weekEarned > 0 && <p>+{weekEarned} 🪙 αυτή την εβδομάδα</p>}
-              {weekSpent < 0 && <p className="mt-1 text-[#A893E0]">{weekSpent} 🪙 σε επενδύσεις</p>}
+              {weekEarned > 0 && <p>+{weekEarned} <Coin /> αυτή την εβδομάδα</p>}
+              {weekSpent < 0 && <p className="mt-1 text-[#A893E0]">{weekSpent} <Coin /> σε επενδύσεις</p>}
               {weekEarned === 0 && weekSpent === 0 && <p className="text-[#A893E0]">Καμία κίνηση αυτή την εβδομάδα</p>}
             </div>
             <Link to="/spend" hash="card" className="rounded-full bg-white/15 px-4 py-2 text-sm font-bold text-white hover:bg-white/25">
@@ -101,7 +102,7 @@ function WalletPage() {
             </Link>
           </div>
           <Link to="/money" className="mt-4 block rounded-2xl bg-white/15 px-4 py-3 text-sm font-bold text-white hover:bg-white/25">
-            📒 Τα πραγματικά σου χρήματα, σε ευρώ, τα γράφεις στο «Τα χρήματά μου» →
+            Τα πραγματικά σου χρήματα, σε ευρώ, τα γράφεις στο «Τα χρήματά μου» →
           </Link>
         </div>
       </section>
@@ -126,7 +127,7 @@ function WalletPage() {
         {tab === "history" &&
           (coinTx.length === 0 ? (
             <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-border">
-              <p className="mb-3 text-4xl">🪙</p>
+              <p className="mb-3 text-4xl"><Coin /></p>
               <p className="font-black text-foreground">Καμία κίνηση ακόμη</p>
               <p className="mt-1 text-sm text-muted-foreground">Ξεκίνα με ένα μάθημα.</p>
             </div>
@@ -145,7 +146,7 @@ function WalletPage() {
                     </div>
                     <p className={`text-sm font-black ${tx.amount > 0 ? "text-[#0F8A7E]" : "text-destructive"}`}>
                       {tx.amount > 0 ? "+" : ""}
-                      {tx.amount} 🪙
+                      {tx.amount} <Coin />
                     </p>
                   </div>
                 );

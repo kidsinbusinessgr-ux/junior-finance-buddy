@@ -1,3 +1,4 @@
+import { Coin, Glyph, rich } from "@/components/glyph";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -92,7 +93,7 @@ function fmtDate(iso: string) {
 }
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
-const TABS = ["📚 Μάθε", "📊 Αγορά", "💼 Χαρτοφυλάκιο"] as const;
+const TABS = ["Μάθε", "Αγορά", "Χαρτοφυλάκιο"] as const;
 type Tab = (typeof TABS)[number];
 
 interface Holding {
@@ -105,7 +106,7 @@ interface Holding {
 const COIN_TO_EUR = 0.1;
 
 function StocksPage() {
-  const [tab, setTab] = useState<Tab>("📚 Μάθε");
+  const [tab, setTab] = useState<Tab>("Μάθε");
   const [quotes, setQuotes] = useState<StockQuote[]>([]);
   const [pricesAt, setPricesAt] = useState<string | null>(null);
   const [history, setHistory] = useState<StockHistory | null>(null);
@@ -292,7 +293,7 @@ function StocksPage() {
         showToast(TRADE_ERRORS[res.reason]);
         return;
       }
-      showToast(`💰 Πούλησες τις μετοχές σου.`);
+      showToast(`Πούλησες τις μετοχές σου.`);
       await Promise.all([loadPortfolio(child.id), refetchChild()]);
     } catch {
       showToast(TRADE_ERRORS.failed);
@@ -337,7 +338,7 @@ function StocksPage() {
               Αληθινές τιμές αγοράς · Εικονικά KidsCoins · 100% εκπαιδευτικό
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-black">
-              <span className="text-xl">🪙</span>
+              <span className="text-xl"><Coin /></span>
               <span>{coins} KidsCoins διαθέσιμα</span>
             </div>
           </div>
@@ -366,7 +367,7 @@ function StocksPage() {
       <div className="mx-auto max-w-4xl px-6 py-10 lg:px-8">
 
         {/* ── TAB 1: Μάθε ── */}
-        {tab === "📚 Μάθε" && (
+        {tab === "Μάθε" && (
           <div className="space-y-6">
             <div className="text-center">
               <h2 className="text-3xl font-black">Τι είναι οι μετοχές;</h2>
@@ -378,7 +379,7 @@ function StocksPage() {
             {LESSON_CARDS.map((card, i) => (
               <div key={i} className="rounded-2xl bg-card p-6 ring-1 ring-border">
                 <div className="flex items-start gap-4">
-                  <span className="text-3xl">{card.icon}</span>
+                  <span className="text-3xl"><Glyph e={card.icon} /></span>
                   <div>
                     <h3 className="text-lg font-black">{card.title}</h3>
                     <p className="mt-2 leading-relaxed text-muted-foreground">{card.body}</p>
@@ -393,13 +394,13 @@ function StocksPage() {
               </p>
               <p className="mt-3 text-lg font-semibold leading-relaxed">
                 Αν είχες αγοράσει μετοχές Apple αξίας 1.000 € το 2010, σήμερα θα άξιζαν πάνω από{" "}
-                <span className="font-black text-[#2DD4BF]">15.000 €</span>. 📱
+                <span className="font-black text-[#2DD4BF]">15.000 €</span>.
               </p>
             </div>
 
             <div className="text-center">
               <Button
-                onClick={() => setTab("📊 Αγορά")}
+                onClick={() => setTab("Αγορά")}
                 className="h-12 rounded-full px-10 font-black"
                 style={{ background: "#7B3FF2" }}
               >
@@ -410,7 +411,7 @@ function StocksPage() {
         )}
 
         {/* ── TAB 2: Αγορά ── */}
-        {tab === "📊 Αγορά" && (
+        {tab === "Αγορά" && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
@@ -463,7 +464,7 @@ function StocksPage() {
                           className="flex h-10 w-10 items-center justify-center rounded-xl text-xl"
                           style={{ background: q.color + "22" }}
                         >
-                          {q.emoji}
+                          <b className="text-foreground">{q.name.charAt(0)}</b>
                         </span>
                         <div>
                           <p className="font-black">{q.name}</p>
@@ -504,7 +505,7 @@ function StocksPage() {
                                 [q.ticker]: Number(e.target.value),
                               }))
                             }
-                            placeholder="KidsCoins 🪙"
+                            placeholder="KidsCoins"
                             className="h-9 flex-1 rounded-xl border border-border bg-background px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#7B3FF2]"
                           />
                           <Button
@@ -627,14 +628,14 @@ function StocksPage() {
                                   explanation = "Η τιμή έμεινε σχεδόν σταθερή αυτόν τον μήνα· η αγορά δεν έχει πάρει ακόμη θέση.";
                                 } else if (isUp) {
                                   icon = "🚀";
-                                  explanation = `Αν είχες επενδύσει 100 🪙 πριν από έναν μήνα, τώρα θα είχες ${simulated} 🪙! Η μετοχή ανέβηκε γιατί οι επενδυτές πιστεύουν ότι η εταιρεία πάει καλά.`;
+                                  explanation = `Αν είχες επενδύσει 100 KidsCoins πριν από έναν μήνα, τώρα θα είχες ${simulated} KidsCoins! Η μετοχή ανέβηκε γιατί οι επενδυτές πιστεύουν ότι η εταιρεία πάει καλά.`;
                                 } else {
                                   icon = "📉";
-                                  explanation = `Αν είχες επενδύσει 100 🪙 πριν από έναν μήνα, τώρα θα είχες ${simulated} 🪙. Η τιμή έπεσε – μπορεί να είναι καλή στιγμή για αγορά, αλλά πάντα υπάρχει ρίσκο.`;
+                                  explanation = `Αν είχες επενδύσει 100 KidsCoins πριν από έναν μήνα, τώρα θα είχες ${simulated} KidsCoins. Η τιμή έπεσε – μπορεί να είναι καλή στιγμή για αγορά, αλλά πάντα υπάρχει ρίσκο.`;
                                 }
                                 return (
                                   <div className={`mt-3 rounded-xl px-4 py-3 text-sm leading-relaxed ${isUp && absChg >= 1.5 ? "bg-green-50 dark:bg-green-950/30" : !isUp && absChg >= 1.5 ? "bg-orange-50 dark:bg-orange-950/30" : "bg-muted"}`}>
-                                    <span className="font-black">{icon} Τι σημαίνει; </span>
+                                    <span className="font-black"><Glyph e={icon} /> Τι σημαίνει; </span>
                                     <span className="text-muted-foreground">{explanation}</span>
                                   </div>
                                 );
@@ -659,11 +660,11 @@ function StocksPage() {
                                 return (
                                   <div className="mt-4 rounded-xl border border-border bg-background p-4">
                                     <p className="mb-3 text-xs font-black uppercase tracking-widest text-muted-foreground">
-                                      🎯 Τι κοιτάω πριν αγοράσω;
+                                      Τι κοιτάω πριν αγοράσω;
                                     </p>
                                     <div className="space-y-2.5 text-sm">
                                       <div className="flex items-start gap-2">
-                                        <span className="mt-0.5 shrink-0">{trendUp ? "📈" : "📉"}</span>
+                                        <span className="mt-0.5 shrink-0">{trendUp ? <Glyph e="📈" /> : <Glyph e="📉" />}</span>
                                         <p>
                                           <span className="font-black">{trendUp ? "Ανοδική τάση: " : "Καθοδική τάση: "}</span>
                                           <span className="text-muted-foreground">
@@ -674,7 +675,7 @@ function StocksPage() {
                                         </p>
                                       </div>
                                       <div className="flex items-start gap-2">
-                                        <span className="mt-0.5 shrink-0">{isVolatile ? "🎢" : "😌"}</span>
+                                        <span className="mt-0.5 shrink-0">{isVolatile ? <Glyph e="🎢" /> : <Glyph e="😌" />}</span>
                                         <p>
                                           <span className="font-black">{isVolatile ? "Υψηλή αστάθεια: " : "Σταθερή τιμή: "}</span>
                                           <span className="text-muted-foreground">
@@ -685,7 +686,7 @@ function StocksPage() {
                                         </p>
                                       </div>
                                       <div className="flex items-start gap-2">
-                                        <span className="mt-0.5 shrink-0">⏰</span>
+                                        <span className="mt-0.5 shrink-0"><Glyph e="⏰" /></span>
                                         <p>
                                           <span className="font-black">Πότε να αγοράσω; </span>
                                           <span className="text-muted-foreground">
@@ -698,7 +699,7 @@ function StocksPage() {
                                         </p>
                                       </div>
                                       <div className="flex items-start gap-2">
-                                        <span className="mt-0.5 shrink-0">💡</span>
+                                        <span className="mt-0.5 shrink-0"><Glyph e="💡" /></span>
                                         <p>
                                           <span className="font-black">Χρυσός κανόνας: </span>
                                           <span className="text-muted-foreground">
@@ -724,7 +725,7 @@ function StocksPage() {
                             <div className="mt-4">
                               {pushStatus === "subscribed" && followedTicker === q.ticker ? (
                                 <div className="flex items-center gap-2 rounded-xl bg-green-50 dark:bg-green-950/30 px-3 py-2">
-                                  <span className="text-sm">🔔</span>
+                                  <span className="text-sm"><Glyph e="🔔" /></span>
                                   <span className="text-xs font-black text-green-700 dark:text-green-400">
                                     Κάθε πρωί θα μαθαίνεις πώς πήγε η {q.name}!
                                   </span>
@@ -734,14 +735,14 @@ function StocksPage() {
                                   onClick={() => subscribeToPush(q.ticker)}
                                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-50 dark:bg-green-950/30 px-3 py-2 text-xs font-black text-green-700 dark:text-green-400 hover:bg-green-100 transition-colors"
                                 >
-                                  <span>🔔</span>
+                                  <span><Glyph e="🔔" /></span>
                                   {followedTicker
                                     ? `Ακολουθείς την ${KID_STOCKS.find((s) => s.ticker === followedTicker)?.name ?? followedTicker}. Ακολούθησε την ${q.name} αντί γι' αυτήν`
                                     : `Μάθαινε κάθε πρωί πώς πήγε η ${q.name}`}
                                 </button>
                               ) : pushStatus === "denied" ? (
                                 <div className="flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/30 px-3 py-2">
-                                  <span className="text-sm">🔕</span>
+                                  <span className="text-sm"><Glyph e="🔕" /></span>
                                   <span className="text-xs text-red-600 dark:text-red-400">
                                     Οι ειδοποιήσεις απορρίφθηκαν από τον browser σου.
                                   </span>
@@ -757,7 +758,7 @@ function StocksPage() {
                                   onClick={() => subscribeToPush(q.ticker)}
                                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted px-3 py-2 text-xs font-black hover:bg-muted/70 transition-colors"
                                 >
-                                  <span>🔔</span>
+                                  <span><Glyph e="🔔" /></span>
                                   Μάθαινε κάθε πρωί πώς πήγε η {q.name}
                                 </button>
                                 </>
@@ -796,7 +797,7 @@ function StocksPage() {
                                     <>
                                       <div className="flex items-center gap-2 mb-2">
                                         <span className="text-lg">
-                                          {buddy.signal === "buy" ? "🟢" : buddy.signal === "wait" ? "🔴" : "🟡"}
+                                          <span className={`inline-block h-3 w-3 rounded-full ${buddy.signal === "buy" ? "bg-[#0F8A7E]" : buddy.signal === "wait" ? "bg-destructive" : "bg-[#FFD166]"}`} />
                                         </span>
                                         <span className="text-sm font-black">
                                           {buddy.signal === "buy"
@@ -806,7 +807,7 @@ function StocksPage() {
                                             : "Παρακολούθησε την τιμή"}
                                         </span>
                                       </div>
-                                      <p className="text-sm leading-relaxed">{buddy.message}</p>
+                                      <p className="text-sm leading-relaxed">{rich(buddy.message)}</p>
                                     </>
                                   ) : null}
                                 </div>
@@ -825,14 +826,14 @@ function StocksPage() {
         )}
 
         {/* ── TAB 3: Χαρτοφυλάκιο ── */}
-        {tab === "💼 Χαρτοφυλάκιο" && (
+        {tab === "Χαρτοφυλάκιο" && (
           <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
                   Αξία χαρτοφυλακίου
                 </p>
-                <p className="mt-2 text-3xl font-black">{Math.round(portfolioValue)} 🪙</p>
+                <p className="mt-2 text-3xl font-black">{Math.round(portfolioValue)} <Coin /></p>
               </div>
               <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
@@ -844,26 +845,26 @@ function StocksPage() {
                   }`}
                 >
                   {totalPnL >= 0 ? "+" : ""}
-                  {Math.round(totalPnL)} 🪙
+                  {Math.round(totalPnL)} <Coin />
                 </p>
               </div>
               <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
                   Διαθέσιμα KidsCoins
                 </p>
-                <p className="mt-2 text-3xl font-black">{coins} 🪙</p>
+                <p className="mt-2 text-3xl font-black">{coins} <Coin /></p>
               </div>
             </div>
 
             {portfolio.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="text-5xl">📭</p>
+                <p className="text-5xl"><Glyph e="📭" /></p>
                 <p className="mt-4 text-lg font-black">Δεν έχεις μετοχές ακόμη</p>
                 <p className="mt-2 text-muted-foreground">
                   Πήγαινε στην καρτέλα Αγορά και επένδυσε τα KidsCoins σου.
                 </p>
                 <Button
-                  onClick={() => setTab("📊 Αγορά")}
+                  onClick={() => setTab("Αγορά")}
                   className="mt-6 rounded-full px-8 font-black"
                   style={{ background: "#7B3FF2" }}
                 >
@@ -893,7 +894,7 @@ function StocksPage() {
                             className="flex h-10 w-10 items-center justify-center rounded-xl text-xl"
                             style={{ background: (meta?.color ?? "#888") + "22" }}
                           >
-                            {meta?.emoji}
+                            <b className="text-foreground">{(meta?.name ?? h.ticker).charAt(0)}</b>
                           </span>
                           <div>
                             <p className="font-black">{meta?.name}</p>
@@ -903,14 +904,14 @@ function StocksPage() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-black">{currentCoins} 🪙</p>
+                          <p className="font-black">{currentCoins} <Coin /></p>
                           <p
                             className={`text-xs font-black ${
                               pnl >= 0 ? "text-green-600" : "text-red-500"
                             }`}
                           >
                             {pnl >= 0 ? "+" : ""}
-                            {Math.round(pnl)} 🪙 ({pnl >= 0 ? "+" : ""}
+                            {Math.round(pnl)} <Coin /> ({pnl >= 0 ? "+" : ""}
                             {fmt(pnlPct, 1)}%)
                           </p>
                         </div>
@@ -932,7 +933,7 @@ function StocksPage() {
             )}
 
             <div className="rounded-2xl bg-muted p-5 text-sm text-muted-foreground">
-              <p className="font-black text-foreground">📌 Υπενθύμιση</p>
+              <p className="font-black text-foreground">Υπενθύμιση</p>
               <p className="mt-1.5 leading-relaxed">
                 Αυτό είναι <strong>εκπαιδευτική προσομοίωση</strong> με εικονικά KidsCoins. Οι τιμές
                 είναι πραγματικές, αλλά δε γίνεται καμία πραγματική αγοραπωλησία. Για να επενδύσεις
@@ -949,7 +950,7 @@ function StocksPage() {
           name={child?.name}
           onPay={() => buyAfterCheckout(checkout.ticker, checkout.amount)}
           onClose={(paid) => {
-            if (paid) showToast(`✅ Πλήρωσες με την κάρτα και επένδυσες ${checkout.amount} 🪙 στην ${checkout.name}!`);
+            if (paid) showToast(`Πλήρωσες με την κάρτα και επένδυσες ${checkout.amount} KidsCoins στην ${checkout.name}!`);
             setCheckout(null);
           }}
         />

@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,7 +44,7 @@ function ForgotPasswordPage() {
             className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg"
             style={{ background: "#7B3FF2" }}
           >
-            🏦
+            <Glyph e="🏦" />
           </div>
           <h1 className="text-2xl font-black text-gray-800">Kids in Business</h1>
           <p className="text-gray-400 text-sm font-semibold">Χρηματοοικονομική παιδεία για νέους 12–17</p>
@@ -52,7 +53,7 @@ function ForgotPasswordPage() {
         <div className="bg-white rounded-3xl p-6 ring-1 ring-border shadow-sm">
           {sent ? (
             <div className="text-center py-4">
-              <div className="text-4xl mb-4">📧</div>
+              <div className="text-4xl mb-4"><Glyph e="📧" /></div>
               <h2 className="font-black text-gray-800 text-xl mb-2">Έλεγξε το email σου</h2>
               <p className="text-gray-500 text-sm font-semibold mb-6">
                 Στείλαμε οδηγίες επαναφοράς κωδικού στο{" "}

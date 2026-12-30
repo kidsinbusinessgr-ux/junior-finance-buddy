@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { emojiFor, euroCents } from "@/components/money-ledger";
+import { euroCents } from "@/components/money-ledger";
 
 // The parent's read-only view of a child's money book: only the month's
 // totals, never the entries one by one. Teachers never get it (the RPC refuses).
@@ -57,11 +57,11 @@ function KidSummary({ kid }: { kid: Kid }) {
           </div>
           {s.spent > 0 && (
             <p className="mt-2 text-sm text-[#7B3FF2]">
-              ✅ Ανάγκες {euroCents(s.needs)} · ✨ Επιθυμίες {euroCents(s.wants)}
+              Ανάγκες {euroCents(s.needs)} · Επιθυμίες {euroCents(s.wants)}
               {s.topCategory && (
                 <>
                   {" "}
-                  · Τα περισσότερα σε {emojiFor(s.topCategory)} «{s.topCategory}»
+                  · Τα περισσότερα σε «{s.topCategory}»
                 </>
               )}
             </p>
@@ -77,7 +77,7 @@ export function ParentLedgerSummary({ kids }: { kids: Kid[] }) {
   if (kids.length === 0) return null;
   return (
     <section className="mb-6">
-      <h2 className="text-lg font-semibold text-[#1F1240]">📒 Τα χρήματα του μήνα</h2>
+      <h2 className="text-lg font-semibold text-[#1F1240]">Τα χρήματα του μήνα</h2>
       <p className="mb-3 mt-1 text-sm text-[#7B3FF2]">
         Το παιδί γράφει μόνο του τα αληθινά του έσοδα και έξοδα σε ευρώ. Εσύ βλέπεις μόνο τα σύνολα, όχι τις εγγραφές μία μία, για να
         μάθει να διαχειρίζεται τα χρήματά του με εμπιστοσύνη.

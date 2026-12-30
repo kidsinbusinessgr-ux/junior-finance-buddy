@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { PRIVACY_VERSION } from "@/routes/privacy";
 import { getSignupSource } from "@/lib/signup-source";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -63,7 +64,7 @@ function SignupPage() {
                 : "text-gray-400"
             }`}
           >
-            👨‍👩‍👧 Γονιός
+            Γονιός
           </button>
           <button
             onClick={() => setTab("child")}
@@ -73,7 +74,7 @@ function SignupPage() {
                 : "text-gray-400"
             }`}
           >
-            🎒 Παιδί
+            Παιδί
           </button>
           <button
             onClick={() => setTab("school")}
@@ -83,13 +84,13 @@ function SignupPage() {
                 : "text-gray-400"
             }`}
           >
-            🏫 Σχολείο
+            Σχολείο
           </button>
         </div>
 
         {tab === "school" && (
           <div className="mb-4 grid grid-cols-2 gap-2 text-sm font-bold">
-            {([["student", "🎒 Είμαι μαθητής"], ["teacher", "👩‍🏫 Είμαι εκπαιδευτικός"]] as const).map(([k, label]) => (
+            {([["student", "Είμαι μαθητής"], ["teacher", "Είμαι εκπαιδευτικός"]] as const).map(([k, label]) => (
               <button
                 key={k}
                 onClick={() => setSchoolRole(k)}
@@ -184,7 +185,7 @@ function ParentSignup() {
       <div className="grid grid-cols-3 gap-2 mb-5">
         {[{ icon: "📚", label: "14 μαθήματα" }, { icon: "🪙", label: "Εικονικό πορτοφόλι" }, { icon: "📈", label: "Επενδύσεις" }].map((b) => (
           <div key={b.label} className="bg-gray-50 rounded-2xl p-3 text-center">
-            <p className="text-xl">{b.icon}</p>
+            <p className="text-xl"><Glyph e={b.icon} /></p>
             <p className="text-xs font-black text-gray-600 mt-1">{b.label}</p>
           </div>
         ))}
@@ -321,7 +322,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
   if (step === "done") {
     return (
       <div className="bg-white rounded-3xl p-8 text-center ring-1 ring-border shadow-sm">
-        <p className="text-5xl mb-4">🎉</p>
+        <p className="text-5xl mb-4"><Glyph e="🎉" /></p>
         <h2 className="text-2xl font-black text-gray-800">Καλώς ήρθες, {childName}!</h2>
         <p className="text-sm text-gray-500 mt-3 mb-6">
           Επιβεβαίωσε το email σου και μετά συνδέσου.
@@ -369,7 +370,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
         </>
       ) : (
         <>
-          <h2 className="font-black text-gray-800 text-xl mb-1">Γεια σου, {childName}! 👋</h2>
+          <h2 className="font-black text-gray-800 text-xl mb-1">Γεια σου, {childName}!</h2>
           <p className="text-sm text-gray-400 mb-5">Διάλεξε email και κωδικό πρόσβασης για να συνδέεσαι με τον δικό σου λογαριασμό.</p>
           {error && <div className="bg-red-50 text-red-600 text-sm font-semibold rounded-xl px-4 py-3 mb-4">{error}</div>}
           <form onSubmit={handlePasswordSubmit} className="space-y-4">
@@ -392,7 +393,7 @@ function ChildSignup({ onClassCode }: { onClassCode: (code: string) => void }) {
               <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" required className="w-full rounded-xl px-4 py-3 border border-gray-200 font-semibold text-gray-800 focus:outline-none" />
             </div>
             <button type="submit" disabled={loading} className="w-full py-3 rounded-xl font-black text-white disabled:opacity-60 transition-all hover:-translate-y-0.5 active:scale-95" style={{ background: "#7B3FF2" }}>
-              {loading ? "Δημιουργία…" : "Δημιούργησε λογαριασμό 🚀"}
+              {loading ? "Δημιουργία…" : "Δημιούργησε λογαριασμό"}
             </button>
           </form>
         </>

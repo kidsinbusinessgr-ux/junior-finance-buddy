@@ -19,7 +19,7 @@ export function ChildAccessInfo({
   const [copied, setCopied] = useState(false);
 
   if (username) {
-    return <p className="mt-1 text-xs text-[#7B3FF2]">🏫 Μαθητής τάξης · συνδέεται με το όνομα χρήστη @{username}</p>;
+    return <p className="mt-1 text-xs text-[#7B3FF2]">Μαθητής τάξης · συνδέεται με το όνομα χρήστη @{username}</p>;
   }
   if (hasOwnLogin) {
     return <p className="mt-1 text-xs font-bold text-[#0F8A7E]">✓ Έχει δικό του λογαριασμό και συνδέεται μόνο του.</p>;
@@ -39,7 +39,7 @@ export function ChildAccessInfo({
   return (
     <div className="mt-2 rounded-xl bg-purple-50 p-3 text-xs text-[#1F1240]">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-bold">🔑 Κωδικός σύνδεσης:</span>
+        <span className="font-bold">Κωδικός σύνδεσης:</span>
         <span className="rounded-lg bg-white px-2 py-0.5 font-mono text-sm font-black tracking-widest text-purple-600">{code}</span>
         <button onClick={copy} className="inline-flex items-center gap-1 font-bold text-purple-600 hover:underline">
           <Copy size={12} /> {copied ? "Αντιγράφηκε!" : "Αντιγραφή"}
@@ -54,7 +54,7 @@ export function ChildAccessInfo({
       {open && (
         <ol className="mt-2 list-decimal space-y-1 pl-5">
           <li>
-            Στη συσκευή του παιδιού, άνοιξε το <b>buddy.kidsinbusiness.gr</b> → <b>Εγγραφή</b> → <b>🎒 Παιδί</b>.
+            Στη συσκευή του παιδιού, άνοιξε το <b>buddy.kidsinbusiness.gr</b> → <b>Εγγραφή</b> → <b>Παιδί</b>.
           </li>
           <li>
             Γράψε τον κωδικό <b className="font-mono">{code}</b>.

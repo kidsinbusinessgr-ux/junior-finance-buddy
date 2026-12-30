@@ -1,3 +1,4 @@
+import { rich } from "@/components/glyph";
 import { useState, useCallback } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { chatWithBuddy, type ChatMessage } from "@/lib/buddy.functions";
@@ -42,7 +43,7 @@ export function BuddyFloat() {
       setMessages([...newMessages, { role: "model", text: reply, ...(busy ? { failed: true } : {}) }]);
     } catch (e) {
       console.error("Buddy error:", e);
-      setMessages([...newMessages, { role: "model", text: "Παρουσιάστηκε πρόβλημα. Πάτα «Ξαναστείλε» 😊", failed: true }]);
+      setMessages([...newMessages, { role: "model", text: "Παρουσιάστηκε πρόβλημα. Πάτα «Ξαναστείλε»", failed: true }]);
     } finally {
       setLoading(false);
     }
@@ -107,7 +108,7 @@ export function BuddyFloat() {
               onClick={() => { setMessages([]); setOpen(false); }}
               style={{ marginLeft: "auto", background: "none", border: "none", color: "#e9d5ff", cursor: "pointer", fontSize: "11px" }}
             >
-              🗑 Καθαρισμός
+              Καθαρισμός
             </button>
           </div>
 
@@ -134,7 +135,7 @@ export function BuddyFloat() {
                 lineHeight: "1.45",
                 boxShadow: "0 2px 6px rgba(0,0,0,.08)",
               }}>
-                {m.text}
+                {rich(m.text)}
                 {m.failed && i === messages.length - 1 && lastUserText && !loading && (
                   <button
                     onClick={() => send(lastUserText, true)}
@@ -144,7 +145,7 @@ export function BuddyFloat() {
                       background: "linear-gradient(135deg,#7c3aed,#a855f7)", color: "#fff", border: "none",
                     }}
                   >
-                    🔄 Ξαναστείλε
+                    Ξαναστείλε
                   </button>
                 )}
               </div>

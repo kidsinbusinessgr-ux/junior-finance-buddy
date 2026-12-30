@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ function ParentWaitPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
-      <p className="text-6xl">👋</p>
+      <p className="text-6xl"><Glyph e="👋" /></p>
       <h1 className="text-3xl font-black sm:text-4xl">Περιμένουμε τον γονιό σου</h1>
       <div className="max-w-md space-y-3 text-muted-foreground">
         {sent === "1" ? (

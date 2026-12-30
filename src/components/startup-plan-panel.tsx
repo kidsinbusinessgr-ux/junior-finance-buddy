@@ -47,10 +47,10 @@ export function FounderPlan<S extends PlanStartup>({
   }, [costingRequest]);
   const savePlan = (next: StartupPlan) => onChange({ ...startup, plan: next });
   const tabs: { key: PlanTab; label: string; phase: string }[] = [
-    { key: "draw", label: "🎨 Σχεδίασε", phase: "Φάση 2" },
-    { key: "costing", label: "🧮 Κοστολόγηση", phase: "Φάση 2" },
-    { key: "ad", label: "📣 Διαφήμιση", phase: "Φάση 3" },
-    { key: "action", label: "🗓️ Δράση", phase: "Φάση 3" },
+    { key: "draw", label: "Σχεδίασε", phase: "Φάση 2" },
+    { key: "costing", label: "Κοστολόγηση", phase: "Φάση 2" },
+    { key: "ad", label: "Διαφήμιση", phase: "Φάση 3" },
+    { key: "action", label: "Δράση", phase: "Φάση 3" },
   ];
   const count = Object.values(done).filter(Boolean).length;
   const info = { name: startup.name, emoji: startup.emoji, imageUrl: startup.image_url, costing: plan.costing, usp: plan.usp };
@@ -107,7 +107,7 @@ export function FounderPlan<S extends PlanStartup>({
                 className="mx-auto aspect-[4/3] w-full max-w-sm rounded-2xl border bg-white object-contain"
               />
               <Button variant="outline" className="mt-4 rounded-full font-bold" onClick={() => setDrawingOpen(true)}>
-                🎨 Άλλαξε τη ζωγραφιά
+                Άλλαξε τη ζωγραφιά
               </Button>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -86,15 +87,15 @@ export function FundingPanel({
 
   return (
     <section className="space-y-4 rounded-3xl border bg-card p-5 shadow-sm">
-      <h3 className="text-lg font-black">🏦 Χρηματοδότηση</h3>
+      <h3 className="text-lg font-black">Χρηματοδότηση</h3>
 
       {debt > 0 && (
         <div className="rounded-2xl border-2 border-destructive bg-red-50 p-4 text-sm">
           <p className="text-base font-black text-destructive">
-            🚨 Κρίση ρευστότητας <Explain term="debt" />
+            Κρίση ρευστότητας <Explain term="debt" />
           </p>
           <p className="mt-1">
-            Η εταιρεία χρωστάει <b>{debt} 🪙</b> από τους λογαριασμούς του μήνα.
+            Η εταιρεία χρωστάει <b>{debt} <Coin /></b> από τους λογαριασμούς του μήνα.
             {startup.crisis_deadline && (
               <>
                 {" "}
@@ -116,13 +117,13 @@ export function FundingPanel({
               run(
                 "jfb_pay_company_debt",
                 { p_startup_id: startup.id },
-                startup.cash >= debt ? "💪 Πλήρωσες όλο το χρέος. Η κρίση πέρασε!" : "Πλήρωσες ό,τι είχε το ταμείο. Χρωστάς ακόμη το υπόλοιπο.",
+                startup.cash >= debt ? "Πλήρωσες όλο το χρέος. Η κρίση πέρασε!" : "Πλήρωσες ό,τι είχε το ταμείο. Χρωστάς ακόμη το υπόλοιπο.",
               )
             }
           >
             {startup.cash <= 0
               ? "Το ταμείο είναι άδειο"
-              : `Πλήρωσε ${Math.min(startup.cash, debt)} 🪙 από το ταμείο`}
+              : `Πλήρωσε ${Math.min(startup.cash, debt)} KidsCoins από το ταμείο`}
           </Button>
         </div>
       )}
@@ -130,11 +131,11 @@ export function FundingPanel({
       {/* Bank loan */}
       <div className="rounded-2xl bg-muted/50 p-4 text-sm">
         <p className="font-black">
-          🏦 Δάνειο από την τράπεζα <Explain term="loan" />
+          Δάνειο από την τράπεζα <Explain term="loan" />
         </p>
         {loanOpen ? (
           <p className="mt-1">
-            Έχεις δάνειο. Χρωστάς στην τράπεζα <b>{loanLeft} 🪙</b> μαζί με τον τόκο, σε {startup.loan_months}{" "}
+            Έχεις δάνειο. Χρωστάς στην τράπεζα <b>{loanLeft} <Coin /></b> μαζί με τον τόκο, σε {startup.loan_months}{" "}
             {startup.loan_months === 1 ? "δόση" : "δόσεις"} που πληρώνονται με τους λογαριασμούς κάθε μήνα.
           </p>
         ) : (
@@ -157,21 +158,21 @@ export function FundingPanel({
                       onClick={() => setLoanPick(a)}
                       className={`rounded-full px-4 py-2 font-black ${loanPick === a ? "bg-[#7B3FF2] text-white" : "bg-white ring-1 ring-border"}`}
                     >
-                      {a} 🪙
+                      {a} <Coin />
                     </button>
                   ))}
                 </div>
                 {loanPick && (
                   <div className="mt-3 rounded-xl bg-white p-3">
                     <p>
-                      Παίρνεις <b>{loanPick} 🪙</b> τώρα και επιστρέφεις <b>{loanPick + Math.round(loanPick * LOAN_RATE)} 🪙</b>, σε{" "}
-                      {LOAN_MONTHS} δόσεις των περίπου {Math.ceil((loanPick * (1 + LOAN_RATE)) / LOAN_MONTHS)} 🪙 τον μήνα.
+                      Παίρνεις <b>{loanPick} <Coin /></b> τώρα και επιστρέφεις <b>{loanPick + Math.round(loanPick * LOAN_RATE)} <Coin /></b>, σε{" "}
+                      {LOAN_MONTHS} δόσεις των περίπου {Math.ceil((loanPick * (1 + LOAN_RATE)) / LOAN_MONTHS)} <Coin /> τον μήνα.
                     </p>
                     <Button
                       className="mt-2 rounded-full"
                       disabled={busy}
                       onClick={() =>
-                        run("jfb_take_loan", { p_startup_id: startup.id, p_amount: loanPick }, `🏦 Η τράπεζα έβαλε ${loanPick} 🪙 στο ταμείο.`)
+                        run("jfb_take_loan", { p_startup_id: startup.id, p_amount: loanPick }, `Η τράπεζα έβαλε ${loanPick} KidsCoins στο ταμείο.`)
                       }
                     >
                       Παίρνω το δάνειο
@@ -187,13 +188,13 @@ export function FundingPanel({
       {/* Founder's own capital */}
       <div className="rounded-2xl bg-muted/50 p-4 text-sm">
         <p className="font-black">
-          🏢 Βάλε δικά σου KidsCoins{atomiki ? "" : " (αύξηση κεφαλαίου)"} <Explain term="capital" />
+          Βάλε δικά σου KidsCoins{atomiki ? "" : " (αύξηση κεφαλαίου)"} <Explain term="capital" />
         </p>
         <p className="mt-1 text-muted-foreground">
           {atomiki
             ? "Βάζεις δικά σου KidsCoins στο ταμείο της επιχείρησης. Η ατομική επιχείρηση δεν έχει μερίδια, οπότε είναι όλη δική σου έτσι κι αλλιώς."
             : "Βάζεις δικά σου KidsCoins στο ταμείο της εταιρείας και παίρνεις νέα μερίδια. Η εταιρεία δεν τα επιστρέφει· αν πτωχεύσει, τα χάνεις."}{" "}
-          Έχεις 🪙 {childCoins}.
+          Έχεις <Coin /> {childCoins}.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {CAPITAL_OPTIONS.map((a) => (
@@ -203,10 +204,10 @@ export function FundingPanel({
               className="rounded-full"
               disabled={busy || childCoins < a}
               onClick={() =>
-                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, atomiki ? `🏢 Έβαλες ${a} 🪙 στο ταμείο της επιχείρησης.` : `🏢 Έβαλες ${a} 🪙 στην εταιρεία και πήρες νέα μερίδια.`)
+                run("jfb_add_founder_capital", { p_startup_id: startup.id, p_coins: a }, atomiki ? `Έβαλες ${a} KidsCoins στο ταμείο της επιχείρησης.` : `Έβαλες ${a} KidsCoins στην εταιρεία και πήρες νέα μερίδια.`)
               }
             >
-              +{a} 🪙
+              +{a} <Coin />
             </Button>
           ))}
         </div>
@@ -240,7 +241,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
 
   return (
     <section className="space-y-4 rounded-3xl border-2 border-[#4B3F66] bg-[#EFE7FF] p-6">
-      <p className="text-4xl">🪦</p>
+      <p className="text-4xl"><Glyph e="🪦" /></p>
       <h3 className="text-2xl font-black">
         Η εταιρεία πτώχευσε <Explain term="bankruptcy" />
       </h3>
@@ -254,24 +255,24 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
         <>
           {startup.legal_form === "atomiki" ? (
             <p className="rounded-xl bg-white px-4 py-3 text-sm">
-              ⚠️ Ήταν <b>ατομική επιχείρηση</b>, δηλαδή με <b>απεριόριστη ευθύνη</b>: όταν πτωχεύει, το χρέος της πληρώνεται από τα
+              <Glyph e="⚠️" /> Ήταν <b>ατομική επιχείρηση</b>, δηλαδή με <b>απεριόριστη ευθύνη</b>: όταν πτωχεύει, το χρέος της πληρώνεται από τα
               χρήματα του ιδρυτή. Γι' αυτό το χρέος πληρώθηκε από τα δικά σου KidsCoins. Την επόμενη φορά σκέψου αν σε συμφέρει μια ΙΚΕ.
             </p>
           ) : (
             <p className="rounded-xl bg-white px-4 py-3 text-sm">
-              🛡️ Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρεία ήταν ΙΚΕ, δηλαδή εταιρεία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
+              Τα δικά σου KidsCoins είναι ασφαλή. Η εταιρεία ήταν ΙΚΕ, δηλαδή εταιρεία <b>περιορισμένης ευθύνης</b>: όταν πτωχεύει, χάνονται
               τα χρήματα της εταιρείας, όχι του ιδρυτή.
             </p>
           )}
 
           {months.length > 0 && (
             <div className="rounded-xl bg-white px-4 py-3 text-sm">
-              <p className="font-black">📊 Οι μήνες της εταιρείας</p>
+              <p className="font-black">Οι μήνες της εταιρείας</p>
               {months.map((m) => (
                 <p key={m.month} className="mt-1 flex justify-between gap-3">
                   <span>{new Date(m.month + "T00:00:00").toLocaleDateString("el-GR", { month: "long", year: "numeric" })}</span>
                   <span className={(m.profit ?? 0) < 0 ? "text-destructive" : "text-green-700"}>
-                    {(m.profit ?? 0) >= 0 ? `κέρδος ${m.profit ?? 0}` : `ζημιά ${Math.abs(m.profit ?? 0)}`} 🪙
+                    {(m.profit ?? 0) >= 0 ? `κέρδος ${m.profit ?? 0}` : `ζημιά ${Math.abs(m.profit ?? 0)}`} <Coin />
                     {m.unpaid > 0 && ` · χρέος ${m.unpaid}`}
                   </span>
                 </p>
@@ -280,7 +281,7 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
           )}
 
           <div className="rounded-xl bg-white px-4 py-3 text-sm">
-            <p className="font-black">💡 Τι μαθαίνουμε</p>
+            <p className="font-black">Τι μαθαίνουμε</p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               <li>Κράτα πάντα χρήματα στο ταμείο για τους λογαριασμούς του μήνα: ενοίκιο, ΦΠΑ, φόρους.</li>
               <li>Οι ημέρες που λείπεις κοστίζουν: η εταιρεία χάνει πελάτες, αλλά τα έξοδα συνεχίζονται.</li>
@@ -290,17 +291,17 @@ export function BankruptReport({ startup, isFounder }: { startup: FundingStartup
           </div>
 
           <div className="rounded-xl bg-white px-4 py-3 text-sm">
-            <p className="font-black">📖 Στον πραγματικό κόσμο: Henry Ford</p>
+            <p className="font-black">Στον πραγματικό κόσμο: Henry Ford</p>
             <p className="mt-1">
               Η πρώτη εταιρεία αυτοκινήτων του Henry Ford, η Detroit Automobile Company, έκλεισε το 1901, χωρίς να έχει πουλήσει πολλά
               αυτοκίνητα. Ο Ford έμαθε από τα λάθη του και το 1903 ίδρυσε τη Ford Motor Company, μια από τις μεγαλύτερες εταιρείες του
               κόσμου.
             </p>
-            <p className="mt-2 font-bold">👉 Η αποτυχία δεν είναι το τέλος. Είναι μάθημα για την επόμενη προσπάθεια.</p>
+            <p className="mt-2 font-bold">Η αποτυχία δεν είναι το τέλος. Είναι μάθημα για την επόμενη προσπάθεια.</p>
           </div>
 
           <Link to="/build">
-            <Button className="h-12 w-full rounded-full font-black">🏢 Ίδρυσε μια νέα εταιρεία</Button>
+            <Button className="h-12 w-full rounded-full font-black">Ίδρυσε μια νέα εταιρεία</Button>
           </Link>
         </>
       )}

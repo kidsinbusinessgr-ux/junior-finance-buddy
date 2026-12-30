@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -184,7 +185,7 @@ export default function StartupPage() {
         <div className="mx-auto max-w-[1440px]"><BrightlyNav active="startups" /></div>
       </section>
       <div className="py-24 text-center">
-        <div className="text-6xl">😕</div>
+        <div className="text-6xl"><Glyph e="😕" /></div>
         <p className="mt-4 text-xl font-black">Η startup δε βρέθηκε</p>
         <Link to="/startups"><Button className="mt-6 rounded-full">← Πίσω στις startups</Button></Link>
       </div>
@@ -235,7 +236,7 @@ export default function StartupPage() {
             <h1 className="mt-4 text-5xl font-black sm:text-6xl">{startup.name}</h1>
             <p className="mt-3 text-lg text-[#E9DEFF]">by {startup.creator_name}</p>
             <p id="startup-form" className="mt-2 inline-block scroll-mt-24 rounded-full bg-white/15 px-3 py-1 text-sm font-bold">
-              {LEGAL_FORMS[form].emoji} {LEGAL_FORMS[form].name}
+              <Glyph e={LEGAL_FORMS[form].emoji} /> {LEGAL_FORMS[form].name}
             </p>
 
             {startup.image_url && (
@@ -248,7 +249,7 @@ export default function StartupPage() {
 
             {/* Coins */}
             <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-2xl bg-[#5B21D6] px-8 py-4">
-              <span className="text-3xl">🪙</span>
+              <span className="text-3xl"><Coin /></span>
               <div className="text-left">
                 <p className="text-3xl font-black">{startup.coins_raised.toLocaleString()}</p>
                 <p className="text-xs text-[#D9CCFF]">εικονικά KidsCoins · {totalInvestors} επενδυτές</p>
@@ -270,7 +271,7 @@ export default function StartupPage() {
           {canvasOpen && (
             <div id="startup-canvas" className="scroll-mt-6 rounded-3xl border bg-card p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-lg font-black">🗺️ Το Business Model Canvas σου</p>
+                <p className="text-lg font-black">Το Business Model Canvas σου</p>
                 <Button variant="outline" className="rounded-full font-bold" onClick={() => setCanvasOpen(false)}>
                   Κλείσε το canvas
                 </Button>
@@ -288,7 +289,7 @@ export default function StartupPage() {
         {/* Success banner */}
         {success && (
           <div className="mb-8 flex items-center gap-3 rounded-2xl bg-[#E3F7F4] px-5 py-4 text-[#0F6E64]">
-            <span className="text-2xl">🎉</span>
+            <span className="text-2xl"><Glyph e="🎉" /></span>
             <div>
               <p className="font-black">Επένδυσες επιτυχώς!</p>
               <p className="text-sm">Ευχαριστούμε για την υποστήριξη.</p>
@@ -311,7 +312,7 @@ export default function StartupPage() {
           {numbers.loaded && <InvestorNumbers startup={startup} months={numbers.months} dividends={numbers.dividends} />}
           {atomiki ? (
             <p className="rounded-2xl border bg-card px-5 py-4 text-sm">
-              🧑‍💼 <b>Ατομική επιχείρηση:</b> ανήκει ολόκληρη στον ιδρυτή της. Δεν έχει μερίδια, γι' αυτό δε δέχεται επενδυτές.
+              <Glyph e="🧑‍💼" /> <b>Ατομική επιχείρηση:</b> ανήκει ολόκληρη στον ιδρυτή της. Δεν έχει μερίδια, γι' αυτό δε δέχεται επενδυτές.
             </p>
           ) : (
             <SharesInfo startup={startup} />
@@ -331,7 +332,7 @@ export default function StartupPage() {
             />}
           {child && startup.child_id !== child.id && myPledged > 0 && (
             <p className="rounded-2xl border-2 border-dashed border-[#FFD166] bg-[#EFE7FF] px-5 py-4 text-sm font-bold">
-              ⏳ Έχεις δεσμεύσει 🪙 {myPledged} στον γύρο χρηματοδότησης. Αν πιάσει τον στόχο, θα γίνουν μερίδια· αν όχι, θα σου επιστραφούν.
+              <Glyph e="⏳" /> Έχεις δεσμεύσει <Coin /> {myPledged} στον γύρο χρηματοδότησης. Αν πιάσει τον στόχο, θα γίνουν μερίδια· αν όχι, θα σου επιστραφούν.
             </p>
           )}
           {child && startup.child_id !== child.id && !atomiki && (
@@ -350,13 +351,13 @@ export default function StartupPage() {
         {/* Pitch content */}
         <div className="space-y-6">
           {[
-            { id: "startup-idea", label: "🔍 Το πρόβλημα", content: startup.problem },
-            { label: "💡 Η λύση μας", content: startup.solution },
-            { label: "🎯 Ο πελάτης μας", content: startup.customer },
-            { id: "startup-pitch", label: "🎤 Το pitch μας", content: plan.action?.pitch ?? "" },
-            { label: "⭐ Τι μας κάνει να ξεχωρίζουμε", content: plan.usp ?? "" },
-            { label: "🏁 Ο ανταγωνισμός", content: plan.competitors ?? "" },
-            { label: "💰 Πώς κερδίζουμε χρήματα", content: startup.model },
+            { id: "startup-idea", label: "Το πρόβλημα", content: startup.problem },
+            { label: "Η λύση μας", content: startup.solution },
+            { label: "Ο πελάτης μας", content: startup.customer },
+            { id: "startup-pitch", label: "Το pitch μας", content: plan.action?.pitch ?? "" },
+            { label: "Τι μας κάνει να ξεχωρίζουμε", content: plan.usp ?? "" },
+            { label: "Ο ανταγωνισμός", content: plan.competitors ?? "" },
+            { label: "Πώς κερδίζουμε χρήματα", content: startup.model },
           ].filter((block) => block.content.trim()).map((block) => (
             <div key={block.label} id={"id" in block ? block.id : undefined} className="scroll-mt-6 rounded-2xl border bg-card p-6">
               <h3 className="mb-2 text-sm font-black uppercase tracking-widest text-muted-foreground">{block.label}</h3>
@@ -370,7 +371,7 @@ export default function StartupPage() {
           )}
           {startup.ad_url && (
             <div id="startup-ad" className="scroll-mt-6 rounded-2xl border bg-card p-6">
-              <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">📣 Η διαφήμισή μας</h3>
+              <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-muted-foreground">Η διαφήμισή μας</h3>
               <img src={startup.ad_url} alt={`Διαφήμιση της ${startup.name}`} loading="lazy" className="mx-auto w-full max-w-sm rounded-xl border bg-white" />
             </div>
           )}
@@ -392,13 +393,13 @@ export default function StartupPage() {
             <p className="mt-4 text-sm font-bold text-muted-foreground">Μόνο ο λογαριασμός παιδιού μπορεί να επενδύσει.</p>
           ) : child && startup.child_id === child.id ? (
             <p className="mt-4 rounded-xl bg-white/70 px-4 py-3 text-sm font-bold">
-              🌟 Αυτή είναι η δική σου startup. Δείξ' τη στους φίλους σου για να επενδύσουν.
+              Αυτή είναι η δική σου startup. Δείξ' τη στους φίλους σου για να επενδύσουν.
             </p>
           ) : !investing ? (
             <>
               {child && (
                 <p className="mt-3 text-sm font-bold text-muted-foreground">
-                  Έχεις 🪙 {child.coins}{child.invest_capital > 0 && <> + 🚀 {child.invest_capital} για επενδύσεις</>} · Έχεις επενδύσει εδώ {myInvested}/{INVEST_LIMIT}
+                  Έχεις <Coin /> {child.coins}{child.invest_capital > 0 && <> + <Glyph e="🚀" /> {child.invest_capital} για επενδύσεις</>} · Έχεις επενδύσει εδώ {myInvested}/{INVEST_LIMIT}
                 </p>
               )}
               <Button
@@ -406,7 +407,7 @@ export default function StartupPage() {
                 disabled={!child || myInvested >= INVEST_LIMIT}
                 onClick={() => { setInvesting(true); setSuccess(false); setInvestError(null); }}
               >
-                {myInvested >= INVEST_LIMIT ? "Έφτασες το όριο για αυτή τη startup" : "🪙 Επένδυσε KidsCoins"}
+                {myInvested >= INVEST_LIMIT ? "Έφτασες το όριο για αυτή τη startup" : "Επένδυσε KidsCoins"}
               </Button>
             </>
           ) : (
@@ -425,14 +426,14 @@ export default function StartupPage() {
                             ? "bg-[#0F8A7E] text-white"
                             : "border bg-background hover:bg-muted"
                         }`}>
-                        🪙 {c}
+                        <Coin /> {c}
                       </button>
                     );
                   })}
                 </div>
                 {roundIsOpen && (
                   <p className="mt-2 rounded-xl bg-[#FFF4D6] px-3 py-2 text-xs font-bold">
-                    🎯 Τώρα γίνεται γύρος χρηματοδότησης («όλα ή τίποτα»). Τα KidsCoins σου φυλάγονται μέχρι να κλείσει:
+                    Τώρα γίνεται γύρος χρηματοδότησης («όλα ή τίποτα»). Τα KidsCoins σου φυλάγονται μέχρι να κλείσει:
                     αν ο γύρος πιάσει τον στόχο, γίνονται μερίδια· αν όχι, σου επιστρέφονται όλα.
                   </p>
                 )}
@@ -441,7 +442,7 @@ export default function StartupPage() {
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
                   {(child?.invest_capital ?? 0) > 0
-                    ? "Πρώτα χρησιμοποιούνται τα 🚀 επενδυτικά KidsCoins και μετά τα δικά σου. Μην τα βάλεις όλα σε μία startup."
+                    ? "Πρώτα χρησιμοποιούνται τα επενδυτικά KidsCoins και μετά τα δικά σου. Μην τα βάλεις όλα σε μία startup."
                     : "Τα KidsCoins φεύγουν από το πορτοφόλι σου. Μην τα βάλεις όλα σε μία startup."}
                 </p>
               </div>
@@ -450,7 +451,7 @@ export default function StartupPage() {
               )}
               {quizPassed && (
                 <p className="rounded-xl bg-[#E3F7F4] px-4 py-2 text-sm font-bold text-[#0F6E64]">
-                  ✅ Διάβασες τα στοιχεία της εταιρείας. Μπορείς να επενδύσεις.
+                  Διάβασες τα στοιχεία της εταιρείας. Μπορείς να επενδύσεις.
                 </p>
               )}
               {investError && (
@@ -463,7 +464,7 @@ export default function StartupPage() {
                   disabled={!quizPassed || submitting || selectedCoins > (child?.coins ?? 0) + (child?.invest_capital ?? 0) || myInvested + selectedCoins > INVEST_LIMIT}
                   onClick={handleInvest}
                 >
-                  {submitting ? "…" : `Επένδυσε 🪙 ${selectedCoins}`}
+                  {submitting ? "…" : `Επένδυσε ${selectedCoins} KidsCoins`}
                 </Button>
               </div>
             </div>
@@ -480,7 +481,7 @@ export default function StartupPage() {
               {investments.map((inv) => (
                 <div key={inv.id} className="flex items-center justify-between rounded-xl border bg-card px-4 py-3 text-sm">
                   <span className="font-bold">{inv.investor_name}</span>
-                  <span className="font-black text-[#0F8A7E]">🪙 {inv.coins}</span>
+                  <span className="font-black text-[#0F8A7E]"><Coin /> {inv.coins}</span>
                 </div>
               ))}
             </div>

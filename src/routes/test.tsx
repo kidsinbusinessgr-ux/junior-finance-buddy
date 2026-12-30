@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -41,7 +42,7 @@ function TestPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
           <div className="mx-auto max-w-3xl pt-12 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">🧪 {TEST_TOTAL} ερωτήσεις · περίπου {TEST_MINUTES} λεπτά</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]"><Glyph e="🧪" /> {TEST_TOTAL} ερωτήσεις · περίπου {TEST_MINUTES} λεπτά</p>
             <h1 className="mt-3 text-4xl font-black sm:text-5xl">Τεστ γνώσεων</h1>
             <p className="mt-3 text-lg text-[#D9CCFF]">Ένα τεστ πριν από τα μαθήματα και το ίδιο τεστ μετά. Έτσι βλέπεις πόσα έμαθες.</p>
           </div>
@@ -85,7 +86,7 @@ function TestFlow({ status, onDone }: { status: Extract<TestStatus, { ok: true }
   if (status.pre && status.post) {
     return (
       <div className="rounded-3xl border bg-card p-8 text-center">
-        <p className="text-5xl">🏆</p>
+        <p className="text-5xl"><Glyph e="🏆" /></p>
         <p className="mt-3 text-xl font-black">Έκανες και τα δύο τεστ!</p>
         <Scores pre={status.pre.score} post={status.post.score} />
         <AxisScores pre={status.pre.axes} post={status.post.axes} />
@@ -100,7 +101,7 @@ function TestFlow({ status, onDone }: { status: Extract<TestStatus, { ok: true }
     const left = Math.max(0, status.postAfterLessons - status.lessonsDone);
     return (
       <div className="rounded-3xl border bg-card p-8 text-center">
-        <p className="text-5xl">✅</p>
+        <p className="text-5xl"><Glyph e="✅" /></p>
         <p className="mt-3 text-xl font-black">
           Το πρώτο τεστ έγινε: {status.pre!.score} από {TEST_TOTAL}.
         </p>
@@ -118,7 +119,7 @@ function TestFlow({ status, onDone }: { status: Extract<TestStatus, { ok: true }
   if (!started) {
     return (
       <div className="rounded-3xl border bg-card p-8 text-center">
-        <p className="text-5xl">{kind === "pre" ? "🚀" : "🎓"}</p>
+        <p className="text-5xl">{kind === "pre" ? <Glyph e="🚀" /> : <Glyph e="🎓" />}</p>
         <p className="mt-3 text-2xl font-black">{kind === "pre" ? "Πριν ξεκινήσεις τα μαθήματα" : "Το τελικό τεστ"}</p>
         <p className="mt-3 text-muted-foreground">
           {kind === "pre"
@@ -246,7 +247,7 @@ function Scores({ pre, post }: { pre: number; post: number }) {
         </p>
       </div>
       <p className="col-span-2 font-bold">
-        {diff > 0 ? `🎉 ${diff === 1 ? "1 σωστή απάντηση" : `${diff} σωστές απαντήσεις`} περισσότερες από την πρώτη φορά!` : "Μπράβο που έκανες και τα δύο τεστ!"}
+        {diff > 0 ? `${diff === 1 ? "1 σωστή απάντηση" : `${diff} σωστές απαντήσεις`} περισσότερες από την πρώτη φορά!` : "Μπράβο που έκανες και τα δύο τεστ!"}
       </p>
     </div>
   );
@@ -275,7 +276,7 @@ function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }
   if (!result.review) {
     return (
       <div className="rounded-3xl border bg-card p-8 text-center">
-        <p className="text-5xl">🌟</p>
+        <p className="text-5xl"><Glyph e="🌟" /></p>
         <p className="mt-3 text-2xl font-black">
           Μπράβο! Βρήκες {result.score} από {result.total}.
         </p>
@@ -291,7 +292,7 @@ function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }
   return (
     <div className="rounded-3xl border bg-card p-6 sm:p-8">
       <div className="text-center">
-        <p className="text-5xl">🎓</p>
+        <p className="text-5xl"><Glyph e="🎓" /></p>
         <p className="mt-3 text-2xl font-black">Το τελικό τεστ έγινε!</p>
         {result.pre && <Scores pre={result.pre.score} post={result.score} />}
         {result.pre && <AxisScores pre={result.pre.axes} post={result.axes} />}
@@ -304,7 +305,7 @@ function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }
           return (
             <li key={q.id} className={`rounded-2xl border p-4 ${ok ? "border-[#2DD4BF] bg-[#EFE7FF]" : "bg-muted/40"}`}>
               <p className="font-bold">
-                {ok ? "✅" : "💡"} {q.text}
+                {ok ? <Glyph e="✅" /> : <Glyph e="💡" />} {q.text}
               </p>
               <p className="mt-1 text-sm">
                 Σωστή απάντηση: <b>{q.options[r.correct]}</b>

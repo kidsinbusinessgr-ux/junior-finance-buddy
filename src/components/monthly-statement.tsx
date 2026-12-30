@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -154,7 +155,7 @@ export function MonthlyStatement({
             ].map(([label, value, cls]) => (
               <div key={label} className="rounded-xl bg-muted/60 p-3">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{label}</p>
-                <p className={`mt-1 text-lg font-black ${cls}`}>{value} 🪙</p>
+                <p className={`mt-1 text-lg font-black ${cls}`}>{value} <Coin /></p>
               </div>
             ))}
           </div>
@@ -179,9 +180,9 @@ export function MonthlyStatement({
                   <div className="bg-[#FFD166]" style={{ width: pct(want) }} />
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7B3FF2]" />Ανάγκες: <b>{fmt(need)} 🪙</b></span>
-                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#FFD166]" />Επιθυμίες: <b>{fmt(want)} 🪙</b></span>
-                  {open > 0 && <span className="text-muted-foreground">Χωρίς απάντηση: {fmt(open)} 🪙</span>}
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#7B3FF2]" />Ανάγκες: <b>{fmt(need)} <Coin /></b></span>
+                  <span><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#FFD166]" />Επιθυμίες: <b>{fmt(want)} <Coin /></b></span>
+                  {open > 0 && <span className="text-muted-foreground">Χωρίς απάντηση: {fmt(open)} <Coin /></span>}
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
                   {forParent

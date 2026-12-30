@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BOOK_BUY_URL } from "@/lib/book";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -59,7 +60,7 @@ function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-2xl">📖</p>
+                <p className="text-2xl"><Glyph e="📖" /></p>
                 <span className="rounded-full bg-[#DFF5E1] px-3 py-1 text-xs font-black text-[#1E6B2E]">Διαθέσιμο τώρα</span>
               </div>
               <p className="mt-2 font-black text-foreground">Το βιβλίο «Μικροί Επενδυτές, Μεγάλο Μέλλον»</p>
@@ -71,11 +72,11 @@ function AboutPage() {
                 .
               </p>
               <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-primary underline">
-                🛒 Αγόρασε το βιβλίο
+                Αγόρασε το βιβλίο
               </a>
             </div>
             <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <p className="text-2xl">🤖</p>
+              <p className="text-2xl"><Glyph e="🤖" /></p>
               <p className="mt-2 font-black text-foreground">Το Buddy</p>
               <p className="mt-1 text-sm">Για μαθητές 12–17 ετών (γυμνάσιο και λύκειο): 14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις και η δική τους startup.</p>
             </div>
@@ -91,7 +92,7 @@ function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {PROMISES.map((p) => (
               <div key={p.title} className="flex gap-3 rounded-2xl bg-card p-5 ring-1 ring-border">
-                <span className="text-2xl">{p.icon}</span>
+                <span className="text-2xl"><Glyph e={p.icon} /></span>
                 <div>
                   <p className="font-black">{p.title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.text}</p>

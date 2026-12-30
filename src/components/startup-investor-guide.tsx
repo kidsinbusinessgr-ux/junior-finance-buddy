@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { sharePrice } from "@/components/startup-investors";
@@ -80,7 +81,7 @@ export function InvestorNumbers({
 
   return (
     <div id="startup-numbers" className="scroll-mt-6 rounded-2xl border bg-card p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">📒 Τα νούμερα της εταιρείας</p>
+      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Τα νούμερα της εταιρείας</p>
       <p className="mt-1 text-sm text-muted-foreground">
         Πριν επενδύσεις, δες αν η εταιρεία πουλάει και αν της μένουν χρήματα μετά τα έξοδα.
       </p>
@@ -103,10 +104,10 @@ export function InvestorNumbers({
                 return (
                   <tr key={m.month} className="border-t">
                     <td className="py-2 pr-2 font-bold">{monthName(m.month)}</td>
-                    <td className="py-2 pr-2 text-right">🪙 {fmt(m.net_sales)}<Trend now={m.net_sales} before={prev?.net_sales} /></td>
-                    <td className="py-2 pr-2 text-right">🪙 {fmt(m.costs ?? 0)}</td>
+                    <td className="py-2 pr-2 text-right"><Coin /> {fmt(m.net_sales)}<Trend now={m.net_sales} before={prev?.net_sales} /></td>
+                    <td className="py-2 pr-2 text-right"><Coin /> {fmt(m.costs ?? 0)}</td>
                     <td className={`py-2 text-right font-black ${result >= 0 ? "text-green-700" : "text-red-600"}`}>
-                      {result >= 0 ? "+" : "−"}🪙 {fmt(Math.abs(result))}
+                      {result >= 0 ? "+" : "−"}<Coin /> {fmt(Math.abs(result))}
                       <Trend now={result} before={prev?.result ?? undefined} />
                     </td>
                   </tr>
@@ -120,25 +121,25 @@ export function InvestorNumbers({
         </div>
       ) : (
         <p className="mt-4 rounded-xl bg-muted/50 px-4 py-3 text-sm">
-          🌱 Η εταιρεία δεν έχει κλείσει ακόμη ολόκληρο μήνα, οπότε δεν ξέρουμε αν βγάζει κέρδος. Μια νέα εταιρεία είναι πιο
+          Η εταιρεία δεν έχει κλείσει ακόμη ολόκληρο μήνα, οπότε δεν ξέρουμε αν βγάζει κέρδος. Μια νέα εταιρεία είναι πιο
           αβέβαιη επένδυση.
         </p>
       )}
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">🛒 Πωλήσεις αυτόν τον μήνα</p>
-          <p className="mt-0.5 text-lg font-black">🪙 {fmt(running?.net_sales ?? 0)}</p>
+          <p className="text-xs font-bold text-muted-foreground">Πωλήσεις αυτόν τον μήνα</p>
+          <p className="mt-0.5 text-lg font-black"><Coin /> {fmt(running?.net_sales ?? 0)}</p>
           <p className="text-[11px] text-muted-foreground">μέχρι σήμερα</p>
         </div>
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">🏦 Χρέη</p>
-          <p className={`mt-0.5 text-lg font-black ${debt > 0 ? "text-red-600" : ""}`}>🪙 {fmt(debt)}</p>
+          <p className="text-xs font-bold text-muted-foreground">Χρέη</p>
+          <p className={`mt-0.5 text-lg font-black ${debt > 0 ? "text-red-600" : ""}`}><Coin /> {fmt(debt)}</p>
           <p className="text-[11px] text-muted-foreground">{debt > 0 ? "πρέπει να τα πληρώσει" : "δε χρωστά"}</p>
         </div>
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">💰 Μερίσματα</p>
-          <p className="mt-0.5 text-lg font-black">🪙 {fmt(dividends.total)}</p>
+          <p className="text-xs font-bold text-muted-foreground">Μερίσματα</p>
+          <p className="mt-0.5 text-lg font-black"><Coin /> {fmt(dividends.total)}</p>
           <p className="text-[11px] text-muted-foreground">
             {dividends.count === 0 ? "δεν έχει μοιράσει ακόμη" : `σε ${dividends.count} ${dividends.count === 1 ? "φορά" : "φορές"}`}
           </p>
@@ -160,16 +161,16 @@ export function StakeScenarios({ startup, coins }: { startup: GuideStartup; coin
   const pctText = fmt(pct, pct < 1 ? 2 : 1);
   return (
     <div className="rounded-xl border bg-white p-4 text-sm">
-      <p className="font-black">🧮 Τι σημαίνει το ποσοστό σου;</p>
+      <p className="font-black">Τι σημαίνει το ποσοστό σου;</p>
       <p className="mt-1">
-        Με 🪙 {coins} γίνεσαι ιδιοκτήτης του <b>{pctText}%</b> της «{startup.name}». Δηλαδή από κάθε 100 κομμάτια της
+        Με <Coin /> {coins} γίνεσαι ιδιοκτήτης του <b>{pctText}%</b> της «{startup.name}». Δηλαδή από κάθε 100 κομμάτια της
         εταιρείας, τα {pctText} θα είναι δικά σου.
       </p>
       <ul className="mt-3 space-y-1.5">
-        <li>💰 Αν η εταιρεία μοιράσει μέρισμα 🪙 100, παίρνεις το {pctText}%, δηλαδή περίπου 🪙 {fmt(pct, 1)}.</li>
-        <li>📈 Αν η αξία της διπλασιαστεί, το μερίδιό σου αξίζει περίπου 🪙 {fmt(coins * 2)}.</li>
-        <li>📉 Αν η αξία της πέσει στο μισό, το μερίδιό σου αξίζει περίπου 🪙 {fmt(Math.floor(coins / 2))}.</li>
-        <li>🪦 Αν η εταιρεία πτωχεύσει, χάνεις και τα 🪙 {coins}.</li>
+        <li>Αν η εταιρεία μοιράσει μέρισμα <Coin /> 100, παίρνεις το {pctText}%, δηλαδή περίπου <Coin /> {fmt(pct, 1)}.</li>
+        <li>Αν η αξία της διπλασιαστεί, το μερίδιό σου αξίζει περίπου <Coin /> {fmt(coins * 2)}.</li>
+        <li>Αν η αξία της πέσει στο μισό, το μερίδιό σου αξίζει περίπου <Coin /> {fmt(Math.floor(coins / 2))}.</li>
+        <li>Αν η εταιρεία πτωχεύσει, χάνεις και τα <Coin /> {coins}.</li>
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
         Δε σου υπόσχεται κανείς κέρδος. Γι' αυτό μοιράζουμε τα χρήματά μας σε πολλές εταιρείες.
@@ -237,7 +238,7 @@ export function InvestQuiz({
         q: "Ποιο πρόβλημα λύνει αυτή η εταιρεία;",
         options: opts,
         answer: opts.indexOf(short(startup.problem.trim())),
-        hint: "Διάβασε την κάρτα «🔍 Το πρόβλημα» πιο κάτω.",
+        hint: "Διάβασε την κάρτα «Το πρόβλημα» πιο κάτω.",
       });
     }
 
@@ -249,7 +250,7 @@ export function InvestQuiz({
         q: `Τον τελευταίο μήνα που έκλεισε (${monthName(lastClosed.month)}) η εταιρεία είχε κέρδος ή ζημιά;`,
         options: opts,
         answer: (lastClosed.result ?? 0) >= 0 ? 0 : 1,
-        hint: "Κοίτα τη στήλη «Κέρδος ή ζημιά» στην κάρτα «📒 Τα νούμερα της εταιρείας».",
+        hint: "Κοίτα τη στήλη «Κέρδος ή ζημιά» στην κάρτα «Τα νούμερα της εταιρείας».",
       });
     } else {
       const c = startup.customers;
@@ -259,7 +260,7 @@ export function InvestQuiz({
         q: "Πόσους πελάτες έχει η εταιρεία;",
         options: opts,
         answer: opts.indexOf(`${fmt(c)} πελάτες`),
-        hint: "Κοίτα το «👥 Πελάτες» στα στοιχεία της εταιρείας πιο πάνω.",
+        hint: "Κοίτα το «Πελάτες» στα στοιχεία της εταιρείας πιο πάνω.",
       });
     }
 
@@ -270,10 +271,10 @@ export function InvestQuiz({
     const wrongs = [`${fmt(coins)}%`, `${fmt(Math.min(pct * 10, 99), digits)}%`, `${fmt(pct / 10, digits + 1)}%`];
     const opts = shuffle(Array.from(new Set([right, ...wrongs])).slice(0, 3), seed + 3);
     list.push({
-      q: `Με 🪙 ${coins}, τι ποσοστό της εταιρείας θα αποκτήσεις;`,
+      q: `Με ${coins} KidsCoins, τι ποσοστό της εταιρείας θα αποκτήσεις;`,
       options: opts,
       answer: opts.indexOf(right),
-      hint: "Δες το «🧮 Τι σημαίνει το ποσοστό σου;» πιο πάνω.",
+      hint: "Δες το «Τι σημαίνει το ποσοστό σου;» πιο πάνω.",
     });
     return list;
   }, [others, months, startup, coins]);
@@ -295,7 +296,7 @@ export function InvestQuiz({
 
   return (
     <div className="rounded-xl border-2 border-dashed border-[#0F8A7E] bg-white p-4 text-sm">
-      <p className="font-black">✅ Ξέρω σε τι επενδύω</p>
+      <p className="font-black">Ξέρω σε τι επενδύω</p>
       <p className="mt-1 text-xs text-muted-foreground">Ένας καλός επενδυτής διαβάζει πρώτα τα στοιχεία. Απάντησε σωστά για να ανοίξει το κουμπί.</p>
       <div className="mt-3 space-y-4">
         {questions.map((q, qi) => {

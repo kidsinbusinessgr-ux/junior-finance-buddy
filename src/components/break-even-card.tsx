@@ -24,7 +24,7 @@ export function BreakEvenCard({ costing, onOpen }: { costing?: Costing | undefin
     <div className="rounded-3xl border-2 border-[#7B3FF2] bg-[#EFE7FF] p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-[150px]">
-          <p className="text-sm font-black text-[#5B21D6]">⚖️ Νεκρό σημείο</p>
+          <p className="text-sm font-black text-[#5B21D6]">Νεκρό σημείο</p>
           <p className="mt-1 text-3xl font-black">{be.kind === "ok" ? be.pieces : "—"}</p>
           {be.kind === "ok" && <p className="text-sm font-bold text-muted-foreground">πωλήσεις ({be.unit})</p>}
         </div>
@@ -32,7 +32,7 @@ export function BreakEvenCard({ costing, onOpen }: { costing?: Costing | undefin
           <p className="text-sm leading-relaxed">{text}</p>
           {onOpen && (
             <Button variant={be.kind === "ok" ? "outline" : "default"} className="mt-3 rounded-full font-bold" onClick={onOpen}>
-              {be.kind === "none" ? "🧮 Υπολόγισέ το" : "🧮 Άνοιξε την κοστολόγηση"}
+              {be.kind === "none" ? "Υπολόγισέ το" : "Άνοιξε την κοστολόγηση"}
             </Button>
           )}
         </div>

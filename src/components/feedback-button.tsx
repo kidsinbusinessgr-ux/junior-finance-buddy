@@ -46,7 +46,7 @@ export function FeedbackButton() {
         onClick={() => (open ? close() : setOpen(true))}
         className="fixed bottom-[86px] left-4 z-[9998] rounded-full bg-white px-3 py-2 text-xs font-black text-[#5B21D6] shadow-lg ring-1 ring-[#D9CCFF] transition hover:scale-105"
       >
-        💬 Η γνώμη σου
+        Η γνώμη σου
       </button>
 
       {open && (
@@ -58,7 +58,7 @@ export function FeedbackButton() {
 
           {state === "sent" ? (
             <p className="py-4 text-center text-sm font-semibold text-gray-700">
-              🙏 Ευχαριστούμε! Το διαβάζουμε σίγουρα.
+              Ευχαριστούμε! Το διαβάζουμε σίγουρα.
             </p>
           ) : (
             <>

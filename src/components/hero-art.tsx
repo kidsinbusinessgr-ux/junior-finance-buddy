@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { Check, TrendingUp } from "lucide-react";
 import { KibCard } from "@/components/kib-card";
 
@@ -56,8 +57,8 @@ export function HeroArt({ variant }: { variant: Variant }) {
         <div className="absolute left-[10%] top-[34%] w-[68%] -rotate-[7deg]">
           <KibCard color="midnight" pattern="lines" name="Μαρία Κ." coins={120} level={2} />
         </div>
-        <div className={`${pill} absolute right-[4%] top-[18%]`}>Πληρωμή · −30 🪙</div>
-        <div className={`${pill} absolute bottom-[14%] left-[8%]`}>Όριο εβδομάδας · 50 🪙</div>
+        <div className={`${pill} absolute right-[4%] top-[18%]`}>Πληρωμή · −30 <Coin /></div>
+        <div className={`${pill} absolute bottom-[14%] left-[8%]`}>Όριο εβδομάδας · 50 <Coin /></div>
       </div>
     );
   }
@@ -82,7 +83,7 @@ export function HeroArt({ variant }: { variant: Variant }) {
           </ul>
           <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-3 text-sm">
             <span className="font-semibold text-[oklch(0.5_0.05_290)]">Σύνολο</span>
-            <span className="text-lg font-black">+90 🪙</span>
+            <span className="text-lg font-black">+90 <Coin /></span>
           </div>
         </div>
         <div className={`${pill} absolute bottom-[16%] right-[6%]`}>Εγκρίθηκε από τον γονιό</div>
@@ -98,7 +99,7 @@ export function HeroArt({ variant }: { variant: Variant }) {
           <p className="self-start text-xs font-bold uppercase tracking-widest text-[oklch(0.5_0.05_290)]">Στόχος</p>
           <p className="self-start text-lg font-black">Ποδήλατο</p>
           <Ring pct={68} />
-          <p className="text-sm font-bold text-[oklch(0.45_0.05_290)]">340 από 500 🪙</p>
+          <p className="text-sm font-bold text-[oklch(0.45_0.05_290)]">340 από 500 <Coin /></p>
           <div className="mt-3 flex h-12 w-full items-end gap-1.5">
             {[30, 45, 25, 60, 50, 70, 65].map((v, i) => (
               <div key={i} className="flex-1 rounded-t bg-[oklch(0.55_0.22_292/0.75)]" style={{ height: `${v}%` }} />
@@ -106,7 +107,7 @@ export function HeroArt({ variant }: { variant: Variant }) {
           </div>
           <p className="mt-1 self-start text-[11px] text-[oklch(0.55_0.04_290)]">Καταθέσεις ανά εβδομάδα</p>
         </div>
-        <div className={`${pill} absolute bottom-[12%] right-[8%]`}>Λείπουν 160 🪙</div>
+        <div className={`${pill} absolute bottom-[12%] right-[8%]`}>Λείπουν 160 <Coin /></div>
       </div>
     );
   }
@@ -122,7 +123,7 @@ export function HeroArt({ variant }: { variant: Variant }) {
             <TrendingUp className="h-4 w-4" /> +4,2%
           </span>
         </div>
-        <p className="mt-1 text-2xl font-black">1.240 🪙</p>
+        <p className="mt-1 text-2xl font-black">1.240 <Coin /></p>
         <Chart />
       </div>
       <div className="absolute bottom-[16%] left-[6%] w-[58%] -rotate-[6deg]">

@@ -1,3 +1,4 @@
+import { Coin, Glyph, rich } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import {
   changeStartupTeam,
@@ -69,7 +70,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
     if (res.ok) {
       await load();
       onDone();
-    } else if (res.reason === "no_cash") setTeamMsg("Χρειάζονται 🪙 10 στο ταμείο.");
+    } else if (res.reason === "no_cash") setTeamMsg("Χρειάζονται 10 KidsCoins στο ταμείο.");
     else if (res.reason === "limit") setTeamMsg(delta > 0 ? "Η ομάδα μπορεί να έχει έως 10 άτομα." : "Χρειάζεται τουλάχιστον 1 άτομο.");
     else setTeamMsg("Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.");
   };
@@ -98,10 +99,10 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
   const p = view.played;
   return (
     <div className="rounded-2xl border-2 border-[#2DD4BF] bg-[#E3F7F4] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">🏪 Η αγορά σήμερα</p>
+      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">Η αγορά σήμερα</p>
 
       <div className="mt-3 rounded-xl bg-white px-4 py-3 text-sm">
-        <p className="font-black">📅 Αυτή την εβδομάδα: {view.event.title}</p>
+        <p className="font-black">Αυτή την εβδομάδα: {view.event.title}</p>
         <p className="mt-1 text-muted-foreground">{view.event.body}</p>
       </div>
 
@@ -116,7 +117,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
                 onClick={() => chooseSector(s)}
                 className={`rounded-xl border-2 bg-white px-3 py-2 text-left text-sm font-bold hover:border-[#2DD4BF] ${s === sector ? "border-[#2DD4BF]" : ""}`}
               >
-                {SECTOR_INFO[s].emoji} {SECTOR_INFO[s].name}
+                <Glyph e={SECTOR_INFO[s].emoji} /> {SECTOR_INFO[s].name}
               </button>
             ))}
           </div>
@@ -124,7 +125,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
       ) : (
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <span className="font-bold">
-            {SECTOR_INFO[sector].emoji} {SECTOR_INFO[sector].name}
+            <Glyph e={SECTOR_INFO[sector].emoji} /> {SECTOR_INFO[sector].name}
           </span>
           <button onClick={() => setPickSector(true)} className="text-xs font-bold text-muted-foreground underline">
             Άλλαξε κλάδο
@@ -133,7 +134,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
       )}
 
       <div className="mt-3 rounded-xl bg-white px-4 py-3 text-sm">
-        <p className="font-black">🥊 Ανταγωνισμός</p>
+        <p className="font-black">Ανταγωνισμός</p>
         <p className="mt-1">
           Στην αγορά είναι {view.rivals.length === 0 ? "μόνο η εταιρεία σου και τα άλλα μαγαζιά της πόλης" : `άλλες ${view.rivals.length} εταιρείες μαθητών και τα άλλα μαγαζιά της πόλης`}.
           {sector !== "other" && ` Στον κλάδο σου: ${sameSector.length}.`}
@@ -143,21 +144,21 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
             {sameSector.map((r) => (
               <li key={r.name} className="flex justify-between gap-2">
                 <span>{r.emoji} {r.name}</span>
-                <span className="font-bold">🪙 {r.price} το κομμάτι</span>
+                <span className="font-bold"><Coin /> {r.price} το κομμάτι</span>
               </li>
             ))}
           </ul>
         )}
         {avgPrice !== null && (
           <p className="mt-2 text-xs text-muted-foreground">
-            Μέση τιμή {sameSector.length ? "στον κλάδο σου" : "στην αγορά"}: 🪙 {avgPrice.toLocaleString("el-GR", { maximumFractionDigits: 1 })}
+            Μέση τιμή {sameSector.length ? "στον κλάδο σου" : "στην αγορά"}: <Coin /> {avgPrice.toLocaleString("el-GR", { maximumFractionDigits: 1 })}
           </p>
         )}
       </div>
 
       <div className="mt-3 rounded-xl bg-white px-4 py-3 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-black">🧑‍🤝‍🧑 Η ομάδα σου: {view.team} {view.team === 1 ? "άτομο" : "άτομα"}</p>
+          <p className="font-black">Η ομάδα σου: {view.team} {view.team === 1 ? "άτομο" : "άτομα"}</p>
           <div className="flex gap-2">
             <button onClick={() => changeTeam(-1)} disabled={view.team <= 1} className="rounded-full border-2 px-3 py-1 text-xs font-black disabled:opacity-40">
               − Απόλυση
@@ -168,7 +169,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
           </div>
         </div>
         <p className="mt-1 text-xs text-muted-foreground">
-          Κάθε άτομο φτιάχνει 20 κομμάτια την ημέρα και κοστίζει 🪙 8 την ημέρα σε μισθό και ΕΦΚΑ. Η πρόσληψη κοστίζει 🪙 10 για την εκπαίδευση και η απόλυση 🪙 10 για αποζημίωση.
+          Κάθε άτομο φτιάχνει 20 κομμάτια την ημέρα και κοστίζει <Coin /> 8 την ημέρα σε μισθό και ΕΦΚΑ. Η πρόσληψη κοστίζει <Coin /> 10 για την εκπαίδευση και η απόλυση <Coin /> 10 για αποζημίωση.
         </p>
         {teamMsg && <p className="mt-1 text-xs font-bold text-destructive">{teamMsg}</p>}
       </div>
@@ -176,7 +177,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
       {!p ? (
         <div className="mt-4 space-y-4">
           <div>
-            <p className="text-sm font-black">🏷️ Η τιμή σου για κάθε κομμάτι</p>
+            <p className="text-sm font-black">Η τιμή σου για κάθε κομμάτι</p>
             <div className="mt-2 flex items-center gap-3">
               <button
                 onClick={() => setPrice((v) => Math.max(1, v - 1))}
@@ -185,7 +186,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
               >
                 −
               </button>
-              <span className="min-w-[4rem] text-center text-2xl font-black">🪙 {price}</span>
+              <span className="min-w-[4rem] text-center text-2xl font-black"><Coin /> {price}</span>
               <button
                 onClick={() => setPrice((v) => Math.min(20, v + 1))}
                 className="h-10 w-10 rounded-full border-2 bg-white text-lg font-black"
@@ -200,7 +201,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
           </div>
 
           <div>
-            <p className="text-sm font-black">🎯 Η κίνησή σου σήμερα</p>
+            <p className="text-sm font-black">Η κίνησή σου σήμερα</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {MARKET_MOVES.map((m) => {
                 const info = MOVE_INFO[m];
@@ -215,17 +216,17 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2 font-black">
-                      <span>{info.emoji} {info.title}</span>
-                      <span className="text-xs">{info.cost > 0 ? `🪙 ${info.cost}` : "δωρεάν"}</span>
+                      <span><Glyph e={info.emoji} /> {info.title}</span>
+                      <span className="text-xs">{info.cost > 0 ? <><Coin /> {info.cost}</> : "δωρεάν"}</span>
                     </span>
                     <span className="mt-1 block">{info.what}</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">{info.tradeOff}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">{rich(info.tradeOff)}</span>
                     {usedRecently(m) && (
                       <span className="mt-1 block text-xs font-bold text-[oklch(0.5_0.18_40)]">
-                        ⚠️ Την έκανες πρόσφατα: θα φέρει λιγότερους αγοραστές.
+                        <Glyph e="⚠️" /> Την έκανες πρόσφατα: θα φέρει λιγότερους αγοραστές.
                       </span>
                     )}
-                    {blocked && <span className="mt-1 block text-xs font-bold text-destructive">🔒 Δε φτάνει το ταμείο</span>}
+                    {blocked && <span className="mt-1 block text-xs font-bold text-destructive"><Glyph e="🔒" /> Δε φτάνει το ταμείο</span>}
                   </button>
                 );
               })}
@@ -238,7 +239,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
             onClick={play}
             className="h-12 w-full rounded-full bg-[#0F8A7E] font-black text-white disabled:opacity-50"
           >
-            {sending ? "…" : pickSector ? "Διάλεξε πρώτα κλάδο" : move ? `Άνοιξε το μαγαζί: ${MOVE_INFO[move].emoji} ${MOVE_INFO[move].title}` : "Διάλεξε κίνηση"}
+            {sending ? "…" : pickSector ? "Διάλεξε πρώτα κλάδο" : move ? `Άνοιξε το μαγαζί: ${MOVE_INFO[move].title}` : "Διάλεξε κίνηση"}
           </button>
         </div>
       ) : (
@@ -246,7 +247,7 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
       )}
 
       <div className="mt-4 rounded-xl bg-white px-4 py-3 text-sm">
-        <p className="font-black">🧒 Αγορές από μαθητές σήμερα</p>
+        <p className="font-black">Αγορές από μαθητές σήμερα</p>
         {view.students.units === 0 ? (
           <p className="mt-1 text-xs text-muted-foreground">
             Κανείς ακόμη. Οι μαθητές ψωνίζουν από τη σελίδα Startups. Μια καλή τιμή, μια προσφορά ή μια διαφήμιση τους φέρνει σε σένα.
@@ -254,10 +255,10 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
         ) : (
           <p className="mt-1">
             {fmt(view.students.buyers)} {view.students.buyers === 1 ? "μαθητής αγόρασε" : "μαθητές αγόρασαν"} {fmt(view.students.units)} κομμάτια
-            και πλήρωσαν 🪙 {fmt(view.students.paid)}.
+            και πλήρωσαν <Coin /> {fmt(view.students.paid)}.
             {view.students.likes + view.students.dislikes > 0 && (
               <span className="ml-1 font-bold">
-                👍 {view.students.likes} · 👎 {view.students.dislikes}
+                <Glyph e="👍" /> {view.students.likes} · <Glyph e="👎" /> {view.students.dislikes}
               </span>
             )}
           </p>
@@ -284,10 +285,10 @@ export function MarketPanel({ startupId, onDone }: { startupId: string; onDone: 
                   return (
                     <tr key={r.day} className="border-t">
                       <td className="py-1.5 pr-2">{new Date(r.day + "T00:00:00").toLocaleDateString("el-GR", { day: "numeric", month: "numeric" })}</td>
-                      <td className="py-1.5 pr-2">{info ? `${info.emoji} ${info.title}` : r.move}</td>
+                      <td className="py-1.5 pr-2">{info ? `$<Glyph e={info.emoji} /> ${info.title}` : r.move}</td>
                       <td className="py-1.5 pr-2 text-right">{fmt(r.buyers)}</td>
                       <td className={`py-1.5 text-right font-black ${profit >= 0 ? "text-green-700" : "text-red-600"}`}>
-                        {profit >= 0 ? "+" : "−"}🪙 {fmt(Math.abs(profit))}
+                        {profit >= 0 ? "+" : "−"}<Coin /> {fmt(Math.abs(profit))}
                       </td>
                     </tr>
                   );
@@ -318,7 +319,7 @@ function DayResult({ played }: { played: MarketPlayedRow }) {
     <div className="mt-4 space-y-3">
       <p className="rounded-xl bg-white px-4 py-3 text-sm">
         <span className="font-black">Σήμερα: </span>
-        {move ? `${move.emoji} ${move.title}` : String(played.move)} · τιμή 🪙 {Number(played.price)}
+        {move ? move.title : String(played.move)} · τιμή <Coin /> {Number(played.price)}
       </p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Tile label="Αγοραστές στην αγορά" value={fmt(Number(played.market_buyers))} />
@@ -328,7 +329,7 @@ function DayResult({ played }: { played: MarketPlayedRow }) {
       </div>
       {lost > 0 && (
         <p className="rounded-xl bg-[#FFF4D6] px-4 py-2 text-sm font-bold">
-          ⚠️ Ήθελαν {fmt(lost)} κομμάτια ακόμη, αλλά η ομάδα σου δεν πρόλαβε. Με περισσότερα άτομα ή εξοπλισμό θα πουλούσες περισσότερα.
+          <Glyph e="⚠️" /> Ήθελαν {fmt(lost)} κομμάτια ακόμη, αλλά η ομάδα σου δεν πρόλαβε. Με περισσότερα άτομα ή εξοπλισμό θα πουλούσες περισσότερα.
         </p>
       )}
       <div className="rounded-xl bg-white px-4 py-3 text-sm">
@@ -341,9 +342,9 @@ function DayResult({ played }: { played: MarketPlayedRow }) {
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        💡 Οι αγοραστές της αγοράς είναι συγκεκριμένοι. Όσους κερδίζεις εσύ τους χάνουν οι άλλοι. Ισχύει και το αντίστροφο.
+        Οι αγοραστές της αγοράς είναι συγκεκριμένοι. Όσους κερδίζεις εσύ τους χάνουν οι άλλοι. Ισχύει και το αντίστροφο.
       </p>
-      <p className="text-center text-xs font-bold text-muted-foreground">Έλα αύριο για την επόμενη κίνηση. 👋</p>
+      <p className="text-center text-xs font-bold text-muted-foreground">Έλα αύριο για την επόμενη κίνηση.</p>
     </div>
   );
 }
@@ -363,7 +364,7 @@ function Row({ label, value, strong }: { label: string; value: number; strong?: 
     <div className={`flex justify-between py-0.5 ${strong ? "font-black" : ""}`}>
       <span>{label}</span>
       <span className={value < 0 ? "text-red-600" : strong ? "text-green-700" : ""}>
-        {value < 0 ? "−" : ""}🪙 {fmt(Math.abs(value))}
+        {value < 0 ? "−" : ""}<Coin /> {fmt(Math.abs(value))}
       </span>
     </div>
   );

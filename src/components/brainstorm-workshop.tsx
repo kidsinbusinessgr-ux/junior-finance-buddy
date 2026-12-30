@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ImagePlus, Plus, Printer, Star, Trash2, X } from "lucide-react";
@@ -98,7 +99,7 @@ function MapView({ map, selected, onSelect }: { map: MindMap; selected?: string 
             className={`absolute w-[24%] -translate-x-1/2 -translate-y-1/2 rounded-xl px-1.5 py-1 text-center text-[10px] font-black leading-tight text-white shadow sm:px-2 sm:py-1.5 sm:text-xs ${selected === b.id ? "ring-4 ring-black/20" : ""}`}
             style={{ left: `${pos[i].x}%`, top: `${pos[i].y}%`, background: pos[i].color }}
           >
-            {map.best === b.id && <span className="mr-0.5">⭐</span>}
+            {map.best === b.id && <span className="mr-0.5"><Glyph e="⭐" /></span>}
             {b.text || "…"}
           </button>
           {b.subs.map((s, j) => (
@@ -143,7 +144,7 @@ function MindMapPart() {
           ["1", "Γράψε στη μέση ένα πρόβλημα που βλέπεις γύρω σου."],
           ["2", "Γύρω του, όσες λύσεις σκεφτείς. Καμία δεν είναι λάθος."],
           ["3", "Σε κάθε λύση, 1 έως 3 λεπτομέρειες: πώς, για ποιον, με τι."],
-          ["4", "Βάλε ⭐ στην καλύτερη: έχουν άνθρωποι το πρόβλημα, θα πλήρωναν, μπορείς να τη φτιάξεις;"],
+          ["4", "Βάλε αστέρι στην καλύτερη: έχουν άνθρωποι το πρόβλημα, θα πλήρωναν, μπορείς να τη φτιάξεις;"],
         ].map(([n, t]) => (
           <li key={n} className="flex gap-2 rounded-2xl bg-[#fff3e0] p-3">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#f08a4b] text-xs font-black text-white">{n}</span>
@@ -175,7 +176,7 @@ function MindMapPart() {
 
       {view === "example" ? (
         <p className="mt-3 text-center text-sm text-muted-foreground">
-          Στη μέση ένα πρόβλημα, γύρω του πέντε λύσεις και σε κάθε λύση λίγες λεπτομέρειες. Η ⭐ μπήκε στα cupcakes: πολλοί έχουν το πρόβλημα, θα
+          Στη μέση ένα πρόβλημα, γύρω του πέντε λύσεις και σε κάθε λύση λίγες λεπτομέρειες. Το αστέρι μπήκε στα cupcakes: πολλοί έχουν το πρόβλημα, θα
           πλήρωναν 2 € και τα φτιάχνεις στην κουζίνα σου.
         </p>
       ) : (
@@ -265,7 +266,7 @@ function MindMapPart() {
 
           {best && (
             <div className="rounded-2xl bg-[#fff3e0] p-4 text-center">
-              <p className="font-black text-[#4a3530]">⭐ Η καλύτερη ιδέα σου: {best.text || "…"}</p>
+              <p className="font-black text-[#4a3530]">Η καλύτερη ιδέα σου: {best.text || "…"}</p>
               <Link
                 to="/build"
                 className="mt-3 inline-flex rounded-full bg-[#0F8A7E] px-5 py-2.5 text-sm font-black text-white"
@@ -471,8 +472,8 @@ export function BrainstormWorkshop() {
       <div className="no-print mx-auto mt-4 grid max-w-md grid-cols-2 gap-1 rounded-2xl bg-muted p-1">
         {(
           [
-            ["map", "🧠 Mind map"],
-            ["board", "📌 Idea board"],
+            ["map", "Mind map"],
+            ["board", "Idea board"],
           ] as const
         ).map(([id, label]) => (
           <button

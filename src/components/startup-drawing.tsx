@@ -260,7 +260,7 @@ export function StartupDrawing({
   onClose,
   width = 800,
   height = 600,
-  title = "🎨 Ζωγράφισε το προϊόν σου",
+  title = "Ζωγράφισε το προϊόν σου",
   intro = "Δείξε σε όλους πώς μοιάζει! Ζωγράφισε μόνο το προϊόν, χωρίς ονόματα, τηλέφωνα ή πρόσωπα.",
   onSavePng,
   stamp,
@@ -646,12 +646,12 @@ export function StartupDrawing({
 
       {/* Music while drawing */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-sm font-bold text-muted-foreground">🎵 Μουσική:</span>
+        <span className="text-sm font-bold text-muted-foreground">Μουσική:</span>
         {([
-          [null, "🔇 Χωρίς"],
-          ["happy", "😊 Χαρούμενη"],
-          ["calm", "😌 Ήρεμη"],
-          ["jazz", "🎷 Jazz"],
+          [null, "Χωρίς"],
+          ["happy", "Χαρούμενη"],
+          ["calm", "Ήρεμη"],
+          ["jazz", "Jazz"],
         ] as [Tune | null, string][]).map(([t, label]) => (
           <button
             key={label}
@@ -685,7 +685,7 @@ export function StartupDrawing({
             className="h-5 w-5 rounded-full border-2 border-white shadow"
             style={{ background: COLORS.includes(color) ? "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)" : color }}
           />
-          🌈 Παλέτα
+          Παλέτα
           <input
             type="color"
             value={color}
@@ -702,14 +702,14 @@ export function StartupDrawing({
           onClick={() => setTool("move")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "move" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
-          ✋ Μετακίνηση
+          Μετακίνηση
         </button>
         <button
           type="button"
           onClick={() => setTool("brush")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "brush" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
-          🖌️ Πινέλο
+          Πινέλο
         </button>
         {SIZES.map((s) => (
           <button
@@ -727,17 +727,17 @@ export function StartupDrawing({
           onClick={() => toggle("bucket")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${bucket ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
-          🪣 Γέμισμα
+          Γέμισμα
         </button>
         <button
           type="button"
           onClick={() => toggle("eraser")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${eraser ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
-          🧽 Γόμα
+          Γόμα
         </button>
-        <button type="button" onClick={handleUndo} className="h-9 rounded-xl bg-muted px-3 text-sm font-bold">↩️ Αναίρεση</button>
-        <button type="button" onClick={handleClear} className="h-9 rounded-xl bg-muted px-3 text-sm font-bold">🗑️ Καθάρισμα</button>
+        <button type="button" onClick={handleUndo} className="h-9 rounded-xl bg-muted px-3 text-sm font-bold">Αναίρεση</button>
+        <button type="button" onClick={handleClear} className="h-9 rounded-xl bg-muted px-3 text-sm font-bold">Καθάρισμα</button>
       </div>
 
       {/* Shapes: drag on the page to draw one */}
@@ -795,7 +795,7 @@ export function StartupDrawing({
           onClick={() => toggle("text")}
           className={`h-9 rounded-xl px-3 text-sm font-bold ${tool === "text" ? "bg-[#7B3FF2] text-white" : "bg-muted"}`}
         >
-          🔤 Κείμενο
+          Κείμενο
         </button>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -816,16 +816,16 @@ export function StartupDrawing({
       {tool !== "brush" && tool !== "bucket" && (
         <p className="mt-2 text-xs font-bold text-muted-foreground">
           {tool === "eraser"
-            ? "🧽 Η γόμα σβήνει ό,τι περνάει από πάνω, ακόμη και αυτοκόλλητα, κείμενα και σχήματα. Αν σβήσεις κάτι κατά λάθος, πάτα ↩️ Αναίρεση."
+            ? "Η γόμα σβήνει ό,τι περνάει από πάνω, ακόμη και αυτοκόλλητα, κείμενα και σχήματα. Αν σβήσεις κάτι κατά λάθος, πάτα Αναίρεση."
             : tool === "move"
-            ? "✋ Πάτα ένα αυτοκόλλητο, ένα κείμενο ή ένα σχήμα και σύρε το όπου θέλεις. Με δύο δάχτυλα πάνω του το μεγαλώνεις ή το μικραίνεις."
+            ? "Πάτα ένα αυτοκόλλητο, ένα κείμενο ή ένα σχήμα και σύρε το όπου θέλεις. Με δύο δάχτυλα πάνω του το μεγαλώνεις ή το μικραίνεις."
             : tool === "text"
             ? text.trim()
-              ? "👆 Πάτα πάνω στη ζωγραφιά για να βάλεις το κείμενο. Μετά ξαναγυρνάς στο 🖌️ πινέλο. Για να το μετακινήσεις αργότερα, διάλεξε ✋ Μετακίνηση."
-              : "✏️ Γράψε πρώτα το κείμενο στο κουτάκι."
+              ? "Πάτα πάνω στη ζωγραφιά για να βάλεις το κείμενο. Μετά ξαναγυρνάς στο πινέλο. Για να το μετακινήσεις αργότερα, διάλεξε Μετακίνηση."
+              : "Γράψε πρώτα το κείμενο στο κουτάκι."
             : tool === "sticker"
-            ? "👆 Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά ξαναγυρνάς στο 🖌️ πινέλο. Για να το μετακινήσεις ή να αλλάξεις το μέγεθός του, διάλεξε ✋ Μετακίνηση."
-            : "👆 Σύρε το δάχτυλο ή το ποντίκι πάνω στη ζωγραφιά για να φτιάξεις το σχήμα. Γέμισέ το με το 🪣."}
+            ? "Πάτα πάνω στη ζωγραφιά για να κολλήσεις το αυτοκόλλητο. Μετά ξαναγυρνάς στο πινέλο. Για να το μετακινήσεις ή να αλλάξεις το μέγεθός του, διάλεξε Μετακίνηση."
+            : "Σύρε το δάχτυλο ή το ποντίκι πάνω στη ζωγραφιά για να φτιάξεις το σχήμα. Γέμισέ το με το «Γέμισμα»."}
         </p>
       )}
 
@@ -855,15 +855,15 @@ export function StartupDrawing({
       {selected !== null && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#EFE7FF] px-3 py-2">
           <span className="flex-1 text-xs font-bold text-[#5B21D6]">
-            ✋ Σύρε το όπου θέλεις. Με δύο δάχτυλα το μεγαλώνεις ή το μικραίνεις{selected !== null && !texts[selected]?.shape && " (στον υπολογιστή, με τις τελίτσες πάχους)"}.{selected !== null && texts[selected]?.shape
-              ? " Μπορείς να του αλλάξεις και χρώμα ή πάχος και να το γεμίσεις με το 🪣."
+            Σύρε το όπου θέλεις. Με δύο δάχτυλα το μεγαλώνεις ή το μικραίνεις{selected !== null && !texts[selected]?.shape && " (στον υπολογιστή, με τις τελίτσες πάχους)"}.{selected !== null && texts[selected]?.shape
+              ? " Μπορείς να του αλλάξεις και χρώμα ή πάχος και να το γεμίσεις με το «Γέμισμα»."
               : selected !== null && !texts[selected]?.sticker && " Μπορείς να του αλλάξεις και χρώμα ή γράμματα."}
           </span>
           <button type="button" onClick={deleteSelected} className="h-8 rounded-full bg-white px-3 text-sm font-bold">
-            🗑️ Σβήσε το
+            Σβήσε το
           </button>
           <button type="button" onClick={() => setSelected(null)} className="h-8 rounded-full bg-[#7B3FF2] px-3 text-sm font-bold text-white">
-            ✔️ Έτοιμο
+            Έτοιμο
           </button>
         </div>
       )}
@@ -881,7 +881,7 @@ export function StartupDrawing({
           onClick={handleSave}
           disabled={saving || !dirty}
         >
-          {saving ? "Αποθήκευση…" : "💾 Αποθήκευση"}
+          {saving ? "Αποθήκευση…" : "Αποθήκευση"}
         </Button>
       </div>
     </div>

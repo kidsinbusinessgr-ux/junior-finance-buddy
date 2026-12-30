@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -165,7 +166,7 @@ export function CardStatement({
                         {new Date(r.created_at).toLocaleDateString("el-GR", { day: "2-digit", month: "2-digit" })}
                       </td>
                       <td className="py-2 pr-3">
-                        {r.emoji} {r.description}
+                        <Glyph e={r.emoji} /> {r.description}
                         {r.kind === "payment" && (
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             {(["need", "want"] as const).map((k) => {
@@ -192,7 +193,7 @@ export function CardStatement({
                               </button>
                             ) : (
                               <span className={`text-[11px] font-bold ${r.status === "bought" ? "text-[#0F8A7E]" : "text-muted-foreground"}`}>
-                                {r.status === "bought" ? "✓ Το πήρες" : "⏳ Περιμένει τον γονιό σου"}
+                                {r.status === "bought" ? "✓ Το πήρες" : "Περιμένει τον γονιό σου"}
                               </span>
                             )}
                           </div>

@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useState } from "react";
 import { useLessonWork } from "@/hooks/useLessonWork";
 import { SaveNote } from "@/components/brainstorm-workshop";
@@ -110,7 +111,7 @@ export function LegalFormsWorkshop() {
                         chosen ? (good ? "bg-green-600 text-white ring-green-600" : "bg-red-500 text-white ring-red-500") : "bg-white ring-border"
                       }`}
                     >
-                      {chosen ? (good ? "✅ " : "❌ ") : ""}
+                      {chosen ? <><Glyph e={good ? "✅" : "❌"} /> </> : null}
                       {f.label}
                     </button>
                   );
@@ -131,7 +132,7 @@ export function LegalFormsWorkshop() {
       </div>
 
       <div className="rounded-2xl bg-[#EFE7FF] p-4">
-        <p className="font-black">🧮 Υπολόγισε τον φόρο: ατομική επιχείρηση ή ΙΚΕ;</p>
+        <p className="font-black">Υπολόγισε τον φόρο: ατομική επιχείρηση ή ΙΚΕ;</p>
         <label className="mt-3 block text-sm font-bold">
           Κέρδος τον χρόνο: {eur(profit)}
           <input
@@ -150,12 +151,12 @@ export function LegalFormsWorkshop() {
         </label>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className={`rounded-xl bg-white p-3 text-sm ${atomiki < ikeTotal ? "ring-2 ring-green-600" : ""}`}>
-            <p className="font-black">🧑‍💼 Ατομική επιχείρηση</p>
+            <p className="font-black">Ατομική επιχείρηση</p>
             <p className="mt-1">Φόρος με κλίμακα: <b>{eur(atomiki)}</b></p>
             <p className="text-xs text-muted-foreground">Μένουν: {eur(profit - atomiki)}</p>
           </div>
           <div className={`rounded-xl bg-white p-3 text-sm ${ikeTotal < atomiki ? "ring-2 ring-green-600" : ""}`}>
-            <p className="font-black">🏢 ΙΚΕ</p>
+            <p className="font-black">ΙΚΕ</p>
             <p className="mt-1">Φόρος 22%: <b>{eur(ike)}</b></p>
             {share && <p>Φόρος μερίσματος 5%: <b>{eur(dividend)}</b></p>}
             <p className="text-xs text-muted-foreground">Μένουν: {eur(profit - ikeTotal)}</p>
@@ -165,10 +166,10 @@ export function LegalFormsWorkshop() {
           {profit === 0
             ? "Χωρίς κέρδος δεν πληρώνει φόρο καμία από τις δύο."
             : atomiki < ikeTotal
-              ? "👉 Με αυτό το κέρδος, η ατομική επιχείρηση πληρώνει λιγότερο φόρο."
+              ? "Με αυτό το κέρδος, η ατομική επιχείρηση πληρώνει λιγότερο φόρο."
               : atomiki > ikeTotal
-                ? "👉 Με αυτό το κέρδος, η ΙΚΕ πληρώνει λιγότερο φόρο."
-                : "👉 Με αυτό το κέρδος, πληρώνουν τον ίδιο φόρο."}{" "}
+                ? "Με αυτό το κέρδος, η ΙΚΕ πληρώνει λιγότερο φόρο."
+                : "Με αυτό το κέρδος, πληρώνουν τον ίδιο φόρο."}{" "}
           Μετακίνησε την μπάρα και βρες πού αλλάζει!
         </p>
         <p className="mt-2 text-xs text-muted-foreground">

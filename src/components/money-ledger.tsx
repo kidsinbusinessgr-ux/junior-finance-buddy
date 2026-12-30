@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lock, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -230,22 +231,22 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
         <div className="space-y-1.5 rounded-2xl bg-card p-4 text-sm ring-1 ring-border">
           {stats.income > 0 && stats.left >= 0 && (
             <p>
-              🐷 Κράτησες το <b>{Math.round((stats.left / stats.income) * 100)}%</b> από όσα σου μπήκαν.
+              Κράτησες το <b>{Math.round((stats.left / stats.income) * 100)}%</b> από όσα σου μπήκαν.
               {stats.left / stats.income >= 0.2 ? " Πολύ καλά!" : " Δοκίμασε να κρατάς τουλάχιστον το 20%."}
             </p>
           )}
-          {stats.left < 0 && <p>⚠️ Ξόδεψες περισσότερα απ' όσα σου μπήκαν αυτόν τον μήνα. Πού θα μπορούσες να κόψεις;</p>}
+          {stats.left < 0 && <p><Glyph e="⚠️" /> Ξόδεψες περισσότερα απ' όσα σου μπήκαν αυτόν τον μήνα. Πού θα μπορούσες να κόψεις;</p>}
           {topCategory && (
             <p>
-              {emojiFor(topCategory[0])} Τα περισσότερα έξοδα πήγαν σε «{topCategory[0]}»: {euroCents(topCategory[1])}.
+              Τα περισσότερα έξοδα πήγαν σε «{topCategory[0]}»: {euroCents(topCategory[1])}.
             </p>
           )}
           {stats.needs + stats.wants > 0 && (
             <p>
-              🤔 Από τα έξοδά σου, το <b>{Math.round((stats.wants / (stats.needs + stats.wants)) * 100)}%</b> ήταν επιθυμίες.
+              Από τα έξοδά σου, το <b>{Math.round((stats.wants / (stats.needs + stats.wants)) * 100)}%</b> ήταν επιθυμίες.
             </p>
           )}
-          {overBudget.length > 0 && <p>🚦 Ξεπέρασες το όριο σε: {overBudget.map((c) => c.name).join(", ")}.</p>}
+          {overBudget.length > 0 && <p>Ξεπέρασες το όριο σε: {overBudget.map((c) => c.name).join(", ")}.</p>}
         </div>
       )}
       </>)}
@@ -263,7 +264,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
               }}
               className={`rounded-lg py-2 text-sm font-black ${kind === k ? "bg-card shadow-sm" : "text-muted-foreground"}`}
             >
-              {k === "expense" ? "➖ Έξοδο" : "➕ Έσοδο"}
+              {k === "expense" ? "Έξοδο" : "Έσοδο"}
             </button>
           ))}
         </div>
@@ -288,7 +289,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
               onClick={() => setCategory(c.name)}
               className={`rounded-full border px-3 py-1.5 text-sm ${category === c.name ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"}`}
             >
-              {c.emoji} {c.name}
+              <Glyph e={c.emoji} /> {c.name}
             </button>
           ))}
         </div>
@@ -298,8 +299,8 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
             <p className="mt-3 text-sm font-bold">Ήταν ανάγκη ή επιθυμία;</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {[
-                { v: true, label: "✅ Ανάγκη", hint: "το χρειαζόμουν" },
-                { v: false, label: "✨ Επιθυμία", hint: "το ήθελα" },
+                { v: true, label: "Ανάγκη", hint: "το χρειαζόμουν" },
+                { v: false, label: "Επιθυμία", hint: "το ήθελα" },
               ].map((o) => (
                 <button
                   key={String(o.v)}
@@ -357,7 +358,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
               return (
                 <li key={c.name} className="flex items-center justify-between text-sm text-muted-foreground">
                   <span>
-                    {c.emoji} {c.name}
+                    <Glyph e={c.emoji} /> {c.name}
                   </span>
                   <button
                     onClick={() => {
@@ -377,7 +378,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
               <li key={c.name} className="text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold">
-                    {c.emoji} {c.name}
+                    <Glyph e={c.emoji} /> {c.name}
                   </span>
                   {editBudget === c.name ? (
                     <span className="flex items-center gap-1">
@@ -437,7 +438,7 @@ export function MoneyLedger({ childId, name, variant = "full" }: { childId: stri
           <ul className="mt-2 divide-y divide-border">
             {entries.map((e) => (
               <li key={e.id} className="flex items-center gap-3 py-2.5">
-                <span className="text-xl">{emojiFor(e.category)}</span>
+                <span className="text-xl"><Glyph e={emojiFor(e.category)} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold">
                     {e.category}

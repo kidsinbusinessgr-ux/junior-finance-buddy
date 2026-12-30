@@ -1,3 +1,4 @@
+import { Coin, Glyph, rich } from "@/components/glyph";
 import { useState, useEffect } from "react";
 import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -70,7 +71,7 @@ function ChildDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: "#EFE7FF" }}>
         <div className="text-center">
-          <div className="text-4xl mb-3 animate-pulse">🪙</div>
+          <div className="text-4xl mb-3 animate-pulse"><Coin /></div>
           <p className="font-bold text-gray-400">Φόρτωση…</p>
         </div>
       </div>
@@ -142,7 +143,7 @@ function ChildDashboard() {
                           onClick={() => markRead(n.id)}
                           className={`w-full text-left px-4 py-3 text-sm hover:bg-gray-50 transition-colors ${!n.read ? "bg-blue-50 font-semibold text-gray-900" : "text-gray-500"}`}
                         >
-                          {n.message}
+                          {rich(n.message)}
                         </button>
                       ))
                     )}
@@ -160,7 +161,7 @@ function ChildDashboard() {
             <h1 className="text-4xl font-black">{child.name}</h1>
             {streak > 0 && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD166] px-2.5 py-1 text-sm font-black text-[#4A3388]">
-                🔥 {streak}
+                <Glyph e="🔥" /> {streak}
               </span>
             )}
           </div>
@@ -169,7 +170,7 @@ function ChildDashboard() {
             <div className="mt-6 flex items-end gap-5">
               <div className="rounded-2xl bg-[#5B21D6] px-5 py-4">
                 <p className="text-xs font-black uppercase tracking-widest text-[#D9CCFF]">KidsCoins</p>
-                <p className="mt-1 text-4xl font-black">🪙 {child.coins}</p>
+                <p className="mt-1 text-4xl font-black"><Coin /> {child.coins}</p>
               </div>
               <div className="flex-1 rounded-2xl bg-[#5B21D6] px-5 py-4">
                 <div className="flex items-center justify-between">
@@ -248,7 +249,7 @@ function ChildDashboard() {
             to="/money"
             className="col-span-2 flex items-center gap-3 rounded-2xl bg-card p-5 ring-1 ring-border transition-transform hover:-translate-y-0.5"
           >
-            <span className="text-2xl">📒</span>
+            <span className="text-2xl"><Glyph e="📒" /></span>
             <div>
               <p className="font-black text-foreground">Τα χρήματά μου</p>
               <p className="text-xs text-muted-foreground">Γράψε τα έσοδα και τα έξοδά σου σε ευρώ</p>
@@ -308,7 +309,7 @@ function ChildDashboard() {
                   }`}
                   title={badge.description_gr}
                 >
-                  <span className="text-2xl">{isDone ? badge.icon : "🔒"}</span>
+                  <span className="text-2xl"><Glyph e={isDone ? badge.icon : "🔒"} /></span>
                   <span className="text-[10px] font-black text-center leading-tight max-w-[64px]">
                     {badge.name_gr.replace("!", "")}
                   </span>
@@ -325,7 +326,7 @@ function ChildDashboard() {
         {/* Recent Activity */}
         <section className="mt-6 rounded-2xl bg-card p-5 ring-1 ring-border">
           <div className="flex items-center justify-between">
-            <h2 className="font-black">🪙 KidsCoins: πρόσφατα</h2>
+            <h2 className="font-black"><Coin /> KidsCoins: πρόσφατα</h2>
             <Link
               to="/wallet"
               className="flex items-center gap-1 text-xs font-bold text-muted-foreground"
@@ -336,13 +337,13 @@ function ChildDashboard() {
           <div className="mt-4 divide-y divide-border">
             {recentTx.length === 0 && (
               <p className="text-sm text-muted-foreground py-3 text-center">
-                Κανένα KidsCoin ακόμη. Ξεκίνα με ένα μάθημα. 🚀
+                Κανένα KidsCoin ακόμη. Ξεκίνα με ένα μάθημα.
               </p>
             )}
             {recentTx.map((tx) => (
               <div key={tx.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EFE7FF] text-lg">
-                  {txIcon[tx.type] ?? "🪙"}
+                  <Glyph e={txIcon[tx.type] ?? "🪙"} />
                 </span>
                 <p className="min-w-0 flex-1 text-sm font-bold leading-tight">{tx.description}</p>
                 <div className="text-right">
@@ -350,7 +351,7 @@ function ChildDashboard() {
                     className="text-sm font-black"
                     style={{ color: tx.amount >= 0 ? "oklch(0.55 0.18 37)" : "oklch(0.55 0.18 22)" }}
                   >
-                    {tx.amount >= 0 ? "+" : ""}{tx.amount} 🪙
+                    {tx.amount >= 0 ? "+" : ""}{tx.amount} <Coin />
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {new Date(tx.created_at).toLocaleDateString("el-GR", { day: "numeric", month: "short" })}

@@ -57,7 +57,7 @@ export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
       <Link to="/" aria-label="Kids in Business αρχική">
         <img src={logoImg} alt="Kids in Business" className="h-10 w-auto" />
       </Link>
-      <nav className="hidden items-center gap-7 text-sm lg:flex" aria-label="Κύρια πλοήγηση">
+      <nav className="hidden items-center gap-4 whitespace-nowrap text-sm xl:flex 2xl:gap-7" aria-label="Κύρια πλοήγηση">
         {navigation.map((item) => (
           <Link
             key={item.key}
@@ -68,17 +68,17 @@ export function BrightlyNav({ active, tone = "dark" }: BrightlyNavProps) {
           </Link>
         ))}
       </nav>
-      <div className="hidden items-center gap-7 lg:flex">
+      <div className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-7">
         <Link className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70" to={isChild ? "/child-dashboard" : "/parent-dashboard"}><LayoutDashboard size={16} /> Πίνακας</Link>
         {!isLoggedIn && <Link className="text-sm transition-opacity hover:opacity-70" to="/login">Σύνδεση</Link>}
-        {!isLoggedIn && <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">Ξεκίνα τώρα</Link>}
+        {!isLoggedIn && <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-5 text-sm 2xl:px-8 font-medium text-primary-foreground transition-colors hover:bg-primary/90">Ξεκίνα τώρα</Link>}
         {isLoggedIn && <button onClick={handleSignOut} className="flex items-center gap-1.5 text-sm transition-opacity hover:opacity-70"><LogOut size={15} /> Αποσύνδεση</button>}
       </div>
-      <Button onClick={() => setMenuOpen((open) => !open)} variant="ghost" size="icon" className={`lg:hidden ${menuButton}`} aria-label="Άνοιγμα μενού">
+      <Button onClick={() => setMenuOpen((open) => !open)} variant="ghost" size="icon" className={`xl:hidden ${menuButton}`} aria-label="Άνοιγμα μενού">
         {menuOpen ? <X /> : <Menu />}
       </Button>
       {menuOpen ? (
-        <nav className="absolute right-0 top-16 grid w-60 gap-1 rounded-lg bg-card p-4 text-card-foreground shadow-xl lg:hidden" aria-label="Πλοήγηση κινητού">
+        <nav className="absolute right-0 top-16 grid w-60 gap-1 rounded-lg bg-card p-4 text-card-foreground shadow-xl xl:hidden" aria-label="Πλοήγηση κινητού">
           {navigation.map((item) => (
             <Link key={item.key} to={item.to} onClick={() => setMenuOpen(false)} className={`rounded-md px-3 py-2 hover:bg-secondary ${active === item.key ? "font-black" : ""}`}>
               {item.label}

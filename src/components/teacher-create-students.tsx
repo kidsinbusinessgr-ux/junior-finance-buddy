@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useState } from "react";
 import { FileDown, Printer, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -194,10 +195,10 @@ export function CreateStudents({
               {result.created.length > 0 && (
                 <>
                   <p className="font-black">
-                    ✅ {result.created.length === 1 ? "Έτοιμος ο λογαριασμός" : `Έτοιμοι ${result.created.length} λογαριασμοί`}
+                    <Glyph e="✅" /> {result.created.length === 1 ? "Έτοιμος ο λογαριασμός" : `Έτοιμοι ${result.created.length} λογαριασμοί`}
                   </p>
                   <p className="mt-1 text-sm font-bold text-[oklch(0.45_0.15_30)]">
-                    ⚠️ Οι κωδικοί φαίνονται μόνο τώρα. Τύπωσε τις κάρτες πριν κλείσεις τη σελίδα. Αν χαθεί κάποιος, βάλε νέο με το κουμπί «Κωδικός» στη
+                    <Glyph e="⚠️" /> Οι κωδικοί φαίνονται μόνο τώρα. Τύπωσε τις κάρτες πριν κλείσεις τη σελίδα. Αν χαθεί κάποιος, βάλε νέο με το κουμπί «Κωδικός» στη
                     λίστα.
                   </p>
                   <div className="mt-3 overflow-x-auto">

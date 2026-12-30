@@ -35,7 +35,7 @@ const JARS: { id: JarId; name: string; color: string; fill: string; text: string
     color: "#e76f8a",
     fill: "#f7b8c6",
     text: "Εδώ μπαίνουν χρήματα για να βοηθήσεις κάποιον που έχει ανάγκη. Κάθε τέλος του μήνα αποφασίζεις εσύ πού θα τα δωρίσεις: σε μια φιλανθρωπική ή φιλοζωική οργάνωση ή σε κάποιον συνάνθρωπο που τα έχει πραγματικά ανάγκη. Η προσφορά είναι η μεγαλύτερη δύναμη των ανθρώπων!",
-    power: "💝 Δύναμη: η προσφορά",
+    power: "Δύναμη: η προσφορά",
   },
   {
     id: "spend",
@@ -43,7 +43,7 @@ const JARS: { id: JarId; name: string; color: string; fill: string; text: string
     color: "#d4a843",
     fill: "#f3dc8e",
     text: "Αυτά τα χρήματα είναι για τις μικρές σου επιθυμίες, που μπορείς να τις αγοράζεις στο τέλος κάθε μήνα.",
-    power: "🍦 Δύναμη: οι μικρές χαρές",
+    power: "Δύναμη: οι μικρές χαρές",
   },
   {
     id: "invest",
@@ -51,7 +51,7 @@ const JARS: { id: JarId; name: string; color: string; fill: string; text: string
     color: "#3fa36b",
     fill: "#a8dcb9",
     text: "Εδώ αφήνεις τα χρήματα για κάτι μεγάλο που θέλεις να κάνεις στο τέλος του χρόνου, π.χ. ένα ταξίδι. Αν στο τέλος του μήνα έχει χρήματα μέσα, οι γονείς σου σού χαρίζουν 1 € επιπλέον ως επιβράβευση!",
-    power: "🚀 Δύναμη: μεγαλώνει",
+    power: "Δύναμη: μεγαλώνει",
   },
 ];
 
@@ -96,8 +96,8 @@ function Jar({ id, fill, level, amount }: { id: string; fill: string; level: num
           <path d="M22 40 Q14 44 14 60 L14 128 Q14 142 30 142 L90 142 Q106 142 106 128 L106 60 Q106 44 98 40 Z" />
         </clipPath>
       </defs>
-      <text x="8" y="22" fontSize="14">💗</text>
-      <text x="96" y="26" fontSize="12">✨</text>
+      
+      
       <rect x="0" y={142 - h} width="120" height={h} fill={fill} clipPath={`url(#jar-${id})`} style={{ transition: "y .5s, height .5s" }} />
       {amount > 0 &&
         Array.from({ length: Math.min(6, Math.ceil(level * 6)) }, (_, i) => (
@@ -141,19 +141,19 @@ export function JarsWorkshop() {
     const log = [...d.log];
     const totals = { ...d.totals };
     if (jars.give > 0) {
-      log.push({ month: m, text: `💝 Δώρισες ${eur(jars.give)}${d.cause.trim() ? ` σε «${d.cause.trim()}»` : ""}.` });
+      log.push({ month: m, text: `Δώρισες ${eur(jars.give)}${d.cause.trim() ? ` σε «${d.cause.trim()}»` : ""}.` });
       totals.given += jars.give;
       jars.give = 0;
     }
     if (jars.spend > 0) {
-      log.push({ month: m, text: `🍦 Ξόδεψες ${eur(jars.spend)}${d.wish.trim() ? ` για «${d.wish.trim()}»` : " σε μικρές επιθυμίες"}.` });
+      log.push({ month: m, text: `Ξόδεψες ${eur(jars.spend)}${d.wish.trim() ? ` για «${d.wish.trim()}»` : " σε μικρές επιθυμίες"}.` });
       totals.spent += jars.spend;
       jars.spend = 0;
     }
     if (jars.invest > 0) {
       jars.invest += BONUS;
       totals.bonus += BONUS;
-      log.push({ month: m, text: `🎁 Το βάζο των επενδύσεων είχε χρήματα: οι γονείς σου σού χάρισαν ${eur(BONUS)}!` });
+      log.push({ month: m, text: `Το βάζο των επενδύσεων είχε χρήματα: οι γονείς σου σού χάρισαν ${eur(BONUS)}!` });
     }
     return { ...d, jars, week, log, totals };
   };
@@ -283,7 +283,7 @@ export function JarsWorkshop() {
         <div className="no-print mt-5 rounded-2xl bg-white/80 p-4 text-center">
           <p className="font-black">
             {done
-              ? "🎉 Πέρασε ένας ολόκληρος χρόνος!"
+              ? "Πέρασε ένας ολόκληρος χρόνος!"
               : `${MONTH_NAMES[Math.min(month, MONTHS - 1)]} μήνας · εβδομάδα ${(st.week % WEEKS_A_MONTH) + 1} από ${WEEKS_A_MONTH}`}
           </p>
           {!done && (
@@ -293,14 +293,14 @@ export function JarsWorkshop() {
                 disabled={!balanced}
                 className="rounded-full bg-[#1f3b6e] px-5 py-2.5 text-sm font-black text-white disabled:opacity-40"
               >
-                💶 Πήρα τα χρήματα της εβδομάδας
+                Πήρα τα χρήματα της εβδομάδας
               </button>
               <button
                 onClick={() => play(WEEKS_A_MONTH - (st.week % WEEKS_A_MONTH))}
                 disabled={!balanced}
                 className="rounded-full border-2 border-[#1f3b6e] px-5 py-2.5 text-sm font-black disabled:opacity-40"
               >
-                ⏩ Πήγαινε στο τέλος του μήνα
+                Πήγαινε στο τέλος του μήνα
               </button>
               {flash && <span className="animate-pulse text-sm font-black text-[#3fa36b]">{flash}</span>}
             </div>
@@ -312,7 +312,7 @@ export function JarsWorkshop() {
         {started && (
           <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_1fr]">
             <div className="rounded-2xl bg-white/80 p-4">
-              <p className="font-black">📒 Τι έγινε κάθε μήνα</p>
+              <p className="font-black">Τι έγινε κάθε μήνα</p>
               {st.log.length === 0 ? (
                 <p className="mt-2 text-sm opacity-80">Στο τέλος του πρώτου μήνα θα δεις τι κάνει κάθε βάζο.</p>
               ) : (
@@ -326,12 +326,12 @@ export function JarsWorkshop() {
               )}
             </div>
             <div className="rounded-2xl bg-white/80 p-4">
-              <p className="font-black">{done ? "🏆 Ο χρόνος σου με τα 3 βάζα" : "📊 Μέχρι τώρα"}</p>
+              <p className="font-black">{done ? "Ο χρόνος σου με τα 3 βάζα" : "Μέχρι τώρα"}</p>
               <ul className="mt-2 space-y-1.5 text-sm">
-                <li>💝 Δώρισες συνολικά <b>{eur(st.totals.given)}</b>.</li>
-                <li>🍦 Ξόδεψες σε μικρές επιθυμίες <b>{eur(st.totals.spent)}</b>.</li>
+                <li>Δώρισες συνολικά <b>{eur(st.totals.given)}</b>.</li>
+                <li>Ξόδεψες σε μικρές επιθυμίες <b>{eur(st.totals.spent)}</b>.</li>
                 <li>
-                  🚀 Στο βάζο των επενδύσεων έχεις <b>{eur(st.jars.invest)}</b>, μαζί με <b>{eur(st.totals.bonus)}</b> δώρο από τους γονείς σου.
+                  Στο βάζο των επενδύσεων έχεις <b>{eur(st.jars.invest)}</b>, μαζί με <b>{eur(st.totals.bonus)}</b> δώρο από τους γονείς σου.
                 </li>
               </ul>
               {done && (

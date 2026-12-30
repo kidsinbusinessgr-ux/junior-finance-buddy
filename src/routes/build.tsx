@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -12,8 +13,8 @@ import { FOUNDING_CAPITAL, LEGAL_FORMS, type LegalForm } from "@/lib/ceo";
 const CREATE_ERRORS: Record<Exclude<CreateStartupResult, { ok: true }>["reason"], string> = {
   login: "Συνδέσου για να φτιάξεις τη startup σου.",
   no_child: "Μόνο ο λογαριασμός παιδιού μπορεί να φτιάξει startup.",
-  bad_words: "Ας κρατήσουμε τα κείμενα ευγενικά 😊 Άλλαξε τις λέξεις που δεν ταιριάζουν και δοκίμασε ξανά.",
-  too_many: "Έχεις ήδη 3 startups. Εστίασε σε αυτές που έχεις 💪",
+  bad_words: "Ας κρατήσουμε τα κείμενα ευγενικά Άλλαξε τις λέξεις που δεν ταιριάζουν και δοκίμασε ξανά.",
+  too_many: "Έχεις ήδη 3 startups. Εστίασε σε αυτές που έχεις",
   not_enough_coins: `Για να ιδρύσεις την εταιρεία σου χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins μετοχικό κεφάλαιο. Κέρδισέ τα στα κουίζ των μαθημάτων. Το σχέδιό σου μένει αποθηκευμένο.`,
   failed: "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά.",
 };
@@ -93,7 +94,7 @@ function Field({
 function Example({ children }: { children: ReactNode }) {
   return (
     <div className="rounded-xl border bg-muted/30 p-4 text-sm">
-      <p className="font-bold">💡 Παράδειγμα</p>
+      <p className="font-bold">Παράδειγμα</p>
       <div className="mt-1 text-muted-foreground">{children}</div>
     </div>
   );
@@ -105,7 +106,7 @@ function Questions({ title, items }: { title: string; items: string[] }) {
       <p className="font-black">{title}</p>
       <ul className="mt-2 space-y-1">
         {items.map((q) => (
-          <li key={q}>✅ {q}</li>
+          <li key={q}><Glyph e="✅" /> {q}</li>
         ))}
       </ul>
     </div>
@@ -223,7 +224,7 @@ export default function BuildPage() {
 
       {blocked && (
         <section className="mx-auto max-w-xl px-6 py-16 text-center">
-          <div className="text-6xl">🔐</div>
+          <div className="text-6xl"><Glyph e="🔐" /></div>
           <p className="mt-4 text-xl font-black">{CREATE_ERRORS[blocked]}</p>
           {blocked === "login" && (
             <Link to="/login">
@@ -246,7 +247,7 @@ export default function BuildPage() {
                   i === step ? "bg-[#7B3FF2] text-white" :
                   "bg-muted text-muted-foreground"
                 }`}>
-                  {i < step ? "✓" : s.emoji}
+                  {i < step ? "✓" : <Glyph e={s.emoji} />}
                 </div>
                 <span className={`hidden text-xs font-bold sm:block ${i === step ? "text-foreground" : "text-muted-foreground"}`}>{s.label}</span>
               </div>
@@ -275,14 +276,14 @@ export default function BuildPage() {
 
             <div className="rounded-2xl border bg-card p-4">
               <button type="button" onClick={() => setSparksOpen((o) => !o)} className="flex w-full items-center justify-between text-left font-black">
-                <span>💭 Δεν έχεις ιδέα ακόμη; Δες μερικές</span>
+                <span>Δεν έχεις ιδέα ακόμη; Δες μερικές</span>
                 <span className="text-muted-foreground">{sparksOpen ? "−" : "+"}</span>
               </button>
               {sparksOpen && (
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {IDEA_SPARKS.map((s) => (
                     <div key={s.title} className="rounded-xl bg-muted/40 p-3 text-sm">
-                      <p className="font-black">{s.emoji} {s.title}</p>
+                      <p className="font-black"><Glyph e={s.emoji} /> {s.title}</p>
                       <p className="mt-0.5 text-muted-foreground">{s.text}</p>
                     </div>
                   ))}
@@ -290,7 +291,7 @@ export default function BuildPage() {
                     Γράψε όλες τις ιδέες σου σε ένα χαρτί, μεγάλες και μικρές. Μετά κράτα αυτή που σε ενθουσιάζει και μπορείς πραγματικά να κάνεις.
                   </p>
                   <a href={WORKBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#7B3FF2] underline sm:col-span-2">
-                    📘 Περισσότερες ιδέες και σελίδα για brainstorming υπάρχουν στο Kids in Business Workbook
+                    Περισσότερες ιδέες και σελίδα για brainstorming υπάρχουν στο Kids in Business Workbook
                   </a>
                 </div>
               )}
@@ -321,7 +322,7 @@ export default function BuildPage() {
 
             {child && (
               <p className="rounded-xl bg-muted/50 px-4 py-3 text-sm font-bold">
-                👤 Ιδρυτής: <span className="font-black">{child.name}</span>
+                Ιδρυτής: <span className="font-black">{child.name}</span>
               </p>
             )}
           </div>
@@ -412,11 +413,11 @@ export default function BuildPage() {
 
             <div className="rounded-2xl bg-[#E3F7F4] p-4 text-sm text-[#0F6E64]">
               <p className="font-black">Μετά τη δημοσίευση συνεχίζεις στη σελίδα της startup σου:</p>
-              <p className="mt-1">🎨 Σχεδίασε το προϊόν · 🧮 Κοστολόγηση και νεκρό σημείο · 📣 Η διαφήμισή σου · 🗓️ Σχέδιο δράσης</p>
+              <p className="mt-1">Σχεδίασε το προϊόν · Κοστολόγηση και νεκρό σημείο · Η διαφήμισή σου · Σχέδιο δράσης</p>
             </div>
 
             <div>
-              <p className="font-black">⚖️ Ποια μορφή θα έχει η επιχείρησή σου;</p>
+              <p className="font-black">Ποια μορφή θα έχει η επιχείρησή σου;</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Διάλεξε προσεκτικά: η μορφή δεν αλλάζει μετά. Τα μαθαίνεις αναλυτικά στο μάθημα 12.
               </p>
@@ -432,12 +433,12 @@ export default function BuildPage() {
                       className={`rounded-2xl border-2 p-4 text-left text-sm ${on ? "border-[#0F8A7E] bg-[#E3F7F4]" : "border-border bg-card"}`}
                     >
                       <p className="font-black">
-                        {on ? "✅" : f.emoji} {f.name}
+                        <Glyph e={on ? "✅" : f.emoji} /> {f.name}
                       </p>
-                      <p className="mt-2">💸 Έξοδα έναρξης: {f.setup} 🪙</p>
-                      <p className="mt-1">🧾 {f.tax}</p>
-                      <p className="mt-1">🛡️ {f.liability}</p>
-                      <p className="mt-1">🤝 {f.shares}</p>
+                      <p className="mt-2">Έξοδα έναρξης: {f.setup} <Coin /></p>
+                      <p className="mt-1"><Glyph e="🧾" /> {f.tax}</p>
+                      <p className="mt-1"><Glyph e="🛡️" /> {f.liability}</p>
+                      <p className="mt-1"><Glyph e="🤝" /> {f.shares}</p>
                     </button>
                   );
                 })}
@@ -474,8 +475,8 @@ export default function BuildPage() {
               {submitting
                 ? "Ίδρυση…"
                 : (child?.coins ?? 0) < FOUNDING_CAPITAL
-                  ? `🔒 Χρειάζεσαι ${FOUNDING_CAPITAL} 🪙 για την ίδρυση`
-                  : `🏢 Ίδρυσε την επιχείρησή σου (${FOUNDING_CAPITAL} 🪙)`}
+                  ? `Χρειάζεσαι ${FOUNDING_CAPITAL} KidsCoins για την ίδρυση`
+                  : `Ίδρυσε την επιχείρησή σου (${FOUNDING_CAPITAL} KidsCoins)`}
             </Button>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -57,7 +58,7 @@ export function StartupReactions({ startupId, canReact, isFounder = false }: { s
                 c?.mine ? "border-[#7B3FF2] bg-[#EFE7FF]" : "bg-background hover:bg-muted"
               } disabled:cursor-default`}
             >
-              <span className="text-lg">{e}</span>
+              <span className="text-lg"><Glyph e={e} /></span>
               <span>{c?.total ?? 0}</span>
             </button>
           );
@@ -92,15 +93,15 @@ export function StartupLeaderboard() {
       {star && (
         <Link to="/startups/$id" params={{ id: star.id }}
           className="block rounded-2xl bg-gradient-to-r from-[#FFD166] to-[oklch(0.7_0.2_30)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5">
-          <p className="text-xs font-black uppercase tracking-widest opacity-90">⭐ Startup της εβδομάδας</p>
+          <p className="text-xs font-black uppercase tracking-widest opacity-90">Startup της εβδομάδας</p>
           <p className="mt-1 text-2xl font-black">{star.emoji} {star.name}</p>
           <p className="text-sm font-bold opacity-95">
-            +🪙 {star.growth.toLocaleString("el-GR")} αξία σε 7 ημέρες · {stageFor(star.valuation).stage.emoji} {stageFor(star.valuation).stage.name}
+            +<Coin /> {star.growth.toLocaleString("el-GR")} αξία σε 7 ημέρες · {stageFor(star.valuation).stage.name}
           </p>
         </Link>
       )}
       {streaks.length > 0 && (
-        <Board title="🔥 Σερί CEO" rows={streaks} value={(r) => `${r.ceo_streak} ${r.ceo_streak === 1 ? "ημέρα" : "ημέρες"}`} />
+        <Board title="Σερί CEO" rows={streaks} value={(r) => `${r.ceo_streak} ${r.ceo_streak === 1 ? "ημέρα" : "ημέρες"}`} />
       )}
     </div>
   );
@@ -110,7 +111,6 @@ const MONTHS_GEN = [
   "Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου",
   "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου",
 ];
-const MEDALS = ["🥇", "🥈", "🥉"];
 
 type SeasonRow = { id: string; name: string; emoji: string; valuation: number; growth: number };
 type Winner = { rank: number; startup_id: string | null; name: string; emoji: string; growth: number; prize: number };
@@ -152,14 +152,14 @@ export function SeasonBoard() {
         </div>
         <p className="mt-1 text-xs text-muted-foreground">
           Κερδίζει όποια εταιρεία ανεβάσει περισσότερο την αξία της μέσα στον μήνα. Βραβεία για τον ιδρυτή:
-          🥇 🚀100 · 🥈 🚀50 · 🥉 🚀25 επενδυτικά KidsCoins. Κάθε μήνα ο αγώνας ξεκινά από την αρχή.
+          100 επενδυτικά KidsCoins για την πρώτη θέση, 50 για τη δεύτερη και 25 για την τρίτη. Κάθε μήνα ο αγώνας ξεκινά από την αρχή.
         </p>
         <ol className="mt-3 space-y-2">
           {rows.map((r, i) => (
             <li key={r.id}>
               <Link to="/startups/$id" params={{ id: r.id }}
                 className="flex items-center justify-between rounded-xl bg-white px-3 py-2 text-sm hover:shadow">
-                <span className="font-bold">{MEDALS[i] ?? `${i + 1}.`} {r.emoji} {r.name}</span>
+                <span className="font-bold">{i + 1}. {r.emoji} {r.name}</span>
                 <span className={`font-black ${r.growth > 0 ? "text-green-700" : r.growth < 0 ? "text-red-600" : ""}`}>
                   {r.growth > 0 ? "+" : ""}{r.growth.toLocaleString("el-GR")}
                 </span>
@@ -171,11 +171,11 @@ export function SeasonBoard() {
 
       {winners.length > 0 && (
         <div className="rounded-2xl border bg-card p-5">
-          <p className="text-sm font-black">👑 Νικητές σεζόν {MONTHS_GEN[lastMonth.getMonth()]}</p>
+          <p className="text-sm font-black">Νικητές σεζόν {MONTHS_GEN[lastMonth.getMonth()]}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {winners.map((w) => (
               <span key={w.rank} className="rounded-full bg-muted px-3 py-1.5 text-sm font-bold">
-                {MEDALS[w.rank - 1]} {w.emoji} {w.name} <span className="text-green-700">+{w.growth.toLocaleString("el-GR")}</span>
+                {w.rank}. {w.emoji} {w.name} <span className="text-green-700">+{w.growth.toLocaleString("el-GR")}</span>
               </span>
             ))}
           </div>

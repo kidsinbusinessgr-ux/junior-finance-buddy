@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { Link } from "@tanstack/react-router";
 import { FOUNDING_CAPITAL, LEGAL_FORMS } from "@/lib/ceo";
 
@@ -11,19 +12,19 @@ export function FoundingCapital({ coins, compact = false }: { coins: number; com
 
   return (
     <div className="rounded-2xl bg-[#FFF4D6] p-4 text-[#4A3388] ring-1 ring-[#FFD166]">
-      <p className="font-black">🏢 Μετοχικό κεφάλαιο για την εταιρεία σου</p>
+      <p className="font-black">Μετοχικό κεφάλαιο για την εταιρεία σου</p>
       <div className="mt-2 h-3 overflow-hidden rounded-full bg-white">
         <div className="h-full rounded-full bg-[#FFD166] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 text-sm font-bold">
         {ready
-          ? `Έχεις ${FOUNDING_CAPITAL} 🪙. Μπορείς να ιδρύσεις την εταιρεία σου!`
-          : `🪙 ${have} από ${FOUNDING_CAPITAL}. Σου λείπουν ${missing} 🪙.`}
+          ? `Έχεις ${FOUNDING_CAPITAL} KidsCoins. Μπορείς να ιδρύσεις την εταιρεία σου!`
+          : `${have} KidsCoins από ${FOUNDING_CAPITAL}. Σου λείπουν ${missing} KidsCoins.`}
       </p>
       {!compact && (
         <p className="mt-2 text-sm">
           Κάθε εταιρεία ξεκινά με χρήματα από τον ιδρυτή της, το μετοχικό κεφάλαιο. Τα δικά σου KidsCoins τα κερδίζεις απαντώντας
-          σωστά στα κουίζ των μαθημάτων. Με την ίδρυση πληρώνεις τα έξοδα έναρξης ({LEGAL_FORMS.ike.setup} 🪙 για ΙΚΕ ή {LEGAL_FORMS.atomiki.setup} 🪙 για ατομική
+          σωστά στα κουίζ των μαθημάτων. Με την ίδρυση πληρώνεις τα έξοδα έναρξης ({LEGAL_FORMS.ike.setup} <Coin /> για ΙΚΕ ή {LEGAL_FORMS.atomiki.setup} <Coin /> για ατομική
           επιχείρηση) και τα υπόλοιπα μπαίνουν στο ταμείο της επιχείρησης.
         </p>
       )}
@@ -35,7 +36,7 @@ export function FoundingCapital({ coins, compact = false }: { coins: number; com
         )
       ) : (
         <Link to="/learn" className="mt-2 inline-block text-sm font-black underline">
-          📚 Κέρδισε KidsCoins στα μαθήματα →
+          Κέρδισε KidsCoins στα μαθήματα →
         </Link>
       )}
     </div>

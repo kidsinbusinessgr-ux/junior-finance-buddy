@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -288,7 +289,7 @@ function GoalsPage() {
                       <div className="h-2 rounded-full bg-green-400 w-full" />
                     </div>
                   </div>
-                  <div className="text-xl font-black">🏆</div>
+                  <div className="text-xl font-black"><Glyph e="🏆" /></div>
                 </div>
                 {goal.reflection && (
                   <p className="mt-3 rounded-xl bg-gray-50 p-3 text-sm text-gray-600">
@@ -400,7 +401,7 @@ function GoalsPage() {
       {celebrateId !== null && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 px-6">
           <div className="w-full max-w-sm rounded-3xl bg-white p-7 text-center shadow-2xl">
-            <p className="mb-3 text-5xl">🏆</p>
+            <p className="mb-3 text-5xl"><Glyph e="🏆" /></p>
             <h3 className="mb-1 text-2xl font-black text-gray-800">Τον πέτυχες</h3>
             <p className="text-lg font-black" style={{ color: "#7B3FF2" }}>
               {celebrated?.emoji} {celebrated?.name}

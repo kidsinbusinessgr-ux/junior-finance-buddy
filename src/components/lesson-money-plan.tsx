@@ -39,7 +39,7 @@ export function LessonMoneyPlan() {
           <p className="mt-4 text-center text-sm text-muted-foreground">
             Το πλάνο σου μένει στον λογαριασμό σου. Θα το βρίσκεις κάθε μήνα στο{" "}
             <Link to="/money" className="font-bold underline">
-              📒 Τα χρήματά μου
+              Τα χρήματά μου
             </Link>
             , μαζί με τα όρια για κάθε κατηγορία.
           </p>

@@ -1,3 +1,4 @@
+import { Coin } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,22 +42,22 @@ export function SharesInfo({ startup }: { startup: ShareNumbers }) {
     <div className="rounded-2xl border bg-card p-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">📊 Τιμή μεριδίου</p>
-          <p className="mt-0.5 text-lg font-black">🪙 {fmt(sharePrice(startup), 2)}</p>
+          <p className="text-xs font-bold text-muted-foreground">Τιμή μεριδίου</p>
+          <p className="mt-0.5 text-lg font-black"><Coin /> {fmt(sharePrice(startup), 2)}</p>
         </div>
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">👤 Ο ιδρυτής κατέχει</p>
+          <p className="text-xs font-bold text-muted-foreground">Ο ιδρυτής κατέχει</p>
           <p className="mt-0.5 text-lg font-black">{fmt(founderPct, 1)}%</p>
         </div>
         <div className="rounded-xl bg-muted/50 p-3">
-          <p className="text-xs font-bold text-muted-foreground">🏆 Επιτυχημένοι γύροι</p>
+          <p className="text-xs font-bold text-muted-foreground">Επιτυχημένοι γύροι</p>
           <p className="mt-0.5 text-lg font-black">{startup.rounds_won}</p>
         </div>
       </div>
       {open && (
         <div className="mt-4 rounded-xl bg-[#FFF4D6] p-4">
           <p className="text-sm font-black">
-            🎯 Γύρος χρηματοδότησης: 🪙 {fmt(startup.round_raised)} / {fmt(goal)}
+            Γύρος χρηματοδότησης: <Coin /> {fmt(startup.round_raised)} / {fmt(goal)}
           </p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white">
             <div className="h-full rounded-full bg-[#FFD166]" style={{ width: `${Math.min(100, (startup.round_raised / goal) * 100)}%` }} />
@@ -67,7 +68,7 @@ export function SharesInfo({ startup }: { startup: ShareNumbers }) {
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        💡 Όταν κάποιος επενδύει, η εταιρεία βγάζει νέα μερίδια, οπότε το ποσοστό του ιδρυτή μικραίνει. Αυτό λέγεται «αραίωση».
+        Όταν κάποιος επενδύει, η εταιρεία βγάζει νέα μερίδια, οπότε το ποσοστό του ιδρυτή μικραίνει. Αυτό λέγεται «αραίωση».
       </p>
     </div>
   );
@@ -127,7 +128,7 @@ export function MyStake({
     const res = data as unknown as { payout: number; invested: number };
     const diff = res.payout - res.invested;
     setMessage(
-      `💸 Πούλησες το μερίδιό σου για 🪙 ${res.payout}. ${diff >= 0 ? `Κέρδισες ${diff} KidsCoins!` : `Έχασες ${-diff} KidsCoins. Συμβαίνει και αυτό στις επενδύσεις.`}`,
+      `Πούλησες το μερίδιό σου για ${res.payout} KidsCoins. ${diff >= 0 ? `Κέρδισες ${diff} KidsCoins!` : `Έχασες ${-diff} KidsCoins. Συμβαίνει και αυτό στις επενδύσεις.`}`,
     );
     setHolding(null);
     onChanged();
@@ -135,7 +136,7 @@ export function MyStake({
 
   return (
     <div className="rounded-2xl border-2 border-[#0F8A7E] bg-[#EFE7FF] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">💼 Το μερίδιό σου</p>
+      <p className="text-xs font-black uppercase tracking-widest text-[#0F6E64]">Το μερίδιό σου</p>
       <div className="mt-3 grid grid-cols-3 gap-3 text-center">
         <div>
           <p className="text-xs text-muted-foreground">Κατέχεις</p>
@@ -143,12 +144,12 @@ export function MyStake({
         </div>
         <div>
           <p className="text-xs text-muted-foreground">Επένδυσες</p>
-          <p className="text-lg font-black">🪙 {fmt(holding.invested)}</p>
+          <p className="text-lg font-black"><Coin /> {fmt(holding.invested)}</p>
         </div>
         <div>
           <p className="text-xs text-muted-foreground">Αξίζει τώρα</p>
           <p className={`text-lg font-black ${gain >= 0 ? "text-green-700" : "text-red-600"}`}>
-            🪙 {fmt(value)} ({gain >= 0 ? "+" : ""}{fmt(gainPct, 1)}%)
+            <Coin /> {fmt(value)} ({gain >= 0 ? "+" : ""}{fmt(gainPct, 1)}%)
           </p>
         </div>
       </div>
@@ -159,7 +160,7 @@ export function MyStake({
         </button>
       ) : (
         <div className="mt-4 space-y-2">
-          <p className="text-center text-sm font-bold">Θα πάρεις 🪙 {fmt(value)} και δε θα έχεις πια μερίδιο. Σίγουρα;</p>
+          <p className="text-center text-sm font-bold">Θα πάρεις <Coin /> {fmt(value)} και δε θα έχεις πια μερίδιο. Σίγουρα;</p>
           <div className="flex gap-2">
             <button onClick={() => setConfirming(false)} className="flex-1 rounded-full border-2 bg-white py-2 text-sm font-black">Όχι</button>
             <button onClick={sell} disabled={busy} className="flex-1 rounded-full bg-[#0F8A7E] py-2 text-sm font-black text-white disabled:opacity-60">
@@ -208,21 +209,21 @@ export function FounderMoneyTools({ startup, onChanged }: { startup: ShareNumber
 
   return (
     <div className="rounded-2xl border bg-card p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">🧑‍💼 Εργαλεία ιδρυτή</p>
+      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Εργαλεία ιδρυτή</p>
 
       <div className="mt-4">
-        <p className="text-sm font-black">🎯 Γύρος χρηματοδότησης</p>
+        <p className="text-sm font-black">Γύρος χρηματοδότησης</p>
         {open ? (
           <p className="mt-1 text-sm text-muted-foreground">Ο γύρος σου είναι ανοιχτός. Δείξε τη startup σου στους φίλους σου.</p>
         ) : (
           <>
-            <p className="mt-1 text-xs text-muted-foreground">Βάλε στόχο για 7 ημέρες. «Όλα ή τίποτα»: αν τον πιάσεις, τα KidsCoins μπαίνουν στο ταμείο και η εταιρεία κερδίζει +10 φήμη και ένα 🏆· αν όχι, επιστρέφονται στους επενδυτές.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Βάλε στόχο για 7 ημέρες. «Όλα ή τίποτα»: αν τον πιάσεις, τα KidsCoins μπαίνουν στο ταμείο και η εταιρεία κερδίζει +10 φήμη και γράφεται ένας επιτυχημένος γύρος· αν όχι, επιστρέφονται στους επενδυτές.</p>
             <div className="mt-2 flex gap-2">
               {GOALS.map((g) => (
                 <button key={g} disabled={busy}
-                  onClick={() => run("jfb_open_funding_round", { p_startup_id: startup.id, p_goal: g }, () => `🎯 Άνοιξες γύρο με στόχο 🪙 ${g}!`)}
+                  onClick={() => run("jfb_open_funding_round", { p_startup_id: startup.id, p_goal: g }, () => `Άνοιξες γύρο με στόχο ${g} KidsCoins!`)}
                   className="flex-1 rounded-xl border bg-background py-2 text-sm font-black hover:bg-muted disabled:opacity-60">
-                  🪙 {g}
+                  <Coin /> {g}
                 </button>
               ))}
             </div>
@@ -231,7 +232,7 @@ export function FounderMoneyTools({ startup, onChanged }: { startup: ShareNumber
       </div>
 
       <div className="mt-5">
-        <p className="text-sm font-black">💰 Μέρισμα στους επενδυτές</p>
+        <p className="text-sm font-black">Μέρισμα στους επενδυτές</p>
         <p className="mt-1 text-xs text-muted-foreground">
           Μοιράζεις μέρος από το ταμείο στους {investors} επενδυτές σου, ανάλογα με το μερίδιο του καθενός. Η εταιρεία κερδίζει +3 φήμη. Μία φορά την εβδομάδα.
         </p>
@@ -241,10 +242,10 @@ export function FounderMoneyTools({ startup, onChanged }: { startup: ShareNumber
               <button key={p} disabled={busy || investors === 0}
                 onClick={() => run("jfb_pay_startup_dividend", { p_startup_id: startup.id, p_percent: p }, (d) => {
                   const r = d as { paid: number; investors: number };
-                  return `💰 Μοίρασες 🪙 ${r.paid} σε ${r.investors} ${r.investors === 1 ? "επενδυτή" : "επενδυτές"}!`;
+                  return `Μοίρασες ${r.paid} KidsCoins σε ${r.investors} ${r.investors === 1 ? "επενδυτή" : "επενδυτές"}!`;
                 })}
                 className="flex-1 rounded-xl border bg-background py-2 text-sm font-black hover:bg-muted disabled:opacity-40">
-                {p}% του ταμείου (🪙 {Math.min(Math.floor((startup.cash * p) / 100), 100)})
+                {p}% του ταμείου (<Coin /> {Math.min(Math.floor((startup.cash * p) / 100), 100)})
               </button>
             ))}
           </div>
@@ -287,7 +288,7 @@ export function MyStartupInvestments({ childId }: { childId: string }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-black">Οι επενδύσεις μου</h2>
         <p className={`text-sm font-black ${gain >= 0 ? "text-green-700" : "text-red-600"}`}>
-          Αξία 🪙 {fmt(totalValue)} ({gain >= 0 ? "+" : ""}{fmt(gain)})
+          Αξία <Coin /> {fmt(totalValue)} ({gain >= 0 ? "+" : ""}{fmt(gain)})
         </p>
       </div>
       <div className="mt-3 space-y-2">
@@ -300,7 +301,7 @@ export function MyStartupInvestments({ childId }: { childId: string }) {
               className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm hover:shadow">
               <span className="font-bold">{s.emoji} {s.name}</span>
               <span className="text-right">
-                <span className="font-black">🪙 {fmt(value)}</span>{" "}
+                <span className="font-black"><Coin /> {fmt(value)}</span>{" "}
                 <span className={`text-xs font-bold ${g >= 0 ? "text-green-700" : "text-red-600"}`}>
                   ({g >= 0 ? "+" : ""}{g})
                 </span>

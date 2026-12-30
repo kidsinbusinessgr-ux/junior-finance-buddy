@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Lightbulb, Lock, Plus, Printer, RotateCcw, X } from "lucide-react";
 import { SignupCta } from "@/components/signup-gate";
@@ -344,7 +345,7 @@ function Guide({ box, onNext }: { box: Box; onNext?: () => void }) {
         </div>
       </div>
       <p className="mt-4 rounded-xl bg-[#ffe9e9] px-3 py-2 text-sm">
-        <b>⚠️ Παγίδα:</b> {box.trap}
+        <b><Glyph e="⚠️" /> Παγίδα:</b> {box.trap}
       </p>
       {onNext && (
         <button

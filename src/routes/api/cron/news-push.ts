@@ -18,18 +18,18 @@ function priceMessage(
   const price = `${fmtNumber(priceEur, 2)} €`;
   if (changePercent >= 0.1) {
     return {
-      title: `📈 Η ${name} ανέβηκε ${pct}% ${when}!`,
+      title: `Η ${name} ανέβηκε ${pct}% ${when}!`,
       body: `Μία μετοχή κοστίζει τώρα ${price}. Δες στις Μετοχές τι σημαίνει αυτό για τις επενδύσεις σου!`,
     };
   }
   if (changePercent <= -0.1) {
     return {
-      title: `📉 Η ${name} έπεσε ${pct}% ${when}`,
+      title: `Η ${name} έπεσε ${pct}% ${when}`,
       body: `Μία μετοχή κοστίζει τώρα ${price}. Οι τιμές ανεβοκατεβαίνουν, είναι φυσιολογικό! Μάθε γιατί στις Μετοχές.`,
     };
   }
   return {
-    title: `➖ Η ${name} έμεινε σχεδόν ίδια ${when}`,
+    title: `Η ${name} έμεινε σχεδόν ίδια ${when}`,
     body: `Μία μετοχή κοστίζει ${price}. Οι ήρεμες ημέρες είναι κι αυτές μέρος του χρηματιστηρίου!`,
   };
 }
@@ -157,7 +157,7 @@ export const Route = createFileRoute("/api/cron/news-push")({
           const n = count ?? 0;
           if (n > 0) {
             const payload = JSON.stringify({
-              title: n === 1 ? "📬 1 νέο σχόλιο" : `📬 ${n} νέα σχόλια`,
+              title: n === 1 ? "1 νέο σχόλιο" : `${n} νέα σχόλια`,
               body: "Δες τι έγραψαν οι χρήστες στον Πίνακα ιδρυτή.",
               url: "/admin",
             });
@@ -183,9 +183,9 @@ export const Route = createFileRoute("/api/cron/news-push")({
           const startup = sub.child_id ? waiting.get(sub.child_id) : undefined;
           if (startup) {
             payload = JSON.stringify({
-              title: `📣 Η ${startup.name} σε χρειάζεται!`,
+              title: `Η ${startup.name} σε χρειάζεται!`,
               body: startup.ceo_streak > 0
-                ? `Η αγορά άνοιξε! Διάλεξε την κίνηση της ημέρας και δες την παραγγελία του Buddy. Κράτα το σερί σου: 🔥 ${startup.ceo_streak}!`
+                ? `Η αγορά άνοιξε! Διάλεξε την κίνηση της ημέρας και δες την παραγγελία του Buddy. Κράτα το σερί σου: ${startup.ceo_streak}!`
                 : "Η αγορά άνοιξε! Διάλεξε την κίνηση της ημέρας και δες την παραγγελία του Buddy.",
               url: `/startups/${startup.id}`,
             });

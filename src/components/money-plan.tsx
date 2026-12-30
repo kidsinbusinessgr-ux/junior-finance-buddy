@@ -268,7 +268,7 @@ export function MoneyPlan({
                     {eur(e.amount_cents)}
                   </span>
                   <span className="border-l p-2" style={{ borderColor: C.line }}>
-                    {e.is_need === true ? "✅ Ανάγκη" : e.is_need === false ? "✨ Επιθυμία" : "—"}
+                    {e.is_need === true ? "Ανάγκη" : e.is_need === false ? "Επιθυμία" : "—"}
                   </span>
                 </div>
               ))
@@ -310,9 +310,9 @@ export function MoneyPlan({
             Οι 3 κουμπαράδες μου: πώς μοίρασα τα χρήματα που μου περίσσεψαν
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <MoneyBox label="🧺 Ανάγκες · τα απαραίτητα" value={plan.needs} onChange={set("needs")} color={C.teal} bg={C.tealBg} text={C.tealText} />
-            <MoneyBox label="🎈 Επιθυμίες · τα θέλω μου" value={plan.wants} onChange={set("wants")} color={C.rose} bg={C.roseBg} text={C.roseText} />
-            <MoneyBox label="🐷 Αποταμίευση · για κάτι μεγαλύτερο" value={plan.savings} onChange={set("savings")} color={C.gold} bg={C.goldBg} text={C.goldText} />
+            <MoneyBox label="Ανάγκες · τα απαραίτητα" value={plan.needs} onChange={set("needs")} color={C.teal} bg={C.tealBg} text={C.tealText} />
+            <MoneyBox label="Επιθυμίες · τα θέλω μου" value={plan.wants} onChange={set("wants")} color={C.rose} bg={C.roseBg} text={C.roseText} />
+            <MoneyBox label="Αποταμίευση · για κάτι μεγαλύτερο" value={plan.savings} onChange={set("savings")} color={C.gold} bg={C.goldBg} text={C.goldText} />
           </div>
           <div className="no-print mt-2 flex flex-wrap items-center justify-between gap-2 text-sm" style={{ color: C.brown }}>
             {left <= 0 ? (
@@ -337,7 +337,7 @@ export function MoneyPlan({
           {goal > 0 && (
             <div className="mt-3">
               <p className="text-sm" style={{ color: C.brown }}>
-                🎯 Στόχος{plan.goalFor.trim() ? ` «${plan.goalFor.trim()}»` : ""}: {eur(savings)} από {eur(goal)} αυτόν τον μήνα
+                Στόχος{plan.goalFor.trim() ? ` «${plan.goalFor.trim()}»` : ""}: {eur(savings)} από {eur(goal)} αυτόν τον μήνα
               </p>
               <div className="mt-1 h-3 overflow-hidden rounded-full bg-white">
                 <div className="h-full rounded-full" style={{ width: `${Math.min(100, Math.round((savings / goal) * 100))}%`, background: C.gold }} />

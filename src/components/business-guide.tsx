@@ -50,7 +50,7 @@ export function BusinessGuide() {
     <section className="mt-6 rounded-2xl bg-white p-5 shadow-sm">
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between text-left">
         <span>
-          <span className="block text-lg font-semibold text-[#1F1240]">🧭 Οδηγός για το επιχειρηματικό σχέδιο του παιδιού</span>
+          <span className="block text-lg font-semibold text-[#1F1240]">Οδηγός για το επιχειρηματικό σχέδιο του παιδιού</span>
           <span className="mt-1 block text-sm text-[#7B3FF2]">Πώς να σταθείς δίπλα του όταν φτιάχνει τη startup του.</span>
         </span>
         <span className="ml-3 text-2xl text-[#7B3FF2]">{open ? "−" : "+"}</span>
@@ -75,7 +75,7 @@ export function BusinessGuide() {
             rel="noopener noreferrer"
             className="block rounded-xl border-2 border-dashed border-[oklch(0.75_0.12_350)] p-3 font-semibold text-[oklch(0.45_0.15_350)] hover:bg-[#EFE7FF]"
           >
-            📘 Ολόκληρος ο οδηγός και όλες οι σελίδες για εκτύπωση υπάρχουν στο Kids in Business Workbook →
+            Ολόκληρος ο οδηγός και όλες οι σελίδες για εκτύπωση υπάρχουν στο Kids in Business Workbook →
           </a>
         </div>
       )}

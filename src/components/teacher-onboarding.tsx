@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,7 +55,7 @@ export function TeacherOnboarding() {
   if (code) {
     return (
       <div className="w-full max-w-sm text-center">
-        <p className="text-5xl">🏫</p>
+        <p className="text-5xl"><Glyph e="🏫" /></p>
         <h1 className="mt-4 text-3xl font-bold text-[#1F1240]">Η τάξη σου είναι έτοιμη!</h1>
         <p className="mt-3 text-[#7B3FF2]">Δώσε αυτόν τον κωδικό στους μαθητές σου:</p>
         <p className="mx-auto mt-4 w-fit rounded-2xl bg-white px-8 py-4 font-mono text-4xl font-black tracking-[0.3em] text-[#7B3FF2] shadow-sm">
@@ -76,7 +77,7 @@ export function TeacherOnboarding() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="mb-2 text-center text-3xl font-bold text-[#1F1240]">Καλώς ήρθες! 👩‍🏫</h1>
+      <h1 className="mb-2 text-center text-3xl font-bold text-[#1F1240]">Καλώς ήρθες!</h1>
       <p className="mb-8 text-center text-[#7B3FF2]">Ας φτιάξουμε την πρώτη σου τάξη.</p>
       <label className="mb-1 block text-sm font-medium text-[#5B21D6]">Το όνομά σου (όπως θα το βλέπουν οι μαθητές)</label>
       <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="π.χ. κ. Παπαδοπούλου" className={input} />
@@ -117,7 +118,7 @@ export function TeacherLink() {
       onClick={() => navigate({ to: "/teacher" })}
       className="mb-4 w-full rounded-2xl bg-[#E3F7F4] p-4 text-left font-bold text-[#0F6E64]"
     >
-      🏫 Οι τάξεις μου: κωδικοί, μαθητές και πρόοδος →
+      Οι τάξεις μου: κωδικοί, μαθητές και πρόοδος →
     </button>
   );
 }

@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -116,7 +117,7 @@ function PreregisterPage() {
         <div className="mx-auto max-w-xl">
           {done ? (
             <div className="rounded-2xl bg-card p-8 text-center ring-1 ring-border">
-              <p className="text-4xl">🎉</p>
+              <p className="text-4xl"><Glyph e="🎉" /></p>
               <h2 className="mt-3 text-2xl font-black">Η προεγγραφή σου καταχωρίστηκε!</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {kind === "family"
@@ -131,11 +132,11 @@ function PreregisterPage() {
             <form onSubmit={submit} className="flex flex-col gap-5 rounded-2xl bg-card p-6 ring-1 ring-border sm:p-8">
               <div className="flex gap-3">
                 <button type="button" onClick={() => choose("family")} className={option(kind === "family")}>
-                  <p className="text-2xl">👨‍👩‍👧</p>
+                  <p className="text-2xl"><Glyph e="👨‍👩‍👧" /></p>
                   <p className="mt-1 font-black">Οικογένεια</p>
                 </button>
                 <button type="button" onClick={() => choose("school")} className={option(kind === "school")}>
-                  <p className="text-2xl">🏫</p>
+                  <p className="text-2xl"><Glyph e="🏫" /></p>
                   <p className="mt-1 font-black">Σχολείο</p>
                 </button>
               </div>
@@ -169,7 +170,7 @@ function PreregisterPage() {
                     </label>
                   ))}
                   <p className="rounded-xl bg-[#FFF8EC] p-4 text-sm leading-relaxed">
-                    🏅 <b>Σχολεία-ιδρυτές:</b> τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν
+                    <Glyph e="🏅" /> <b>Σχολεία-ιδρυτές:</b> τα πρώτα {FOUNDING_SCHOOL_SPOTS} σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν
                     έκπτωση {PRICES.school.foundingDiscount}% για το 2027–28 και κλειδωμένη τιμή για 2 χρόνια.
                     {spots !== null && <> Απομένουν <b>{spots} από {FOUNDING_SCHOOL_SPOTS}</b> θέσεις.</>}
                   </p>

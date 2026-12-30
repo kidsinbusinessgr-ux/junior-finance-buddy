@@ -33,7 +33,7 @@ export function MyCanvasPanel() {
       <div className="mx-auto max-w-[1280px]">
         <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-black">📋 Το Business Model Canvas σου</p>
+            <p className="font-black">Το Business Model Canvas σου</p>
             <p className="text-sm text-muted-foreground">
               {notes > 0
                 ? `Έχεις ${notes} post-it από το μάθημα. Άνοιξέ το για να το έχεις μπροστά σου όσο φτιάχνεις τη startup σου.`

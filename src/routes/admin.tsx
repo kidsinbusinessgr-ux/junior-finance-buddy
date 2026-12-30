@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,7 +40,7 @@ function AdminPage() {
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-xs bg-white rounded-2xl p-8 shadow-sm ring-1 ring-gray-200 text-center">
-          <p className="text-3xl mb-2">🔐</p>
+          <p className="text-3xl mb-2"><Glyph e="🔐" /></p>
           <h1 className="text-xl font-black text-gray-800">Founder Dashboard</h1>
           <p className="text-sm text-gray-500 font-semibold mt-3">
             {denied === "login"
@@ -78,7 +79,7 @@ function AdminPage() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-1">
-            <span className="text-2xl">📊</span>
+            <span className="text-2xl"><Glyph e="📊" /></span>
             <h1 className="text-2xl font-black text-gray-800">Founder Dashboard</h1>
           </div>
           <p className="text-gray-400 font-semibold text-sm ml-9">
@@ -198,7 +199,7 @@ function AdminPage() {
 
             <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-sm font-black text-gray-700">💬 Τι λένε οι χρήστες</h2>
+                <h2 className="text-sm font-black text-gray-700">Τι λένε οι χρήστες</h2>
                 <button
                   type="button"
                   disabled={alertState === "working" || alertState === "subscribed"}
@@ -208,9 +209,9 @@ function AdminPage() {
                   }}
                   className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-black text-purple-700 ring-1 ring-purple-200 disabled:opacity-70"
                 >
-                  {alertState === "subscribed" ? "✅ Θα ειδοποιείσαι κάθε πρωί"
+                  {alertState === "subscribed" ? "Θα ειδοποιείσαι κάθε πρωί"
                     : alertState === "working" ? "…"
-                    : "🔔 Ειδοποίηση κάθε πρωί για νέα σχόλια"}
+                    : "Ειδοποίηση κάθε πρωί για νέα σχόλια"}
                 </button>
               </div>
               {alertState === "denied" && (
@@ -226,7 +227,7 @@ function AdminPage() {
                   {feedback.map((f) => (
                     <li key={f.id} className="py-3">
                       <p className="text-xs font-bold text-gray-400">
-                        {f.role === "child" ? "🎒 Παιδί" : "👨‍👩‍👧 Γονιός"} · {f.name} ·{" "}
+                        {f.role === "child" ? "Παιδί" : "Γονιός"} · {f.name} ·{" "}
                         {new Date(f.created_at).toLocaleString("el-GR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                         {f.page ? ` · ${f.page}` : ""}
                       </p>
@@ -312,7 +313,7 @@ function Preregistrations({ items: initial }: { items: PreregItem[] }) {
   const date = (d: string) => new Date(d).toLocaleDateString("el-GR", { day: "numeric", month: "short", year: "numeric" });
   return (
     <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
-      <h2 className="text-sm font-black text-gray-700">📝 Προεγγραφές 2027–28</h2>
+      <h2 className="text-sm font-black text-gray-700">Προεγγραφές 2027–28</h2>
       <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <StatCard emoji="👨‍👩‍👧" label="Οικογένειες" value={families.length} sub={`${families.filter((r) => r.plan === "family").length} με αδέρφια`} />
         <StatCard emoji="🏫" label="Σχολεία" value={schools.length} sub={`${students} μαθητές περίπου`} />
@@ -333,8 +334,8 @@ function Preregistrations({ items: initial }: { items: PreregItem[] }) {
                 {r.note && <p className="mt-1 text-xs text-gray-600">«{r.note}»</p>}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {([
-                    ["contacted", "📞 Σε επαφή"],
-                    ["signed", "✍️ Υπέγραψε"],
+                    ["contacted", "Σε επαφή"],
+                    ["signed", "Υπέγραψε"],
                     ["declined", "Δεν προχώρησε"],
                     ["new", "↺ Νέα"],
                   ] as const).filter(([s]) => s !== r.status).map(([s, label]) => (
@@ -403,7 +404,7 @@ function ClassLicences() {
   const today = new Date().toISOString().slice(0, 10);
   return (
     <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
-      <h2 className="text-sm font-black text-gray-700">🔑 Άδειες τάξεων</h2>
+      <h2 className="text-sm font-black text-gray-700">Άδειες τάξεων</h2>
       <p className="mt-1 text-xs text-gray-400">
         Με άδεια, όλοι οι μαθητές της τάξης βλέπουν όλα τα μαθήματα, και στο σπίτι. Χωρίς άδεια, από την 1/7/2027 βλέπουν μόνο τα δωρεάν μαθήματα (1 και 7).
       </p>
@@ -422,13 +423,13 @@ function ClassLicences() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   {c.valid_until && (
                     <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${valid ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
-                      {valid ? `✅ ως ${date(c.valid_until)}` : `έληξε ${date(c.valid_until)}`}
+                      {valid ? `ως ${date(c.valid_until)}` : `έληξε ${date(c.valid_until)}`}
                     </span>
                   )}
                   {c.valid_until !== SCHOOL_LICENCE_UNTIL && (
                     <button type="button" disabled={busyId === c.id} onClick={() => change(c, SCHOOL_LICENCE_UNTIL)}
                       className="rounded-full bg-green-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">
-                      🔑 Άδεια 2027–28
+                      Άδεια 2027–28
                     </button>
                   )}
                   {c.valid_until && (
@@ -454,7 +455,7 @@ function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: n
   return (
     <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-black text-gray-700">📖 Εγγραφές από το βιβλίο</h2>
+        <h2 className="text-sm font-black text-gray-700">Εγγραφές από το βιβλίο</h2>
         <span className="text-xs font-bold text-gray-400">
           {thisWeek} τις τελευταίες 7 ημέρες · {total} συνολικά
         </span>
@@ -486,7 +487,7 @@ function BookSignups({ items, total }: { items: BookRegistrationItem[]; total: n
 function KnowledgeTests({ t }: { t: KnowledgeTestStats }) {
   return (
     <section className="bg-white rounded-2xl ring-1 ring-gray-200 p-6 mb-6">
-      <h2 className="text-sm font-black text-gray-700">🧪 Τεστ γνώσεων πριν και μετά</h2>
+      <h2 className="text-sm font-black text-gray-700">Τεστ γνώσεων πριν και μετά</h2>
       <p className="mt-1 text-xs text-gray-400">
         Οι μέσοι όροι μετρούν μόνο τα παιδιά που έκαναν και τα δύο τεστ. Τα πρώτα τεστ πριν από κάθε μάθημα είναι τα πιο αξιόπιστα για σύγκριση.
       </p>
@@ -565,10 +566,10 @@ function SchoolsSection({ s }: { s: SchoolStats }) {
               <tr className="text-left text-xs font-black text-gray-400">
                 <th className="px-4 py-3">Τάξη</th>
                 <th className="px-2 py-3 text-right">Μαθητές</th>
-                <th className="px-2 py-3 text-right">✅ Συναίνεση</th>
-                <th className="px-2 py-3 text-right">⏳ Αναμονή</th>
-                <th className="px-2 py-3 text-right">🔥 Ενεργοί 7ημ.</th>
-                <th className="px-4 py-3 text-right">📚 Μαθήματα</th>
+                <th className="px-2 py-3 text-right">Συναίνεση</th>
+                <th className="px-2 py-3 text-right"><Glyph e="⏳" /> Αναμονή</th>
+                <th className="px-2 py-3 text-right">Ενεργοί 7ημ.</th>
+                <th className="px-4 py-3 text-right">Μαθήματα</th>
               </tr>
             </thead>
             <tbody>
@@ -615,7 +616,7 @@ function StatCard({
         highlight ? "bg-purple-50 ring-purple-200" : "bg-white ring-gray-200"
       }`}
     >
-      <p className="text-xl mb-1">{emoji}</p>
+      <p className="text-xl mb-1"><Glyph e={emoji} /></p>
       <p className={`text-3xl font-black tabular-nums ${highlight ? "text-purple-700" : "text-gray-800"}`}>
         {typeof value === "number" ? value.toLocaleString("el-GR") : value}
       </p>

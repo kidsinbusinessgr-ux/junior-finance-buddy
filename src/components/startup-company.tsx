@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { Coin, Glyph, rich } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -42,10 +44,10 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Αξία εταιρείας</p>
-          <p className="text-3xl font-black">🪙 {fmt(company.valuation)}</p>
+          <p className="text-3xl font-black"><Coin /> {fmt(company.valuation)}</p>
         </div>
         <div className="rounded-full bg-[#E9DEFF] px-4 py-2 text-sm font-black text-[#5B21D6]">
-          {stage.emoji} {stage.name}
+          <Glyph e={stage.emoji} /> {stage.name}
         </div>
       </div>
 
@@ -55,7 +57,7 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
             <div className="h-full rounded-full bg-[#7B3FF2]" style={{ width: `${progress}%` }} />
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Επόμενο στάδιο: {next.emoji} {next.name} στα 🪙 {fmt(next.min)}
+            Επόμενο στάδιο: {next.name} στα <Coin /> {fmt(next.min)}
           </p>
         </div>
       )}
@@ -66,7 +68,7 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat emoji="👥" label="Πελάτες" value={fmt(company.customers)} />
-        <Stat emoji="💰" label="Ταμείο" value={`🪙 ${fmt(company.cash)}`} />
+        <Stat emoji="💰" label="Ταμείο" value={<><Coin /> {fmt(company.cash)}</>} />
         <Stat emoji="⭐" label="Φήμη" value={`${company.reputation}/100`} />
         <Stat emoji="🧑‍🤝‍🧑" label="Ομάδα" value={fmt(company.team)} />
       </div>
@@ -74,10 +76,10 @@ export function CompanyStats({ company }: { company: CompanyNumbers }) {
   );
 }
 
-function Stat({ emoji, label, value }: { emoji: string; label: string; value: string }) {
+function Stat({ emoji, label, value }: { emoji: string; label: string; value: ReactNode }) {
   return (
     <div className="rounded-xl bg-muted/50 p-3">
-      <p className="text-xs font-bold text-muted-foreground">{emoji} {label}</p>
+      <p className="text-xs font-bold text-muted-foreground"><Glyph e={emoji} /> {label}</p>
       <p className="mt-0.5 text-lg font-black">{value}</p>
     </div>
   );
@@ -111,11 +113,11 @@ const EFFECT_LABELS: [key: string, emoji: string, label: string][] = [
 
 // The header of the day's card, by kind.
 const KIND_LABELS: Record<string, string> = {
-  decision: "🗓️ Απόφαση της ημέρας",
-  opportunity: "💡 Ευκαιρία: τη δέχεσαι ή όχι;",
-  equipment: "⚙️ Επένδυση σε εξοπλισμό",
-  sponsorship: "🎽 Πρόταση χορηγίας",
-  surprise: "⚠️ Απρόοπτο: δεν μπορείς να το αγνοήσεις",
+  decision: "Απόφαση της ημέρας",
+  opportunity: "Ευκαιρία: τη δέχεσαι ή όχι;",
+  equipment: "Επένδυση σε εξοπλισμό",
+  sponsorship: "Πρόταση χορηγίας",
+  surprise: "Απρόοπτο: δεν μπορείς να το αγνοήσεις",
 };
 
 // The founder's daily decision. Only shown to the startup's own founder.
@@ -186,12 +188,12 @@ export function FounderDecision({
         </p>
         {streak > 0 && (
           <span className="rounded-full bg-[#FFF4D6] px-3 py-1 text-xs font-black text-[#4A3388]">
-            🔥 {streak} {streak === 1 ? "ημέρα" : "ημέρες"} CEO
+            <Glyph e="🔥" /> {streak} {streak === 1 ? "ημέρα" : "ημέρες"} CEO
           </span>
         )}
       </div>
-      <h3 className="mt-3 text-xl font-black">{card.emoji} {card.title}</h3>
-      <p className="mt-1 text-base">{card.text}</p>
+      <h3 className="mt-3 text-xl font-black"><Glyph e={card.emoji} className="text-primary" /> {rich(card.title)}</h3>
+      <p className="mt-1 text-base">{rich(card.text)}</p>
 
       {!decided ? (
         <div className="mt-4 space-y-2">
@@ -202,8 +204,8 @@ export function FounderDecision({
               onClick={() => choose(i)}
               className={`w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition-all hover:border-[#7B3FF2] disabled:opacity-60 ${c.decline ? "bg-muted text-muted-foreground" : "bg-white"}`}
             >
-              {c.label}
-              {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive">🔒 Δε φτάνει το ταμείο της εταιρείας</span>}
+              {rich(c.label)}
+              {c.blocked && <span className="mt-0.5 block text-xs font-semibold text-destructive"><Glyph e="🔒" /> Δε φτάνει το ταμείο της εταιρείας</span>}
             </button>
           ))}
           {surprise && (
@@ -216,19 +218,19 @@ export function FounderDecision({
       ) : (
         <div className="mt-4 space-y-3">
           <p className="rounded-xl bg-white px-4 py-3 text-sm">
-            <span className="font-black">Επέλεξες: </span>{card.choices[decided.choice]?.label}
+            <span className="font-black">Επέλεξες: </span>{rich(card.choices[decided.choice]?.label)}
           </p>
-          <p className="text-sm font-bold">{decided.result}</p>
+          <p className="text-sm font-bold">{rich(decided.result)}</p>
           <div className="flex flex-wrap gap-2">
             {EFFECT_LABELS.filter(([k]) => fx[k]).map(([k, emoji, label]) => (
               <span key={k} className={`rounded-full px-3 py-1 text-xs font-black ${fx[k]! > 0 ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
-                {emoji} {label} {fx[k]! > 0 ? "+" : ""}{fx[k]}
+                <Glyph e={emoji} /> {label} {fx[k]! > 0 ? "+" : ""}{fx[k]}
               </span>
             ))}
           </div>
           {(fx["revenue"] !== undefined || fx["costs"] !== undefined) && (
             <p className="text-xs text-muted-foreground">
-              Σημερινά έσοδα από πελάτες: 🪙 {fx["revenue"] ?? 0} · Έξοδα ομάδας: 🪙 {fx["costs"] ?? 0}
+              Σημερινά έσοδα από πελάτες: <Coin /> {fx["revenue"] ?? 0} · Έξοδα ομάδας: <Coin /> {fx["costs"] ?? 0}
             </p>
           )}
           {(fx["missed"] ?? 0) > 0 && (
@@ -238,25 +240,25 @@ export function FounderDecision({
           )}
           {(fx["owed"] ?? 0) > 0 && (
             <p className="text-xs font-bold text-[oklch(0.5_0.18_40)]">
-              Το ταμείο δεν έφτασε: χρωστάς 🪙 {fx["owed"]}, που θα πληρωθούν στο τέλος του μήνα.
+              Το ταμείο δεν έφτασε: χρωστάς <Coin /> {fx["owed"]}, που θα πληρωθούν στο τέλος του μήνα.
             </p>
           )}
           <div className="rounded-xl bg-[#E3F7F4] px-4 py-3 text-sm">
-            <span className="font-black">💡 Τι μαθαίνουμε: </span>{decided.lesson}
+            <span className="font-black">Τι μαθαίνουμε: </span>{rich(decided.lesson)}
           </div>
           {decided.story && (
             <div className="rounded-xl border bg-white px-4 py-3 text-sm">
-              <p className="font-black">📖 Στον πραγματικό κόσμο: {decided.story.company}</p>
-              <p className="mt-1">{decided.story.text}</p>
+              <p className="font-black">Στον πραγματικό κόσμο: {decided.story.company}</p>
+              <p className="mt-1">{rich(decided.story.text)}</p>
               <p className="mt-2">
                 <span className="rounded-full bg-[#E9DEFF] px-2 py-0.5 text-xs font-black text-[#5B21D6]">
                   {decided.story.concept}
                 </span>
               </p>
-              <p className="mt-2 font-bold">👉 {decided.story.principle}</p>
+              <p className="mt-2 font-bold">{decided.story.principle}</p>
             </div>
           )}
-          <p className="text-center text-xs font-bold text-muted-foreground">Έλα αύριο για την επόμενη απόφαση. 👋</p>
+          <p className="text-center text-xs font-bold text-muted-foreground">Έλα αύριο για την επόμενη απόφαση.</p>
         </div>
       )}
     </div>
@@ -288,14 +290,14 @@ export function FounderReminder() {
   if (state === "subscribed") {
     return (
       <p className="rounded-xl bg-green-50 px-4 py-2 text-xs font-black text-green-700">
-        🔔 Θα σου θυμίζουμε κάθε πρωί να ανοίξεις το μαγαζί σου.
+        Θα σου θυμίζουμε κάθε πρωί να ανοίξεις το μαγαζί σου.
       </p>
     );
   }
   if (state === "denied") {
     return (
       <p className="rounded-xl bg-red-50 px-4 py-2 text-xs font-bold text-red-600">
-        🔕 Οι ειδοποιήσεις είναι κλειστές στον browser σου.
+        Οι ειδοποιήσεις είναι κλειστές στον browser σου.
       </p>
     );
   }
@@ -304,7 +306,7 @@ export function FounderReminder() {
       onClick={async () => setState(await subscribeThisBrowser())}
       className="w-full rounded-xl bg-muted px-4 py-2 text-xs font-black hover:bg-muted/70"
     >
-      {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά 🔔" : "🔔 Θύμιζέ μου κάθε πρωί να ανοίξω το μαγαζί"}
+      {state === "error" ? "Παρουσιάστηκε πρόβλημα. Δοκίμασε ξανά" : "Θύμιζέ μου κάθε πρωί να ανοίξω το μαγαζί"}
     </button>
   );
 }
@@ -331,7 +333,7 @@ function ValueParts({ startupId, value }: { startupId: string; value: number }) 
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </div>
       <p className={`whitespace-nowrap font-bold ${n < 0 ? "text-destructive" : ""}`}>
-        {n < 0 ? "−" : "+"}🪙 {fmt(Math.abs(n))}
+        {n < 0 ? "−" : "+"}<Coin /> {fmt(Math.abs(n))}
       </p>
     </div>
   );
@@ -339,7 +341,7 @@ function ValueParts({ startupId, value }: { startupId: string; value: number }) 
   return (
     <div className="mt-3">
       <button onClick={() => setOpen((v) => !v)} className="text-sm font-bold text-[#5B21D6] underline">
-        🧮 {open ? "Κρύψε τον λογαριασμό" : "Πώς βγαίνει η αξία;"}
+        <Glyph e="🧮" /> {open ? "Κρύψε τον λογαριασμό" : "Πώς βγαίνει η αξία;"}
       </button>
       {open && parts && (
         <div className="mt-2 rounded-xl bg-muted/50 p-4 text-sm">
@@ -353,17 +355,17 @@ function ValueParts({ startupId, value }: { startupId: string; value: number }) 
             {line(
               "6 × το κέρδος των τελευταίων 30 ημερών",
               6 * parts.profit30,
-              `Κέρδος 30 ημερών: 🪙 ${fmt(parts.profit30)}. Πωλήσεις χωρίς ΦΠΑ, μείον υλικά, μισθούς, ΕΦΚΑ, κινήσεις και πάγια έξοδα.`,
+              `Κέρδος 30 ημερών: ${fmt(parts.profit30)} KidsCoins. Πωλήσεις χωρίς ΦΠΑ, μείον υλικά, μισθούς, ΕΦΚΑ, κινήσεις και πάγια έξοδα.`,
             )}
             {line("Πιστοί πελάτες × 10", 10 * parts.customers, `${fmt(parts.customers)} πελάτες`)}
             {line("Φήμη × 4", 4 * parts.reputation, `Φήμη ${parts.reputation}/100`)}
           </div>
           <div className="mt-2 flex justify-between border-t pt-2 font-black">
             <span>Αξία εταιρείας</span>
-            <span>🪙 {fmt(parts.value)}</span>
+            <span><Coin /> {fmt(parts.value)}</span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            💡 Η ομάδα δεν ανεβάζει από μόνη της την αξία. Ανεβάζει την αξία μόνο αν φέρνει περισσότερες πωλήσεις από όσα
+            Η ομάδα δεν ανεβάζει από μόνη της την αξία. Ανεβάζει την αξία μόνο αν φέρνει περισσότερες πωλήσεις από όσα
             κοστίζει.
           </p>
         </div>

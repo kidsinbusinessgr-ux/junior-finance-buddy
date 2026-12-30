@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useState, useEffect } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
@@ -161,7 +162,7 @@ function Index() {
           <div className="flex flex-wrap items-center gap-6 rounded-3xl border border-[#4A3388] bg-gradient-to-br from-[#5B2FD6] to-[#2A1660] p-6 text-white sm:col-span-2 sm:p-8 lg:col-span-4">
             <div className="min-w-0 flex-[1_1_320px]">
               <p className="text-3xl font-black sm:text-4xl">
-                🤖 <span className="text-[#FFD166]">Ο Buddy</span>, ο δικός σου βοηθός
+                <Glyph e="🤖" /> <span className="text-[#FFD166]">Ο Buddy</span>, ο δικός σου βοηθός
               </p>
               <p className="mt-3 text-base leading-relaxed text-[#E4DAFF] sm:text-lg">
                 Ρώτα ό,τι θέλεις για χρήματα και επιχειρηματικότητα. Ο Buddy απαντά με απλά λόγια, όποτε τον χρειαστείς.
@@ -172,7 +173,7 @@ function Index() {
                 Πώς βρίσκω την τιμή του προϊόντος μου;
               </p>
               <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-[#24154A] px-4 py-2.5 text-[#E4DAFF]">
-                Ξεκίνα από το κόστος κάθε τεμαχίου και πρόσθεσε το κέρδος που θέλεις. Μετά δες πόσα πρέπει να πουλήσεις για να μη χάνεις. 💡
+                Ξεκίνα από το κόστος κάθε τεμαχίου και πρόσθεσε το κέρδος που θέλεις. Μετά δες πόσα πρέπει να πουλήσεις για να μη χάνεις.
               </p>
             </div>
           </div>
@@ -183,7 +184,7 @@ function Index() {
             ["🎯", "Στόχοι και πορτοφόλι", "Βάλε στόχο σε ευρώ, δες τη γραμμή προόδου να γεμίζει και κράτα το πορτοφόλι σου με KidsCoins."],
           ].map(([icon, title, text]) => (
             <div key={title} className="rounded-3xl border border-[#33205F] bg-[#1F1240] p-6 text-white sm:p-7">
-              <p className="text-4xl">{icon}</p>
+              <p className="text-4xl"><Glyph e={icon} /></p>
               <p className="mt-3 text-xl font-black leading-tight text-[#FFD166]">{title}</p>
               <p className="mt-2 text-sm leading-relaxed text-[#C9B8F5] sm:text-base">{text}</p>
             </div>
@@ -335,7 +336,7 @@ function Index() {
         <div className="mx-auto mt-5 flex max-w-[1200px] flex-wrap items-center gap-6 rounded-[2rem] bg-[#FFF4D6] p-7 sm:p-10">
           <img src="/book-badge.png" alt="Μικροί Επενδυτές, Μεγάλο Μέλλον" className="mx-auto w-36 flex-none sm:w-44" />
           <div className="min-w-0 flex-[1_1_320px]">
-            <span className="inline-block rounded-full bg-[#DFF5E1] px-4 py-1.5 text-sm font-black text-[#1E6B2E]">📖 Διαθέσιμο τώρα</span>
+            <span className="inline-block rounded-full bg-[#DFF5E1] px-4 py-1.5 text-sm font-black text-[#1E6B2E]">Διαθέσιμο τώρα</span>
             <p className="mt-3 text-sm font-extrabold uppercase tracking-[0.16em] text-[#9A6B00]">Για μικρότερα παιδιά, 7–12 ετών</p>
             <h3 className="mt-2 text-3xl font-black leading-tight">Το βιβλίο «Μικροί Επενδυτές, Μεγάλο Μέλλον»</h3>
             <p className="mt-3 text-lg leading-relaxed text-[#5A4A2A]">
@@ -343,7 +344,7 @@ function Index() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="rounded-full px-7 py-4 font-extrabold text-white" style={{ background: INK }}>
-                🛒 Αγόρασε το βιβλίο
+                Αγόρασε το βιβλίο
               </a>
               <a href={BOOK_APP_URL} className="rounded-full border-2 px-7 py-[14px] font-extrabold" style={{ borderColor: INK, color: INK }}>
                 Δες το βιβλίο online

@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
@@ -89,7 +90,7 @@ function Onboarding() {
       {step === 1 && (
         <div className="w-full max-w-sm">
           <h1 className="mb-2 text-center text-3xl font-bold text-[#1F1240]">
-            Καλώς ήρθες! 👋
+            Καλώς ήρθες! 
           </h1>
           <p className="mb-8 text-center text-[#7B3FF2]">
             Ας φτιάξουμε τον λογαριασμό σου.
@@ -119,7 +120,7 @@ function Onboarding() {
       {step === 2 && (
         <div className="w-full max-w-sm">
           <h1 className="mb-2 text-center text-3xl font-bold text-[#1F1240]">
-            Πρόσθεσε παιδί 🧒
+            Πρόσθεσε παιδί 
           </h1>
           <p className="mb-6 text-center text-[#7B3FF2]">
             Μπορείς να προσθέσεις και άλλα αργότερα.
@@ -159,7 +160,7 @@ function Onboarding() {
                 {childName || "…"}
               </p>
               <p className="text-sm text-[#7B3FF2]">
-                🪙 0 · 🌱 Level 1
+                <Coin /> 0 · Level 1
               </p>
             </div>
           </div>
@@ -176,7 +177,7 @@ function Onboarding() {
 
       {step === 3 && (
         <div className="w-full max-w-sm text-center">
-          <div className="mb-6 text-7xl">🎉</div>
+          <div className="mb-6 text-7xl"><Glyph e="🎉" /></div>
           <h1 className="mb-3 text-3xl font-bold text-[#1F1240]">
             Όλα έτοιμα!
           </h1>

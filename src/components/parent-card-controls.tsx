@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { useCallback, useEffect, useState } from "react";
 import { CreditCard, Lock, ShoppingBag, Trash2, Unlock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,8 +48,8 @@ function StageSwitch({ child, onChanged }: { child: ParentChild; onChanged: () =
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFE7FF] p-1">
         {(
           [
-            ["junior", "🧒 Junior", "περίπου 7–11"],
-            ["teen", "🧑 Teen", "περίπου 12+"],
+            ["junior", "Junior", "περίπου 7–11"],
+            ["teen", "Teen", "περίπου 12+"],
           ] as const
         ).map(([id, label, hint]) => (
           <button
@@ -77,7 +78,7 @@ function TeenCard({ child }: { child: ParentChild }) {
           αληθινά ευρώ. Το βιβλίο αυτό είναι προσωπικό και δεν εμφανίζεται στον πίνακά σου.
         </p>
         <p>
-          Εσύ βλέπεις την πρόοδο: επίπεδο {child.level}, {child.xp} XP, 🔥 {child.current_streak} ημέρες στη σειρά. Μιλήστε μαζί για τα χρήματα,
+          Εσύ βλέπεις την πρόοδο: επίπεδο {child.level}, {child.xp} XP, <Glyph e="🔥" /> {child.current_streak} ημέρες στη σειρά. Μιλήστε μαζί για τα χρήματα,
           χωρίς έλεγχο. Αυτό χτίζει εμπιστοσύνη.
         </p>
       </div>
@@ -160,7 +161,7 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
       <div className="grid gap-5 sm:grid-cols-[220px_1fr]">
         <div>
           <KibCard color={child.card_color} pattern={child.card_pattern} name={child.name} coins={child.coins} euroCents={child.card_eur_cents} level={child.level} compact />
-          <p className="mt-2 text-center text-xs text-[#7B3FF2]">KidsCoins: 🪙 {child.coins} (χωριστά από την κάρτα)</p>
+          <p className="mt-2 text-center text-xs text-[#7B3FF2]">KidsCoins: <Coin /> {child.coins} (χωριστά από την κάρτα)</p>
         </div>
         <div className="space-y-4">
           <button
@@ -179,7 +180,7 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
           )}
 
           <div>
-            <label className={labelCls}>💶 Φόρτωσε χαρτζιλίκι (€)</label>
+            <label className={labelCls}>Φόρτωσε χαρτζιλίκι (€)</label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input inputMode="decimal" value={topup} onChange={(e) => setTopup(e.target.value)} placeholder="π.χ. 20" className={`${inputCls} sm:w-28`} aria-label="Ποσό σε ευρώ" />
               <input value={note} maxLength={60} onChange={(e) => setNote(e.target.value)} placeholder="Σημείωση, π.χ. Χαρτζιλίκι Δεκεμβρίου" className={inputCls} />
@@ -216,7 +217,7 @@ function ChildCard({ child, onChanged }: { child: ParentChild; onChanged: () => 
             {toBuy.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
                 <span className="text-[#1F1240]">
-                  {p.emoji} {p.description} · <b>{formatEur(-p.amount_cents)}</b>
+                  <Glyph e={p.emoji} /> {p.description} · <b>{formatEur(-p.amount_cents)}</b>
                   <span className="ml-1 text-xs text-[#7B3FF2]">
                     ({new Date(p.created_at).toLocaleDateString("el-GR", { day: "numeric", month: "short" })})
                   </span>
@@ -337,7 +338,7 @@ export function ParentRewards({ parentId }: { parentId: string }) {
         <ul className="mb-4 divide-y divide-[#EFE7FF]">
           {items.map((r) => (
             <li key={r.id} className="flex items-center justify-between py-2">
-              <span className="text-[#1F1240]">{r.emoji ?? "🛍️"} {r.name}</span>
+              <span className="text-[#1F1240]"><Glyph e={r.emoji ?? "🛍️"} /> {r.name}</span>
               <span className="flex items-center gap-3">
                 <span className="text-sm font-bold text-[#5B21D6]">{formatEur(r.price_cents ?? 0)}</span>
                 <button onClick={() => remove(r.id)} aria-label={`Αφαίρεση: ${r.name}`} className="rounded-lg p-1.5 text-[oklch(0.55_0.15_25)] hover:bg-red-50">
@@ -357,7 +358,7 @@ export function ParentRewards({ parentId }: { parentId: string }) {
 
       {ideas.length > 0 && (
         <div className="mt-5 border-t border-[#EFE7FF] pt-4">
-          <p className="text-sm font-semibold text-[#1F1240]">💡 Έτοιμες ιδέες: πάτα μία για να μπει στη λίστα</p>
+          <p className="text-sm font-semibold text-[#1F1240]">Έτοιμες ιδέες: πάτα μία για να μπει στη λίστα</p>
           <p className="mt-0.5 text-xs text-[#7B3FF2]">
             Οι τιμές είναι ενδεικτικές. Για άλλη τιμή, γράψε το πράγμα στη φόρμα από πάνω. Βάλε μικρές και μεγάλες τιμές, ώστε το παιδί να μάθει
             να μαζεύει για κάτι μεγαλύτερο.
@@ -370,7 +371,7 @@ export function ParentRewards({ parentId }: { parentId: string }) {
                 onClick={() => insert(i.name, i.cents, i.emoji)}
                 className="rounded-full border border-[#D9CCFF] bg-[#EFE7FF] px-3 py-1.5 text-sm text-[#1F1240] hover:border-[#7B3FF2] hover:bg-[#EFE7FF] disabled:opacity-50"
               >
-                {i.emoji} {i.name} · <span className="font-bold">{formatEur(i.cents)}</span>
+                <Glyph e={i.emoji} /> {i.name} · <span className="font-bold">{formatEur(i.cents)}</span>
               </button>
             ))}
           </div>

@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { useEffect, useRef, useState } from "react";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -122,7 +123,7 @@ export function StartupAction({
         onSaved(clean);
         setMsg({ ok: true, text: "Αποθηκεύτηκε!" });
       } else {
-        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά 😊" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
+        setMsg({ ok: false, text: res.reason === "bad_words" ? "Ας κρατήσουμε τα κείμενα ευγενικά" : "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
       }
     } catch {
       setMsg({ ok: false, text: "Δεν αποθηκεύτηκε. Δοκίμασε ξανά." });
@@ -137,7 +138,7 @@ export function StartupAction({
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-2xl font-black">🗓️ Το σχέδιο της δράσης μου</h3>
+          <h3 className="text-2xl font-black">Το σχέδιο της δράσης μου</h3>
           <p className="mt-1 text-sm text-muted-foreground">Όλο το επιχειρηματικό σχέδιο σου σε μία σελίδα, το pitch σου και τι θα κάνεις κάθε ημέρα αυτή την εβδομάδα.</p>
         </div>
         <Button variant="outline" className="rounded-full" onClick={() => printPlan(info, a)}>
@@ -166,7 +167,7 @@ export function StartupAction({
 
       {/* Pitch */}
       <div className="rounded-2xl border bg-card p-5">
-        <p className="font-black">🎤 Το pitch σου σε 30 δευτερόλεπτα</p>
+        <p className="font-black">Το pitch σου σε 30 δευτερόλεπτα</p>
         <p className="mt-1 text-xs text-muted-foreground">
           Μια σύντομη και πειστική παρουσίαση της ιδέας σου: ποιο πρόβλημα λύνεις, για ποιον, γιατί εσύ και τι ζητάς. Κάνε πρόβα στον καθρέφτη
           και μετά παρουσίασέ τη στην οικογένεια ή στην τάξη σου.
@@ -181,10 +182,10 @@ export function StartupAction({
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           {aidaPitch ? (
             a.pitch.trim() === aidaPitch ? (
-              <p className="text-xs font-bold text-[#0F8A7E]">🎯 Έτοιμο από το AIDA σου. Άλλαξέ το όσο θέλεις και πάτησε αποθήκευση.</p>
+              <p className="text-xs font-bold text-[#0F8A7E]">Έτοιμο από το AIDA σου. Άλλαξέ το όσο θέλεις και πάτησε αποθήκευση.</p>
             ) : (
               <Button variant="outline" size="sm" className="rounded-full font-bold" onClick={() => setA({ ...a, pitch: aidaPitch })}>
-                🎯 Φτιάξε το pitch από το AIDA σου
+                Φτιάξε το pitch από το AIDA σου
               </Button>
             )
           ) : (
@@ -198,7 +199,7 @@ export function StartupAction({
       <div className="rounded-2xl border bg-card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="font-black">📅 Εβδομαδιαίο πλάνο</p>
+            <p className="font-black">Εβδομαδιαίο πλάνο</p>
             <p className="text-xs text-muted-foreground">Γράψε ένα μικρό βήμα για κάθε ημέρα. Τσέκαρέ το όταν το κάνεις.</p>
           </div>
           <p className="text-sm font-black text-[#0F8A7E]">{doneDays} / 7 έγιναν</p>
@@ -236,7 +237,7 @@ export function StartupAction({
         </p>
       )}
       <Button onClick={() => save()} disabled={saving} className="h-12 w-full rounded-full font-black">
-        {saving ? "Αποθήκευση…" : "💾 Αποθήκευσε το σχέδιο δράσης"}
+        {saving ? "Αποθήκευση…" : "Αποθήκευσε το σχέδιο δράσης"}
       </Button>
 
       <a
@@ -245,7 +246,7 @@ export function StartupAction({
         rel="noopener noreferrer"
         className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-[oklch(0.75_0.12_350)] bg-[#EFE7FF] p-4 hover:bg-[#EFE7FF]"
       >
-        <span className="text-4xl">📘</span>
+        <span className="text-4xl"><Glyph e="📘" /></span>
         <span className="text-sm">
           <b className="block">Θέλεις όλο το επιχειρηματικό σχέδιο σε χαρτί;</b>
           Το Kids in Business Workbook έχει idea board, branding board, όλες τις σελίδες για εκτύπωση και οδηγό για τους γονείς. →

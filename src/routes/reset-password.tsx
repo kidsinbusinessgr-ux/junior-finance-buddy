@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -65,7 +66,7 @@ function ResetPasswordPage() {
             className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg"
             style={{ background: "#7B3FF2" }}
           >
-            🏦
+            <Glyph e="🏦" />
           </div>
           <h1 className="text-2xl font-black text-gray-800">Kids in Business</h1>
           <p className="text-gray-400 text-sm font-semibold">Χρηματοοικονομική παιδεία για νέους 12–17</p>

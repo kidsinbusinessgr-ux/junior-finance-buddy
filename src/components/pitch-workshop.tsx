@@ -209,7 +209,7 @@ export function PitchWorkshop() {
       const res = await saveStartupPlan({ data: { startupId: s.id, part: "action", value: { days, pitch } } });
       setMsg(
         res.ok
-          ? { ok: true, text: `Έτοιμο! Το pitch μπήκε στη σελίδα της «${s.name}», ως «🎤 Το pitch μας».` }
+          ? { ok: true, text: `Έτοιμο! Το pitch μπήκε στη σελίδα της «${s.name}», ως «Το pitch μας».` }
           : { ok: false, text: res.reason === "bad_words" ? "Κάποια λέξη δεν επιτρέπεται. Άλλαξέ την και δοκίμασε ξανά." : "Δεν μπήκε στη startup. Δοκίμασε ξανά." },
       );
     } catch {
@@ -238,7 +238,7 @@ export function PitchWorkshop() {
           <p className="mt-4 text-center sm:text-lg">Τα βασικά στοιχεία ενός επιτυχημένου pitch περιλαμβάνουν:</p>
           {hasAida && (
             <div className="no-print mt-4 rounded-2xl bg-white/80 p-4 text-center text-sm shadow-sm">
-              <p className="font-black">🎯 Το AIDA σου από το μάθημα 9</p>
+              <p className="font-black">Το AIDA σου από το μάθημα 9</p>
               <p className="mt-1">
                 Η Προσοχή ανοίγει το pitch, το Ενδιαφέρον γίνεται η λύση, η Επιθυμία το πλεονέκτημα και η Δράση η κλήση σε δράση.
               </p>
@@ -252,7 +252,7 @@ export function PitchWorkshop() {
                   Βάλε το AIDA στα κενά κουτιά
                 </button>
               ) : (
-                <p className="mt-2 font-bold">✅ Το AIDA σου είναι ήδη μέσα στο pitch.</p>
+                <p className="mt-2 font-bold">Το AIDA σου είναι ήδη μέσα στο pitch.</p>
               )}
             </div>
           )}
@@ -296,7 +296,7 @@ export function PitchWorkshop() {
       {/* The pitch, put together */}
       <div className="mt-5 rounded-3xl border-2 bg-card p-5" style={{ borderColor: C.pink }}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-lg font-black">🎤 Το pitch μου</p>
+          <p className="text-lg font-black">Το pitch μου</p>
           {pitch && (
             <p className={`text-sm font-bold ${secs > SECONDS ? "text-red-600" : "text-[#1d7a4f]"}`}>
               περίπου {secs}″ {secs > SECONDS ? "· πολύ μεγάλο, κόψε λίγο" : "· ✓ χωράει σε 30″"}
@@ -328,7 +328,7 @@ export function PitchWorkshop() {
 
       {/* To the startup */}
       <div className="no-print mt-4 rounded-2xl bg-[#EFE7FF] p-4">
-        <p className="font-black">🚀 Βάλ' το στη startup σου</p>
+        <p className="font-black">Βάλ' το στη startup σου</p>
         {!child ? (
           <p className="mt-1 text-sm text-muted-foreground">Το pitch μπαίνει σε startup από τον λογαριασμό του παιδιού.</p>
         ) : startups.length === 0 ? (

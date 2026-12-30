@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { Coin, Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { answerBuddyOrder, getBuddyOrder, type BuddyOrderView } from "@/lib/startups.functions";
 
@@ -66,15 +68,15 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
 
   return (
     <section className="mt-6 rounded-3xl border-2 border-[#B79BFF] bg-[#EFE7FF] p-6">
-      <p className="text-xs font-black uppercase tracking-widest text-[#5B21D6]">🤖 Παραγγελία από τον Buddy</p>
+      <p className="text-xs font-black uppercase tracking-widest text-[#5B21D6]">Παραγγελία από τον Buddy</p>
       <h3 className="mt-1 text-xl font-black">{k.title}</h3>
       <p className="mt-1 text-sm italic text-muted-foreground">«{k.text}»</p>
 
       <div className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
         <Stat label="Κομμάτια" value={`${order.units}`} />
-        <Stat label="Πληρώνει για το καθένα" value={`🪙 ${order.unitPrice}`} hint={`Στην αγορά: 🪙 ${order.marketPrice}`} />
-        <Stat label="Υλικά για το καθένα" value={`🪙 ${order.unitCost}`} />
-        <Stat label={EXTRA_LABEL[order.kind]} value={order.extraCost > 0 ? `🪙 ${order.extraCost}` : "κανένα"} />
+        <Stat label="Πληρώνει για το καθένα" value={<><Coin /> {order.unitPrice}</>} hint={`Στην αγορά: ${order.marketPrice}`} />
+        <Stat label="Υλικά για το καθένα" value={<><Coin /> {order.unitCost}</>} />
+        <Stat label={EXTRA_LABEL[order.kind]} value={order.extraCost > 0 ? <><Coin /> {order.extraCost}</> : "κανένα"} />
       </div>
 
       <p className={`mt-3 text-xs font-bold ${fits ? "text-muted-foreground" : "text-destructive"}`}>
@@ -87,7 +89,7 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
       {order.status === "open" ? (
         <>
           <button onClick={() => setShowSums((v) => !v)} className="mt-3 text-sm font-bold text-[#5B21D6] underline">
-            🧮 {showSums ? "Κρύψε τον λογαριασμό" : "Κάνε πρώτα τον λογαριασμό στο χαρτί και μετά πάτα εδώ"}
+            <Glyph e="🧮" /> {showSums ? "Κρύψε τον λογαριασμό" : "Κάνε πρώτα τον λογαριασμό στο χαρτί και μετά πάτα εδώ"}
           </button>
           {showSums && <Sums revenue={revenue} materials={materials} extra={order.extraCost} profit={profit} />}
           <div className="mt-4 flex flex-wrap gap-2">
@@ -96,10 +98,10 @@ export function BuddyOrder({ startupId, onDone }: { startupId: string; onDone: (
               disabled={sending || !fits}
               className="h-11 rounded-full bg-[#7B3FF2] px-6 font-black text-white disabled:opacity-40"
             >
-              ✅ Δέχομαι
+              Δέχομαι
             </button>
             <button onClick={() => answer(false)} disabled={sending} className="h-11 rounded-full border-2 px-6 font-black disabled:opacity-40">
-              ✋ Όχι, ευχαριστώ
+              Όχι, ευχαριστώ
             </button>
           </div>
           {error && <p className="mt-2 text-sm font-bold text-destructive">{error}</p>}
@@ -118,21 +120,21 @@ function verdict(order: BuddyOrderView, profit: number) {
   const accepted = order.status === "accepted";
   if (profit < 0) {
     return accepted
-      ? `😬 Αυτή η παραγγελία σου έφερε ζημιά ${Math.abs(profit)} 🪙. Η τιμή δεν κάλυπτε τα υλικά και τη μεταφορά. Πριν πεις «ναι», κάνε πάντα τον λογαριασμό.`
-      : `👏 Σωστά! Θα είχες ζημιά ${Math.abs(profit)} 🪙. Μια μεγάλη παραγγελία δεν είναι πάντα καλή δουλειά.`;
+      ? `Αυτή η παραγγελία σου έφερε ζημιά ${Math.abs(profit)} KidsCoins. Η τιμή δεν κάλυπτε τα υλικά και τη μεταφορά. Πριν πεις «ναι», κάνε πάντα τον λογαριασμό.`
+      : `Σωστά! Θα είχες ζημιά ${Math.abs(profit)} KidsCoins. Μια μεγάλη παραγγελία δεν είναι πάντα καλή δουλειά.`;
   }
   const perPiece = Math.round((profit / order.units) * 10) / 10;
   const marketPerPiece = order.marketPrice - order.unitCost;
   if (accepted) {
     const rep = order.reputation > 0 ? ` Η φήμη σου ανέβηκε +${order.reputation}.` : "";
     return perPiece < marketPerPiece
-      ? `✅ Κέρδισες ${profit} 🪙.${rep} Πρόσεξε όμως: κάθε κομμάτι σού άφησε ${perPiece} 🪙, ενώ στην αγορά αφήνει περίπου ${marketPerPiece} 🪙. Αξίζει όταν η αγορά έχει λίγους αγοραστές.`
-      : `✅ Καλή δουλειά! Κέρδισες ${profit} 🪙.${rep}`;
+      ? `Κέρδισες ${profit} KidsCoins.${rep} Πρόσεξε όμως: κάθε κομμάτι σού άφησε ${perPiece} KidsCoins, ενώ στην αγορά αφήνει περίπου ${marketPerPiece} KidsCoins. Αξίζει όταν η αγορά έχει λίγους αγοραστές.`
+      : `Καλή δουλειά! Κέρδισες ${profit} KidsCoins.${rep}`;
   }
-  return `Θα κέρδιζες ${profit} 🪙. Κράτησες όμως τα κομμάτια για την αγορά και τους μαθητές. Αν πουληθούν εκεί, ίσως κερδίσεις περισσότερα.`;
+  return `Θα κέρδιζες ${profit} KidsCoins. Κράτησες όμως τα κομμάτια για την αγορά και τους μαθητές. Αν πουληθούν εκεί, ίσως κερδίσεις περισσότερα.`;
 }
 
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
     <div className="rounded-xl bg-white px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -160,7 +162,7 @@ function Row({ label, value, strong }: { label: string; value: number; strong?: 
     <div className={`flex justify-between ${strong ? "font-black" : ""}`}>
       <span>{label}</span>
       <span className={value < 0 ? "text-destructive" : strong ? "text-[#0F6E64]" : ""}>
-        {value < 0 ? "−" : ""}🪙 {Math.abs(value)}
+        {value < 0 ? "−" : ""}<Coin /> {Math.abs(value)}
       </span>
     </div>
   );

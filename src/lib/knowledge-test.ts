@@ -309,7 +309,7 @@ export const QUESTIONS_PER_AXIS = TEST_TOTAL / TEST_AXES.length;
 // A self-rating asked at the start of both tests: does the child feel surer
 // about money decisions after the lessons?
 export const CONFIDENCE_QUESTION = "Πόσο σίγουρος ή σίγουρη νιώθεις, όταν παίρνεις αποφάσεις για τα χρήματά σου;";
-export const CONFIDENCE_LABELS = ["😟 Καθόλου", "🙁 Λίγο", "😐 Μέτρια", "🙂 Αρκετά", "😃 Πολύ"];
+export const CONFIDENCE_LABELS = ["Καθόλου", "Λίγο", "Μέτρια", "Αρκετά", "Πολύ"];
 
 // answers[i] is the chosen option of question i; options.length means «Δεν ξέρω ακόμη».
 export function scoreTest(answers: number[]): number {

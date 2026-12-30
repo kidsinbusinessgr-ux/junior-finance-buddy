@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/glyph";
 import { freeLaunchActive, freeLaunchUntil } from "@/lib/launch";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
@@ -88,7 +89,7 @@ function PricingPage() {
             <h1 className="mt-5 text-5xl font-black leading-tight sm:text-6xl">Μια πιο έξυπνη αρχή.</h1>
             <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">
               {free
-                ? `🎉 Τώρα όλα είναι δωρεάν ${freeLaunchUntil()}. Δε χρειάζεται κάρτα ούτε συνδρομή.`
+                ? `Τώρα όλα είναι δωρεάν ${freeLaunchUntil()}. Δε χρειάζεται κάρτα ούτε συνδρομή.`
                 : "14 ημέρες δωρεάν δοκιμή, χωρίς κάρτα. Ακύρωση οποιαδήποτε στιγμή."}
             </p>
           </div>
@@ -130,7 +131,7 @@ function PricingPage() {
                   ή {PRICES[plan.key].month} € τον μήνα
                 </p>
                 <p className={`mt-3 rounded-lg px-3 py-2 text-sm font-bold ${plan.highlight ? "bg-white/15" : "bg-[#FFF8EC]"}`}>
-                  🏅 Ιδρυτικό μέλος: {PRICES[plan.key].foundingYear} € τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
+                  Ιδρυτικό μέλος: {PRICES[plan.key].foundingYear} € τον χρόνο, κλειδωμένη τιμή για 2 χρόνια
                 </p>
 
                 <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? "text-[#E9DEFF]" : "text-muted-foreground"}`}>
@@ -186,7 +187,7 @@ function PricingPage() {
 
           {/* Schools */}
           <div className="mb-16 rounded-2xl bg-card p-8 ring-1 ring-border">
-            <h2 className="text-center text-2xl font-black">🏫 Για σχολεία</h2>
+            <h2 className="text-center text-2xl font-black">Για σχολεία</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-[#EFE7FF] p-5">
                 <p className="font-black">Γυμνάσιο ή Λύκειο</p>
@@ -200,7 +201,7 @@ function PricingPage() {
               </div>
             </div>
             <p className="mt-5 text-center text-sm leading-relaxed">
-              🏅 Τα πρώτα 5 σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
+              Τα πρώτα 5 σχολεία που θα υπογράψουν μέχρι 30 Ιουνίου 2027 έχουν έκπτωση {PRICES.school.foundingDiscount}% και κλειδωμένη τιμή για 2 χρόνια.
             </p>
             <div className="mt-5 text-center">
               <a href="/preregister?type=school" className="inline-block rounded-xl px-6 py-3 text-sm font-black text-white" style={{ background: "#7B3FF2" }}>
@@ -222,7 +223,7 @@ function PricingPage() {
                 { icon: "🔒", title: "Ασφαλές", desc: "Χωρίς πραγματικές συναλλαγές ή τραπεζικά δεδομένα." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3">
-                  <span className="text-2xl">{item.icon}</span>
+                  <span className="text-2xl"><Glyph e={item.icon} /></span>
                   <div>
                     <p className="font-black text-sm">{item.title}</p>
                     <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.desc}</p>

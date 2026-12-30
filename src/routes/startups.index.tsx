@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BrightlyNav } from "@/components/brightly-nav";
@@ -40,7 +41,7 @@ function BreakEvenLine({ plan }: { plan: unknown }) {
   const be = breakEvenOf(readPlan(plan).costing);
   return (
     <p className="mt-1 text-xs font-bold text-[#5B21D6]">
-      ⚖️ Νεκρό σημείο: {be.kind === "ok" ? `${be.pieces} ${be.pieces === 1 ? "πώληση" : "πωλήσεις"}` : "δεν έχει υπολογιστεί"}
+      Νεκρό σημείο: {be.kind === "ok" ? `${be.pieces} ${be.pieces === 1 ? "πώληση" : "πωλήσεις"}` : "δεν έχει υπολογιστεί"}
     </p>
   );
 }
@@ -98,11 +99,11 @@ export default function StartupsPage() {
 
         {!loading && startups.length === 0 && (
           <div className="py-20 text-center">
-            <div className="text-6xl">🌱</div>
+            <div className="text-6xl"><Glyph e="🌱" /></div>
             <p className="mt-4 text-xl font-black">Δεν υπάρχουν startups ακόμη.</p>
             <p className="mt-2 text-muted-foreground">Φτιάξε εσύ την πρώτη!</p>
             <Link to="/build">
-              <Button className="mt-6 h-12 rounded-full px-8 font-black">🚀 Φτιάξε την πρώτη startup</Button>
+              <Button className="mt-6 h-12 rounded-full px-8 font-black">Φτιάξε την πρώτη startup</Button>
             </Link>
           </div>
         )}
@@ -120,7 +121,7 @@ export default function StartupsPage() {
                     "border-[#FFD166] bg-[#EFE7FF]"
                   }`}>
                     <div className="mb-3 flex items-center gap-2">
-                      <span className="text-3xl">{i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"}</span>
+                      <span className="text-3xl">{i + 1}.</span>
                       {s.logo_url ? (
                         <img src={s.logo_url} alt={`Λογότυπο ${s.name}`} loading="lazy" className="h-9 w-9 rounded-lg border bg-white object-contain" />
                       ) : (
@@ -133,8 +134,8 @@ export default function StartupsPage() {
                     <h3 className="text-lg font-black">{s.name}</h3>
                     <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{s.solution}</p>
                     <div className="mt-3 flex items-center gap-2">
-                      <span className="text-lg">🪙</span>
-                      <span className="text-sm font-black">{s.valuation.toLocaleString("el-GR")} αξία · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
+                      <span className="text-lg"><Coin /></span>
+                      <span className="text-sm font-black">{s.valuation.toLocaleString("el-GR")} αξία · {stageFor(s.valuation).stage.name}</span>
                     </div>
                     <BreakEvenLine plan={s.plan} />
                     <p className="mt-1 text-xs text-muted-foreground">by {s.creator_name}</p>
@@ -163,7 +164,7 @@ export default function StartupsPage() {
                         <h3 className="font-black">{s.name}</h3>
                         <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{s.solution}</p>
                         <div className="mt-2 flex items-center gap-3 text-xs">
-                          <span className="font-bold text-[#0F8A7E]">🪙 {s.valuation.toLocaleString("el-GR")} · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
+                          <span className="font-bold text-[#0F8A7E]"><Coin /> {s.valuation.toLocaleString("el-GR")} · {stageFor(s.valuation).stage.name}</span>
                           <span className="text-muted-foreground">by {s.creator_name}</span>
                         </div>
                         <BreakEvenLine plan={s.plan} />
@@ -179,7 +180,7 @@ export default function StartupsPage() {
         {/* Companies that went bankrupt */}
         {closed.length > 0 && (
           <div className="mt-12">
-            <h2 className="mb-2 text-2xl font-black">🪦 Έκλεισαν</h2>
+            <h2 className="mb-2 text-2xl font-black">Έκλεισαν</h2>
             <p className="mb-6 text-sm text-muted-foreground">Εταιρείες που πτώχευσαν. Και από αυτές μαθαίνουμε.</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {closed.map((s) => (

@@ -1,3 +1,4 @@
+import { Coin, Glyph } from "@/components/glyph";
 import { useEffect, useState } from "react";
 import { ChildNav } from "@/components/child-nav";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -90,8 +91,8 @@ function InvestmentsPage() {
         <div className="mx-auto max-w-2xl">
           <h1 className="text-3xl font-black">Επενδύσεις</h1>
           <p className="mt-1 text-sm font-bold opacity-90">
-            🪙 {fmt(child.coins)} KidsCoins
-            {child.invest_capital > 0 && <> · 🚀 {fmt(child.invest_capital)} για επενδύσεις</>}
+            <Coin /> {fmt(child.coins)} KidsCoins
+            {child.invest_capital > 0 && <> · <Glyph e="🚀" /> {fmt(child.invest_capital)} για επενδύσεις</>}
           </p>
         </div>
       </header>
@@ -100,13 +101,13 @@ function InvestmentsPage() {
         {/* The two ways to invest */}
         <div className="grid gap-3 sm:grid-cols-2">
           <Link to="/stocks" className="rounded-2xl border-2 border-[#0F8A7E] bg-[#E3F7F4] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
-            <p className="text-2xl">📈</p>
+            <p className="text-2xl"><Glyph e="📈" /></p>
             <p className="mt-2 text-lg font-black">Αληθινές μετοχές</p>
             <p className="mt-1 text-sm text-muted-foreground">25 γνωστές εταιρείες με πραγματικές τιμές αγοράς.</p>
             <p className="mt-3 text-sm font-black text-[#0F6E64]">Δες τις μετοχές →</p>
           </Link>
           <Link to="/startups" className="rounded-2xl border-2 border-[#7B3FF2] bg-[#EFE7FF] p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
-            <p className="text-2xl">🚀</p>
+            <p className="text-2xl"><Glyph e="🚀" /></p>
             <p className="mt-2 text-lg font-black">Startups φίλων</p>
             <p className="mt-1 text-sm text-muted-foreground">Επένδυσε στις ιδέες άλλων παιδιών και δες αν θα πετύχουν.</p>
             <p className="mt-3 text-sm font-black text-[#5B21D6]">Δες τις startups →</p>
@@ -133,9 +134,9 @@ function InvestmentsPage() {
                 return (
                   <Link key={s.id} to="/startups/$id" params={{ id: s.id }}
                     className="flex items-center justify-between gap-3 rounded-xl bg-muted/50 px-4 py-3 text-sm hover:bg-muted">
-                    <span className="font-bold">{s.emoji} {s.name} · {stage.emoji} {stage.name}</span>
+                    <span className="font-bold">{s.emoji} {s.name} · {stage.name}</span>
                     <span className="text-right">
-                      <span className="font-black">🪙 {fmt(s.valuation)}</span>
+                      <span className="font-black"><Coin /> {fmt(s.valuation)}</span>
                       {waiting && <span className="ml-2 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-xs font-black text-[#4A3388]">Απόφαση σε περιμένει</span>}
                     </span>
                   </Link>
@@ -151,7 +152,7 @@ function InvestmentsPage() {
             <h2 className="text-lg font-black">Οι μετοχές μου</h2>
             {stockRows.length > 0 && (
               <p className={`text-sm font-black ${stockGain >= 0 ? "text-green-700" : "text-red-600"}`}>
-                Αξία 🪙 {fmt(stockValue)} ({stockGain >= 0 ? "+" : ""}{fmt(stockGain)})
+                Αξία <Coin /> {fmt(stockValue)} ({stockGain >= 0 ? "+" : ""}{fmt(stockGain)})
               </p>
             )}
           </div>
@@ -163,9 +164,9 @@ function InvestmentsPage() {
             <div className="mt-3 space-y-2">
               {stockRows.map((r) => (
                 <Link key={r.ticker} to="/stocks" className="flex items-center justify-between rounded-xl bg-muted/50 px-4 py-3 text-sm hover:bg-muted">
-                  <span className="font-bold">{r.emoji} {r.name}</span>
+                  <span className="font-bold">{r.name}</span>
                   <span>
-                    <span className="font-black">🪙 {fmt(r.value)}</span>{" "}
+                    <span className="font-black"><Coin /> {fmt(r.value)}</span>{" "}
                     <span className={`text-xs font-bold ${r.gain >= 0 ? "text-green-700" : "text-red-600"}`}>({r.gain >= 0 ? "+" : ""}{r.gain})</span>
                   </span>
                 </Link>
@@ -177,13 +178,13 @@ function InvestmentsPage() {
         {/* Startup stakes */}
         {pledged > 0 && (
           <p className="rounded-2xl border-2 border-dashed border-[#FFD166] bg-[#EFE7FF] px-5 py-4 text-sm font-bold">
-            ⏳ Έχεις δεσμεύσει 🪙 {fmt(pledged)} σε γύρους χρηματοδότησης. Αν πετύχουν, γίνονται μερίδια· αν όχι, σου επιστρέφονται.
+            <Glyph e="⏳" /> Έχεις δεσμεύσει <Coin /> {fmt(pledged)} σε γύρους χρηματοδότησης. Αν πετύχουν, γίνονται μερίδια· αν όχι, σου επιστρέφονται.
           </p>
         )}
         <MyStartupInvestments childId={child.id} />
 
         <p className="text-center text-xs text-muted-foreground">
-          💡 Μοίρασε τα KidsCoins σου σε διαφορετικές επενδύσεις. Αν μία πάει άσχημα, οι άλλες σε προστατεύουν.
+          Μοίρασε τα KidsCoins σου σε διαφορετικές επενδύσεις. Αν μία πάει άσχημα, οι άλλες σε προστατεύουν.
         </p>
       </main>
 
