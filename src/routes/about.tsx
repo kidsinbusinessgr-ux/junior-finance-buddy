@@ -20,7 +20,7 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const CONTACT_EMAIL = "kidsinbusinessgr@gmail.com";
+const CONTACT_EMAIL = "info@kidsinbusiness.gr";
 
 const PROMISES = [
   { icon: "🚫", title: "Χωρίς διαφημίσεις", text: "Δεν υπάρχουν διαφημίσεις ούτε εργαλεία παρακολούθησης για διαφημίσεις. Δεν πουλάμε και δε δίνουμε δεδομένα σε κανέναν." },

@@ -9,18 +9,16 @@ export const COMPANY = {
 };
 
 // The person responsible for the data (GDPR art. 13) while there is no company.
-// TODO before the pilot opens: fill in the full name (and an email, if it is
-// not the general one). Once COMPANY.legalName is set, the company takes over.
+// Once COMPANY.legalName is set, the company takes over.
 export const CONTROLLER = {
-  name: "", // full name, e.g. «Μαρία Παπαδοπούλου»
-  email: "kidsinbusinessgr@gmail.com",
+  name: "Σταυρούλα Αρνιθενού",
+  email: "info@kidsinbusiness.gr",
 };
 
 /** Who is responsible for the data, for the privacy pages. */
 export function controllerName(): string {
   if (COMPANY.legalName) return `η ${COMPANY.legalName}`;
-  if (CONTROLLER.name) return `το φυσικό πρόσωπο ${CONTROLLER.name}, με το διακριτικό όνομα Kids in Business`;
-  return "η Kids in Business";
+  return `η ${CONTROLLER.name} (Kids in Business)`;
 }
 
 // Turn on only once billing is enabled for the Gemini API key used on Vercel.

@@ -8,7 +8,7 @@ const d = require("docx");
 const { Document, Packer, Paragraph, TextRun, AlignmentType, LevelFormat, PageBreak, PositionalTab, PositionalTabAlignment, PositionalTabRelativeTo, PositionalTabLeader, BorderStyle, Footer } = d;
 
 // Keep in step with controllerName() in src/lib/company.ts.
-const CONTROLLER = "η Kids in Business";
+const CONTROLLER = "η Σταυρούλα Αρνιθενού (Kids in Business)";
 
 const P = (text, opts = {}) => new Paragraph({ spacing: { after: 120, line: 288 }, ...opts, children: Array.isArray(text) ? text : [new TextRun(text)] });
 const B = (t) => new TextRun({ text: t, bold: true });
@@ -70,7 +70,7 @@ const info = [
   ),
 
   H("7. Επικοινωνία και πλήρη κείμενα"),
-  P([T(`Υπεύθυνος για την επεξεργασία είναι ${CONTROLLER}, `), B("kidsinbusinessgr@gmail.com"), T(".")]),
+  P([T(`Υπεύθυνος για την επεξεργασία είναι ${CONTROLLER}, `), B("info@kidsinbusiness.gr"), T(".")]),
   LI("Πολιτική Απορρήτου: buddy.kidsinbusiness.gr/privacy"),
   LI("Η πολιτική με απλά λόγια, για τα παιδιά: buddy.kidsinbusiness.gr/privacy-kids"),
   LI("Όροι Χρήσης: buddy.kidsinbusiness.gr/terms"),
@@ -88,7 +88,7 @@ const form = [
   P([new TextRun({ text: "☐", size: 28 }), new TextRun({ children: [new d.Tab()] }), B("ΣΥΝΑΙΝΩ"), T(" να δημιουργήσει ο/η εκπαιδευτικός λογαριασμό για το παιδί μου στην εφαρμογή και να τη χρησιμοποιεί το παιδί για τις ανάγκες του μαθήματος, όπως περιγράφεται στην ενημέρωση.")], { indent: { left: 567, hanging: 567 }, spacing: { after: 200, line: 288 } }),
   P([new TextRun({ text: "☐", size: 28 }), new TextRun({ children: [new d.Tab()] }), B("ΔΕ ΣΥΝΑΙΝΩ"), T(" να δημιουργηθεί λογαριασμός για το παιδί μου.")], { indent: { left: 567, hanging: 567 }, spacing: { after: 300, line: 288 } }),
   P(
-    "Γνωρίζω ότι μπορώ να ανακαλέσω τη συναίνεσή μου όποτε θέλω, αν ενημερώσω τον/την εκπαιδευτικό ή γράψω στο kidsinbusinessgr@gmail.com. Τότε ο λογαριασμός του παιδιού μου διαγράφεται οριστικά, με όλα τα δεδομένα του.",
+    "Γνωρίζω ότι μπορώ να ανακαλέσω τη συναίνεσή μου όποτε θέλω, αν ενημερώσω τον/την εκπαιδευτικό ή γράψω στο info@kidsinbusiness.gr. Τότε ο λογαριασμός του παιδιού μου διαγράφεται οριστικά, με όλα τα δεδομένα του.",
   ),
   FIELD("Ημερομηνία:"),
   FIELD("Υπογραφή:"),

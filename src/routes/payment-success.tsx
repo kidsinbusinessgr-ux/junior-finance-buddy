@@ -83,7 +83,7 @@ function PaymentSuccessPage() {
               ← Επιστροφή στις τιμές
             </Button>
           </Link>
-          <a href="mailto:kidsinbusinessgr@gmail.com">
+          <a href="mailto:info@kidsinbusiness.gr">
             <Button className="rounded-full px-8 font-black">
               Επικοινωνία
             </Button>
@@ -125,7 +125,7 @@ function PaymentSuccessPage() {
       <div className="mt-4 rounded-xl bg-muted px-6 py-4 text-sm text-muted-foreground">
         <p>
           Θα λάβεις επιβεβαίωση στο email σου από τη Stripe.{" "}
-          <a href="mailto:kidsinbusinessgr@gmail.com" className="font-semibold underline">
+          <a href="mailto:info@kidsinbusiness.gr" className="font-semibold underline">
             Επικοινώνησε μαζί μας
           </a>{" "}
           αν χρειαστείς βοήθεια.

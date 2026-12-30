@@ -61,7 +61,7 @@ function ConsentPage() {
         <h1 className="text-2xl font-black">Ευχαριστούμε! ✅</h1>
         <p className="mt-3 text-muted-foreground">
           Καταγράψαμε τη συγκατάθεσή σας. Το παιδί μπορεί τώρα να μπει στην εφαρμογή με το όνομα χρήστη και τον κωδικό του. Μπορείτε να
-          ανακαλέσετε τη συγκατάθεση οποιαδήποτε στιγμή, γράφοντας στο kidsinbusinessgr@gmail.com.
+          ανακαλέσετε τη συγκατάθεση οποιαδήποτε στιγμή, γράφοντας στο info@kidsinbusiness.gr.
         </p>
       </>,
     );
@@ -82,7 +82,7 @@ function ConsentPage() {
         <h1 className="text-2xl font-black">Ο σύνδεσμος δεν ισχύει</h1>
         <p className="mt-3 text-muted-foreground">
           Ίσως έληξε, ή ο εκπαιδευτικός έστειλε νεότερο email. Ανοίξτε τον σύνδεσμο από το πιο πρόσφατο email ή γράψτε μας στο
-          kidsinbusinessgr@gmail.com.
+          info@kidsinbusiness.gr.
         </p>
       </>,
     );

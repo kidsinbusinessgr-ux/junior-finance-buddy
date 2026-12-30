@@ -15,7 +15,7 @@ export const Route = createFileRoute("/privacy-kids")({
   component: KidsPrivacyPage,
 });
 
-const CONTACT_EMAIL = "kidsinbusinessgr@gmail.com";
+const CONTACT_EMAIL = "info@kidsinbusiness.gr";
 
 function Card({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) {
   return (

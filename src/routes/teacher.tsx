@@ -103,7 +103,7 @@ function ResetPassword({ student, onDone }: { student: Student; onDone: () => vo
 // The teacher can send the email again, also to a corrected address.
 const RESEND_ERRORS: Record<string, string> = {
   not_configured: "Η αποστολή email δεν έχει ρυθμιστεί ακόμη. Ενημέρωσε την ομάδα του Kids in Business.",
-  too_many: "Στάλθηκαν ήδη 5 email. Γράψε μας στο kidsinbusinessgr@gmail.com.",
+  too_many: "Στάλθηκαν ήδη 5 email. Γράψε μας στο info@kidsinbusiness.gr.",
   too_soon: "Μόλις στάλθηκε. Δοκίμασε ξανά σε 2 λεπτά.",
 };
 

@@ -38,7 +38,7 @@ function PaymentCancelPage() {
 
       <p className="text-sm text-muted-foreground">
         Έχεις ερώτηση;{" "}
-        <a href="mailto:kidsinbusinessgr@gmail.com" className="font-semibold underline">
+        <a href="mailto:info@kidsinbusiness.gr" className="font-semibold underline">
           Επικοινώνησε μαζί μας
         </a>
       </p>
