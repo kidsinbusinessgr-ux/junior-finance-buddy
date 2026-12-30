@@ -81,6 +81,16 @@ const MODULE_1 = [
     completed: false,
     emoji: "😊",
   },
+  {
+    id: 13,
+    title: "Δάνεια και απάτες",
+    desc: "Πόσο κοστίζει πραγματικά ένα δάνειο, πώς συγκρίνεις δόσεις και πώς αναγνωρίζεις μια απάτη πριν σε ξεγελάσει.",
+    xp: 250,
+    duration: "9 λεπτά",
+    unlocked: true,
+    completed: false,
+    emoji: "🛡️",
+  },
 ];
 
 const MODULE_2 = [
@@ -167,7 +177,7 @@ function LearnPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
           <div className="mx-auto max-w-3xl pt-20 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">2 ενότητες · 12 μαθήματα</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">2 ενότητες · {allLessons.length} μαθήματα</p>
             <h1 className="mt-5 text-5xl font-black leading-tight sm:text-6xl">Μάθε. Σκέψου. Δράσε.</h1>
             <p className="mt-6 text-xl leading-relaxed text-[#D9CCFF]">Χρηματοοικονομική παιδεία και επιχειρηματική σκέψη, με αληθινά παραδείγματα και XP.</p>
             {freeLaunchActive() && (

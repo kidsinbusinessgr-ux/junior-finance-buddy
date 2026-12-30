@@ -10,13 +10,15 @@
 // v2 (2026-12-30): eight axes, four on financial literacy and four on
 // entrepreneurship. Each has three questions: understand, apply, decide.
 
+import { TOTAL_LESSONS } from "./lessons";
+
 export const TEST_VERSION = "v2";
 
 export const TEST_MINUTES = 15;
 
 // Lessons a family child needs before the final test opens. A teacher can
 // open it for the whole class at any time.
-export const POST_TEST_AFTER_LESSONS = 12;
+export const POST_TEST_AFTER_LESSONS = TOTAL_LESSONS;
 
 // The last option of every question: a guess would hide what the child knows.
 export const DONT_KNOW = "Δεν ξέρω ακόμη";

@@ -11,6 +11,7 @@ import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
 import { POST_TEST_AFTER_LESSONS, QUESTIONS_PER_AXIS, TEST_AXES, TEST_TOTAL, TEST_VERSION, scoreAxes } from "@/lib/knowledge-test";
+import { TOTAL_LESSONS } from "@/lib/lessons";
 import { freeLaunchActive } from "@/lib/launch";
 import { FOUNDING_SCHOOL_SPOTS, PRICES } from "@/lib/plans-2027";
 
@@ -22,7 +23,6 @@ export const Route = createFileRoute("/teacher")({
   component: TeacherPage,
 });
 
-const TOTAL_LESSONS = 12;
 
 type Teacher = { id: string; name: string; role: string; school: string | null };
 type Klass = { id: string; name: string; code: string; created_at: string; stage: string; post_test_open: boolean };
