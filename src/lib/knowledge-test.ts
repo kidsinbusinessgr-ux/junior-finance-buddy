@@ -16,7 +16,7 @@ export const TEST_MINUTES = 15;
 
 // Lessons a family child needs before the final test opens. A teacher can
 // open it for the whole class at any time.
-export const POST_TEST_AFTER_LESSONS = 6;
+export const POST_TEST_AFTER_LESSONS = 12;
 
 // The last option of every question: a guess would hide what the child knows.
 export const DONT_KNOW = "Δεν ξέρω ακόμη";

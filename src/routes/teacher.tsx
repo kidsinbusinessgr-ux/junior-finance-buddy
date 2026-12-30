@@ -10,7 +10,7 @@ import { deleteClassStudent, resetStudentPassword } from "@/lib/classes.function
 import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
-import { QUESTIONS_PER_AXIS, TEST_AXES, TEST_TOTAL, TEST_VERSION, scoreAxes } from "@/lib/knowledge-test";
+import { POST_TEST_AFTER_LESSONS, QUESTIONS_PER_AXIS, TEST_AXES, TEST_TOTAL, TEST_VERSION, scoreAxes } from "@/lib/knowledge-test";
 import { freeLaunchActive } from "@/lib/launch";
 import { FOUNDING_SCHOOL_SPOTS, PRICES } from "@/lib/plans-2027";
 
@@ -496,7 +496,7 @@ function TeacherPage() {
                       <p className="font-black">🧪 Τεστ γνώσεων πριν και μετά</p>
                       <p className="mt-1 text-sm text-muted-foreground">
                         Οι μαθητές κάνουν ένα τεστ {TEST_TOTAL} ερωτήσεων πριν από τα μαθήματα, από τη σελίδα «Μαθήματα». Το ίδιο τεστ ανοίγει στο τέλος,
-                        όταν το ανοίξεις εσύ ή όταν ένας μαθητής ολοκληρώσει 6 μαθήματα.
+                        όταν το ανοίξεις εσύ ή όταν ένας μαθητής ολοκληρώσει και τα {POST_TEST_AFTER_LESSONS} μαθήματα.
                       </p>
                     </div>
                     <Button size="sm" variant={klass.post_test_open ? "outline" : "default"} className="rounded-full" disabled={testBusy} onClick={togglePostTest}>

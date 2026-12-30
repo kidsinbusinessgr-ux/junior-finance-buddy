@@ -105,7 +105,7 @@ function TestFlow({ status, onDone }: { status: Extract<TestStatus, { ok: true }
           Το πρώτο τεστ έγινε: {status.pre!.score} από {TEST_TOTAL}.
         </p>
         <p className="mt-2 text-muted-foreground">
-          Το τελικό τεστ ανοίγει μετά από {status.postAfterLessons} μαθήματα ή όταν το ανοίξει ο εκπαιδευτικός σου. Σου{" "}
+          Το τελικό τεστ ανοίγει μετά και τα {status.postAfterLessons} μαθήματα ή όταν το ανοίξει ο εκπαιδευτικός σου. Σου{" "}
           {left === 1 ? "μένει 1 μάθημα" : `μένουν ${left} μαθήματα`}.
         </p>
         <Link to="/learn">
