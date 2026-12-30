@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StartupDrawing } from "@/components/startup-drawing";
 import { StartupCosting } from "@/components/startup-costing";
@@ -23,7 +23,16 @@ export type PlanStartup = {
 
 type PlanTab = "draw" | "costing" | "ad" | "action";
 
-export function FounderPlan<S extends PlanStartup>({ startup, onChange }: { startup: S; onChange: (s: S) => void }) {
+// costingRequest goes up by one each time the page asks for the costing tab.
+export function FounderPlan<S extends PlanStartup>({
+  startup,
+  onChange,
+  costingRequest = 0,
+}: {
+  startup: S;
+  onChange: (s: S) => void;
+  costingRequest?: number;
+}) {
   const plan = readPlan(startup.plan);
   const done: Record<PlanTab, boolean> = {
     draw: Boolean(startup.image_url),
@@ -33,6 +42,9 @@ export function FounderPlan<S extends PlanStartup>({ startup, onChange }: { star
   };
   const [tab, setTab] = useState<PlanTab>(() => (!done.draw ? "draw" : !done.costing ? "costing" : !done.ad ? "ad" : "action"));
   const [drawingOpen, setDrawingOpen] = useState(false);
+  useEffect(() => {
+    if (costingRequest > 0) setTab("costing");
+  }, [costingRequest]);
   const savePlan = (next: StartupPlan) => onChange({ ...startup, plan: next });
   const tabs: { key: PlanTab; label: string; phase: string }[] = [
     { key: "draw", label: "🎨 Σχεδίασε", phase: "Φάση 2" },

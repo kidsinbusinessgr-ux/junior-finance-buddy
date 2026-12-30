@@ -10,6 +10,7 @@ import { FounderMoneyTools, MyStake, SharesInfo } from "@/components/startup-inv
 import { StartupReactions } from "@/components/startup-community";
 import { CostingSummary } from "@/components/startup-costing";
 import { AdPreview } from "@/components/startup-ad";
+import { BreakEvenCard } from "@/components/break-even-card";
 import { FounderPlan } from "@/components/startup-plan-panel";
 import { StartupJourney } from "@/components/startup-journey";
 import { readPlan } from "@/lib/startup-plan";
@@ -149,6 +150,7 @@ export default function StartupPage() {
   // Investing goes through the card checkout (card details, then the bank's code).
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [canvasOpen, setCanvasOpen] = useState(false);
+  const [costingRequest, setCostingRequest] = useState(0);
   const handleInvest = () => {
     if (!startup) return;
     setInvestError(null);
@@ -211,6 +213,10 @@ export default function StartupPage() {
     else if (lesson === 12) scrollTo("startup-form");
     else scrollTo("startup-idea");
   };
+  const openCosting = () => {
+    setCostingRequest((n) => n + 1);
+    scrollTo("startup-plan");
+  };
   const adInfo = { name: startup.name, emoji: startup.emoji, imageUrl: startup.image_url, costing: plan.costing, usp: plan.usp };
   const roundIsOpen = startup.round_goal !== null && startup.round_ends_at !== null && new Date(startup.round_ends_at) > new Date();
 
@@ -252,6 +258,11 @@ export default function StartupPage() {
         </div>
       </section>
 
+      {/* Break-even, on every startup */}
+      <section className={`mx-auto px-4 pt-12 sm:px-6 ${isFounder && !bankrupt ? "max-w-5xl" : "max-w-2xl"}`}>
+        <BreakEvenCard costing={plan.costing} onOpen={isFounder && !bankrupt ? openCosting : undefined} />
+      </section>
+
       {/* Founder: phases 2 and 3 of the business plan */}
       {isFounder && !bankrupt && (
         <section className="mx-auto max-w-5xl space-y-6 px-4 pt-12 sm:px-6">
@@ -267,7 +278,9 @@ export default function StartupPage() {
               <BusinessModelCanvas />
             </div>
           )}
-          <FounderPlan startup={startup} onChange={setStartup} />
+          <div id="startup-plan" className="scroll-mt-6">
+            <FounderPlan startup={startup} onChange={setStartup} costingRequest={costingRequest} />
+          </div>
         </section>
       )}
 

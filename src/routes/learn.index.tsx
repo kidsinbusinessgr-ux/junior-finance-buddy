@@ -91,6 +91,16 @@ const MODULE_1 = [
     completed: false,
     emoji: "🛡️",
   },
+  {
+    id: 14,
+    title: "Επενδύσεις: ρίσκο, απόδοση και υπομονή",
+    desc: "Τι αγοράζει ένας επενδυτής, πώς κερδίζει ή χάνει και γιατί μοιράζει τα χρήματά του σε διαφορετικές εταιρείες.",
+    xp: 250,
+    duration: "9 λεπτά",
+    unlocked: true,
+    completed: false,
+    emoji: "📈",
+  },
 ];
 
 const MODULE_2 = [

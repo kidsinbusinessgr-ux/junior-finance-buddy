@@ -89,6 +89,18 @@ export function costingResult(c: Costing): CostingResult {
   return { fixedTotal, unitCost, profitPerUnit, breakEven, expectedProfit };
 }
 
+// The break-even as every page shows it: a number only when there are one-off
+// costs to win back and each sale leaves a profit.
+export type BreakEven = { kind: "ok"; pieces: number; unit: string } | { kind: "none" | "loss" | "no_fixed" };
+
+export function breakEvenOf(c: Costing | undefined): BreakEven {
+  if (!c) return { kind: "none" };
+  const r = costingResult(c);
+  if (r.breakEven === null) return { kind: "loss" };
+  if (r.fixedTotal <= 0) return { kind: "no_fixed" };
+  return { kind: "ok", pieces: r.breakEven, unit: c.unit || "κομμάτι" };
+}
+
 export function euro(n: number) {
   return "€" + n.toLocaleString("el-GR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }

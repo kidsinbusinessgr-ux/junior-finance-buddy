@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kids in Business Buddy – Μάθε τα χρήματα. Φτιάξε τη δική σου startup." },
-      { name: "description", content: "13 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών, χωρίς πραγματικό ρίσκο." },
+      { name: "description", content: "14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών, χωρίς πραγματικό ρίσκο." },
       { property: "og:title", content: "Kids in Business Buddy – Μάθε τα χρήματα. Φτιάξε τη δική σου startup." },
-      { property: "og:description", content: "13 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών." },
+      { property: "og:description", content: "14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -27,7 +27,7 @@ const INK = "#160B2E";
 const PANELS = [
   {
     label: "Μάθε",
-    kicker: "13 σύντομα μαθήματα",
+    kicker: "14 σύντομα μαθήματα",
     title: "Μαθαίνεις παίζοντας, όχι αποστηθίζοντας.",
     text: "Κάθε μάθημα έχει διαφάνειες, κουίζ και ένα εργαστήριο όπου εφαρμόζεις αμέσως αυτό που έμαθες. Κερδίζεις XP και ανεβαίνεις επίπεδο.",
     points: ["Αξία, ανάγκες και επιθυμίες, αποταμίευση", "Προϋπολογισμός με τα δικά σου νούμερα", "Ο Buddy εξηγεί ό,τι δεν κατάλαβες"],
@@ -77,9 +77,10 @@ const LESSONS = [
   "Pitch: πούλησε την ιδέα σου",
   "Ποια μορφή εταιρείας;",
   "Δάνεια και απάτες",
+  "Επενδύσεις: ρίσκο, απόδοση και υπομονή",
 ];
-// The first module: lessons 1–6 and 13.
-const inFirstModule = (id: number) => id <= 6 || id === 13;
+// The first module: lessons 1–6, 13 and 14.
+const inFirstModule = (id: number) => id <= 6 || id >= 13;
 
 const TRUST = [
   ["Χωρίς διαφημίσεις", "Δεν πουλάμε και δε δίνουμε δεδομένα σε κανέναν."],
@@ -135,7 +136,7 @@ function Index() {
                 <span className="text-[#B79BFF]">Φτιάξε τη δική σου startup.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#D9CCFF] sm:text-xl">
-                13 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Χωρίς πραγματικό ρίσκο.
+                14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Χωρίς πραγματικό ρίσκο.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link to={primaryCta.to} className="rounded-full bg-[#7B3FF2] px-8 py-4 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#6A2FE0]">
@@ -275,7 +276,7 @@ function Index() {
       {/* Lessons */}
       <section id="lessons" className="px-5 py-24 lg:px-10">
         <div className="mx-auto max-w-[1200px]">
-          <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#5B21D6]">Τα 13 μαθήματα</p>
+          <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#5B21D6]">Τα 14 μαθήματα</p>
           <h2 className="mt-3 text-4xl font-black leading-tight sm:text-5xl">Από το «τι αξίζει» ως τη δική σου εταιρεία.</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {LESSONS.map((title, i) => (
@@ -416,7 +417,7 @@ function PhoneMockup() {
           <p className="mt-1 text-xs text-[#E9DEFF]">+120 αυτή την εβδομάδα</p>
         </div>
         <div className="rounded-2xl bg-[#1F1240] p-3.5">
-          <p className="text-xs text-[#A893E0]">Επόμενο μάθημα · 4 από 12</p>
+          <p className="text-xs text-[#A893E0]">Επόμενο μάθημα · 4 από 14</p>
           <p className="mb-2.5 mt-1.5 text-[15px] font-extrabold">Ο πρώτος μου προϋπολογισμός</p>
           <div className="h-2 rounded-full bg-[#33205F]"><div className="h-2 w-1/3 rounded-full bg-[#2DD4BF]" /></div>
         </div>
@@ -431,7 +432,7 @@ function PhoneMockup() {
           <div className="h-2 rounded-full bg-[#33205F]"><div className="h-2 w-3/4 rounded-full bg-[#FFD166]" /></div>
         </div>
       </div>
-      <div className={`${chip} left-0 top-16 hidden xl:block`}>13 μαθήματα<span className={sub}>με κουίζ και εργαστήρια</span></div>
+      <div className={`${chip} left-0 top-16 hidden xl:block`}>14 μαθήματα<span className={sub}>με κουίζ και εργαστήρια</span></div>
       <div className={`${chip} right-0 top-48 hidden xl:block`}>Επενδύσεις<span className={sub}>με αληθινές τιμές μετοχών</span></div>
       <div className={`${chip} left-2 top-[360px] hidden xl:block`}>Ο Buddy απαντά<span className={sub}>σε ό,τι ρωτήσεις για χρήματα</span></div>
       <div className={`${chip} bottom-6 right-4 hidden xl:block`}>0 € ρίσκο<span className={sub}>μόνο εικονικά χρήματα</span></div>

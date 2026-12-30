@@ -7,6 +7,7 @@ import { useChild } from "@/hooks/useJFB";
 import { MyStartupInvestments } from "@/components/startup-investors";
 import { ShoppingBasket } from "@/components/startup-shop";
 import { SeasonBoard, StartupLeaderboard } from "@/components/startup-community";
+import { breakEvenOf, readPlan } from "@/lib/startup-plan";
 import { stageFor } from "@/lib/startup-stages";
 
 export const Route = createFileRoute("/startups/")({
@@ -32,7 +33,17 @@ type Startup = {
   image_url: string | null;
   logo_url: string | null;
   bankrupt_at: string | null;
+  plan: unknown;
 };
+
+function BreakEvenLine({ plan }: { plan: unknown }) {
+  const be = breakEvenOf(readPlan(plan).costing);
+  return (
+    <p className="mt-1 text-xs font-bold text-[#5B21D6]">
+      ⚖️ Νεκρό σημείο: {be.kind === "ok" ? `${be.pieces} ${be.pieces === 1 ? "πώληση" : "πωλήσεις"}` : "δεν έχει υπολογιστεί"}
+    </p>
+  );
+}
 
 export default function StartupsPage() {
   const [startups, setStartups] = useState<Startup[]>([]);
@@ -42,7 +53,7 @@ export default function StartupsPage() {
   useEffect(() => {
     supabase
       .from("startups")
-      .select("id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url, bankrupt_at" as "id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url")
+      .select("id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url, bankrupt_at, plan" as "id, name, emoji, problem, solution, creator_name, coins_raised, created_at, valuation, image_url, logo_url")
       .order("valuation", { ascending: false })
       .then(({ data }) => {
         setStartups((data ?? []) as unknown as Startup[]);
@@ -125,6 +136,7 @@ export default function StartupsPage() {
                       <span className="text-lg">🪙</span>
                       <span className="text-sm font-black">{s.valuation.toLocaleString("el-GR")} αξία · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
                     </div>
+                    <BreakEvenLine plan={s.plan} />
                     <p className="mt-1 text-xs text-muted-foreground">by {s.creator_name}</p>
                   </div>
                 </Link>
@@ -154,6 +166,7 @@ export default function StartupsPage() {
                           <span className="font-bold text-[#0F8A7E]">🪙 {s.valuation.toLocaleString("el-GR")} · {stageFor(s.valuation).stage.emoji} {stageFor(s.valuation).stage.name}</span>
                           <span className="text-muted-foreground">by {s.creator_name}</span>
                         </div>
+                        <BreakEvenLine plan={s.plan} />
                       </div>
                     </div>
                   </div>

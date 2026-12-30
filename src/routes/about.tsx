@@ -77,7 +77,7 @@ function AboutPage() {
             <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
               <p className="text-2xl">🤖</p>
               <p className="mt-2 font-black text-foreground">Το Buddy</p>
-              <p className="mt-1 text-sm">Για μαθητές 12–17 ετών (γυμνάσιο και λύκειο): 13 μαθήματα, εικονικό πορτοφόλι, επενδύσεις και η δική τους startup.</p>
+              <p className="mt-1 text-sm">Για μαθητές 12–17 ετών (γυμνάσιο και λύκειο): 14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις και η δική τους startup.</p>
             </div>
           </div>
           <p>
