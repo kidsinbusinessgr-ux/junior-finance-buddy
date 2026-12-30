@@ -74,8 +74,7 @@ export function PolicyUpdate() {
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="policy-update-title">
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 text-gray-900 shadow-xl">
-        <p className="text-4xl">🔒</p>
-        <h2 id="policy-update-title" className="mt-2 text-2xl font-black">
+        <h2 id="policy-update-title" className="text-2xl font-black">
           Άλλαξε η Πολιτική Απορρήτου
         </h2>
         <p className="mt-2 text-sm text-gray-600">

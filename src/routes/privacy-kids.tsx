@@ -17,12 +17,10 @@ export const Route = createFileRoute("/privacy-kids")({
 
 const CONTACT_EMAIL = "info@kidsinbusiness.gr";
 
-function Card({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) {
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
-      <h2 className="flex items-center gap-3 text-xl font-black">
-        <span className="text-3xl">{emoji}</span> {title}
-      </h2>
+      <h2 className="text-xl font-black">{title}</h2>
       <div className="mt-3 space-y-2 text-[16px] leading-relaxed">{children}</div>
     </section>
   );
@@ -35,8 +33,7 @@ function KidsPrivacyPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav />
           <div className="mx-auto max-w-3xl pt-14">
-            <p className="text-5xl">🔒</p>
-            <h1 className="mt-3 text-4xl font-black sm:text-5xl">Τα στοιχεία σου</h1>
+            <h1 className="text-4xl font-black sm:text-5xl">Τα στοιχεία σου</h1>
             <p className="mt-4 text-lg opacity-95">Η πολιτική απορρήτου, γραμμένη για σένα.</p>
           </div>
         </div>
@@ -48,7 +45,7 @@ function KidsPrivacyPage() {
           ρώτα τον γονιό ή τον εκπαιδευτικό σου.
         </p>
 
-        <Card emoji="🙋" title="Τι ξέρουμε για σένα">
+        <Card title="Τι ξέρουμε για σένα">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Το μικρό σου όνομα (ή ένα ψευδώνυμο) και το εικονίδιό σου.</li>
             <li>Το όνομα χρήστη σου και τον κωδικό σου. Τον κωδικό τον κρατάμε κρυπτογραφημένο: δεν τον βλέπει κανείς, ούτε εμείς.</li>
@@ -61,11 +58,11 @@ function KidsPrivacyPage() {
           </ul>
         </Card>
 
-        <Card emoji="🚫" title="Τι δε σου ζητάμε ποτέ">
+        <Card title="Τι δε σου ζητάμε ποτέ">
           <p>Τη διεύθυνσή σου, το τηλέφωνό σου, πού βρίσκεσαι ή στοιχεία τράπεζας. Αν μαθαίνεις στο σχολείο, δε ζητάμε ούτε το email σου.</p>
         </Card>
 
-        <Card emoji="👀" title="Ποιος βλέπει τι">
+        <Card title="Ποιος βλέπει τι">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <b>Εσύ και ο γονιός σου</b> βλέπετε το πορτοφόλι, τους στόχους, τα μαθήματα και το χαρτζιλίκι σου.
@@ -82,14 +79,14 @@ function KidsPrivacyPage() {
           <p>Δεν πουλάμε τα στοιχεία σου σε κανέναν και δε σου δείχνουμε διαφημίσεις.</p>
         </Card>
 
-        <Card emoji="📊" title="Γιατί μετράμε">
+        <Card title="Γιατί μετράμε">
           <p>
             Η εφαρμογή είναι ακόμη σε δοκιμή. Μετράμε, για παράδειγμα, πόσα παιδιά κάνουν μαθήματα και πόσο βελτιώνονται στο τεστ, για να
             την κάνουμε καλύτερη. Όταν δείχνουμε τους αριθμούς σε άλλους, δε γράφουμε ποτέ το όνομά σου.
           </p>
         </Card>
 
-        <Card emoji="🤖" title="Ο Buddy">
+        <Card title="Ο Buddy">
           <p>
             Ο Buddy είναι ένας βοηθός με τεχνητή νοημοσύνη (AI). Ό,τι του γράφεις πηγαίνει σε μια εταιρεία που βοηθά να απαντηθεί, χωρίς το
             όνομά σου. Δεν κρατάμε τις ερωτήσεις σου.
@@ -97,21 +94,21 @@ function KidsPrivacyPage() {
           <p className="font-bold">Μη γράφεις ποτέ στον Buddy το επώνυμο, τη διεύθυνση, το τηλέφωνο ή τον κωδικό σου.</p>
         </Card>
 
-        <Card emoji="🖼️" title="Εικόνες">
+        <Card title="Εικόνες">
           <p>
             Σε κάποια εργαστήρια μπορείς να ανεβάσεις μια εικόνα. Διάλεξε εικόνες με πράγματα, ζώα ή σχέδια. Μην ανεβάζεις φωτογραφίες με
             πρόσωπα, ούτε το δικό σου ούτε των φίλων σου.
           </p>
         </Card>
 
-        <Card emoji="🪙" title="Τα KidsCoins">
+        <Card title="Τα KidsCoins">
           <p>
             Τα KidsCoins και οι μετοχές στην εφαρμογή είναι για εξάσκηση. Δεν είναι πραγματικά χρήματα και η εφαρμογή δε στέλνει πραγματικά
             χρήματα πουθενά. Και η κάρτα Junior έχει φτιαχτά στοιχεία: δε συνδέεται με καμία τράπεζα.
           </p>
         </Card>
 
-        <Card emoji="🛡️" title="Μείνε ασφαλής">
+        <Card title="Μείνε ασφαλής">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Ο κωδικός σου είναι μυστικός. Μην τον λες σε φίλους.</li>
             <li>Αν ξεχάσεις τον κωδικό, ζήτα από τον γονιό ή τον εκπαιδευτικό σου να σου βάλει νέο.</li>
@@ -119,7 +116,7 @@ function KidsPrivacyPage() {
           </ul>
         </Card>
 
-        <Card emoji="✋" title="Τι μπορείς να ζητήσεις">
+        <Card title="Τι μπορείς να ζητήσεις">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Να μάθεις τι ξέρουμε για σένα.</li>
             <li>Να διορθώσουμε κάτι λάθος.</li>
@@ -133,10 +130,10 @@ function KidsPrivacyPage() {
           </p>
         </Card>
 
-        <Card emoji="💬" title="Αν κάτι σε ανησυχεί">
+        <Card title="Αν κάτι σε ανησυχεί">
           <p>
             Αν δεις κάτι που σε στενοχωρεί ή σε φοβίζει στην εφαρμογή, πες το αμέσως σε έναν ενήλικα που εμπιστεύεσαι. Μπορείς να μας το
-            γράψεις και με το κουμπί «💬 Η γνώμη σου».
+            γράψεις και με το κουμπί «Η γνώμη σου».
           </p>
         </Card>
 
