@@ -51,7 +51,7 @@ function PrivacyPage() {
           εφαρμογή δε μετακινεί πραγματικά χρήματα.
         </p>
         <p className="rounded-2xl border-2 border-dashed border-[#A893E0] p-4 text-[15px]">
-          👧🧒 Υπάρχει και{" "}
+          Υπάρχει και{" "}
           <Link to="/privacy-kids" className="font-black text-[#5B21D6] underline">
             εκδοχή για παιδιά
           </Link>
@@ -125,7 +125,7 @@ function PrivacyPage() {
             όριο.
           </p>
           <p>
-            <b className="text-foreground">Τη γνώμη σας και τα σφάλματα:</b> τα μηνύματα που στέλνετε με το κουμπί «💬 Η γνώμη σου» και,
+            <b className="text-foreground">Τη γνώμη σας και τα σφάλματα:</b> τα μηνύματα που στέλνετε με το κουμπί «Η γνώμη σου» και,
             όταν μια σελίδα δε φορτώσει, μια τεχνική αναφορά σφάλματος (σε ποια σελίδα, το μήνυμα του σφάλματος και τον τύπο του browser).
           </p>
           <p>
