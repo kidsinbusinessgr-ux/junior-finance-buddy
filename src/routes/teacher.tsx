@@ -10,7 +10,7 @@ import { deleteClassStudent, resetStudentPassword } from "@/lib/classes.function
 import { resendConsent } from "@/lib/consent.functions";
 import { readPlan } from "@/lib/startup-plan";
 import { CreateStudents } from "@/components/teacher-create-students";
-import { TEST_TOTAL } from "@/lib/knowledge-test";
+import { QUESTIONS_PER_AXIS, TEST_AXES, TEST_TOTAL, TEST_VERSION, scoreAxes } from "@/lib/knowledge-test";
 import { freeLaunchActive } from "@/lib/launch";
 import { FOUNDING_SCHOOL_SPOTS, PRICES } from "@/lib/plans-2027";
 
@@ -27,6 +27,8 @@ const TOTAL_LESSONS = 12;
 type Teacher = { id: string; name: string; role: string; school: string | null };
 type Klass = { id: string; name: string; code: string; created_at: string; stage: string; post_test_open: boolean };
 type TestScores = { pre?: number; post?: number };
+// Right answers in each axis of the test, in the order of TEST_AXES.
+type AxisScores = { pre?: number[]; post?: number[] };
 type Student = {
   id: string;
   name: string;
@@ -201,6 +203,7 @@ function TeacherPage() {
   const [startups, setStartups] = useState<Record<string, StartupRow>>({});
   const [goals, setGoals] = useState<Record<string, { active: number; done: number }>>({});
   const [tests, setTests] = useState<Record<string, TestScores>>({});
+  const [testAxes, setTestAxes] = useState<Record<string, AxisScores>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [newClass, setNewClass] = useState("");
   const [adding, setAdding] = useState(false);
@@ -237,11 +240,18 @@ function TeacherPage() {
         supabase.from("jfb_lesson_progress").select("child_id, lesson_id").in("child_id", ids),
         supabase.from("startups").select("id, name, emoji, child_id, image_url, plan").in("child_id" as never, ids as never),
         supabase.from("jfb_savings_goals").select("child_id, completed").in("child_id", ids),
-        supabase.from("jfb_knowledge_tests" as never).select("child_id, kind, score").in("child_id" as never, ids as never),
+        supabase.from("jfb_knowledge_tests" as never).select("child_id, kind, answers, score")
+          .eq("version" as never, TEST_VERSION as never)
+          .in("child_id" as never, ids as never),
       ]);
       const ts: Record<string, TestScores> = {};
-      for (const r of (kt ?? []) as unknown as { child_id: string; kind: "pre" | "post"; score: number }[]) (ts[r.child_id] ??= {})[r.kind] = r.score;
+      const ax: Record<string, AxisScores> = {};
+      for (const r of (kt ?? []) as unknown as { child_id: string; kind: "pre" | "post"; answers: number[]; score: number }[]) {
+        (ts[r.child_id] ??= {})[r.kind] = r.score;
+        (ax[r.child_id] ??= {})[r.kind] = scoreAxes(r.answers);
+      }
       setTests(ts);
+      setTestAxes(ax);
       const lessonCount: Record<string, Set<string>> = {};
       for (const r of (lp ?? []) as { child_id: string; lesson_id: string }[]) (lessonCount[r.child_id] ??= new Set()).add(r.lesson_id);
       setLessons(Object.fromEntries(Object.entries(lessonCount).map(([k, v]) => [k, v.size])));
@@ -288,8 +298,13 @@ function TeacherPage() {
       avgPre: Math.round((avg(pairs.map((t) => t.pre)) / TEST_TOTAL) * 100),
       avgPost: Math.round((avg(pairs.map((t) => t.post)) / TEST_TOTAL) * 100),
       improved: pairs.filter((t) => t.post > t.pre).length,
+      axes: TEST_AXES.map((a, i) => {
+        const both = inClass.map((k) => testAxes[k.id]).filter((t): t is Required<AxisScores> => t?.pre != null && t?.post != null);
+        const pct = (kind: "pre" | "post") => Math.round((avg(both.map((t) => t[kind][i]!)) / QUESTIONS_PER_AXIS) * 100);
+        return { id: a.id, label: a.label, pre: pct("pre"), post: pct("post") };
+      }),
     };
-  }, [inClass, tests]);
+  }, [inClass, tests, testAxes]);
 
   const [testBusy, setTestBusy] = useState(false);
   const togglePostTest = async () => {
@@ -501,6 +516,18 @@ function TeacherPage() {
                       </div>
                     ))}
                   </div>
+                  {testStats.post > 0 && (
+                    <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
+                      {testStats.axes.map((a) => (
+                        <li key={a.id} className="flex items-center justify-between gap-3 border-b py-2 text-sm">
+                          <span className="font-bold">{a.label}</span>
+                          <span className="shrink-0 text-muted-foreground">
+                            {a.pre}% → <b className="text-foreground">{a.post}%</b>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {testStats.post > 0 && (
                     <p className="mt-2 text-xs text-muted-foreground">Ο μέσος όρος μετρά μόνο τους μαθητές που έκαναν και τα δύο τεστ.</p>
                   )}

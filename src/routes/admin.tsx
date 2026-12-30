@@ -500,8 +500,28 @@ function KnowledgeTests({ t }: { t: KnowledgeTestStats }) {
         <table className="mt-5 w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-gray-400">
+              <th className="py-1 font-bold">Άξονας</th>
+              <th className="py-1 text-right font-bold">Πριν</th>
+              <th className="py-1 text-right font-bold">Μετά</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {t.perAxis.map((a) => (
+              <tr key={a.id}>
+                <td className="py-2 pr-3 font-bold text-gray-700">{a.label}</td>
+                <td className="py-2 text-right font-bold text-gray-500">{a.prePct}%</td>
+                <td className={`py-2 text-right font-black ${a.postPct > a.prePct ? "text-emerald-600" : "text-gray-700"}`}>{a.postPct}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {t.pairs > 0 && (
+        <table className="mt-5 w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-gray-400">
               <th className="py-1 font-bold">Ερώτηση</th>
-              <th className="py-1 font-bold">Μάθημα</th>
+              <th className="py-1 font-bold">Άξονας</th>
               <th className="py-1 text-right font-bold">Πριν</th>
               <th className="py-1 text-right font-bold">Μετά</th>
             </tr>
@@ -510,7 +530,7 @@ function KnowledgeTests({ t }: { t: KnowledgeTestStats }) {
             {t.perQuestion.map((q) => (
               <tr key={q.id}>
                 <td className="py-2 pr-3 text-gray-700">{q.text}</td>
-                <td className="py-2 text-gray-400">{q.lesson}</td>
+                <td className="py-2 pr-3 text-xs text-gray-400">{q.axis}</td>
                 <td className="py-2 text-right font-bold text-gray-500">{q.prePct}%</td>
                 <td className={`py-2 text-right font-black ${q.postPct > q.prePct ? "text-emerald-600" : "text-gray-700"}`}>{q.postPct}%</td>
               </tr>

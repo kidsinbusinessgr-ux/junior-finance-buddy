@@ -1,13 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { getAdminClient } from "./supabase-admin.server";
-import { POST_TEST_AFTER_LESSONS, TEST_QUESTIONS, TEST_TOTAL, TEST_VERSION, scoreTest } from "./knowledge-test";
+import { POST_TEST_AFTER_LESSONS, TEST_QUESTIONS, TEST_TOTAL, TEST_VERSION, scoreAxes, scoreTest } from "./knowledge-test";
 
 // The test before and after the lessons (src/lib/knowledge-test.ts). The
 // child sends the answers; the server scores them and keeps one row per
-// child and kind in jfb_knowledge_tests, so nobody can write a score.
+// child, kind and version in jfb_knowledge_tests, so nobody can write a score.
 
-export type TestResult = { score: number; total: number; confidence: number; created_at: string };
+// axes: right answers in each axis, in the order of TEST_AXES.
+export type TestResult = { score: number; axes: number[]; total: number; confidence: number; created_at: string };
 
 export type TestStatus =
   | { ok: false; reason: "login" | "not_child" | "waiting_consent" }
@@ -43,16 +44,18 @@ type Admin = ReturnType<typeof getAdminClient>;
 
 async function loadState(admin: Admin, child: ChildRow) {
   const [tests, lessons, klass] = await Promise.all([
-    admin.from("jfb_knowledge_tests" as never).select("kind, score, total, confidence, created_at").eq("child_id" as never, child.id as never),
+    admin.from("jfb_knowledge_tests" as never).select("kind, answers, score, total, confidence, created_at")
+      .eq("child_id" as never, child.id as never)
+      .eq("version" as never, TEST_VERSION as never),
     admin.from("jfb_lesson_progress").select("lesson_id").eq("child_id", child.id),
     child.class_id
       ? admin.from("jfb_classes").select("post_test_open" as never).eq("id", child.class_id).maybeSingle()
       : Promise.resolve({ data: null }),
   ]);
-  const rows = (tests.data ?? []) as unknown as (TestResult & { kind: "pre" | "post" })[];
+  const rows = (tests.data ?? []) as unknown as (Omit<TestResult, "axes"> & { kind: "pre" | "post"; answers: number[] })[];
   const pick = (kind: "pre" | "post") => {
     const r = rows.find((t) => t.kind === kind);
-    return r ? { score: r.score, total: r.total, confidence: r.confidence, created_at: r.created_at } : null;
+    return r ? { score: r.score, axes: scoreAxes(r.answers), total: r.total, confidence: r.confidence, created_at: r.created_at } : null;
   };
   const lessonsDone = new Set(((lessons.data ?? []) as { lesson_id: string }[]).map((l) => l.lesson_id)).size;
   const classOpen = Boolean((klass.data as { post_test_open?: boolean } | null)?.post_test_open);
@@ -74,7 +77,7 @@ const submitSchema = z.object({
 });
 
 export type SubmitTestResult =
-  | { ok: true; score: number; total: number; pre: TestResult | null; review: { correct: number; chosen: number }[] | null }
+  | { ok: true; score: number; axes: number[]; total: number; pre: TestResult | null; review: { correct: number; chosen: number }[] | null }
   | { ok: false; reason: "login" | "not_child" | "waiting_consent" | "done" | "not_open" | "no_pre" | "failed" };
 
 export const submitTest = createServerFn({ method: "POST" })
@@ -112,5 +115,5 @@ export const submitTest = createServerFn({ method: "POST" })
     // The right answers are shown only after the final test, so the first
     // test does not teach the second one.
     const review = data.kind === "post" ? TEST_QUESTIONS.map((q, i) => ({ correct: q.correct, chosen: answers[i]! })) : null;
-    return { ok: true, score, total: TEST_TOTAL, pre: data.kind === "post" ? state.pre : null, review };
+    return { ok: true, score, axes: scoreAxes(answers), total: TEST_TOTAL, pre: data.kind === "post" ? state.pre : null, review };
   });

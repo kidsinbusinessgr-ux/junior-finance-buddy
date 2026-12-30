@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { TEST_QUESTIONS, TEST_TOTAL } from "./knowledge-test";
+import { QUESTIONS_PER_AXIS, TEST_AXES, TEST_QUESTIONS, TEST_TOTAL, TEST_VERSION, scoreAxes } from "./knowledge-test";
 
 // Founder dashboard numbers (/admin). Only signed-in accounts whose email is
 // in the ADMIN_EMAILS environment variable (comma-separated) get them. The
@@ -108,7 +108,8 @@ export type KnowledgeTestStats = {
   improved: number;
   avgConfidencePre: number;
   avgConfidencePost: number;
-  perQuestion: { id: string; lesson: number; text: string; prePct: number; postPct: number }[];
+  perAxis: { id: string; label: string; prePct: number; postPct: number }[];
+  perQuestion: { id: string; axis: string; text: string; prePct: number; postPct: number }[];
 };
 
 type TestRow = { child_id: string; kind: "pre" | "post"; answers: number[]; score: number; confidence: number; lessons_done: number };
@@ -132,9 +133,15 @@ function knowledgeTestStats(rows: TestRow[]): KnowledgeTestStats {
     improved: pairs.filter(([a, b]) => b.score > a.score).length,
     avgConfidencePre: round1(avg(pairs.map(([a]) => a.confidence))),
     avgConfidencePost: round1(avg(pairs.map(([, b]) => b.confidence))),
+    perAxis: TEST_AXES.map((a, i) => ({
+      id: a.id,
+      label: a.label,
+      prePct: pct(avg(pairs.map(([p]) => scoreAxes(p.answers)[i]!)) / QUESTIONS_PER_AXIS),
+      postPct: pct(avg(pairs.map(([, p]) => scoreAxes(p.answers)[i]!)) / QUESTIONS_PER_AXIS),
+    })),
     perQuestion: TEST_QUESTIONS.map((q, i) => ({
       id: q.id,
-      lesson: q.lesson,
+      axis: TEST_AXES.find((a) => a.id === q.axis)!.label,
       text: q.text,
       prePct: n ? pct(pairs.filter(([a]) => a.answers[i] === q.correct).length / n) : 0,
       postPct: n ? pct(pairs.filter(([, b]) => b.answers[i] === q.correct).length / n) : 0,
@@ -212,7 +219,8 @@ export const getAdminStats = createServerFn({ method: "POST" }).handler(
           .order("created_at", { ascending: false }).limit(50),
         db.from("book_registrations").select("id, child_name, child_age, parent_email, registered_at")
           .order("registered_at", { ascending: false }).limit(20),
-        db.from("jfb_knowledge_tests" as never).select("child_id, kind, answers, score, confidence, lessons_done"),
+        db.from("jfb_knowledge_tests" as never).select("child_id, kind, answers, score, confidence, lessons_done")
+          .eq("version" as never, TEST_VERSION as never),
         db.from("jfb_preregistrations" as never)
           .select("id, kind, plan, email, name, school_name, students, note, source, status, created_at")
           .order("created_at", { ascending: false }).limit(500),

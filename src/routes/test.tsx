@@ -6,6 +6,9 @@ import {
   CONFIDENCE_LABELS,
   CONFIDENCE_QUESTION,
   DONT_KNOW,
+  QUESTIONS_PER_AXIS,
+  TEST_AXES,
+  TEST_MINUTES,
   TEST_QUESTIONS,
   TEST_TOTAL,
 } from "@/lib/knowledge-test";
@@ -38,7 +41,7 @@ function TestPage() {
         <div className="mx-auto max-w-[1440px]">
           <BrightlyNav active="learn" />
           <div className="mx-auto max-w-3xl pt-12 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">🧪 {TEST_TOTAL} ερωτήσεις · 5 λεπτά</p>
+            <p className="text-sm font-black uppercase tracking-[0.17em] text-[#B79BFF]">🧪 {TEST_TOTAL} ερωτήσεις · περίπου {TEST_MINUTES} λεπτά</p>
             <h1 className="mt-3 text-4xl font-black sm:text-5xl">Τεστ γνώσεων</h1>
             <p className="mt-3 text-lg text-[#D9CCFF]">Ένα τεστ πριν από τα μαθήματα και το ίδιο τεστ μετά. Έτσι βλέπεις πόσα έμαθες.</p>
           </div>
@@ -85,6 +88,7 @@ function TestFlow({ status, onDone }: { status: Extract<TestStatus, { ok: true }
         <p className="text-5xl">🏆</p>
         <p className="mt-3 text-xl font-black">Έκανες και τα δύο τεστ!</p>
         <Scores pre={status.pre.score} post={status.post.score} />
+        <AxisScores pre={status.pre.axes} post={status.post.axes} />
         <Link to="/learn">
           <Button className="mt-6 rounded-full">Στα μαθήματα →</Button>
         </Link>
@@ -248,6 +252,25 @@ function Scores({ pre, post }: { pre: number; post: number }) {
   );
 }
 
+// Right answers in each axis, before and after.
+function AxisScores({ pre, post }: { pre: number[]; post: number[] }) {
+  return (
+    <div className="mt-5 text-left">
+      <p className="font-black">Τα θέματα του τεστ</p>
+      <ul className="mt-2 divide-y">
+        {TEST_AXES.map((a, i) => (
+          <li key={a.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+            <span className="font-bold">{a.label}</span>
+            <span className="shrink-0 text-muted-foreground">
+              {pre[i]}/{QUESTIONS_PER_AXIS} → <b className="text-foreground">{post[i]}/{QUESTIONS_PER_AXIS}</b>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }> }) {
   if (!result.review) {
     return (
@@ -271,6 +294,7 @@ function ResultView({ result }: { result: Extract<SubmitTestResult, { ok: true }
         <p className="text-5xl">🎓</p>
         <p className="mt-3 text-2xl font-black">Το τελικό τεστ έγινε!</p>
         {result.pre && <Scores pre={result.pre.score} post={result.score} />}
+        {result.pre && <AxisScores pre={result.pre.axes} post={result.axes} />}
       </div>
       <h2 className="mt-8 text-lg font-black">Οι σωστές απαντήσεις</h2>
       <ol className="mt-3 space-y-3">

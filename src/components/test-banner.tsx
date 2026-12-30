@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { TEST_MINUTES, TEST_TOTAL } from "@/lib/knowledge-test";
 import { getTestStatus, type TestStatus } from "@/lib/knowledge-test.functions";
 
 // On the lessons page: asks the child to take the first test before the
@@ -26,7 +27,7 @@ export function TestBanner({ childId }: { childId: string | null | undefined }) 
         <p className="text-lg font-black">{kind === "pre" ? "Πριν ξεκινήσεις: το τεστ γνώσεων" : "Το τελικό τεστ άνοιξε!"}</p>
         <p className="text-sm text-muted-foreground">
           {kind === "pre"
-            ? "12 ερωτήσεις, 5 λεπτά. Δεν παίρνεις βαθμό: στο τέλος θα το ξανακάνεις και θα δεις πόσα έμαθες."
+            ? `${TEST_TOTAL} ερωτήσεις, περίπου ${TEST_MINUTES} λεπτά. Δεν παίρνεις βαθμό: στο τέλος θα το ξανακάνεις και θα δεις πόσα έμαθες.`
             : "Κάνε ξανά τις ίδιες ερωτήσεις και δες πόσα έμαθες."}
         </p>
       </div>
