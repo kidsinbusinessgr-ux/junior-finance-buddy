@@ -11,9 +11,9 @@ import { freeLaunchActive } from "@/lib/launch";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kids in Business Buddy – Μάθε τα χρήματα. Φτιάξε τη δική σου startup." },
+      { title: "Kids in Business Buddy – Μάθε για τα χρήματα. Φτιάξε τη δική σου startup." },
       { name: "description", content: "14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών, χωρίς πραγματικό ρίσκο." },
-      { property: "og:title", content: "Kids in Business Buddy – Μάθε τα χρήματα. Φτιάξε τη δική σου startup." },
+      { property: "og:title", content: "Kids in Business Buddy – Μάθε για τα χρήματα. Φτιάξε τη δική σου startup." },
       { property: "og:description", content: "14 μαθήματα, εικονικό πορτοφόλι, επενδύσεις με αληθινές τιμές και η δική σου startup. Για μαθητές 12–17 ετών." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -132,7 +132,7 @@ function Index() {
             <div className="min-w-0 flex-[1_1_460px]">
               <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#B79BFF]">Για μαθητές 12–17 ετών</p>
               <h1 className="mt-4 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
-                Μάθε τα χρήματα.
+                Μάθε για τα χρήματα.
                 <br />
                 <span className="text-[#B79BFF]">Φτιάξε τη δική σου startup.</span>
               </h1>
